@@ -1,0 +1,26 @@
+id,specialite_code,nom,jours,langues
+M01,MG,Dr Amel Fictif-Ben Ali,lun;mar;mer;jeu;ven;sam,fr;ar
+M02,MG,Dr Karim Exemple-Trabelsi,lun;mer;ven;sam,fr;ar;en
+M03,PED,Dr Sonia Modèle-Gharbi,lun;mar;jeu;sam,fr;ar
+M04,PED,Dr Walid Test-Jaziri,mer;ven,fr;ar
+M05,GYN,Dr Leila Fictif-Mansour,lun;mar;jeu,fr;ar
+M06,GYN,Dr Rim Exemple-Haddad,mer;ven;sam,fr;ar;en
+M07,CAR,Dr Hichem Modèle-Bouzid,lun;mer;ven,fr;ar
+M08,DER,Dr Ines Test-Chaabane,mar;jeu;sam,fr;ar;en
+M09,ORL,Dr Mehdi Fictif-Sassi,lun;jeu,fr;ar
+M10,OPH,Dr Nadia Exemple-Karoui,mar;mer;ven,fr;ar
+M11,ORT,Dr Sami Modèle-Hammami,lun;mer;jeu,fr;ar
+M12,GAS,Dr Olfa Test-Jemli,mar;jeu,fr;ar
+M13,END,Dr Youssef Fictif-Mejri,lun;mer;sam,fr;ar
+M14,NEU,Dr Faten Exemple-Dridi,mar;ven,fr;ar
+M15,PNE,Dr Anis Modèle-Rekik,mer;jeu,fr;ar
+M16,URO,Dr Riadh Test-Ayari,lun;ven,fr;ar
+M17,DEN,Dr Salma Fictif-Kefi,lun;mar;mer;jeu;ven;sam,fr;ar;en
+M18,DEN,Dr Bilel Exemple-Ouni,mar;jeu;sam,fr;ar
+M19,KIN,M. Hatem Modèle-Zouari (kinésithérapeute),lun;mar;mer;jeu;ven;sam,fr;ar
+M20,LAB,Laboratoire (biologiste de garde),lun;mar;mer;jeu;ven;sam,fr;ar
+M21,IMG,Dr Mouna Test-Belhaj,lun;mar;mer;jeu;ven,fr;ar
+M22,PSY,Dr Ahmed Fictif-Toumi,mar;jeu,fr;ar;en
+M23,PSY,Mme Emna Exemple-Brahmi (psychologue),lun;mer;sam,fr;ar
+M24,RHU,Dr Hela Modèle-Chtioui,mer;ven,fr;ar
+M25,CHI,Dr Tarek Test-Masmoudi,lun;jeu,fr;ar

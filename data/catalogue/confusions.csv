@@ -1,0 +1,31 @@
+id_a,id_b,prestation_a,prestation_b,raison
+CAR-01,CAR-03,Consultation cardiologique,Électrocardiogramme (ECG),« voir le cardiologue » vs « faire un électro »
+CAR-03,CAR-04,Électrocardiogramme (ECG),Échographie cardiaque,« électro » vs « écho » (proches à l'oral)
+CAR-05,CAR-06,Pose d'un Holter ECG 24 heures,Pose d'un Holter tensionnel (MAPA),deux « Holter » différents
+DER-01,DER-08,Consultation dermatologique,Peeling (dermatologie esthétique),médical vs esthétique
+GYN-01,GYN-02,Consultation gynécologique,Suivi de grossesse (consultation prénatale),gynéco vs suivi de grossesse
+GYN-03,GYN-10,Échographie obstétricale du premier trimestre,Échographie pelvienne,écho « du ventre » chez une femme
+END-01,END-02,Consultation endocrinologique,Consultation de diabétologie,endocrino vs diabéto
+ORT-02,KIN-01,Consultation genou,Séance de rééducation du genou,orthopédiste vs kiné
+ORT-04,KIN-02,Consultation rachis (dos),Séance de rééducation du dos,orthopédiste vs kiné
+LAB-02,LAB-05,Glycémie à jeun,Hémoglobine glyquée (HbA1c),deux analyses « du sucre »
+PED-01,MG-01,Première consultation pédiatrique,Consultation de médecine générale,enfant : pédiatre ou généraliste
+OPH-02,OPH-01,Mesure de la vue (réfraction),Consultation ophtalmologique,« pour des lunettes » vs consultation complète
+IMG-03,GAS-01,Échographie abdominale,Consultation gastro-entérologique,« pour le ventre »
+GAS-02,GAS-03,Fibroscopie œso-gastro-duodénale,Coloscopie,deux endoscopies
+GAS-02,ORL-04,Fibroscopie œso-gastro-duodénale,Nasofibroscopie,deux « fibroscopies »
+LAB-06,GYN-03,Test de grossesse sanguin (bêta-HCG),Échographie obstétricale du premier trimestre,confirmer une grossesse
+PSY-01,PSY-02,Consultation psychiatrique,Consultation psychologique,psychiatre vs psychologue
+END-05,END-06,Consultation thyroïde,Échographie thyroïdienne,consultation vs examen
+IMG-02,IMG-09,Radiographie osseuse,IRM du genou,« une radio du genou »
+IMG-06,IMG-08,Scanner cérébral,IRM cérébrale,scanner vs IRM
+RHU-01,ORT-01,Consultation rhumatologique,Consultation orthopédique,rhumato vs ortho pour les articulations
+RHU-03,ORT-02,Consultation arthrose,Consultation genou,douleur au genou
+ORL-02,ORL-03,Audiogramme,Lavage d'oreille (bouchon de cérumen),« je n'entends plus bien »
+DEN-01,DEN-02,Consultation dentaire,Détartrage,« nettoyage » chez le dentiste
+DEN-07,DEN-09,Consultation orthodontie,Consultation implantologie,deux spécialités dentaires
+GYN-11,URO-05,Consultation infertilité féminine,Consultation infertilité masculine,bilan d'infertilité du couple
+PNE-03,PNE-02,Consultation asthme de l'adulte,Explorations fonctionnelles respiratoires (spirométrie),consultation vs examen du souffle
+ORL-09,PNE-04,Consultation ronflement et apnée du sommeil,Polygraphie du sommeil,consultation vs examen du sommeil
+END-07,END-08,Consultation obésité,Consultation diététique,médecin vs diététicien
+CHI-04,CAR-09,Consultation d'anesthésie pré-opératoire,Bilan cardiologique pré-opératoire,deux bilans « avant opération »

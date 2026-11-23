@@ -1,0 +1,21 @@
+code,specialite,mots_cles
+MG,Médecine générale,généraliste;médecin traitant;médecin de famille;tbib;docteur;طبيب عام
+PED,Pédiatrie,pédiatre;enfant;bébé;nourrisson;sghir;صغير;طبيب أطفال
+GYN,Gynécologie-obstétrique,gynécologue;gynéco;gyné;femme;grossesse;enceinte;طبيب نساء
+CAR,Cardiologie,cardiologue;cardio;cœur;coeur;galb;9alb;قلب
+DER,Dermatologie,dermatologue;dermato;peau;jeld;جلد
+ORL,ORL,ORL;oreille;nez;gorge;wdhen;أنف أذن حنجرة
+OPH,Ophtalmologie,ophtalmologue;ophtalmo;ophtalmologiste;yeux;œil;oeil;3inin;عيون
+ORT,Orthopédie-traumatologie,orthopédiste;orthopédie;traumato;os;articulation;3dham;عظام
+GAS,Gastro-entérologie,gastro-entérologue;gastro;estomac;ventre;kerch;معدة
+END,Endocrinologie-diabétologie,endocrinologue;endocrino;diabétologue;diabète;sokkor;thyroïde;سكري
+NEU,Neurologie,neurologue;neuro;nerfs;cerveau;أعصاب
+PNE,Pneumologie,pneumologue;pneumo;poumons;respiration;ria;رئة
+URO,Urologie,urologue;uro;prostate;reins;vessie;مسالك بولية
+DEN,Médecine dentaire,dentiste;dentaire;dents;snan;أسنان
+KIN,Kinésithérapie-rééducation,kiné;kinésithérapeute;kinésithérapie;rééducation;علاج طبيعي
+LAB,Laboratoire d'analyses,laboratoire;labo;analyses;prise de sang;ta7lil;تحاليل
+IMG,Imagerie médicale,radiologie;imagerie;radio;scanner;IRM;échographie;أشعة
+PSY,Psychiatrie-psychologie,psychiatre;psychologue;psy;stress;طبيب نفسي
+RHU,Rhumatologie,rhumatologue;rhumato;rhumatisme;articulations;روماتيزم
+CHI,Chirurgie générale et anesthésie,chirurgien;chirurgie;opération;anesthésie;جراحة

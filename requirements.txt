@@ -1,0 +1,10 @@
+# Étape 1 — données
+pandas>=2.2
+# Étapes suivantes (décommentées au fur et à mesure)
+# rapidfuzz>=3.9            # WP4 recherche floue
+# openai-whisper / faster-whisper  # WP2 STT
+# librosa, soundfile        # WP2 qualité audio (SNR)
+# gTTS / piper-tts          # WP2 TTS
+# sentence-transformers, torch  # WP5 détecteur de frustration
+# anthropic                 # WP6 LLM (ou autre fournisseur)
+# gradio                    # démo appel simulé
