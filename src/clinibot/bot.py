@@ -1,0 +1,330 @@
+"""WP4 — Bot niveau 1 : identifier la PRESTATION demandée, sans LLM.
+
+    texte (branche nouveau_rdv)
+      │
+      ▼
+    ① Normalisation        minuscules, sans accents, sans mots-outils (« le », « pour »…)
+      ▼
+    ② Filtre A — spécialité  le patient NOMME-t-il un spécialiste ? (« cardiologue »,
+      │                      « dermato », « tbib el 3inin » = médecin des yeux)
+      ▼
+    ③ Filtre B — prestation  gazetteer (mots-clés de catalogue.csv) + recherche floue
+      │                      RapidFuzz : chaque mot-clé est comparé aux groupes de mots
+      │                      de la phrase ; « electrocardiograme » (faute) ≈ « électrocardiogramme »
+      ▼
+    ④ Score de confiance     abaissé si la prestation fait partie d'une paire confondable
+      │                      (confusions.csv), surtout si l'autre membre est aussi trouvé
+      ▼
+    ⑤ Décision               identifier  (confiance ≥ seuil)
+                             clarifier   (« Voulez-vous dire A ou B ? »)
+                             proposer_MG (le patient ne décrit QUE des symptômes)
+
+Principe directeur : le Bot n'oriente JAMAIS vers un spécialiste à partir de
+symptômes. Pour cela, chaque mot-clé du catalogue reçoit un TYPE :
+    acte          « électrocardiogramme », « IRM genou »   → peut identifier seul
+    corps         « genou », « dos », « gorge »            → indice faible (poids 0,7)
+    generique     « consultation », « contrôle »          → indice très faible (0,6)
+    symptome      « vertiges », « mal aux dents »          → JAMAIS utilisé pour choisir ;
+                                                             signale seulement des symptômes
+Exemple : « J'ai mal au dos quand je me lève » → symptôme + partie du corps,
+aucun acte, aucun spécialiste nommé → médecine générale (MG-01).
+Mais « Je voudrais une IRM du dos » → acte nommé → IMG-10.
+"""
+from __future__ import annotations
+
+import csv
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from rapidfuzz import fuzz
+
+from clinibot.texte import normaliser
+
+ROOT = Path(__file__).resolve().parents[2]
+CATALOGUE_DIR = ROOT / "data" / "catalogue"
+
+# ---------------------------------------------------------------- réglages
+SEUIL_FLOU = 88          # ratio RapidFuzz minimal (0-100) pour accepter un mot-clé approché
+LONGUEUR_EXACTE = 4      # mots-clés de ≤ 4 lettres (ECG, IRM, dos) : correspondance exacte seulement
+SEUIL_IDENTIFIER = 0.80  # confiance minimale pour identifier sans demander
+ECART_CANDIDATS = 15     # points d'écart pour garder un 2e candidat dans la clarification
+POIDS = {"acte": 1.0, "specialiste": 0.9, "corps": 0.7, "generique": 0.6}
+PENALITE_PAIRE_TROUVEE = 0.25   # les deux membres d'une paire confondable sont trouvés
+PENALITE_PAIRE = 0.10           # la prestation appartient à une paire confondable
+PENALITE_PROCHE = 0.15          # un autre candidat a presque le même score
+PRESTATION_MG = "MG-01"
+
+MOTS_OUTILS = set("""
+a ai au aux avec c ca ce ces cette chez d dans de depuis des du e en est et euh il ils j je
+l la le les leur lui m ma me mes moi mon n ne nous on ou par pas pour qu que qui s sa se
+ses si son sur t ta te tes ton tu un une vos votre vous y bonjour allo oui svp plait merci
+voudrais veux voulais souhaite aimerais faut faire fait besoin dois doit peux peut pouvez
+avoir rendez vous rdv quelqu quelque chose truc juste plus sais peu
+""".split())
+# Synonymes ramenés à une seule forme, dans la phrase ET dans les mots-clés
+SYNONYMES = {"echographie": "echo", "echographies": "echo", "radiographie": "radio",
+             "fils": "enfant", "fille": "enfant", "garcon": "enfant", "enfants": "enfant"}
+# Hésitation du patient entre deux choses → on demande plutôt que de deviner
+HESITATION = re.compile(r"\b(?:je ne sais (?:plus|pas)|je sais pas|ou bien|ou juste|lequel|laquelle)\b")
+PENALITE_HESITATION = 0.30
+
+# Expressions de SYMPTÔMES (texte normalisé). Leur présence, sans acte ni
+# spécialiste nommé, déclenche la proposition de médecine générale.
+SYMPTOMES = re.compile(r"\b(?:" + "|".join([
+    r"mal (?:au|a la|a l|aux|de|a)", r"maux de", r"douleurs?", r"fievre", r"toux", r"tousse\w*",
+    r"vertiges?", r"tete qui tourne", r"(?:voir|vois) flou", r"boutons?", r"demangeaisons?",
+    r"gratte\w*", r"fatigue\w*", r"brulures?", r"nausees?", r"vomi\w*", r"diarrhee",
+    r"sifflements?", r"fourmill\w*", r"me sens pas bien", r"malade", r"rhume", r"enrhume\w*",
+    r"essouffl\w*", r"dors mal", r"stresse\w*", r"oublis", r"taches?", r"coliques?",
+    r"s5ana", r"ka7a", r"wja3", r"waja3", r"mridh\w*",
+]) + r")\b")
+
+# Parties du corps / organes : indice faible, jamais suffisant pour choisir un spécialiste
+CORPS = set("""
+genou genoux epaule epaules dos main mains pied pieds cheville poignet hanche gorge
+oreille oreilles nez yeux oeil dent dents peau coeur ventre estomac foie rein reins vessie
+prostate sein seins tete cou bras jambe jambes cheveux poumons os articulation
+articulations thyroide uterus ovaires abdomen col visage rachis poils
+""".split())
+GENERIQUES = {"consultation", "controle", "ordonnance", "souffle", "canal", "crises",
+              "calculs", "therapie", "regime", "extraction", "implant", "entendre",
+              "hormones", "memoire", "croissance", "chirurgie", "voyage", "sinus",
+              "dilatation", "a distance", "wasfa",
+              # personnes : « mon enfant », « ma fille » ne désignent pas un acte
+              "enfant", "bebe", "femme", "homme"}
+
+# Filtre A : mots-clés de spécialité qui sont des NOMS DE SPÉCIALISTES (titres)
+_TITRE = re.compile(r"(?:logue|logiste|iste|iatre|ien|enne|eute)$|^(?:cardio|dermato|gyne|gyneco|"
+                    r"ophtalmo|gastro|endocrino|neuro|pneumo|uro|rhumato|traumato|psy|kine|labo|"
+                    r"orl|radio\w*|imagerie|chirurg\w*|dentaire|laboratoire|reeducation|"
+                    r"medecin traitant|medecin de famille|orthopedie)$")
+_MEDECIN_DE = r"(?:tbib|docteur|medecin|toubib)(?: (?:el|mta3|des|du|de|pour))?"
+
+
+# ---------------------------------------------------------------- données
+@dataclass
+class Prestation:
+    id: str
+    specialite: str
+    nom: str
+    type: str
+    mots_cles: list[tuple[str, str]]   # (mot-clé normalisé, type)
+
+
+def _sans_outils(t: str) -> list[str]:
+    mots = [SYNONYMES.get(m, m) for m in normaliser(t).split()]
+    return [m for m in mots if m not in MOTS_OUTILS]
+
+
+def type_mot_cle(kw_complet: str, kw: str) -> str:
+    """Type d'un mot-clé : symptome, specialiste, generique, corps ou acte.
+
+    Le test « symptôme » se fait sur le mot-clé COMPLET (« maux de tête ») : sans
+    les mots-outils (« maux tête »), le motif « maux de » ne serait plus reconnu.
+    """
+    if SYMPTOMES.search(kw_complet):
+        return "symptome"
+    if _TITRE.search(kw):            # « cardiologue », « dermato » : nom du spécialiste
+        return "specialiste"
+    if kw in GENERIQUES:
+        return "generique"
+    if all(m in CORPS for m in kw.split()):
+        return "corps"
+    return "acte"
+
+
+def charger_catalogue(d: Path = CATALOGUE_DIR):
+    prestations: dict[str, Prestation] = {}
+    with open(d / "catalogue.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            textes = r["mots_cles"].split(";")
+            # le nom de la prestation est aussi un mot-clé ; « Électrocardiogramme (ECG) »
+            # donne deux mots-clés : « electrocardiogramme » et « ecg »
+            nom, _, paren = r["prestation"].partition("(")
+            textes += [nom, paren.rstrip(")")] if paren else [nom]
+            kws = {}
+            for t in textes:
+                k = " ".join(_sans_outils(t))
+                if k:
+                    kws[k] = type_mot_cle(normaliser(t), k)
+            prestations[r["id"]] = Prestation(r["id"], r["specialite_code"], r["prestation"],
+                                              r["type"], list(kws.items()))
+    titres: dict[str, str] = {}     # titre normalisé → code spécialité
+    organes: dict[str, str] = {}    # organe (pour « tbib el 3inin ») → code spécialité
+    noms_specialites: dict[str, str] = {}
+    with open(d / "specialites.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            noms_specialites[r["code"]] = r["specialite"]
+            titres[normaliser(r["specialite"])] = r["code"]
+            for kw in r["mots_cles"].split(";"):
+                k = normaliser(kw)
+                if not k:
+                    continue
+                (titres if _TITRE.search(k) else organes)[k] = r["code"]
+    paires: set[frozenset] = set()
+    with open(d / "confusions.csv", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            paires.add(frozenset((r["id_a"], r["id_b"])))
+    return prestations, titres, organes, noms_specialites, paires
+
+
+# ---------------------------------------------------------------- résultat
+@dataclass
+class Candidat:
+    prestation_id: str
+    score: float              # 0-100 après pondération
+    mot_cle: str              # ce qui a été reconnu (explication)
+    type: str                 # acte · specialiste · corps · generique
+
+
+@dataclass
+class ResultatBot:
+    action: str                          # identifier · clarifier · proposer_MG
+    prestation_id: str | None            # prestation retenue (identifier / proposer_MG)
+    candidats: list[Candidat]            # classés, le 1er = top-1
+    confiance: float
+    specialites_nommees: list[str] = field(default_factory=list)   # filtre A
+    symptomes: list[str] = field(default_factory=list)
+    raisons: list[str] = field(default_factory=list)
+    message: str = ""
+
+    @property
+    def top(self) -> list[str]:
+        return [c.prestation_id for c in self.candidats]
+
+
+class Bot:
+    def __init__(self, flou: bool = True, penalite_paires: bool = True):
+        (self.prestations, self.titres, self.organes,
+         self.noms_specialites, self.paires) = charger_catalogue()
+        self.flou = flou                      # False = gazetteer exact seul (comparaison)
+        self.penalite_paires = penalite_paires
+        # prestation « par défaut » d'une spécialité : sa 1re « première consultation »
+        self.defaut: dict[str, str] = {}
+        for p in self.prestations.values():
+            if p.type == "première consultation":
+                self.defaut.setdefault(p.specialite, p.id)
+        self._rx_titres = re.compile(r"\b(?:" + "|".join(
+            re.escape(t) for t in sorted(self.titres, key=len, reverse=True)) + r")\b")
+        self._rx_organes = re.compile(_MEDECIN_DE + r" (" + "|".join(
+            re.escape(o) for o in sorted(self.organes, key=len, reverse=True)) + r")\b")
+
+    # ------------------------------------------------------------ filtre A
+    def filtre_a(self, t_norm: str) -> list[str]:
+        """Spécialités NOMMÉES par le patient (titre ou « médecin des yeux »)."""
+        trouve = [self.titres[m.group(0)] for m in self._rx_titres.finditer(t_norm)]
+        trouve += [self.organes[m.group(1)] for m in self._rx_organes.finditer(t_norm)]
+        return list(dict.fromkeys(trouve))  # sans doublons, ordre conservé
+
+    # ------------------------------------------------------------ filtre B
+    def _score_mot_cle(self, kw: str, mots: list[str]) -> float:
+        """Meilleure ressemblance (0-100) entre un mot-clé et un groupe de mots de la phrase.
+
+        On compare le mot-clé de n mots à chaque suite de n mots consécutifs de la phrase
+        (fuzz.ratio = 100 − distance d'édition relative). Les mots-clés très courts
+        (ECG, IRM, dos) ne sont acceptés qu'à l'identique : en flou, « dos » ≈ « des ».
+        """
+        n = len(kw.split())
+        groupes = [" ".join(mots[i:i + n]) for i in range(len(mots) - n + 1)]
+        if kw in groupes:
+            return 100.0
+        if not self.flou or len(kw) <= LONGUEUR_EXACTE or not groupes:
+            return 0.0
+        best = max(fuzz.ratio(kw, g) for g in groupes)
+        return best if best >= SEUIL_FLOU else 0.0
+
+    def filtre_b(self, mots: list[str], specialites: list[str]) -> list[Candidat]:
+        presents = set(mots)
+        cands = []
+        for p in self.prestations.values():
+            best = None
+            for kw, typ in p.mots_cles:
+                if typ == "symptome":       # principe directeur
+                    continue
+                s = self._score_mot_cle(kw, mots) * POIDS[typ]
+                nom = kw
+                if not s and len(kw.split()) > 1:
+                    # correspondance PARTIELLE : un mot important du mot-clé est présent
+                    # (« holter » pour « holter tension »). Score bas : ne suffit pas à
+                    # identifier, mais fait apparaître l'autre membre d'une paire confondable.
+                    # (les noms de spécialistes sont exclus : c'est le rôle du filtre A)
+                    if any(m in presents for m in kw.split()
+                           if len(m) > 3 and m not in CORPS and m not in GENERIQUES
+                           and not _TITRE.search(m)):
+                        s, nom = 70 * POIDS[typ], kw + " (partiel)"
+                # à score égal, le mot-clé le plus long (le plus précis) l'emporte
+                if s and (best is None or (s, len(nom)) > (best.score, len(best.mot_cle))):
+                    best = Candidat(p.id, s, nom, typ)
+            if best:
+                # Le patient a nommé le spécialiste ET précisé un motif de cette spécialité
+                # (« dermatologue pour de l'acné ») : le motif précis passe devant la
+                # consultation générale du spécialiste (+25 points).
+                if (p.specialite in specialites and best.type != "specialiste"
+                        and not best.mot_cle.endswith("(partiel)")):
+                    best.score = min(100.0, best.score + 25)
+                cands.append(best)
+        return cands
+
+    # ------------------------------------------------------------ décision
+    def identifier(self, texte: str) -> ResultatBot:
+        t_norm = normaliser(texte)
+        mots = _sans_outils(texte)
+        specs = self.filtre_a(t_norm)
+        symptomes = [m.group(0) for m in SYMPTOMES.finditer(t_norm)]
+        cands = self.filtre_b(mots, specs)
+
+        # Spécialiste nommé sans acte précis de cette spécialité → sa consultation
+        for sp in specs:
+            if sp in self.defaut and not any(
+                    self.prestations[c.prestation_id].specialite == sp and c.type == "acte"
+                    for c in cands):
+                pid = self.defaut[sp]
+                cands = [c for c in cands if c.prestation_id != pid]
+                cands.append(Candidat(pid, 100 * POIDS["specialiste"], sp, "specialiste"))
+        cands.sort(key=lambda c: (-c.score, -len(c.mot_cle)))
+
+        # ── symptômes seuls → médecine générale (jamais de tri vers un spécialiste)
+        explicite = [c for c in cands if c.type in ("acte", "specialiste") and c.score >= SEUIL_FLOU * 0.9]
+        if symptomes and not explicite:
+            return ResultatBot("proposer_MG", PRESTATION_MG, [Candidat(PRESTATION_MG, 100, "symptomes", "acte")],
+                               1.0, specs, symptomes,
+                               ["symptômes décrits sans acte ni spécialiste nommé"],
+                               "Je peux vous proposer une consultation de médecine générale : "
+                               "le médecin vous orientera si besoin. Cela vous convient-il ?")
+        if not cands:
+            return ResultatBot("clarifier", None, [], 0.0, specs, symptomes,
+                               ["aucune prestation reconnue"],
+                               "Pouvez-vous me préciser la consultation ou l'examen que vous souhaitez ?")
+
+        # ── confiance
+        c1 = cands[0]
+        conf, raisons = c1.score / 100, [f"« {c1.mot_cle} » ({c1.type}, score {c1.score:.0f})"]
+        proches = [c for c in cands[1:] if c.score >= c1.score - ECART_CANDIDATS]
+        partenaires: list[Candidat] = []
+        if self.penalite_paires:
+            # l'autre membre de la paire est trouvé, même faiblement (ex. correspondance partielle)
+            partenaires = [c for c in cands[1:] if frozenset((c1.prestation_id, c.prestation_id)) in self.paires]
+            if partenaires:
+                conf -= PENALITE_PAIRE_TROUVEE
+                raisons.append(f"paire confondable trouvée : {c1.prestation_id} / {partenaires[0].prestation_id}")
+            elif any(c1.prestation_id in p for p in self.paires):
+                conf -= PENALITE_PAIRE
+                raisons.append(f"{c1.prestation_id} appartient à une paire confondable")
+        if proches and proches[0].score >= c1.score - 5:
+            conf -= PENALITE_PROCHE
+            raisons.append(f"autre candidat proche : {proches[0].prestation_id}")
+        if HESITATION.search(t_norm):
+            conf -= PENALITE_HESITATION
+            raisons.append("le patient hésite")
+        conf = max(0.0, round(conf, 2))
+
+        if conf >= SEUIL_IDENTIFIER:
+            p = self.prestations[c1.prestation_id]
+            return ResultatBot("identifier", c1.prestation_id, cands, conf, specs, symptomes, raisons,
+                               f"Très bien : {p.nom}.")
+        options = list({c.prestation_id: c for c in [c1] + partenaires[:1] + proches}.values())[:3]
+        noms = [self.prestations[c.prestation_id].nom for c in options]
+        msg = (f"Voulez-vous dire : {' ; ou '.join(noms)} ?" if len(noms) > 1
+               else f"S'agit-il bien de : {noms[0]} ?")
+        return ResultatBot("clarifier", None, cands, conf, specs, symptomes, raisons, msg)

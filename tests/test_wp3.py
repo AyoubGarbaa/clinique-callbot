@@ -132,7 +132,7 @@ def test_routage_urgence_avant_tout():
 
 def test_routage_actions():
     r = Routeur()
-    assert r.router("Je veux un rendez-vous pour une IRM du genou").action == "vers_bot"
+    assert r.router("Je veux un rendez-vous pour une IRM du genou").action == "identifier"
     assert r.router("Je veux annuler mon rendez-vous").action == "vers_agent"
     assert r.router("Quels sont vos horaires ?").action == "repondre_FAQ"
     assert r.router("Je veux mes résultats").action == "transferer_humain"

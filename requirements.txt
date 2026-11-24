@@ -11,8 +11,9 @@ jiwer>=3.0                  # contrôle croisé du WER (tests)
 pytest>=8
 # Étape 4 — WP3 qualification + FAQ
 scikit-learn>=1.4           # TF-IDF + similarité cosinus (RAG sur la FAQ)
+# Étape 5 — WP4 Bot niveau 1
+rapidfuzz>=3.9              # recherche floue (distance d'édition rapide)
 # Étapes suivantes (décommentées au fur et à mesure)
-# rapidfuzz>=3.9            # WP4 recherche floue
 # sentence-transformers, torch  # WP5 détecteur de frustration
 # anthropic                 # WP6 LLM (ou autre fournisseur)
 # gradio                    # démo appel simulé

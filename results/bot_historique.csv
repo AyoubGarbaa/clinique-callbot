@@ -1,0 +1,5 @@
+date,etiquette,manuel_top1,manuel_top3,manuel_direct,manuel_erreur_confiante,gabarit_top1,gabarit_top3,gabarit_direct,gabarit_erreur_confiante,gabarit+fautes_top1,gabarit+fautes_top3,gabarit+fautes_direct,gabarit+fautes_erreur_confiante,mg_sur_symptomes,specialiste_sur_symptomes,clarifie_ambigues
+2026-11-24T21:42:34,aveugle,0.8308,0.9385,0.8154,0.0923,0.967,0.967,0.8901,0.0,0.9121,0.9286,0.8516,0.011,0.8667,0.1333,0.55
+2026-11-24T21:44:18,essai,0.9692,0.9846,0.8462,0.0308,0.9505,0.9615,0.7857,0.0055,0.8956,0.9231,0.7527,0.0165,1.0,0.0,0.9
+2026-11-24T21:44:36,essai2,0.9692,0.9846,0.8615,0.0154,0.9615,0.9615,0.8242,0.0,0.9066,0.9231,0.7747,0.011,1.0,0.0,0.85
+2026-11-24T21:45:32,apres_ajustement,0.9692,0.9846,0.8615,0.0154,0.9615,0.9615,0.8242,0.0,0.9066,0.9231,0.7747,0.011,1.0,0.0,0.85

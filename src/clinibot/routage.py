@@ -4,7 +4,7 @@
                      │ non
                      ▼
               ② qualification (4 branches, règles)
-                     ├─ nouveau_rdv   ──► Bot niveau 1 (étape 5)
+                     ├─ nouveau_rdv   ──► Bot niveau 1 (bot.py) : identifier / clarifier / proposer_MG
                      ├─ rdv_existant  ──► agent virtuel (étape 8)
                      ├─ info_generale ──► ③ RAG sur la FAQ ──► réponse, ou transfert si rien trouvé
                      ├─ autre         ──► TRANSFERT humain (résultats, question médicale…)
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from clinibot.bot import Bot
 from clinibot.faq import FAQ
 from clinibot.qualification import QUESTION_FERMEE, qualifier
 from clinibot.urgence import detecter_urgence
@@ -31,15 +32,17 @@ class DecisionRoutage:
     etape: str                 # "urgence" | "qualification"
     branche: str | None        # branche retenue (None si urgence)
     action: str                # script_urgence · transferer_humain · repondre_FAQ
-                               # · vers_bot · vers_agent · question_fermee
+                               # · identifier · clarifier · proposer_MG (Bot)
+                               # · vers_agent · question_fermee
     message: str | None        # texte à lire au patient (None si la suite du pipeline répond)
     transfert: bool
     details: dict = field(default_factory=dict)  # explication (motifs trouvés, scores, fiche FAQ)
 
 
 class Routeur:
-    def __init__(self, faq: FAQ | None = None):
+    def __init__(self, faq: FAQ | None = None, bot: Bot | None = None):
         self.faq = faq or FAQ()
+        self.bot = bot or Bot()
 
     def router(self, texte: str) -> DecisionRoutage:
         u = detecter_urgence(texte)
@@ -60,7 +63,11 @@ class Routeur:
             return DecisionRoutage("qualification", "info_generale", action, r.message,
                                    r.transfert, det)
         if q.branche == "nouveau_rdv":
-            return DecisionRoutage("qualification", "nouveau_rdv", "vers_bot", None, False, det)
+            # Bot niveau 1 (étape 5) : identifier · clarifier · proposer_MG
+            b = self.bot.identifier(texte)
+            det |= {"bot_top": b.top[:3], "bot_confiance": b.confiance, "bot_raisons": b.raisons,
+                    "prestation": b.prestation_id}
+            return DecisionRoutage("qualification", "nouveau_rdv", b.action, b.message, False, det)
         if q.branche == "rdv_existant":
             return DecisionRoutage("qualification", "rdv_existant", "vers_agent", None, False, det)
         return DecisionRoutage("qualification", "inconnue", "question_fermee",

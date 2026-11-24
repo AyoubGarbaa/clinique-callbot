@@ -45,6 +45,8 @@ python scripts/demo_tts.py           # réponses types (2 moteurs TTS) + grille 
 python scripts/demo_wp2.py data/audio/input/tts/A02.wav --bruit 8
 # Étape 4 — urgence + qualification + FAQ (détails : docs/etape4_wp3_qualification.md)
 python scripts/eval_qualification.py --etiquette mon_essai   # -> results/qualification_resume.md
+# Étape 5 — Bot niveau 1 (détails : docs/etape5_wp4_bot.md)
+python scripts/eval_bot.py --etiquette mon_essai             # -> results/bot_resume.md
 python -m pytest tests -q
 ```
 Clés d'API : copier `.env.example` en `.env` (jamais commité).
@@ -142,7 +144,7 @@ gazetteer + recherche floue → si confiance faible : MLP → si probabilité < 
 - [x] Étape 2 — 417 phrases patient annotées
 - [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
 - [x] Étape 4 — qualification 4 branches + FAQ (WP3)
-- [ ] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
+- [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [ ] Étape 6 — modèle 1 : détecteur de frustration (WP5)
 - [ ] Étape 7 — modèle 2 : classifieur de spécialité (extension)
 - [ ] Étape 8 — agent virtuel + agenda SQLite (WP6)
