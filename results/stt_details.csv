@@ -1,0 +1,361 @@
+variante,source,condition,id,reference,hypothese,wer,erreurs,n_mots,mots_diff_ok,mots_diff_tot,confiance,snr_estime,verdict_qualite,latence_s,duree_audio_s
+whisper-base+prompt,tts,propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",0.0,0,9,1,1,0.944,60.0,ok,5.88,4.06
+whisper-base+prompt,tts,snr20,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",0.0,0,9,1,1,0.926,21.5,ok,8.58,4.06
+whisper-base+prompt,tts,snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,N'oublions qu'il devait prendre un rendez-vous qu'il y a une éprequ'un des ramens.,1.556,14,9,0,1,0.432,11.5,degrade,5.25,4.06
+whisper-base+prompt,tts,snr5,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Les gens qui vivent à la fin des vues qui hanuit des petits amieuses, hanuit.",1.667,15,9,0,1,0.288,6.5,degrade,11.83,4.06
+whisper-base+prompt,tts,snr0,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,Il n'est jamais dit de l'apprendre à un rendez-vous qu'il n'a jamais dit de l'apprendre à un rendez-vous.,2.444,22,9,0,1,0.365,1.6,inexploitable,2.65,4.06
+whisper-base+prompt,tts,propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écaugraphie cardiaque la semaine prochaine. NON.,0.222,2,9,1,2,0.59,60.0,ok,7.03,4.34
+whisper-base+prompt,tts,snr20,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écho graphique cardiaque la semaine prochaine. ...,0.222,2,9,1,2,0.597,21.6,ok,9.52,4.34
+whisper-base+prompt,tts,snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écho gracie cardiaque la semaine prochaine. ... ...,0.222,2,9,1,2,0.435,11.7,degrade,6.01,4.34
+whisper-base+prompt,tts,snr5,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écho de racitardiaque la semaine prochaine.,0.333,3,9,0,2,0.664,6.7,degrade,1.67,4.34
+whisper-base+prompt,tts,snr0,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,"C'est très bon, il n'y a plus de recetteur, il y a plus de recetteur, il y a plus de recetteur, il y a plus de recetteur.",3.222,29,9,0,2,0.623,1.8,inexploitable,5.24,4.34
+whisper-base+prompt,tts,propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie et zogastrodio-dénal.,0.3,3,10,1,4,0.737,60.0,ok,2.24,4.49
+whisper-base+prompt,tts,snr20,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie des oeufs gastrodiodénales.,0.3,3,10,1,4,0.742,21.6,ok,4.34,4.49
+whisper-base+prompt,tts,snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Médecine attraînée, Pédiatrie-psychologie, Gynécologie-diabétologie. de l'hôpital.",1.0,10,10,0,4,0.093,11.6,degrade,3.29,4.49
+whisper-base+prompt,tts,snr5,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Il n'y a plus pas d'apprécieux, c'est vrai que c'est l'éducation d'analyses.",1.7,17,10,0,4,0.402,6.6,degrade,4.64,4.49
+whisper-base+prompt,tts,snr0,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Il n'y a plus qu'une expérience, il n'y a plus qu'une expérience, il y a plus qu'une expérience.",2.1,21,10,0,4,0.548,1.8,inexploitable,7.66,4.49
+whisper-base+prompt,tts,propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,0.0,0,18,1,1,0.874,60.0,ok,4.4,5.33
+whisper-base+prompt,tts,snr20,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,0.0,0,18,1,1,0.918,21.4,ok,1.7,5.33
+whisper-base+prompt,tts,snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de 3 ans ?,0.056,1,18,1,1,0.844,11.6,degrade,4.35,5.33
+whisper-base+prompt,tts,snr5,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiat pour mon fils de 3 ans ?,0.111,2,18,0,1,0.749,6.6,degrade,3.67,5.33
+whisper-base+prompt,tts,snr0,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Écidez-vous à avoir un rendez-vous chez le Pédiatrie-pomanceur des poids d'un ?,0.667,12,18,0,1,0.401,1.8,inexploitable,2.75,5.33
+whisper-base+prompt,tts,propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,0.0,0,11,1,1,0.88,60.0,ok,1.54,3.46
+whisper-base+prompt,tts,snr20,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,0.0,0,11,1,1,0.848,21.7,ok,2.34,3.46
+whisper-base+prompt,tts,snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"J'ai besoin d'une vie à l'aise, j'ai besoin de l'oeil avec mon ordonnance.",0.909,10,11,0,1,0.423,11.8,degrade,4.67,3.46
+whisper-base+prompt,tts,snr5,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"Gynécologie-diabétrique, Neurologie générale, Pneumologie, Dermatologie,",1.0,11,11,0,1,0.1,6.8,degrade,10.61,3.46
+whisper-base+prompt,tts,snr0,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"C'est comme je ne l'ai pas vu mais je n'ai jamais vu, je n'ai pas vu.",1.727,19,11,0,1,0.329,1.9,inexploitable,13.3,3.46
+whisper-base+prompt,tts,propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin. ...,0.0,0,10,2,2,0.578,60.0,ok,8.61,3.94
+whisper-base+prompt,tts,snr20,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin. ...,0.0,0,10,2,2,0.61,21.1,ok,5.92,3.94
+whisper-base+prompt,tts,snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un ville en sanguin à jeun, demain matin. ...",0.2,2,10,2,2,0.469,11.2,degrade,6.88,3.94
+whisper-base+prompt,tts,snr5,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un vide en sanguin à jeun, demain matin.",0.2,2,10,2,2,0.59,6.3,degrade,1.52,3.94
+whisper-base+prompt,tts,snr0,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un zoom dans son bien avec un demi-mère-canine.,0.9,9,10,0,2,0.461,1.4,inexploitable,1.68,3.94
+whisper-base+prompt,tts,propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie esthétique pour un piline.,0.182,2,11,0,1,0.858,60.0,ok,4.5,4.27
+whisper-base+prompt,tts,snr20,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en Dermatologie esthétique pour un piment.,0.091,1,11,0,1,0.813,21.4,ok,1.61,4.27
+whisper-base+prompt,tts,snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie ce qui coûte pour un 10 minutes.,0.545,6,11,0,1,0.63,11.4,degrade,1.67,4.27
+whisper-base+prompt,tts,snr5,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,"C'est ça, un rendez-vous, en Dermatologie, c'est tout ce qu'on a terminé.",1.0,11,11,0,1,0.391,6.5,degrade,6.31,4.27
+whisper-base+prompt,tts,snr0,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,"C'est aussi un rendez-vous, un rendez-vous, un rendez-vous, c'est du casque de la famille.",1.455,16,11,0,1,0.418,1.5,inexploitable,4.86,4.27
+whisper-base+prompt,tts,propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,0.0,0,10,1,1,0.902,60.0,ok,1.47,4.73
+whisper-base+prompt,tts,snr20,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant. ... ...,0.0,0,10,1,1,0.504,21.0,ok,8.77,4.73
+whisper-base+prompt,tts,snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,0.0,0,10,1,1,0.767,11.1,degrade,1.42,4.73
+whisper-base+prompt,tts,snr5,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation à ORL pour mon enfant.,0.1,1,10,1,1,0.553,6.1,degrade,2.37,4.73
+whisper-base+prompt,tts,snr0,A08,Il me faut une consultation en ORL pour mon enfant.,"C'est une boue, comme c'est le sac de l'eau à l'oeil pour mon enfant.",1.5,15,10,0,1,0.378,1.3,inexploitable,11.14,4.73
+whisper-base+prompt,tts,propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de Kinésithérapie pour mon épaule.,0.0,0,9,1,1,0.889,60.0,ok,4.26,3.72
+whisper-base+prompt,tts,snr20,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule. Je vous invite vous d'un coup d'oeil à l'hôpheur.,1.333,12,9,1,1,0.304,21.9,ok,1.93,3.72
+whisper-base+prompt,tts,snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,"Je voudrais ainsi entre les kinésithérapeute, pour mon écolaire.",0.556,5,9,0,1,0.48,12.0,degrade,7.33,3.72
+whisper-base+prompt,tts,snr5,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,J'ai vu d'ailleurs une séance d'eux fonds d'eux fonds d'eux fonds d'eux fonds d'eux fonds d'eux fonds.,2.556,23,9,0,1,0.577,7.1,degrade,11.54,3.72
+whisper-base+prompt,tts,snr0,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Le vide de la vidéo est déjà une vidéo de la vidéo.,1.333,12,9,0,1,0.148,2.2,inexploitable,11.72,3.72
+whisper-base+prompt,tts,propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,0.0,0,10,1,1,0.91,60.0,ok,4.49,3.58
+whisper-base+prompt,tts,snr20,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,0.0,0,10,1,1,0.902,20.9,ok,9.1,3.58
+whisper-base+prompt,tts,snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Vous pouvez vous ne donner un rendez-vous pour un audiogramme ?,0.2,2,10,1,1,0.766,11.0,degrade,4.42,3.58
+whisper-base+prompt,tts,snr5,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Vous pouvez vous ne donner rendez-vous pour une biogramme ?,0.5,5,10,0,1,0.679,6.0,degrade,4.58,3.58
+whisper-base+prompt,tts,snr0,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Tout le monde est venu dans le rendez-vous pour les biographies.,0.9,9,10,0,1,0.351,1.1,inexploitable,4.67,3.58
+whisper-base+prompt,tts,propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émoglobine gliquée et une glissé miageant.,0.455,5,11,0,2,0.8,60.0,ok,4.36,4.08
+whisper-base+prompt,tts,snr20,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'ai me référends une émoble obindique et une vie semi-agent.,0.727,8,11,0,2,0.616,21.3,ok,4.55,4.08
+whisper-base+prompt,tts,snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,L'hémorécanine de l'hémorécanine a déjà été élevé. Il y a ça.,1.182,13,11,0,2,0.262,11.4,degrade,6.0,4.08
+whisper-base+prompt,tts,snr5,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,C'est une vraie caméra de l'éducation et l'éducation et agence.,1.091,12,11,0,2,0.367,6.4,degrade,7.83,4.08
+whisper-base+prompt,tts,snr0,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,C'est une réconédre d'une édiction édiction.,0.818,9,11,0,2,0.321,1.5,inexploitable,8.96,4.08
+whisper-base+prompt,tts,propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour Mathiroïde.,0.25,2,8,1,2,0.841,60.0,ok,4.77,3.79
+whisper-base+prompt,tts,snr20,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endopinologue pour Mathie Roye.,0.375,3,8,0,2,0.764,21.4,ok,5.43,3.79
+whisper-base+prompt,tts,snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un en d'autres kinologues pour Mathieu Reyes.,0.75,6,8,0,2,0.663,11.4,degrade,2.3,3.79
+whisper-base+prompt,tts,snr5,A12,Je veux voir un endocrinologue pour ma thyroïde.,C'est de voir un endocrineur d'oeil pour masquerrailleux.,1.0,8,8,0,2,0.512,6.4,degrade,6.64,3.79
+whisper-base+prompt,tts,snr0,A12,Je veux voir un endocrinologue pour ma thyroïde.,"C'est une bonne laver, non d'étoineur d'oeil, c'est immédiabilité.",1.625,13,8,0,2,0.359,1.5,inexploitable,15.03,3.79
+whisper-base+prompt,tts,propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.876,60.0,ok,1.78,2.93
+whisper-base+prompt,tts,snr20,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.829,21.5,ok,4.16,2.93
+whisper-base+prompt,tts,snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.491,11.6,degrade,4.58,2.93
+whisper-base+prompt,tts,snr5,A13,Je voudrais un rendez-vous pour une mammographie.,C'est de vous dire un rendez-vous pour l'embâner de l'achat.,1.25,10,8,0,1,0.364,6.6,degrade,4.22,2.93
+whisper-base+prompt,tts,snr0,A13,Je voudrais un rendez-vous pour une mammographie.,Il y a beaucoup d'eux d'eux d'eux d'eux d'eux d'eux d'eux d'eux d'eux.,2.75,22,8,0,1,0.57,1.6,inexploitable,3.0,2.93
+whisper-base+prompt,tts,propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spiro-métrie chez le pneumologue.,0.222,2,9,1,2,0.857,60.0,ok,4.59,3.7
+whisper-base+prompt,tts,snr20,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,0.0,0,9,2,2,0.848,20.9,ok,1.62,3.7
+whisper-base+prompt,tts,snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une phirométrie chez le pneumologue.,0.111,1,9,1,2,0.793,11.0,degrade,4.42,3.7
+whisper-base+prompt,tts,snr5,A14,J'ai besoin d'une spirométrie chez le pneumologue.,Je vous ai besoin d'implir au métier le plus malade.,0.778,7,9,0,2,0.542,6.0,degrade,1.71,3.7
+whisper-base+prompt,tts,snr0,A14,J'ai besoin d'une spirométrie chez le pneumologue.,Je vous ai besoin d'impréhéducation et de ce qui est mailleur.,1.0,9,9,0,2,0.318,1.2,inexploitable,9.37,3.7
+whisper-base+prompt,tts,propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue. C'est ça ?,0.273,3,11,1,1,0.538,60.0,ok,3.15,3.65
+whisper-base+prompt,tts,snr20,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le carbueuleur 2.,0.182,2,11,0,1,0.836,21.9,ok,4.38,3.65
+whisper-base+prompt,tts,snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi sur le cardiaque.,0.182,2,11,0,1,0.589,12.0,degrade,1.68,3.65
+whisper-base+prompt,tts,snr5,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,C'est le dernier rendez-vous de jeux de l'échange de l'oeuvre.,1.0,11,11,0,1,0.334,7.0,degrade,4.22,3.65
+whisper-base+prompt,tts,snr0,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,C'est un rendez-vous d'un rendez-vous que j'utilise sur le camp d'un rendez-vous.,1.455,16,11,0,1,0.35,2.0,inexploitable,1.84,3.65
+whisper-base+prompt,tts,propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.848,60.0,ok,4.4,4.68
+whisper-base+prompt,tts,snr20,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.843,21.7,ok,2.15,4.68
+whisper-base+prompt,tts,snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,0.091,1,11,0,1,0.799,11.9,degrade,2.11,4.68
+whisper-base+prompt,tts,snr5,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Et c'est impossible de reporter ma colosse-toutie à la semaine prochaine.,0.545,6,11,0,1,0.68,6.9,degrade,4.31,4.68
+whisper-base+prompt,tts,snr0,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,C'est impossible de retorcer ma folie à la fin d'une prochaine.,0.727,8,11,0,1,0.588,2.3,inexploitable,4.41,4.68
+whisper-base+prompt,tts,propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quelles sont vos horaires d'ouverture le samedi ?,0.125,1,8,0,0,0.902,60.0,ok,4.49,3.05
+whisper-base+prompt,tts,snr20,A17,Quels sont vos horaires d'ouverture le samedi ?,Quelles sont vos horaires d'ouverture le samedi ?,0.125,1,8,0,0,0.825,21.7,ok,2.18,3.05
+whisper-base+prompt,tts,snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,Il s'en vous aurez un dégâtre dur et s'amédié.,1.375,11,8,0,0,0.389,11.8,degrade,2.47,3.05
+whisper-base+prompt,tts,snr5,A17,Quels sont vos horaires d'ouverture le samedi ?,"C'est une seule vidéo-là, une vidéo-là, une vidéo-là, une vidéo-là, une vidéo-là.",2.25,18,8,0,0,0.649,6.8,degrade,4.38,3.05
+whisper-base+prompt,tts,snr0,A17,Quels sont vos horaires d'ouverture le samedi ?,C'est ce que j'ai bien entendu d'où il est arrivé.,1.5,12,8,0,0,0.373,2.0,inexploitable,14.71,3.05
+whisper-base+prompt,tts,propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.869,60.0,ok,7.14,4.51
+whisper-base+prompt,tts,snr20,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.867,22.0,ok,7.82,4.51
+whisper-base+prompt,tts,snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.857,12.1,degrade,7.6,4.51
+whisper-base+prompt,tts,snr5,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.835,7.3,degrade,7.77,4.51
+whisper-base+prompt,tts,snr0,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.744,2.4,inexploitable,7.61,4.51
+whisper-base+prompt,tts,propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'ophtalmologiste ?,0.0,0,7,1,1,0.832,60.0,ok,15.12,3.62
+whisper-base+prompt,tts,snr20,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Pour mieux coûter une consultation chez l'ophtalmologie ?,0.571,4,7,0,1,0.737,21.0,ok,12.17,3.62
+whisper-base+prompt,tts,snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,"C'est une écroute inconsentation de Chirurgie générale, Pneumologie.",1.143,8,7,0,1,0.302,11.1,degrade,7.7,3.62
+whisper-base+prompt,tts,snr5,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Il y a un potentiel d'assiette et l'automneur d'un.,1.571,11,7,0,1,0.378,6.2,degrade,10.29,3.62
+whisper-base+prompt,tts,snr0,A19,Combien coûte une consultation chez l'ophtalmologiste ?,C'est une autre situation qui est l'éducation de l'éducation de Mérite.,1.714,12,7,0,1,0.329,1.5,inexploitable,5.27,3.62
+whisper-base+prompt,tts,propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-t-il être agent pour une écaugraphie abdominale ?,0.444,4,9,1,2,0.74,60.0,ok,4.72,3.96
+whisper-base+prompt,tts,snr20,A20,Faut-il être à jeun pour une échographie abdominale ?,Quotil être à jeun pour une éco-graphie abdominale ?,0.444,4,9,1,2,0.638,21.8,ok,4.45,3.96
+whisper-base+prompt,tts,snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Quoci l'être agent pour une économie abominale ?,0.667,6,9,0,2,0.542,11.9,degrade,2.32,3.96
+whisper-base+prompt,tts,snr5,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut qu'il laisse pas d'un pour une éconographie abominale.,0.778,7,9,0,2,0.452,6.9,degrade,4.2,3.96
+whisper-base+prompt,tts,snr0,A20,Faut-il être à jeun pour une échographie abdominale ?,"Pédiatrie-psychologie, Pédiatrie-addenine,",1.0,9,9,0,2,0.225,1.9,inexploitable,4.5,3.96
+whisper-base+prompt,tts,propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,0.0,0,8,0,0,0.963,60.0,ok,4.57,3.24
+whisper-base+prompt,tts,snr20,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amis.,0.125,1,8,0,0,0.866,21.9,ok,2.5,3.24
+whisper-base+prompt,tts,snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amènes.,0.125,1,8,0,0,0.66,11.9,degrade,5.57,3.24
+whisper-base+prompt,tts,snr5,A21,Je voudrais connaître les résultats de mes analyses.,"Je vous ai dit que mes filles, je vous ai dit que j'avais une gaminine.",1.875,15,8,0,0,0.35,6.9,degrade,9.99,3.24
+whisper-base+prompt,tts,snr0,A21,Je voudrais connaître les résultats de mes analyses.,"C'est une vidéo que vous pouvez mettre, c'est une vidéo qui va bien venir.",2.0,16,8,0,0,0.375,2.0,inexploitable,4.81,3.24
+whisper-base+prompt,tts,propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,0.0,0,16,0,0,0.89,60.0,ok,6.15,4.32
+whisper-base+prompt,tts,snr20,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,0.0,0,16,0,0,0.911,20.8,ok,1.71,4.32
+whisper-base+prompt,tts,snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis 3 jours ?,0.062,1,16,0,0,0.793,10.9,degrade,4.17,4.32
+whisper-base+prompt,tts,snr5,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,"C'est très grave, si j'ai mal à la tête depuis 3 jours.",0.312,5,16,0,0,0.692,6.1,degrade,1.95,4.32
+whisper-base+prompt,tts,snr0,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Et c'était grave que j'ai mal à la tête de plus poignée.,0.5,8,16,0,0,0.548,1.3,inexploitable,5.22,4.32
+whisper-base+prompt,tts,propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,0.0,0,13,2,2,0.944,60.0,ok,5.92,4.22
+whisper-base+prompt,tts,snr20,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,0.0,0,13,2,2,0.926,21.5,ok,2.44,4.22
+whisper-base+prompt,tts,snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracite et il a du mal à respirer.,0.077,1,13,1,2,0.705,11.6,degrade,2.58,4.22
+whisper-base+prompt,tts,snr5,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Il n'est pas un rendez-vous à faire un petit rendez-vous à la rescueur.,1.154,15,13,0,2,0.336,6.7,degrade,2.67,4.22
+whisper-base+prompt,tts,snr0,A23,Mon père a une douleur thoracique et il a du mal à respirer.,C'est un tel rendez-vous à faire un petit rendez-vous à faire un petit rendez-vous à la distribution.,1.538,20,13,0,2,0.403,1.8,inexploitable,7.54,4.22
+whisper-base+prompt,tts,propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.927,60.0,ok,9.47,4.15
+whisper-base+prompt,tts,snr20,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.899,21.6,ok,3.64,4.15
+whisper-base+prompt,tts,snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,"Mon enfant ne réagit plus, et il a perdu connaissance.",0.0,0,10,2,2,0.787,11.8,degrade,7.8,4.15
+whisper-base+prompt,tts,snr5,A24,Mon enfant ne réagit plus et il a perdu connaissance.,"Mon enfant ne réagit plus, et il a perdu connaissance.",0.0,0,10,2,2,0.786,7.0,degrade,11.06,4.15
+whisper-base+prompt,tts,snr0,A24,Mon enfant ne réagit plus et il a perdu connaissance.,"Mon nom est Henri Hayden, musée de la terre du Pneum.",1.0,10,10,0,2,0.291,2.1,inexploitable,9.39,4.15
+whisper-small+prompt,tts,propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",0.0,0,9,1,1,0.977,60.0,ok,5.37,4.06
+whisper-small+prompt,tts,snr20,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",0.0,0,9,1,1,0.964,21.5,ok,4.77,4.06
+whisper-small+prompt,tts,snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je vais vous répondre au rendez-vous pour un électrocardiogramme.",0.444,4,9,1,1,0.792,11.5,degrade,4.82,4.06
+whisper-small+prompt,tts,snr5,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je vais vous répondre un rendez-vous pour un moment pour quand vous allez à l'heure.",1.333,12,9,0,1,0.359,6.5,degrade,5.64,4.06
+whisper-small+prompt,tts,snr0,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,Le rendez-vous est un rendez-vous pour le rendez-vous.,0.889,8,9,0,1,0.299,1.6,inexploitable,5.19,4.06
+whisper-small+prompt,tts,propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écographie cardiaque la semaine prochaine.,0.111,1,9,1,2,0.955,60.0,ok,3.43,4.34
+whisper-small+prompt,tts,snr20,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,0.0,0,9,2,2,0.947,21.6,ok,3.21,4.34
+whisper-small+prompt,tts,snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,0.0,0,9,2,2,0.926,11.7,degrade,3.78,4.34
+whisper-small+prompt,tts,snr5,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,0.0,0,9,2,2,0.927,6.7,degrade,3.35,4.34
+whisper-small+prompt,tts,snr0,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Vous pouvez faire une échographie cardiaque la semaine prochaine.,0.222,2,9,2,2,0.645,1.8,inexploitable,3.3,4.34
+whisper-small+prompt,tts,propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,0.3,3,10,1,4,0.861,60.0,ok,3.67,4.49
+whisper-small+prompt,tts,snr20,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie ésogastrodiodénale.,0.3,3,10,1,4,0.899,21.6,ok,3.64,4.49
+whisper-small+prompt,tts,snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon édicin m'a presté une fibre scétillaise au gastro-diodinale.,0.6,6,10,1,4,0.492,11.6,degrade,3.9,4.49
+whisper-small+prompt,tts,snr5,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Médecine appellée, Chirurgie générale et anesthésie.",1.0,10,10,0,4,0.147,6.6,degrade,4.3,4.49
+whisper-small+prompt,tts,snr0,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Médecine à Pédiatrie, Gynécologie-obstétrique, Gastro-entérologie.",0.9,9,10,1,4,0.127,1.8,inexploitable,4.79,4.49
+whisper-small+prompt,tts,propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,0.0,0,18,1,1,0.916,60.0,ok,3.67,5.33
+whisper-small+prompt,tts,snr20,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,0.0,0,18,1,1,0.9,21.4,ok,3.92,5.33
+whisper-small+prompt,tts,snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,0.0,0,18,1,1,0.877,11.6,degrade,5.39,5.33
+whisper-small+prompt,tts,snr5,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,0.0,0,18,1,1,0.871,6.6,degrade,6.04,5.33
+whisper-small+prompt,tts,snr0,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,0.0,0,18,1,1,0.75,1.8,inexploitable,6.57,5.33
+whisper-small+prompt,tts,propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,0.0,0,11,1,1,0.935,60.0,ok,5.95,3.46
+whisper-small+prompt,tts,snr20,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,0.0,0,11,1,1,0.915,21.7,ok,5.6,3.46
+whisper-small+prompt,tts,snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,0.0,0,11,1,1,0.64,11.8,degrade,5.98,3.46
+whisper-small+prompt,tts,snr5,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"Le rendez-vous est un rendez-vous négocié, c'est un ordonnance.",1.0,11,11,0,1,0.365,6.8,degrade,30.33,3.46
+whisper-small+prompt,tts,snr0,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"Le début du début du début du début de l'année, c'est le début de l'année.",1.545,17,11,0,1,0.381,1.9,inexploitable,8.63,3.46
+whisper-small+prompt,tts,propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,0.0,0,10,2,2,0.838,60.0,ok,4.62,3.94
+whisper-small+prompt,tts,snr20,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",0.0,0,10,2,2,0.87,21.1,ok,4.69,3.94
+whisper-small+prompt,tts,snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",0.0,0,10,2,2,0.744,11.2,degrade,4.79,3.94
+whisper-small+prompt,tts,snr5,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun et demain matin.,0.1,1,10,2,2,0.619,6.3,degrade,4.62,3.94
+whisper-small+prompt,tts,snr0,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun et demain matin.,0.1,1,10,2,2,0.417,1.4,inexploitable,4.88,3.94
+whisper-small+prompt,tts,propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,0.091,1,11,0,1,0.928,60.0,ok,4.92,4.27
+whisper-small+prompt,tts,snr20,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour impiliner.,0.182,2,11,0,1,0.909,21.4,ok,5.21,4.27
+whisper-small+prompt,tts,snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,0.091,1,11,0,1,0.859,11.4,degrade,6.36,4.27
+whisper-small+prompt,tts,snr5,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,"Je cherche un rendez-vous, un Dermatologie-obstétrique pour un commune.",0.273,3,11,0,1,0.55,6.5,degrade,5.97,4.27
+whisper-small+prompt,tts,snr0,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,"Je vous souhaite un rendez-vous à Dermatologie, Pédiatrie-traumatologie.",0.636,7,11,0,1,0.252,1.5,inexploitable,5.63,4.27
+whisper-small+prompt,tts,propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,0.0,0,10,1,1,0.892,60.0,ok,4.5,4.73
+whisper-small+prompt,tts,snr20,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,0.0,0,10,1,1,0.898,21.0,ok,4.61,4.73
+whisper-small+prompt,tts,snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,0.0,0,10,1,1,0.843,11.1,degrade,4.54,4.73
+whisper-small+prompt,tts,snr5,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,0.0,0,10,1,1,0.827,6.1,degrade,5.82,4.73
+whisper-small+prompt,tts,snr0,A08,Il me faut une consultation en ORL pour mon enfant.,Appel à la clinique pour une consultation en URL pour mon enfant.,0.6,6,10,0,1,0.477,1.3,inexploitable,5.34,4.73
+whisper-small+prompt,tts,propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,0.0,0,9,1,1,0.912,60.0,ok,5.49,3.72
+whisper-small+prompt,tts,snr20,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,0.0,0,9,1,1,0.894,21.9,ok,5.59,3.72
+whisper-small+prompt,tts,snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épée.,0.111,1,9,1,1,0.798,12.0,degrade,5.73,3.72
+whisper-small+prompt,tts,snr5,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance des kinésithérapiens pour mon épée.,0.333,3,9,0,1,0.553,7.1,degrade,6.2,3.72
+whisper-small+prompt,tts,snr0,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,C'est le but d'avoir une science de chemise et de la compagnie de médecine.,1.556,14,9,0,1,0.356,2.2,inexploitable,24.01,3.72
+whisper-small+prompt,tts,propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,0.0,0,10,1,1,0.884,60.0,ok,5.15,3.58
+whisper-small+prompt,tts,snr20,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,0.0,0,10,1,1,0.86,20.9,ok,5.12,3.58
+whisper-small+prompt,tts,snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,0.2,2,10,1,1,0.808,11.0,degrade,5.41,3.58
+whisper-small+prompt,tts,snr5,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une biogramme ?,0.3,3,10,0,1,0.883,6.0,degrade,5.04,3.58
+whisper-small+prompt,tts,snr0,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,0.2,2,10,1,1,0.772,1.1,inexploitable,3.9,3.58
+whisper-small+prompt,tts,propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à jeun.,0.182,2,11,0,2,0.79,60.0,ok,3.59,4.08
+whisper-small+prompt,tts,snr20,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine viqué et une glycémie à jambes.,0.273,3,11,0,2,0.697,21.3,ok,3.66,4.08
+whisper-small+prompt,tts,snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,Je me récoline au bledin d'un dîner et d'un dîner n'y a rien.,1.364,15,11,0,2,0.539,11.4,degrade,3.88,4.08
+whisper-small+prompt,tts,snr5,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,Je me recommande de l'inviter et de l'inviter en avance.,1.0,11,11,0,2,0.326,6.4,degrade,3.45,4.08
+whisper-small+prompt,tts,snr0,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,"D'un de mes caméras de ménage, de ménage, de ménage, de ménage, de ménage.",1.364,15,11,0,2,0.367,1.5,inexploitable,12.15,4.08
+whisper-small+prompt,tts,propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïde.,0.25,2,8,1,2,0.924,60.0,ok,2.95,3.79
+whisper-small+prompt,tts,snr20,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endoprynologue pour Mathéroïde.,0.375,3,8,0,2,0.864,21.4,ok,3.21,3.79
+whisper-small+prompt,tts,snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïves.,0.25,2,8,1,2,0.753,11.4,degrade,3.12,3.79
+whisper-small+prompt,tts,snr5,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je vais devoir un endocrinologue pour ma chirurie.,0.375,3,8,1,2,0.496,6.4,degrade,3.28,3.79
+whisper-small+prompt,tts,snr0,A12,Je veux voir un endocrinologue pour ma thyroïde.,Appel à la clinique pour un rendez-vous.,1.0,8,8,0,2,0.171,1.5,inexploitable,3.53,3.79
+whisper-small+prompt,tts,propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.96,60.0,ok,3.73,2.93
+whisper-small+prompt,tts,snr20,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.935,21.5,ok,4.42,2.93
+whisper-small+prompt,tts,snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous sur une mammographie.,0.125,1,8,1,1,0.822,11.6,degrade,4.93,2.93
+whisper-small+prompt,tts,snr5,A13,Je voudrais un rendez-vous pour une mammographie.,"Le rendez-vous est un rendez-vous, c'est une mammographie.",0.75,6,8,1,1,0.359,6.6,degrade,5.47,2.93
+whisper-small+prompt,tts,snr0,A13,Je voudrais un rendez-vous pour une mammographie.,Je vais vous donner un rendez-vous sur l'un d'entre nous.,1.125,9,8,0,1,0.38,1.6,inexploitable,5.24,2.93
+whisper-small+prompt,tts,propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,0.0,0,9,2,2,0.943,60.0,ok,4.73,3.7
+whisper-small+prompt,tts,snr20,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,0.0,0,9,2,2,0.921,20.9,ok,4.29,3.7
+whisper-small+prompt,tts,snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,0.111,1,9,1,2,0.907,11.0,degrade,3.82,3.7
+whisper-small+prompt,tts,snr5,A14,J'ai besoin d'une spirométrie chez le pneumologue.,Il est besoin d'une pyrométrie chez le pneumologue.,0.333,3,9,1,2,0.843,6.0,degrade,4.8,3.7
+whisper-small+prompt,tts,snr0,A14,J'ai besoin d'une spirométrie chez le pneumologue.,"C'est des besoins d'une cuirométrie, celle-ci est malade.",1.0,9,9,0,2,0.613,1.2,inexploitable,4.09,3.7
+whisper-small+prompt,tts,propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,0.0,0,11,1,1,0.967,60.0,ok,4.07,3.65
+whisper-small+prompt,tts,snr20,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,0.0,0,11,1,1,0.899,21.9,ok,4.9,3.65
+whisper-small+prompt,tts,snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudice et de cardiologie.,0.364,4,11,0,1,0.717,12.0,degrade,5.08,3.65
+whisper-small+prompt,tts,snr5,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois amener le moment de vous de vous chier de Cardiologie.,0.727,8,11,0,1,0.524,7.0,degrade,3.89,3.65
+whisper-small+prompt,tts,snr0,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,"D'où est-ce qu'il y a un rendez-vous, un rendez-vous, un rendez-vous, qui est-ce qu'il est-ce qu'il y a un rendez-vous ?",2.636,29,11,0,1,0.491,2.0,inexploitable,9.23,3.65
+whisper-small+prompt,tts,propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.845,60.0,ok,4.88,4.68
+whisper-small+prompt,tts,snr20,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.845,21.7,ok,4.86,4.68
+whisper-small+prompt,tts,snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.795,11.9,degrade,5.71,4.68
+whisper-small+prompt,tts,snr5,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-ce impossible de reporter ma colostopie à la semaine prochaine ?,0.273,3,11,0,1,0.732,6.9,degrade,5.53,4.68
+whisper-small+prompt,tts,snr0,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de ressortir ma colostopie à la semaine prochaine ?,0.182,2,11,0,1,0.721,2.3,inexploitable,5.77,4.68
+whisper-small+prompt,tts,propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,0.0,0,8,0,0,0.912,60.0,ok,5.56,3.05
+whisper-small+prompt,tts,snr20,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,0.0,0,8,0,0,0.882,21.7,ok,5.55,3.05
+whisper-small+prompt,tts,snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos oreilles d'ouverture mais ça m'est bien ?,0.75,6,8,0,0,0.638,11.8,degrade,5.37,3.05
+whisper-small+prompt,tts,snr5,A17,Quels sont vos horaires d'ouverture le samedi ?,C'est tout pour le rendez-vous de mes familles.,1.25,10,8,0,0,0.394,6.8,degrade,5.06,3.05
+whisper-small+prompt,tts,snr0,A17,Quels sont vos horaires d'ouverture le samedi ?,"C'est tout pour le rendez-vous, tout pour le rendez-vous.",1.375,11,8,0,0,0.423,2.0,inexploitable,5.54,3.05
+whisper-small+prompt,tts,propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.89,60.0,ok,5.32,4.51
+whisper-small+prompt,tts,snr20,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.898,22.0,ok,5.18,4.51
+whisper-small+prompt,tts,snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.867,12.1,degrade,5.47,4.51
+whisper-small+prompt,tts,snr5,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.856,7.3,degrade,5.18,4.51
+whisper-small+prompt,tts,snr0,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.837,2.4,inexploitable,3.88,4.51
+whisper-small+prompt,tts,propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,0.143,1,7,0,1,0.902,60.0,ok,3.26,3.62
+whisper-small+prompt,tts,snr20,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,0.143,1,7,0,1,0.899,21.0,ok,4.26,3.62
+whisper-small+prompt,tts,snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oktalmologie ?,0.143,1,7,0,1,0.606,11.1,degrade,5.49,3.62
+whisper-small+prompt,tts,snr5,A19,Combien coûte une consultation chez l'ophtalmologiste ?,C'est l'éducation qui l'utilise comme une éducation.,1.286,9,7,0,1,0.398,6.2,degrade,21.87,3.62
+whisper-small+prompt,tts,snr0,A19,Combien coûte une consultation chez l'ophtalmologiste ?,C'est mieux pour un rendez-vous d'optimisme qui risque d'améliorer.,1.857,13,7,0,1,0.335,1.5,inexploitable,18.57,3.62
+whisper-small+prompt,tts,propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être à jeun pour une échographie abdominale ?,0.0,0,9,2,2,0.701,60.0,ok,4.92,3.96
+whisper-small+prompt,tts,snr20,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,0.333,3,9,2,2,0.618,21.8,ok,5.01,3.96
+whisper-small+prompt,tts,snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,0.333,3,9,2,2,0.615,11.9,degrade,4.95,3.96
+whisper-small+prompt,tts,snr5,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,0.333,3,9,2,2,0.608,6.9,degrade,5.1,3.96
+whisper-small+prompt,tts,snr0,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,0.333,3,9,2,2,0.425,1.9,inexploitable,5.08,3.96
+whisper-small+prompt,tts,propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,0.0,0,8,0,0,0.965,60.0,ok,4.56,3.24
+whisper-small+prompt,tts,snr20,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,0.0,0,8,0,0,0.911,21.9,ok,4.62,3.24
+whisper-small+prompt,tts,snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amies.,0.125,1,8,0,0,0.859,11.9,degrade,4.75,3.24
+whisper-small+prompt,tts,snr5,A21,Je voudrais connaître les résultats de mes analyses.,Je vous recommence pour les résultats de mes amies.,0.5,4,8,0,0,0.498,6.9,degrade,4.64,3.24
+whisper-small+prompt,tts,snr0,A21,Je voudrais connaître les résultats de mes analyses.,"C'est le début de l'éducation, c'est le début de l'éducation, c'est le début de l'éducation.",2.5,20,8,0,0,0.526,2.0,inexploitable,6.56,3.24
+whisper-small+prompt,tts,propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,0.0,0,16,0,0,0.93,60.0,ok,3.95,4.32
+whisper-small+prompt,tts,snr20,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,0.0,0,16,0,0,0.928,20.8,ok,5.61,4.32
+whisper-small+prompt,tts,snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,0.0,0,16,0,0,0.841,10.9,degrade,5.25,4.32
+whisper-small+prompt,tts,snr5,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que t'es grave que j'ai mal à la tête depuis trois jours ?,0.188,3,16,0,0,0.769,6.1,degrade,5.09,4.32
+whisper-small+prompt,tts,snr0,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que t'es grave que j'ai mal à la tête depuis trois jours ?,0.188,3,16,0,0,0.679,1.3,inexploitable,5.1,4.32
+whisper-small+prompt,tts,propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,0.0,0,13,2,2,0.963,60.0,ok,4.73,4.22
+whisper-small+prompt,tts,snr20,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracite et il a du mal à respirer.,0.077,1,13,1,2,0.946,21.5,ok,5.65,4.22
+whisper-small+prompt,tts,snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,0.0,0,13,2,2,0.903,11.6,degrade,6.15,4.22
+whisper-small+prompt,tts,snr5,A23,Mon père a une douleur thoracique et il a du mal à respirer.,"Mon père a un billet de ressenti, il a du mal à respirer.",0.308,4,13,0,2,0.529,6.7,degrade,5.92,4.22
+whisper-small+prompt,tts,snr0,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Le rendez-vous est resté pour le rendez-vous.,1.0,13,13,0,2,0.334,1.8,inexploitable,5.25,4.22
+whisper-small+prompt,tts,propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.976,60.0,ok,4.63,4.15
+whisper-small+prompt,tts,snr20,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.979,21.6,ok,4.08,4.15
+whisper-small+prompt,tts,snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.947,11.8,degrade,3.36,4.15
+whisper-small+prompt,tts,snr5,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.876,7.0,degrade,3.38,4.15
+whisper-small+prompt,tts,snr0,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu son essence.,0.2,2,10,1,2,0.767,2.1,inexploitable,3.17,4.15
+whisper-small,tts,propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",0.0,0,9,1,1,0.975,60.0,ok,3.83,4.06
+whisper-small,tts,snr20,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",0.0,0,9,1,1,0.957,21.5,ok,3.69,4.06
+whisper-small,tts,snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je vais vous répondre au rendez-vous pour un minute trop carriérale.",0.778,7,9,0,1,0.668,11.5,degrade,2.89,4.06
+whisper-small,tts,snr5,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je vais vous le prendre au rendez-vous pour un moment trop tard hier à l'heure.",1.222,11,9,0,1,0.33,6.5,degrade,3.87,4.06
+whisper-small,tts,snr0,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Je suis désolé de le faire, mais non, je suis désolé de le faire.",1.556,14,9,0,1,0.211,1.6,inexploitable,15.83,4.06
+whisper-small,tts,propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écographie cardiaque la semaine prochaine.,0.111,1,9,1,2,0.946,60.0,ok,4.45,4.34
+whisper-small,tts,snr20,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écographie cardiaque la semaine prochaine.,0.111,1,9,1,2,0.946,21.6,ok,3.18,4.34
+whisper-small,tts,snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,0.0,0,9,2,2,0.889,11.7,degrade,3.04,4.34
+whisper-small,tts,snr5,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,0.0,0,9,2,2,0.774,6.7,degrade,2.78,4.34
+whisper-small,tts,snr0,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échelle graphiqueardiale la semaine prochaine.,0.222,2,9,0,2,0.45,1.8,inexploitable,2.5,4.34
+whisper-small,tts,propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,0.3,3,10,1,4,0.853,60.0,ok,2.49,4.49
+whisper-small,tts,snr20,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie ésogastrodiodénale.,0.3,3,10,1,4,0.883,21.6,ok,2.43,4.49
+whisper-small,tts,snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Mon médecin m'a presque eu un petit brusque pour les autres, est-ce que j'ai oublié d'en aller ?",1.7,17,10,0,4,0.447,11.6,degrade,3.91,4.49
+whisper-small,tts,snr5,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"mais nous nous sommes appréciés, nous foudrons ce qu'il y a d'autres années de mal.",1.7,17,10,0,4,0.229,6.6,degrade,19.4,4.49
+whisper-small,tts,snr0,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Je m'en ai dit que je suis ma fille, je suis le petit, je suis le meilleur.",1.8,18,10,0,4,0.141,1.8,inexploitable,24.62,4.49
+whisper-small,tts,propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans?,0.0,0,18,1,1,0.926,60.0,ok,4.87,5.33
+whisper-small,tts,snr20,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de 3 ans?,0.056,1,18,1,1,0.928,21.4,ok,5.49,5.33
+whisper-small,tts,snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiate pour mon fils de 3 ans?,0.111,2,18,0,1,0.917,11.6,degrade,4.46,5.33
+whisper-small,tts,snr5,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédias pour mon fils de trois ans?,0.056,1,18,0,1,0.901,6.6,degrade,5.06,5.33
+whisper-small,tts,snr0,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous sur le pédias pour mon fils de trois ans?,0.111,2,18,0,1,0.704,1.8,inexploitable,4.75,5.33
+whisper-small,tts,propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,0.0,0,11,1,1,0.921,60.0,ok,6.56,3.46
+whisper-small,tts,snr20,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,0.0,0,11,1,1,0.907,21.7,ok,4.22,3.46
+whisper-small,tts,snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,j'ai besoin d'une hieraine du genou avec mon ordinateur,0.182,2,11,0,1,0.56,11.8,degrade,3.46,3.46
+whisper-small,tts,snr5,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"Je vais de bise, je vais de bise, je vais de bise, je vais de bise, j'ai pas de bise.",1.909,21,11,0,1,0.381,6.8,degrade,17.74,3.46
+whisper-small,tts,snr0,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"C'est le plus grand du monde, le plus grand de nos problèmes.",1.182,13,11,0,1,0.193,1.9,inexploitable,50.42,3.46
+whisper-small,tts,propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à juin demain matin.,0.1,1,10,1,2,0.884,60.0,ok,5.04,3.94
+whisper-small,tts,snr20,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à juin demain matin.,0.1,1,10,1,2,0.859,21.1,ok,4.3,3.94
+whisper-small,tts,snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,et je voudrais faire un violence en guerre à un demain matin.,0.5,5,10,1,2,0.703,11.2,degrade,4.8,3.94
+whisper-small,tts,snr5,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un violent sanguin à un demain matin.,0.2,2,10,1,2,0.547,6.3,degrade,3.82,3.94
+whisper-small,tts,snr0,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire une violence en guerre avant le demain matin.,0.6,6,10,0,2,0.432,1.4,inexploitable,3.15,3.94
+whisper-small,tts,propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,0.091,1,11,0,1,0.927,60.0,ok,3.34,4.27
+whisper-small,tts,snr20,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour impiliner.,0.182,2,11,0,1,0.907,21.4,ok,4.02,4.27
+whisper-small,tts,snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,0.091,1,11,0,1,0.779,11.4,degrade,2.75,4.27
+whisper-small,tts,snr5,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendre vous une belle matélogie qui compte pour un premier.,0.727,8,11,0,1,0.556,6.5,degrade,2.88,4.27
+whisper-small,tts,snr0,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,"Je vais s'examiner vous un peu, mais je vais vous expliquer ce que vous pouvez faire.",1.273,14,11,0,1,0.181,1.5,inexploitable,17.88,4.27
+whisper-small,tts,propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en orl pour mon enfant.,0.0,0,10,1,1,0.893,60.0,ok,2.71,4.73
+whisper-small,tts,snr20,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en orl pour mon enfant.,0.0,0,10,1,1,0.905,21.0,ok,3.17,4.73
+whisper-small,tts,snr10,A08,Il me faut une consultation en ORL pour mon enfant.,qu'il me faut une consultation en URL pour mon enfant.,0.2,2,10,0,1,0.829,11.1,degrade,2.89,4.73
+whisper-small,tts,snr5,A08,Il me faut une consultation en ORL pour mon enfant.,pour une consultation en ORL pour mon enfant.,0.3,3,10,1,1,0.665,6.1,degrade,2.49,4.73
+whisper-small,tts,snr0,A08,Il me faut une consultation en ORL pour mon enfant.,pour une consultation en url pour mon enfant.,0.4,4,10,0,1,0.403,1.3,inexploitable,2.67,4.73
+whisper-small,tts,propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinesie-thérapie pour mon épaule.,0.222,2,9,0,1,0.881,60.0,ok,3.1,3.72
+whisper-small,tts,snr20,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinesitératie pour mon épaule.,0.111,1,9,0,1,0.889,21.9,ok,3.23,3.72
+whisper-small,tts,snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de chmédithérapie pour mon épée.,0.222,2,9,0,1,0.754,12.0,degrade,2.77,3.72
+whisper-small,tts,snr5,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de ton édicien à prendre pour mon épée.,0.556,5,9,0,1,0.346,7.1,degrade,3.08,3.72
+whisper-small,tts,snr0,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je vais vous donner une cuillère pour que vous puissiez m'appartenir à ce moment-là.,1.556,14,9,0,1,0.248,2.2,inexploitable,27.45,3.72
+whisper-small,tts,propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme?,0.0,0,10,1,1,0.947,60.0,ok,6.58,3.58
+whisper-small,tts,snr20,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,pouvez-vous me donner un rendez-vous pour un audiogramme?,0.0,0,10,1,1,0.891,20.9,ok,5.91,3.58
+whisper-small,tts,snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,pouvez-vous nous donner un rendez-vous pour une biogramme ?,0.3,3,10,0,1,0.741,11.0,degrade,6.58,3.58
+whisper-small,tts,snr5,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,pouvez-vous nous donner un rendez-vous pour une biogramme ?,0.3,3,10,0,1,0.766,6.0,degrade,5.33,3.58
+whisper-small,tts,snr0,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Trouvez-vous nos derniers rendez-vous pour une biogramme?,0.6,6,10,0,1,0.612,1.1,inexploitable,4.62,3.58
+whisper-small,tts,propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à gens.,0.273,3,11,0,2,0.795,60.0,ok,5.09,4.08
+whisper-small,tts,snr20,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émobile indiquée et une lycémie à gens.,0.364,4,11,0,2,0.707,21.3,ok,4.82,4.08
+whisper-small,tts,snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émouvlée d'une vitée et d'une vitée nuageante.,0.727,8,11,0,2,0.513,11.4,degrade,4.21,4.08
+whisper-small,tts,snr5,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,"Je me recommande de vous dire que je n'ai rien fait, je n'ai rien fait.",1.545,17,11,0,2,0.347,6.4,degrade,4.3,4.08
+whisper-small,tts,snr0,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,"Tu n'es qu'un mien, tu n'es qu'un mien, tu n'es qu'un mien",1.636,18,11,0,2,0.335,1.5,inexploitable,4.3,4.08
+whisper-small,tts,propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour Mathéroïde.,0.25,2,8,1,2,0.923,60.0,ok,4.06,3.79
+whisper-small,tts,snr20,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un ando-prinologue pour ma tiroïde.,0.375,3,8,0,2,0.774,21.4,ok,4.58,3.79
+whisper-small,tts,snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,de bevoir un endocrinologue pour matéroïves.,0.625,5,8,1,2,0.664,11.4,degrade,4.03,3.79
+whisper-small,tts,snr5,A12,Je veux voir un endocrinologue pour ma thyroïde.,de devoir un endocrinologue pour Matireuil.,0.625,5,8,1,2,0.546,6.4,degrade,3.72,3.79
+whisper-small,tts,snr0,A12,Je veux voir un endocrinologue pour ma thyroïde.,de devoirs dans le symbole de ma cuirille.,0.875,7,8,0,2,0.35,1.5,inexploitable,14.41,3.79
+whisper-small,tts,propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.957,60.0,ok,3.96,2.93
+whisper-small,tts,snr20,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.922,21.5,ok,3.63,2.93
+whisper-small,tts,snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,0.0,0,8,1,1,0.769,11.6,degrade,3.66,2.93
+whisper-small,tts,snr5,A13,Je voudrais un rendez-vous pour une mammographie.,Je vais vous donner un moment d'éducation et d'amélioration.,1.125,9,8,0,1,0.253,6.6,degrade,15.97,2.93
+whisper-small,tts,snr0,A13,Je voudrais un rendez-vous pour une mammographie.,"Je vais vous dire, je vais jeter mon bain de la foule.",1.375,11,8,0,1,0.197,1.6,inexploitable,24.7,2.93
+whisper-small,tts,propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,0.0,0,9,2,2,0.934,60.0,ok,3.84,3.7
+whisper-small,tts,snr20,A14,J'ai besoin d'une spirométrie chez le pneumologue.,j'ai besoin d'une spirométrie chez le pneumologue.,0.0,0,9,2,2,0.909,20.9,ok,3.13,3.7
+whisper-small,tts,snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,0.111,1,9,1,2,0.894,11.0,degrade,3.51,3.7
+whisper-small,tts,snr5,A14,J'ai besoin d'une spirométrie chez le pneumologue.,Il est besoin d'une pyrométrie chez le pneumologue.,0.333,3,9,1,2,0.753,6.0,degrade,3.67,3.7
+whisper-small,tts,snr0,A14,J'ai besoin d'une spirométrie chez le pneumologue.,"avec des besoins d'une cuirométrie, c'est la plus malade.",1.0,9,9,0,2,0.524,1.2,inexploitable,5.16,3.7
+whisper-small,tts,propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,0.0,0,11,1,1,0.961,60.0,ok,5.43,3.65
+whisper-small,tts,snr20,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,0.0,0,11,1,1,0.882,21.9,ok,4.23,3.65
+whisper-small,tts,snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous des jeux d'us et des carburants d'eux.,0.818,9,11,0,1,0.564,12.0,degrade,4.35,3.65
+whisper-small,tts,snr5,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,"Je dois amener le moment de vous, de vous aussi, de garder la vie.",0.909,10,11,0,1,0.481,7.0,degrade,5.1,3.65
+whisper-small,tts,snr0,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,,1.0,11,11,0,1,0.0,2.0,inexploitable,4.89,3.65
+whisper-small,tts,propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.852,60.0,ok,4.28,4.68
+whisper-small,tts,snr20,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.869,21.7,ok,4.93,4.68
+whisper-small,tts,snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,est-il possible de reporter ma coloscopie à la semaine prochaine ?,0.0,0,11,1,1,0.804,11.9,degrade,4.5,4.68
+whisper-small,tts,snr5,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,est-il possible de reporter ma colostopie à la semaine prochaine ?,0.091,1,11,0,1,0.685,6.9,degrade,4.4,4.68
+whisper-small,tts,snr0,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,est-il possible de ressortir ma colostopie à la semaine prochaine ?,0.182,2,11,0,1,0.643,2.3,inexploitable,3.95,4.68
+whisper-small,tts,propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,0.0,0,8,0,0,0.909,60.0,ok,4.02,3.05
+whisper-small,tts,snr20,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,0.0,0,8,0,0,0.856,21.7,ok,3.84,3.05
+whisper-small,tts,snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,"Quels sont vos oreilles d'ouverture, les samedis ?",0.375,3,8,0,0,0.581,11.8,degrade,3.94,3.05
+whisper-small,tts,snr5,A17,Quels sont vos horaires d'ouverture le samedi ?,C'est tout pour les deux rangs de votre vieille famille.,1.375,11,8,0,0,0.315,6.8,degrade,3.84,3.05
+whisper-small,tts,snr0,A17,Quels sont vos horaires d'ouverture le samedi ?,"C'est tout ce que j'ai besoin de vous dire, c'est tout ce que j'ai besoin de vous dire.",2.75,22,8,0,0,0.378,2.0,inexploitable,4.35,3.05
+whisper-small,tts,propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,0.0,0,10,1,1,0.862,60.0,ok,4.02,4.51
+whisper-small,tts,snr20,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM?,0.0,0,10,1,1,0.951,22.0,ok,4.14,4.51
+whisper-small,tts,snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAN?,0.1,1,10,0,1,0.942,12.1,degrade,4.35,4.51
+whisper-small,tts,snr5,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAN?,0.1,1,10,0,1,0.902,7.3,degrade,4.1,4.51
+whisper-small,tts,snr0,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNM?,0.1,1,10,0,1,0.866,2.4,inexploitable,3.89,4.51
+whisper-small,tts,propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'oftalmologiste ?,0.143,1,7,0,1,0.91,60.0,ok,3.68,3.62
+whisper-small,tts,snr20,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'oftalmologiste ?,0.143,1,7,0,1,0.902,21.0,ok,3.69,3.62
+whisper-small,tts,snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Comment coûte-tu une consultation chez l'hôpital mologique ?,0.571,4,7,0,1,0.55,11.1,degrade,3.82,3.62
+whisper-small,tts,snr5,A19,Combien coûte une consultation chez l'ophtalmologiste ?,C'est mieux pour te ne pas s'entraîner qu'il n'y a plus d'alimentation.,2.429,17,7,0,1,0.344,6.2,degrade,10.49,3.62
+whisper-small,tts,snr0,A19,Combien coûte une consultation chez l'ophtalmologiste ?,"Il n'y a pas d'un petit bâtiment qui va se terminer, hein ?",2.0,14,7,0,1,0.298,1.5,inexploitable,12.1,3.62
+whisper-small,tts,propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être agent pour une échographie abdominal ?,0.333,3,9,1,2,0.724,60.0,ok,2.64,3.96
+whisper-small,tts,snr20,A20,Faut-il être à jeun pour une échographie abdominale ?,Côté lettre à Jean pour une échographie abdominale.,0.444,4,9,2,2,0.681,21.8,ok,2.6,3.96
+whisper-small,tts,snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre-Agent pour une échographie abdominale.,0.556,5,9,2,2,0.644,11.9,degrade,2.73,3.96
+whisper-small,tts,snr5,A20,Faut-il être à jeun pour une échographie abdominale ?,aussi l'être agent pour une échographie abdominale.,0.444,4,9,2,2,0.572,6.9,degrade,3.01,3.96
+whisper-small,tts,snr0,A20,Faut-il être à jeun pour une échographie abdominale ?,sauf qu'il est agent pour une épidématie abdominale.,0.667,6,9,1,2,0.431,1.9,inexploitable,3.74,3.96
+whisper-small,tts,propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,0.0,0,8,0,0,0.963,60.0,ok,3.75,3.24
+whisper-small,tts,snr20,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,0.0,0,8,0,0,0.908,21.9,ok,3.58,3.24
+whisper-small,tts,snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amies.,0.125,1,8,0,0,0.828,11.9,degrade,3.62,3.24
+whisper-small,tts,snr5,A21,Je voudrais connaître les résultats de mes analyses.,Je vous le recommence pour les résultats de mes amies.,0.625,5,8,0,0,0.39,6.9,degrade,3.9,3.24
+whisper-small,tts,snr0,A21,Je voudrais connaître les résultats de mes analyses.,"j'ai vu que l'on était là, j'ai vu que l'on était là, j'ai vu que l'on était là",3.0,24,8,0,0,0.352,2.0,inexploitable,4.89,3.24
+whisper-small,tts,propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,0.0,0,16,0,0,0.921,60.0,ok,4.31,4.32
+whisper-small,tts,snr20,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours?,0.0,0,16,0,0,0.966,20.8,ok,4.08,4.32
+whisper-small,tts,snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours?,0.0,0,16,0,0,0.845,10.9,degrade,4.02,4.32
+whisper-small,tts,snr5,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que t'es grave que j'ai mal à la tête depuis trois jours?,0.188,3,16,0,0,0.727,6.1,degrade,4.08,4.32
+whisper-small,tts,snr0,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que t'es grave que j'ai mal à la tête depuis trois jours?,0.188,3,16,0,0,0.666,1.3,inexploitable,4.84,4.32
+whisper-small,tts,propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,0.0,0,13,2,2,0.962,60.0,ok,3.95,4.22
+whisper-small,tts,snr20,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,0.0,0,13,2,2,0.945,21.5,ok,4.26,4.22
+whisper-small,tts,snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,0.0,0,13,2,2,0.847,11.6,degrade,4.0,4.22
+whisper-small,tts,snr5,A23,Mon père a une douleur thoracique et il a du mal à respirer.,ne perdent une dille à travers ce qu'il y a du mal à respirer.,0.692,9,13,0,2,0.368,6.7,degrade,14.54,4.22
+whisper-small,tts,snr0,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Je me souviens d'enlever la surface de l'armée et de l'hôpital.,1.077,14,13,0,2,0.271,1.8,inexploitable,15.81,4.22
+whisper-small,tts,propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.944,60.0,ok,4.15,4.15
+whisper-small,tts,snr20,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.964,21.6,ok,3.81,4.15
+whisper-small,tts,snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.921,11.8,degrade,3.68,4.15
+whisper-small,tts,snr5,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,0.0,0,10,2,2,0.835,7.0,degrade,3.68,4.15
+whisper-small,tts,snr0,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu son essence.,0.2,2,10,1,2,0.619,2.1,inexploitable,3.77,4.15

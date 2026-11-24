@@ -1,0 +1,25 @@
+id,branche,texte,mots_difficiles
+A01,nouveau_rdv,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,électrocardiogramme
+A02,nouveau_rdv,Je souhaite faire une échographie cardiaque la semaine prochaine.,échographie cardiaque
+A03,nouveau_rdv,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,fibroscopie œso-gastro-duodénale
+A04,nouveau_rdv,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,pédiatre
+A05,nouveau_rdv,J'ai besoin d'une IRM du genou avec mon ordonnance.,IRM
+A06,nouveau_rdv,Je voudrais faire un bilan sanguin à jeun demain matin.,à jeun
+A07,nouveau_rdv,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,peeling
+A08,nouveau_rdv,Il me faut une consultation en ORL pour mon enfant.,ORL
+A09,nouveau_rdv,Je voudrais une séance de kinésithérapie pour mon épaule.,kinésithérapie
+A10,nouveau_rdv,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,audiogramme
+A11,nouveau_rdv,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,hémoglobine glyquée
+A12,nouveau_rdv,Je veux voir un endocrinologue pour ma thyroïde.,endocrinologue thyroïde
+A13,nouveau_rdv,Je voudrais un rendez-vous pour une mammographie.,mammographie
+A14,nouveau_rdv,J'ai besoin d'une spirométrie chez le pneumologue.,spirométrie pneumologue
+A15,rdv_existant,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,cardiologue
+A16,rdv_existant,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,coloscopie
+A17,info,Quels sont vos horaires d'ouverture le samedi ?,
+A18,info,Est-ce que la clinique est conventionnée avec la CNAM ?,CNAM
+A19,info,Combien coûte une consultation chez l'ophtalmologiste ?,ophtalmologiste
+A20,info,Faut-il être à jeun pour une échographie abdominale ?,échographie abdominale
+A21,autre,Je voudrais connaître les résultats de mes analyses.,
+A22,autre,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,
+A23,urgence,Mon père a une douleur thoracique et il a du mal à respirer.,douleur thoracique
+A24,urgence,Mon enfant ne réagit plus et il a perdu connaissance.,perdu connaissance

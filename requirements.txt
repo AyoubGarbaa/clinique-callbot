@@ -1,10 +1,16 @@
 # Étape 1 — données
 pandas>=2.2
+# Étape 3 — WP2 parole (STT + qualité audio + TTS)
+faster-whisper>=1.1         # Whisper sur CTranslate2 (CPU int8)
+soundfile>=0.12             # lecture/écriture wav, flac, mp3
+scipy>=1.13                 # filtre passe-haut, rééchantillonnage
+librosa>=0.10               # énergie par trame (SNR)
+gTTS>=2.2                   # TTS en ligne (fr, ar)
+pyttsx3>=2.90               # TTS hors ligne (voix système), secours
+jiwer>=3.0                  # contrôle croisé du WER (tests)
+pytest>=8
 # Étapes suivantes (décommentées au fur et à mesure)
 # rapidfuzz>=3.9            # WP4 recherche floue
-# openai-whisper / faster-whisper  # WP2 STT
-# librosa, soundfile        # WP2 qualité audio (SNR)
-# gTTS / piper-tts          # WP2 TTS
 # sentence-transformers, torch  # WP5 détecteur de frustration
 # anthropic                 # WP6 LLM (ou autre fournisseur)
 # gradio                    # démo appel simulé

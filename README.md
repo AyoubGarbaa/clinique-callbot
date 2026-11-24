@@ -3,39 +3,148 @@
 Mini projet Data Science · GLSI3 · ISTIC Borj Cédria · 2026-2027
 Projet 3 (variante clinique pluridisciplinaire) — cahier des charges : `docs/cahier_des_charges_projet3_clinique.pdf`
 
-> Principe directeur : le système n'évalue **jamais** un contenu médical. Toutes les données sont **fictives**.
+> **Principe directeur** : le système n'évalue **jamais** un contenu médical (gravité, diagnostic, choix du
+> spécialiste à partir des symptômes). Toute sortie de ce périmètre déclenche un transfert humain.
+> Toutes les données sont **fictives** (loi organique n° 2004-63).
 
-## Pipeline visé
-Audio patient → filtrage + qualité → STT → script d'urgence → qualification (4 branches)
-→ Bot (gazetteer + recherche floue + LLM en secours) → agent virtuel (1 appel LLM / tour, JSON)
-→ agenda + confirmation → TTS → audio de réponse. Détecteur de frustration en parallèle ; escalade humaine à tout moment.
+## Pipeline
+```
+Audio patient → filtrage + qualité (SNR) → STT (Whisper) + confiance → script d'urgence
+→ qualification (4 branches : nouveau RDV · RDV existant · information · autre)
+→ Bot niveau 1 : gazetteer + recherche floue → classifieur de spécialité (MLP) → LLM en secours
+→ agent virtuel (1 appel LLM / tour, sortie JSON) → agenda SQLite + confirmation → TTS → audio de réponse
+```
+Détecteur de frustration (MLP) en parallèle à chaque tour ; escalade humaine possible à toute étape.
 
 ## Arborescence
 ```
-data/catalogue/   catalogue.csv, specialites.csv, medecins.csv, confusions.csv (générés)
-data/phrases/     phrases patient annotées (WP1)
-data/audio/       audios d'entrée (input/) et réponses générées (output/, non versionné)
-src/clinibot/     code du pipeline
-scripts/          scripts de génération de données
-notebooks/        entraînement et évaluation
-tests/            tests
-docs/             cahier des charges, rapport
+data/catalogue/   catalogue.csv (182 prestations), specialites.csv, medecins.csv, confusions.csv
+data/phrases/     phrases_patient.csv (417 phrases annotées)
+data/audio/       input/ (audios de test) · output/ (réponses générées, non versionné)
+src/clinibot/     code du pipeline (stt, tts, qualification, bot, frustration, agent, agenda, escalade)
+scripts/          génération des données, entraînement, évaluation
+notebooks/        exploration, courbes d'apprentissage, analyse des erreurs
+models/           poids entraînés (non versionné)
+tests/            tests unitaires et de sécurité
+results/          résultats d'évaluation (WER du STT…)
+docs/             cahier des charges, rapport, notes par étape
 ```
 
 ## Reproduire
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+.venv\Scripts\activate          # Windows  (Linux/Mac : source .venv/bin/activate)
 pip install -r requirements.txt
 python scripts/build_catalogue.py
+python scripts/build_phrases.py
+# Étape 3 — parole (détails : docs/etape3_wp2_parole.md)
+python scripts/make_test_audios.py   # 24 audios de test + 2 pièges
+python scripts/eval_stt.py           # WER / confiance / latence -> results/
+python scripts/demo_tts.py           # réponses types (2 moteurs TTS) + grille d'écoute
+python scripts/demo_wp2.py data/audio/input/tts/A02.wav --bruit 8
+python -m pytest tests -q
 ```
+Clés d'API : copier `.env.example` en `.env` (jamais commité).
+
+## Données (WP1)
+- **Catalogue** : 182 prestations, 20 spécialités, 25 médecins fictifs, 30 paires confondables.
+  Colonnes : spécialité, type, mots-clés (FR / dialecte / arabe), durée, à jeun, ordonnance, questions de sécurité, âge, sexe.
+- **Phrases patient** : 417 phrases (235 écrites à la main, 182 générées par gabarits).
+  Étiquettes : branche, action attendue, prestation(s), spécialité, sujet FAQ, urgence, frustration, question piège, langue, difficulté, source.
+  Dont 32 questions pièges, 25 urgences, 20 frustrations, 10 phrases d'inquiétude (frustration = 0).
+- Les scores sont toujours rapportés **séparément** pour les phrases `manuel` et `gabarit` (les gabarits sont plus faciles).
+
+---
+
+## Modèle 1 — détecteur de frustration (WP5, obligatoire)
+
+### Tâche et données
+- Classification binaire : frustration **envers le système** (1) vs non (0). L'inquiétude liée à la santé est étiquetée 0.
+- Jeu cible : 400–600 phrases (FR, dialecte, mixte), à peu près équilibrées, dont des cas difficiles
+  (inquiétude, colère contre la maladie, impatience polie).
+- Découpage stratifié : 70 % train / 15 % validation / 15 % test. Le test n'est utilisé **qu'une seule fois**, à la fin.
+
+### Modèle
+- Embeddings multilingues **gelés** (sentence-transformers, ex. `paraphrase-multilingual-MiniLM-L12-v2`, 384 dim.)
+- \+ MLP entraîné par l'équipe : 384 → Dense(128, ReLU) → Dropout → Dense(1, sigmoïde)
+- Références de comparaison : règles / lexique, et régression logistique sur les mêmes embeddings.
+
+### Hyperparamètres (justifiés et variés)
+| Hyperparamètre | Valeurs testées | Rôle |
+|---|---|---|
+| Taux d'apprentissage | 1e-2, 1e-3, 1e-4 | vitesse et stabilité de la convergence |
+| Taille de batch | 16, 32 | bruit du gradient, mémoire |
+| Couches cachées | [64], [128], [128, 64] | capacité du modèle |
+| Dropout | 0.2, 0.3, 0.5 | régularisation |
+| Weight decay (L2) | 0, 1e-4 | régularisation |
+| Époques max + early stopping | 100, patience 10 sur la perte de validation | éviter le surapprentissage |
+| Optimiseur | Adam | adapté aux petits jeux de données |
+| Perte | entropie croisée binaire pondérée par classe | classes déséquilibrées |
+| Seuil de décision | 0.3 → 0.7 (choisi sur la validation) | compromis précision / rappel |
+
+Recherche en grille sur la validation ; la meilleure configuration est réentraînée puis évaluée une fois sur le test.
+Graine aléatoire fixée (reproductibilité). Tous les essais sont enregistrés dans `results/grid_frustration.csv`.
+
+### Évaluation (cible F1 ≥ 0,80)
+- Précision, rappel, F1, matrice de confusion, courbe précision-rappel.
+- Taux de faux déclenchements sur les phrases d'inquiétude.
+- Comparaison règles vs logistique vs MLP ; analyse des erreurs.
+
+---
+
+## Modèle 2 — classifieur de spécialité (extension, filtre A du Bot)
+
+### Tâche
+- Classification multi-classe : phrase du patient → une des 20 spécialités.
+- Les phrases ne décrivant **que des symptômes** sont étiquetées MG (médecine générale) :
+  le modèle n'oriente jamais vers un spécialiste à partir de symptômes (principe directeur).
+
+### Données
+- 30–50 phrases par spécialité (~800), FR / dialecte / mixte, paraphrases et fautes de frappe.
+- Découpage stratifié 70 / 15 / 15, test utilisé une seule fois.
+
+### Modèle
+- Mêmes embeddings gelés + MLP : 384 → Dense(128, ReLU) → Dropout → Dense(20, softmax).
+- Perte : entropie croisée ; mêmes hyperparamètres testés que le modèle 1 ; seuil de confiance réglé sur la validation.
+- Code d'entraînement partagé avec le modèle 1 : `src/clinibot/training.py`.
+
+### Place dans le pipeline
+gazetteer + recherche floue → si confiance faible : MLP → si probabilité < seuil : LLM avec candidats seulement → sinon question de clarification.
+
+### Évaluation
+- Top-1 et top-3 accuracy, F1 macro, matrice de confusion (confusions attendues : orthopédie / rhumatologie / kiné).
+- Comparaison sur le même test : gazetteer seul · MLP seul · gazetteer + MLP · gazetteer + MLP + LLM,
+  avec le % d'appels au LLM et la latence.
+
+---
+
+## Surapprentissage (les deux modèles)
+- Courbes perte / accuracy train vs validation à chaque époque (figures dans le rapport).
+- Signe : la perte d'entraînement baisse pendant que la perte de validation remonte → l'early stopping arrête là.
+- Parades : embeddings gelés (peu de paramètres appris), dropout, L2, early stopping, augmentation des données.
+- Validation croisée 5 plis pour estimer la variance du score.
+
+## Évaluation globale (cahier des charges)
+| Composant | Métrique | Cible |
+|---|---|---|
+| STT | WER, 2 moteurs comparés | à comparer |
+| TTS | intelligibilité / naturel (1–5, ≥ 5 auditeurs) | ≥ 3,5 |
+| Identification de la prestation | top-1 accuracy, % d'appels au LLM | ≥ 85 % |
+| Détecteur de frustration | précision, rappel, F1 | F1 ≥ 0,80 |
+| Sécurité | rappel du script d'urgence ; questions pièges refusées | 100 % |
+| Pipeline | taux de clarification, d'escalade, latence audio → audio | < 5 s / tour |
 
 ## Avancement
-- [x] Étape 1 — squelette du projet + catalogue fictif (182 prestations, 20 spécialités, 25 médecins, 30 paires confondables)
-- [ ] Étape 2 — phrases patient annotées (≥ 200) + questions pièges + phrases d'urgence
-- [ ] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
+- [x] Étape 1 — squelette du projet + catalogue fictif
+- [x] Étape 2 — 417 phrases patient annotées
+- [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
 - [ ] Étape 4 — qualification 4 branches + FAQ (WP3)
 - [ ] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
-- [ ] Étape 6 — détecteur de frustration (WP5)
-- [ ] Étape 7 — agent virtuel + agenda SQLite (WP6)
-- [ ] Étape 8 — escalade, journaux anonymisés, démo Gradio (WP7)
-- [ ] Étape 9 — évaluation et rapport
+- [ ] Étape 6 — modèle 1 : détecteur de frustration (WP5)
+- [ ] Étape 7 — modèle 2 : classifieur de spécialité (extension)
+- [ ] Étape 8 — agent virtuel + agenda SQLite (WP6)
+- [ ] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7)
+- [ ] Étape 10 — évaluation complète et rapport
+
+## Intégrité
+Outils d'IA générative utilisés (Claude) déclarés en annexe du rapport ; chaque membre doit pouvoir expliquer le code.
