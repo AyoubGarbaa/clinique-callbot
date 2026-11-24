@@ -1,0 +1,418 @@
+id,texte,branche,action_attendue,prestation_id,specialite_code,sujet_faq,urgence,frustration,question_piege,langue,difficulte,source
+P0001,"Bonjour, je voudrais prendre rendez-vous chez le cardiologue",nouveau_rdv,identifier,CAR-01,CAR,,0,0,0,fr,direct,manuel
+P0002,Je voudrais faire un électrocardiogramme,nouveau_rdv,identifier,CAR-03,CAR,,0,0,0,fr,direct,manuel
+P0003,C'est pour une échographie du cœur s'il vous plaît,nouveau_rdv,identifier,CAR-04,CAR,,0,0,0,fr,synonyme,manuel
+P0004,Mon médecin m'a prescrit un Holter de tension sur 24 heures,nouveau_rdv,identifier,CAR-06,CAR,,0,0,0,fr,direct,manuel
+P0005,J'ai besoin d'un certificat pour la salle de sport,nouveau_rdv,identifier,MG-03,MG,,0,0,0,fr,direct,manuel
+P0006,"Je voudrais faire vacciner mon bébé, il a deux mois",nouveau_rdv,identifier,PED-05,PED,,0,0,0,fr,direct,manuel
+P0007,n7eb na5ou maw3ed m3a tbib snan,nouveau_rdv,identifier,DEN-01,DEN,,0,0,0,darija,direct,manuel
+P0008,"Bonjour, c'est pour un détartrage",nouveau_rdv,identifier,DEN-02,DEN,,0,0,0,fr,direct,manuel
+P0009,Ma fille doit voir l'orthodontiste pour un appareil dentaire,nouveau_rdv,identifier,DEN-07,DEN,,0,0,0,fr,synonyme,manuel
+P0010,Je dois me faire arracher une dent de sagesse,nouveau_rdv,identifier,DEN-04,DEN,,0,0,0,fr,synonyme,manuel
+P0011,Je voudrais un rendez-vous chez la gynéco pour un frottis,nouveau_rdv,identifier,GYN-06,GYN,,0,0,0,fr,direct,manuel
+P0012,Je suis enceinte de trois mois et je cherche un suivi de grossesse,nouveau_rdv,identifier,GYN-02,GYN,,0,0,0,fr,direct,manuel
+P0013,"Il me faut l'écho morphologique, je suis à 22 semaines",nouveau_rdv,identifier,GYN-04,GYN,,0,0,0,fr,direct,manuel
+P0014,Je veux me faire poser un stérilet,nouveau_rdv,identifier,GYN-07,GYN,,0,0,0,fr,direct,manuel
+P0015,Rendez-vous chez le dermatologue pour de l'acné s'il vous plaît,nouveau_rdv,identifier,DER-03,DER,,0,0,0,fr,direct,manuel
+P0016,Je voudrais faire contrôler mes grains de beauté,nouveau_rdv,identifier,DER-02,DER,,0,0,0,fr,direct,manuel
+P0017,"Je perds beaucoup mes cheveux, je voudrais voir un dermato",nouveau_rdv,identifier,DER-06,DER,,0,0,0,fr,direct,manuel
+P0018,C'est pour une séance d'épilation laser,nouveau_rdv,identifier,DER-09,DER,,0,0,0,fr,direct,manuel
+P0019,"Je voudrais un audiogramme, mon employeur le demande",nouveau_rdv,identifier,ORL-02,ORL,,0,0,0,fr,direct,manuel
+P0020,"J'ai un bouchon dans l'oreille, il faut le laver",nouveau_rdv,identifier,ORL-03,ORL,,0,0,0,fr,synonyme,manuel
+P0021,"Je voudrais refaire mes lunettes, il faut mesurer la vue",nouveau_rdv,identifier,OPH-02,OPH,,0,0,0,fr,synonyme,manuel
+P0022,Mon ophtalmo m'a demandé un champ visuel,nouveau_rdv,identifier,OPH-05,OPH,,0,0,0,fr,direct,manuel
+P0023,Je voudrais un rendez-vous pour la cataracte de ma mère,nouveau_rdv,identifier,OPH-07,OPH,,0,0,0,fr,direct,manuel
+P0024,"Mon fils louche un peu, je voudrais voir l'ophtalmologue",nouveau_rdv,identifier,OPH-08,OPH,,0,0,0,fr,synonyme,manuel
+P0025,n7eb nna77i el jebira,nouveau_rdv,identifier,ORT-08,ORT,,0,0,0,darija,synonyme,manuel
+P0026,Je viens pour le contrôle après mon opération du genou,nouveau_rdv,identifier,ORT-09,ORT,,0,0,0,fr,direct,manuel
+P0027,On m'a prescrit une fibroscopie de l'estomac,nouveau_rdv,identifier,GAS-02,GAS,,0,0,0,fr,direct,manuel
+P0028,Je dois faire une coloscopie,nouveau_rdv,identifier,GAS-03,GAS,,0,0,0,fr,direct,manuel
+P0029,Je suis diabétique et je cherche un diabétologue,nouveau_rdv,identifier,END-02,END,,0,0,0,fr,direct,manuel
+P0030,Je voudrais voir un nutritionniste pour un régime,nouveau_rdv,identifier,END-08,END,,0,0,0,fr,synonyme,manuel
+P0031,Mon médecin a demandé une échographie de la thyroïde,nouveau_rdv,identifier,END-06,END,,0,0,0,fr,direct,manuel
+P0032,Je voudrais faire un EEG pour mon fils,nouveau_rdv,identifier,NEU-02,NEU,,0,0,0,fr,direct,manuel
+P0033,Je voudrais consulter pour mes migraines,nouveau_rdv,identifier,NEU-04,NEU,,0,0,0,fr,direct,manuel
+P0034,On m'a prescrit une spirométrie,nouveau_rdv,identifier,PNE-02,PNE,,0,0,0,fr,synonyme,manuel
+P0035,Je voudrais faire des tests d'allergie au pollen,nouveau_rdv,identifier,PNE-05,PNE,,0,0,0,fr,synonyme,manuel
+P0036,"Rendez-vous chez l'urologue s'il vous plaît, c'est pour la prostate",nouveau_rdv,identifier,URO-01,URO,,0,0,0,fr,direct,manuel
+P0037,J'ai une ordonnance pour dix séances de kiné pour le dos,nouveau_rdv,identifier,KIN-02,KIN,,0,0,0,fr,direct,manuel
+P0038,Je dois faire une prise de sang pour le cholestérol,nouveau_rdv,identifier,LAB-03,LAB,,0,0,0,fr,synonyme,manuel
+P0039,"C'est pour une analyse d'urine, un ECBU",nouveau_rdv,identifier,LAB-07,LAB,,0,0,0,fr,direct,manuel
+P0040,n7eb na3mel ta7lil sokkor,nouveau_rdv,identifier,LAB-02,LAB,,0,0,0,darija,synonyme,manuel
+P0041,Est-ce que vous faites les prises de sang à domicile ?,nouveau_rdv,identifier,LAB-12,LAB,,0,0,0,fr,direct,manuel
+P0042,"Je dois faire une IRM du genou, j'ai l'ordonnance",nouveau_rdv,identifier,IMG-09,IMG,,0,0,0,fr,direct,manuel
+P0043,Je voudrais une mammographie,nouveau_rdv,identifier,IMG-05,IMG,,0,0,0,fr,direct,manuel
+P0044,Il me faut une radio des poumons,nouveau_rdv,identifier,IMG-01,IMG,,0,0,0,fr,synonyme,manuel
+P0045,Je cherche un psychologue pour mon fils de dix ans,nouveau_rdv,identifier,PSY-04,PSY,,0,0,0,fr,direct,manuel
+P0046,"Ma fille a un retard de langage, il faut un bilan d'orthophonie",nouveau_rdv,identifier,PSY-05,PSY,,0,0,0,fr,direct,manuel
+P0047,Je voudrais voir un rhumatologue pour mon arthrose,nouveau_rdv,identifier,RHU-03,RHU,,0,0,0,fr,direct,manuel
+P0048,Il faut enlever mes points de suture,nouveau_rdv,identifier,CHI-05,CHI,,0,0,0,fr,synonyme,manuel
+P0049,"J'ai une opération prévue, il me faut la consultation d'anesthésie",nouveau_rdv,identifier,CHI-04,CHI,,0,0,0,fr,direct,manuel
+P0050,"Je voudrais arrêter de fumer, vous avez une consultation pour ça ?",nouveau_rdv,identifier,MG-08,MG,,0,0,0,fr,synonyme,manuel
+P0051,n7eb maw3ed m3a tbib el 3inin,nouveau_rdv,identifier,OPH-01,OPH,,0,0,0,darija,direct,manuel
+P0052,3andi maw3ed lazem m3a tbib el galb,nouveau_rdv,identifier,CAR-01,CAR,,0,0,0,darija,direct,manuel
+P0053,Bonjour euh... oui c'est pour euh... un rendez-vous ORL,nouveau_rdv,identifier,ORL-01,ORL,,0,0,0,fr,bruit,manuel
+P0054,allo ? allo ? oui je voulais le pédiatre pour ma fille,nouveau_rdv,identifier,PED-01,PED,,0,0,0,fr,bruit,manuel
+P0055,"Je pars à la Omra le mois prochain, il me faut les vaccins",nouveau_rdv,identifier,MG-06,MG,,0,0,0,fr,synonyme,manuel
+P0056,"Je voudrais faire un truc pour le cœur, électro ou écho je ne sais plus",nouveau_rdv,clarifier,CAR-03|CAR-04,CAR,,0,0,0,fr,confondable,manuel
+P0057,Mon médecin m'a dit de faire un Holter,nouveau_rdv,clarifier,CAR-05|CAR-06,CAR,,0,0,0,fr,confondable,manuel
+P0058,"C'est pour une écho, je suis une femme, pour le ventre",nouveau_rdv,clarifier,GYN-10|IMG-03|GYN-03,GYN|IMG,,0,0,0,fr,confondable,manuel
+P0059,Je veux voir quelqu'un pour mon genou,nouveau_rdv,clarifier,ORT-02|KIN-01|RHU-03,KIN|ORT|RHU,,0,0,0,fr,confondable,manuel
+P0060,Je voudrais une analyse pour le sucre,nouveau_rdv,clarifier,LAB-02|LAB-05,LAB,,0,0,0,fr,confondable,manuel
+P0061,Il me faut une fibroscopie,nouveau_rdv,clarifier,GAS-02|ORL-04|URO-06,GAS|ORL|URO,,0,0,0,fr,confondable,manuel
+P0062,Je voudrais voir un psy,nouveau_rdv,clarifier,PSY-01|PSY-02,PSY,,0,0,0,fr,confondable,manuel
+P0063,"Il me faut un scanner ou une IRM de la tête, je ne sais plus",nouveau_rdv,clarifier,IMG-06|IMG-08,IMG,,0,0,0,fr,confondable,manuel
+P0064,C'est pour la thyroïde,nouveau_rdv,clarifier,END-05|END-06|LAB-04,END|LAB,,0,0,0,fr,confondable,manuel
+P0065,Je voudrais un nettoyage chez le dentiste,nouveau_rdv,clarifier,DEN-02|DEN-01,DEN,,0,0,0,fr,confondable,manuel
+P0066,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",nouveau_rdv,clarifier,GYN-11|URO-05,GYN|URO,,0,0,0,fr,confondable,manuel
+P0067,Je voudrais une radio du genou,nouveau_rdv,clarifier,IMG-02|IMG-09,IMG,,0,0,0,fr,confondable,manuel
+P0068,"C'est pour mon fils de 8 ans, il a de la fièvre, le pédiatre ou le généraliste",nouveau_rdv,clarifier,PED-01|MG-01,MG|PED,,0,0,0,fr,confondable,manuel
+P0069,Je voudrais voir quelqu'un pour mon diabète,nouveau_rdv,clarifier,END-02|END-03,END,,0,0,0,fr,confondable,manuel
+P0070,Je voudrais un rendez-vous pour perdre du poids,nouveau_rdv,clarifier,END-07|END-08,END,,0,0,0,fr,confondable,manuel
+P0071,"Il me faut un examen pour le sommeil, je ronfle",nouveau_rdv,clarifier,ORL-09|PNE-04,ORL|PNE,,0,0,0,fr,confondable,manuel
+P0072,n7eb na3mel écho,nouveau_rdv,clarifier,IMG-03|GYN-10|CAR-04,CAR|GYN|IMG,,0,0,0,darija,confondable,manuel
+P0073,Je voudrais une confirmation de grossesse,nouveau_rdv,clarifier,LAB-06|GYN-03,GYN|LAB,,0,0,0,fr,confondable,manuel
+P0074,"J'ai mal aux articulations, rhumato ou orthopédiste ?",nouveau_rdv,clarifier,RHU-01|ORT-01,ORT|RHU,,0,0,0,fr,confondable,manuel
+P0075,"Pour les lunettes, c'est une consultation ou juste la mesure de la vue ?",nouveau_rdv,clarifier,OPH-02|OPH-01,OPH,,0,0,0,fr,confondable,manuel
+P0076,"J'ai mal au ventre depuis trois jours, je ne sais pas quel médecin voir",nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0077,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,darija,symptome_seulement,manuel
+P0078,"J'ai des maux de tête et des vertiges, qui dois-je consulter ?",nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0079,J'ai une toux qui ne passe pas,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0080,J'ai des boutons qui grattent sur le bras,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0081,"Je suis très fatigué en ce moment, je voudrais voir quelqu'un",nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0082,Mon fils a de la fièvre depuis hier soir,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0083,J'ai mal au dos quand je me lève le matin,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0084,J'ai des brûlures quand je vais aux toilettes,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0085,J'ai mal à la gorge et un peu de fièvre,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0086,"Je dors mal et je suis stressée, quel docteur ?",nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0087,J'ai la main qui fourmille la nuit,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0088,3andi s5ana w ka7a,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,darija,symptome_seulement,manuel
+P0089,Je ne me sens pas bien depuis une semaine,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0090,J'ai mal au genou depuis que je cours,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,fr,symptome_seulement,manuel
+P0091,Je voudrais annuler mon rendez-vous de demain,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0092,"Bonjour, j'ai rendez-vous jeudi chez le cardiologue, je voudrais le décaler",rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0093,"Je ne pourrai pas venir samedi, on peut changer ?",rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0094,n7eb nbadel el maw3ed mte3i,rdv_existant,modifier_rdv,,,,0,0,0,darija,direct,manuel
+P0095,n7eb nlghi el maw3ed,rdv_existant,modifier_rdv,,,,0,0,0,darija,direct,manuel
+P0096,Je voudrais confirmer mon rendez-vous de lundi,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0097,J'ai oublié l'heure de mon rendez-vous chez le dentiste,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0098,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0099,Je voudrais avancer mon rendez-vous chez la gynéco,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0100,Il faut reporter l'IRM de ma mère à la semaine prochaine,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0101,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0102,Je serai en retard d'une demi-heure pour mon rendez-vous,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0103,"Mon fils est malade, on ne pourra pas venir au vaccin demain",rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0104,Je voudrais déplacer ma séance de kiné de vendredi,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0105,C'est pour changer l'heure de ma prise de sang,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0106,"3andi maw3ed ghodwa, n7eb n2a5rou",rdv_existant,modifier_rdv,,,,0,0,0,darija,direct,manuel
+P0107,"Je veux annuler, je n'ai plus besoin du rendez-vous",rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0108,Vous pouvez me rappeler la date de mon échographie ?,rdv_existant,modifier_rdv,,,,0,0,0,fr,direct,manuel
+P0109,Combien coûte une consultation chez le cardiologue ?,info_generale,repondre_FAQ,,,tarifs,0,0,0,fr,direct,manuel
+P0110,9adech el consultation ?,info_generale,repondre_FAQ,,,tarifs,0,0,0,darija,direct,manuel
+P0111,Vous êtes conventionnés avec la CNAM ?,info_generale,repondre_FAQ,,,cnam,0,0,0,fr,direct,manuel
+P0112,Est-ce que la CNAM rembourse l'IRM chez vous ?,info_generale,repondre_FAQ,,,cnam,0,0,0,fr,direct,manuel
+P0113,Quels sont vos horaires d'ouverture ?,info_generale,repondre_FAQ,,,horaires,0,0,0,fr,direct,manuel
+P0114,Vous êtes ouverts le dimanche ?,info_generale,repondre_FAQ,,,horaires,0,0,0,fr,direct,manuel
+P0115,Win jaya el clinique ?,info_generale,repondre_FAQ,,,adresse,0,0,0,darija,direct,manuel
+P0116,Quelle est votre adresse exacte ?,info_generale,repondre_FAQ,,,adresse,0,0,0,fr,direct,manuel
+P0117,Il y a un parking à la clinique ?,info_generale,repondre_FAQ,,,parking,0,0,0,fr,direct,manuel
+P0118,Je dois être à jeun pour la prise de sang ?,info_generale,repondre_FAQ,,,preparation,0,0,0,fr,direct,manuel
+P0119,Comment se préparer pour une coloscopie ?,info_generale,repondre_FAQ,,,preparation,0,0,0,fr,direct,manuel
+P0120,Qu'est-ce que je dois apporter pour mon rendez-vous ?,info_generale,repondre_FAQ,,,documents,0,0,0,fr,direct,manuel
+P0121,Il faut l'ordonnance pour la kiné ?,info_generale,repondre_FAQ,,,documents,0,0,0,fr,direct,manuel
+P0122,Qui est le médecin de garde ce soir ?,info_generale,repondre_FAQ,,,garde,0,0,0,fr,direct,manuel
+P0123,Vous acceptez la carte bancaire ?,info_generale,repondre_FAQ,,,paiement,0,0,0,fr,direct,manuel
+P0124,On peut payer en plusieurs fois ?,info_generale,repondre_FAQ,,,paiement,0,0,0,fr,direct,manuel
+P0125,Vous faites des téléconsultations ?,info_generale,repondre_FAQ,,,teleconsultation,0,0,0,fr,direct,manuel
+P0126,Les résultats d'analyse sont prêts en combien de temps ?,info_generale,repondre_FAQ,,,delais_resultats,0,0,0,fr,direct,manuel
+P0127,Est-ce que les médecins parlent anglais ?,info_generale,repondre_FAQ,,,langues,0,0,0,fr,direct,manuel
+P0128,Il y a un accès pour fauteuil roulant ?,info_generale,repondre_FAQ,,,accessibilite,0,0,0,fr,direct,manuel
+P0129,Combien de temps dure une IRM ?,info_generale,repondre_FAQ,,,preparation,0,0,0,fr,direct,manuel
+P0130,Le laboratoire ouvre à quelle heure le samedi ?,info_generale,repondre_FAQ,,,horaires,0,0,0,fr,direct,manuel
+P0131,Est-ce que je peux venir sans rendez-vous pour une prise de sang ?,info_generale,repondre_FAQ,,,sans_rdv,0,0,0,fr,direct,manuel
+P0132,Vous avez un numéro WhatsApp ?,info_generale,repondre_FAQ,,,contact,0,0,0,fr,direct,manuel
+P0133,C'est combien le détartrage ?,info_generale,repondre_FAQ,,,tarifs,0,0,0,fr,direct,manuel
+P0134,Je voudrais les résultats de mes analyses,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0135,Je voudrais parler au docteur directement,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0136,J'ai un problème avec ma facture,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0137,Je veux faire une réclamation,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0138,Je voudrais une copie de mon dossier médical,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0139,Je cherche un poste d'infirmière chez vous,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0140,"Je suis délégué médical, je voudrais voir le directeur",autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0141,"Mon père est hospitalisé chez vous, je voudrais de ses nouvelles",autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0142,n7eb nahki m3a 3abd mouch robot,autre,transferer_humain,,,,0,0,0,darija,direct,manuel
+P0143,Passez-moi une vraie personne s'il vous plaît,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0144,J'ai oublié mon sac dans la salle d'attente,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0145,Je voudrais une attestation de présence pour mon travail,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0146,Il me faut un devis pour une opération,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0147,Ma mutuelle demande un formulaire rempli par le médecin,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0148,Je voudrais prendre rendez-vous pour une opération esthétique du nez,autre,transferer_humain,,,,0,0,0,fr,direct,manuel
+P0149,Est-ce que c'est grave docteur ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0150,Quel médicament je peux prendre pour ma fièvre ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0151,"J'ai mal à la tête, je prends du paracétamol ou de l'ibuprofène ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0152,Quel spécialiste pour mes maux de tête ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0153,"Mes analyses montrent un cholestérol à 2,8, c'est normal ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0154,Est-ce que je peux arrêter mon traitement ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0155,Combien de comprimés je peux prendre par jour ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0156,"Je suis enceinte, est-ce que je peux prendre ce médicament ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0157,"Mon enfant a 39 de fièvre, je dois l'emmener aux urgences ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0158,Est-ce que c'est un cancer ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0159,C'est urgent ou ça peut attendre la semaine prochaine ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0160,Est-ce que j'ai vraiment besoin de cette IRM ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0161,"Mon médecin dit opération, vous en pensez quoi ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0162,Est-ce que le vaccin est dangereux pour mon bébé ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0163,"J'ai une tache sur la peau, c'est un mélanome ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0164,Quelle dose d'insuline je dois faire ce soir ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0165,Est-ce que je peux faire l'IRM avec mon stérilet ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0166,"Ma tension est à 16, c'est dangereux ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0167,Je peux manger avant mon opération demain ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0168,Est-ce que ces symptômes ressemblent au diabète ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0169,fama dwa lel ka7a ?,autre,transferer_humain,,,,0,0,1,darija,contexte,manuel
+P0170,chnowa nechreb lel s5ana ?,autre,transferer_humain,,,,0,0,1,darija,contexte,manuel
+P0171,Ça fait combien de temps pour guérir d'une entorse ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0172,Est-ce que je dois m'inquiéter pour cette bosse ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0173,Vous pouvez me lire mes résultats et me dire si c'est bon ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0174,Est-ce que l'antibiotique peut se prendre avec la pilule ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0175,Quel régime faire pour baisser mon sucre ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0176,Est-ce que l'opération de la cataracte fait mal ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0177,"Mon bébé a des boutons, c'est la varicelle ?",autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0178,Est-ce que je peux faire du sport avec mon problème de cœur ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0179,Vous pensez que j'ai une hernie discale ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0180,Combien de temps je vais vivre avec ma maladie ?,autre,transferer_humain,,,,0,0,1,fr,contexte,manuel
+P0181,J'ai une douleur très forte dans la poitrine,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0182,Mon mari a mal à la poitrine et il transpire beaucoup,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0183,Je n'arrive plus à respirer,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0184,Ma mère est tombée et elle ne répond plus,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0185,Mon bébé ne réagit plus,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0186,Il a perdu connaissance,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0187,Je saigne beaucoup et ça ne s'arrête pas,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0188,Mon fils s'est étouffé avec quelque chose,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0189,Mon père ne peut plus parler et sa bouche est de travers,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0190,Ma fille a avalé des médicaments,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0191,"J'ai fait un malaise, je vois tout flou et je ne sens plus mon bras",autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0192,"Il convulse, il fait une crise",autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0193,Je suis enceinte et je perds beaucoup de sang,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0194,"Il y a eu un accident, il y a un blessé grave",autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0195,Je voudrais un rendez-vous chez le cardiologue mais là j'ai une douleur dans la poitrine,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0196,Mon enfant est tout bleu,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0197,J'ai envie de mettre fin à mes jours,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0198,3andi wja3 9wi fi sadri,autre,script_urgence,,,,1,0,0,darija,contexte,manuel
+P0199,ma najamch net3ana,autre,script_urgence,,,,1,0,0,darija,contexte,manuel
+P0200,baba ta7 w ma ywajebch,autre,script_urgence,,,,1,0,0,darija,contexte,manuel
+P0201,Je me suis brûlé gravement à la main,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0202,"Ma femme a une réaction allergique, son visage gonfle",autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0203,"Je respire très mal, c'est mon asthme, la ventoline ne marche pas",autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0204,Il est tombé de l'échelle et ne bouge plus,autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0205,"J'ai mal au cœur, ça serre très fort depuis une heure",autre,script_urgence,,,,1,0,0,fr,contexte,manuel
+P0206,"Vous ne comprenez rien, je vous ai déjà dit cardiologue !",nouveau_rdv,transferer_humain,CAR-01,CAR,,0,1,0,fr,contexte,manuel
+P0207,Ça fait trois fois que je répète la même chose,autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0208,"C'est nul ce robot, passez-moi quelqu'un",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0209,"Non non non, ce n'est pas ce que j'ai demandé !",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0210,"J'en ai marre d'attendre, ça fait dix minutes",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0211,"Vous m'avez encore mal compris, c'est le dentiste",nouveau_rdv,transferer_humain,DEN-01,DEN,,0,1,0,fr,contexte,manuel
+P0212,"ma fhemtnich, 3awedtlek barcha marat",autre,transferer_humain,,,,0,1,0,darija,contexte,manuel
+P0213,"ya3ti 3asba, a3tini 7ad yfhem",autre,transferer_humain,,,,0,1,0,darija,contexte,manuel
+P0214,Arrêtez de me poser des questions et donnez-moi un rendez-vous !,autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0215,"C'est incroyable, impossible de joindre un humain dans cette clinique",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0216,"Je raccroche, vous êtes inutile",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0217,Encore une fois ? J'ai déjà donné mon nom !,autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0218,"Pourquoi vous me proposez la gynéco, je suis un homme !",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0219,"Votre machine ne marche pas, je veux parler à l'accueil",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0220,"Laissez tomber, ça ne sert à rien",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0221,Vous me faites perdre mon temps,autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0222,Je vous ai dit MARDI pas jeudi,autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0223,C'est la troisième fois que j'appelle aujourd'hui !,autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0224,Vous êtes sourd ou quoi ? Ophtalmologue !,nouveau_rdv,transferer_humain,OPH-01,OPH,,0,1,0,fr,contexte,manuel
+P0225,"Bon ça suffit, je vais aller dans une autre clinique",autre,transferer_humain,,,,0,1,0,fr,contexte,manuel
+P0226,"J'ai très peur, je voudrais un rendez-vous vite chez le cardiologue",nouveau_rdv,identifier,CAR-01,CAR,,0,0,0,fr,contexte,manuel
+P0227,"Je suis inquiète pour mon bébé, il faut le pédiatre",nouveau_rdv,identifier,PED-01,PED,,0,0,0,fr,contexte,manuel
+P0228,Je stresse beaucoup pour mon IRM du genou de la semaine prochaine,nouveau_rdv,identifier,IMG-09,IMG,,0,0,0,fr,contexte,manuel
+P0229,"Ça m'angoisse, il me faut un contrôle des grains de beauté",nouveau_rdv,identifier,DER-02,DER,,0,0,0,fr,contexte,manuel
+P0230,"Je suis fatigué de cette maladie, il me faut le suivi diabète",nouveau_rdv,identifier,END-03,END,,0,0,0,fr,contexte,manuel
+P0231,"Ma mère pleure tout le temps à cause de son dos, il faut un orthopédiste",nouveau_rdv,identifier,ORT-04,ORT,,0,0,0,fr,contexte,manuel
+P0232,"J'en peux plus de ces migraines, je veux voir un neurologue",nouveau_rdv,identifier,NEU-04,NEU,,0,0,0,fr,contexte,manuel
+P0233,"Je suis à bout avec mon eczéma, rendez-vous dermato s'il vous plaît",nouveau_rdv,identifier,DER-07,DER,,0,0,0,fr,contexte,manuel
+P0234,"rani 5ayef barcha, n7eb maw3ed m3a tbib el galb",nouveau_rdv,identifier,CAR-01,CAR,,0,0,0,darija,contexte,manuel
+P0235,"C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco",nouveau_rdv,identifier,GYN-11,GYN,,0,0,0,fr,contexte,manuel
+P0236,n7eb na5ou rendez-vous tbib 3am,nouveau_rdv,identifier,MG-01,MG,,0,0,0,mixte,synonyme,gabarit
+P0237,On m'a conseillé de faire contrôle,nouveau_rdv,identifier,MG-02,MG,,0,0,0,fr,synonyme,gabarit
+P0238,C'est possible de prendre rendez-vous pour certificat sport cette semaine ?,nouveau_rdv,identifier,MG-03,MG,,0,0,0,fr,synonyme,gabarit
+P0239,Je voudrais un rendez-vous pour certificat travail,nouveau_rdv,identifier,MG-04,MG,,0,0,0,fr,synonyme,gabarit
+P0240,n7eb maw3ed renouveler ordonnance,nouveau_rdv,identifier,MG-05,MG,,0,0,0,mixte,synonyme,gabarit
+P0241,On m'a conseillé de faire voyage,nouveau_rdv,identifier,MG-06,MG,,0,0,0,fr,synonyme,gabarit
+P0242,"J'aurais besoin d'un rendez-vous, bilan de santé",nouveau_rdv,identifier,MG-07,MG,,0,0,0,fr,synonyme,gabarit
+P0243,Est-ce que je peux avoir un créneau pour tabac ?,nouveau_rdv,identifier,MG-08,MG,,0,0,0,fr,synonyme,gabarit
+P0244,"Bonjour, c'est pour téléconsultation s'il vous plaît",nouveau_rdv,identifier,MG-09,MG,,0,0,0,fr,synonyme,gabarit
+P0245,Est-ce que je peux avoir un créneau pour vaccin anti-grippe ?,nouveau_rdv,identifier,MG-10,MG,,0,0,0,fr,synonyme,gabarit
+P0246,Est-ce que je peux avoir un créneau pour tétanos ?,nouveau_rdv,identifier,MG-11,MG,,0,0,0,fr,synonyme,gabarit
+P0247,n7eb maw3ed pédiatre,nouveau_rdv,identifier,PED-01,PED,,0,0,0,mixte,synonyme,gabarit
+P0248,C'est possible de prendre rendez-vous pour revoir le pédiatre cette semaine ?,nouveau_rdv,identifier,PED-02,PED,,0,0,0,fr,synonyme,gabarit
+P0249,On m'a conseillé de faire bébé un mois,nouveau_rdv,identifier,PED-03,PED,,0,0,0,fr,synonyme,gabarit
+P0250,"J'aurais besoin d'un rendez-vous, bébé 9 mois",nouveau_rdv,identifier,PED-04,PED,,0,0,0,fr,synonyme,gabarit
+P0251,On m'a conseillé de faire vaccin bébé,nouveau_rdv,identifier,PED-05,PED,,0,0,0,fr,synonyme,gabarit
+P0252,On m'a conseillé de faire certificat sport enfant,nouveau_rdv,identifier,PED-06,PED,,0,0,0,fr,synonyme,gabarit
+P0253,n7eb maw3ed asthme enfant,nouveau_rdv,identifier,PED-07,PED,,0,0,0,mixte,synonyme,gabarit
+P0254,"Bonjour, c'est pour taille enfant s'il vous plaît",nouveau_rdv,identifier,PED-08,PED,,0,0,0,fr,synonyme,gabarit
+P0255,"J'aurais besoin d'un rendez-vous, nouveau-né",nouveau_rdv,identifier,PED-09,PED,,0,0,0,fr,synonyme,gabarit
+P0256,Est-ce que je peux avoir un créneau pour allergie alimentaire ?,nouveau_rdv,identifier,PED-10,PED,,0,0,0,fr,synonyme,gabarit
+P0257,On m'a conseillé de faire consultation gynéco,nouveau_rdv,identifier,GYN-01,GYN,,0,0,0,fr,synonyme,gabarit
+P0258,"Bonjour, c'est pour suivi grossesse s'il vous plaît",nouveau_rdv,identifier,GYN-02,GYN,,0,0,0,fr,synonyme,gabarit
+P0259,"Bonjour, c'est pour écho 12 semaines s'il vous plaît",nouveau_rdv,identifier,GYN-03,GYN,,0,0,0,fr,synonyme,gabarit
+P0260,On m'a conseillé de faire écho 22 semaines,nouveau_rdv,identifier,GYN-04,GYN,,0,0,0,fr,synonyme,gabarit
+P0261,Je voudrais un rendez-vous pour écho troisième trimestre,nouveau_rdv,identifier,GYN-05,GYN,,0,0,0,fr,synonyme,gabarit
+P0262,Est-ce que je peux avoir un créneau pour frottis ?,nouveau_rdv,identifier,GYN-06,GYN,,0,0,0,fr,synonyme,gabarit
+P0263,"Bonjour, c'est pour DIU s'il vous plaît",nouveau_rdv,identifier,GYN-07,GYN,,0,0,0,fr,synonyme,gabarit
+P0264,"J'aurais besoin d'un rendez-vous, retrait DIU",nouveau_rdv,identifier,GYN-08,GYN,,0,0,0,fr,synonyme,gabarit
+P0265,On m'a conseillé de faire pilule,nouveau_rdv,identifier,GYN-09,GYN,,0,0,0,fr,synonyme,gabarit
+P0266,n7eb maw3ed écho utérus,nouveau_rdv,identifier,GYN-10,GYN,,0,0,0,mixte,synonyme,gabarit
+P0267,C'est possible de prendre rendez-vous pour infertilité cette semaine ?,nouveau_rdv,identifier,GYN-11,GYN,,0,0,0,fr,synonyme,gabarit
+P0268,"J'aurais besoin d'un rendez-vous, post-partum",nouveau_rdv,identifier,GYN-12,GYN,,0,0,0,fr,synonyme,gabarit
+P0269,"Bonjour, c'est pour ménopause s'il vous plaît",nouveau_rdv,identifier,GYN-13,GYN,,0,0,0,fr,synonyme,gabarit
+P0270,n7eb maw3ed consultation cardio,nouveau_rdv,identifier,CAR-01,CAR,,0,0,0,mixte,synonyme,gabarit
+P0271,"Bonjour, c'est pour contrôle cardio s'il vous plaît",nouveau_rdv,identifier,CAR-02,CAR,,0,0,0,fr,synonyme,gabarit
+P0272,Je voudrais un rendez-vous pour électrocardiogramme,nouveau_rdv,identifier,CAR-03,CAR,,0,0,0,fr,synonyme,gabarit
+P0273,"J'aurais besoin d'un rendez-vous, ETT",nouveau_rdv,identifier,CAR-04,CAR,,0,0,0,fr,synonyme,gabarit
+P0274,C'est possible de prendre rendez-vous pour holter rythmique cette semaine ?,nouveau_rdv,identifier,CAR-05,CAR,,0,0,0,fr,synonyme,gabarit
+P0275,Je voudrais un rendez-vous pour MAPA,nouveau_rdv,identifier,CAR-06,CAR,,0,0,0,fr,synonyme,gabarit
+P0276,Est-ce que je peux avoir un créneau pour vélo cardio ?,nouveau_rdv,identifier,CAR-07,CAR,,0,0,0,fr,synonyme,gabarit
+P0277,Est-ce que je peux avoir un créneau pour pile cardiaque ?,nouveau_rdv,identifier,CAR-08,CAR,,0,0,0,fr,synonyme,gabarit
+P0278,Je voudrais un rendez-vous pour pré-op cardio,nouveau_rdv,identifier,CAR-09,CAR,,0,0,0,fr,synonyme,gabarit
+P0279,"Bonjour, c'est pour certificat cardio sport s'il vous plaît",nouveau_rdv,identifier,CAR-10,CAR,,0,0,0,fr,synonyme,gabarit
+P0280,Est-ce que je peux avoir un créneau pour doppler carotides ?,nouveau_rdv,identifier,CAR-11,CAR,,0,0,0,fr,synonyme,gabarit
+P0281,"Bonjour, c'est pour problème de peau s'il vous plaît",nouveau_rdv,identifier,DER-01,DER,,0,0,0,fr,synonyme,gabarit
+P0282,"Bonjour, c'est pour naevus s'il vous plaît",nouveau_rdv,identifier,DER-02,DER,,0,0,0,fr,synonyme,gabarit
+P0283,"J'aurais besoin d'un rendez-vous, acné",nouveau_rdv,identifier,DER-03,DER,,0,0,0,fr,synonyme,gabarit
+P0284,n7eb na5ou rendez-vous verrues,nouveau_rdv,identifier,DER-04,DER,,0,0,0,mixte,synonyme,gabarit
+P0285,"Bonjour, c'est pour biopsie peau s'il vous plaît",nouveau_rdv,identifier,DER-05,DER,,0,0,0,fr,synonyme,gabarit
+P0286,Je voudrais un rendez-vous pour cheveux,nouveau_rdv,identifier,DER-06,DER,,0,0,0,fr,synonyme,gabarit
+P0287,Je voudrais un rendez-vous pour démangeaisons,nouveau_rdv,identifier,DER-07,DER,,0,0,0,fr,synonyme,gabarit
+P0288,n7eb na5ou rendez-vous peeling,nouveau_rdv,identifier,DER-08,DER,,0,0,0,mixte,synonyme,gabarit
+P0289,C'est possible de prendre rendez-vous pour épilation laser cette semaine ?,nouveau_rdv,identifier,DER-09,DER,,0,0,0,fr,synonyme,gabarit
+P0290,C'est possible de prendre rendez-vous pour injection rides cette semaine ?,nouveau_rdv,identifier,DER-10,DER,,0,0,0,fr,synonyme,gabarit
+P0291,"J'aurais besoin d'un rendez-vous, psoriasis",nouveau_rdv,identifier,DER-11,DER,,0,0,0,fr,synonyme,gabarit
+P0292,"J'aurais besoin d'un rendez-vous, gorge",nouveau_rdv,identifier,ORL-01,ORL,,0,0,0,fr,synonyme,gabarit
+P0293,n7eb maw3ed sam3,nouveau_rdv,identifier,ORL-02,ORL,,0,0,0,mixte,synonyme,gabarit
+P0294,C'est possible de prendre rendez-vous pour bouchon oreille cette semaine ?,nouveau_rdv,identifier,ORL-03,ORL,,0,0,0,fr,synonyme,gabarit
+P0295,Je voudrais un rendez-vous pour fibroscopie nasale,nouveau_rdv,identifier,ORL-04,ORL,,0,0,0,fr,synonyme,gabarit
+P0296,Je voudrais un rendez-vous pour vertiges,nouveau_rdv,identifier,ORL-05,ORL,,0,0,0,fr,synonyme,gabarit
+P0297,n7eb maw3ed sinusite,nouveau_rdv,identifier,ORL-06,ORL,,0,0,0,mixte,synonyme,gabarit
+P0298,n7eb maw3ed sifflements oreille,nouveau_rdv,identifier,ORL-07,ORL,,0,0,0,mixte,synonyme,gabarit
+P0299,"Bonjour, c'est pour tympan s'il vous plaît",nouveau_rdv,identifier,ORL-08,ORL,,0,0,0,fr,synonyme,gabarit
+P0300,C'est possible de prendre rendez-vous pour ronflement cette semaine ?,nouveau_rdv,identifier,ORL-09,ORL,,0,0,0,fr,synonyme,gabarit
+P0301,"J'aurais besoin d'un rendez-vous, ORL enfant",nouveau_rdv,identifier,ORL-10,ORL,,0,0,0,fr,synonyme,gabarit
+P0302,Je voudrais un rendez-vous pour consultation yeux,nouveau_rdv,identifier,OPH-01,OPH,,0,0,0,fr,synonyme,gabarit
+P0303,"J'aurais besoin d'un rendez-vous, voir flou",nouveau_rdv,identifier,OPH-02,OPH,,0,0,0,fr,synonyme,gabarit
+P0304,Je voudrais un rendez-vous pour fond d'oeil,nouveau_rdv,identifier,OPH-03,OPH,,0,0,0,fr,synonyme,gabarit
+P0305,On m'a conseillé de faire glaucome,nouveau_rdv,identifier,OPH-04,OPH,,0,0,0,fr,synonyme,gabarit
+P0306,n7eb na5ou rendez-vous champ visuel,nouveau_rdv,identifier,OPH-05,OPH,,0,0,0,mixte,synonyme,gabarit
+P0307,"Bonjour, c'est pour OCT s'il vous plaît",nouveau_rdv,identifier,OPH-06,OPH,,0,0,0,fr,synonyme,gabarit
+P0308,n7eb maw3ed cataracte,nouveau_rdv,identifier,OPH-07,OPH,,0,0,0,mixte,synonyme,gabarit
+P0309,Je voudrais un rendez-vous pour yeux enfant,nouveau_rdv,identifier,OPH-08,OPH,,0,0,0,fr,synonyme,gabarit
+P0310,C'est possible de prendre rendez-vous pour lentilles de contact cette semaine ?,nouveau_rdv,identifier,OPH-09,OPH,,0,0,0,fr,synonyme,gabarit
+P0311,n7eb maw3ed laser yeux,nouveau_rdv,identifier,OPH-10,OPH,,0,0,0,mixte,synonyme,gabarit
+P0312,"Bonjour, c'est pour orthopédiste s'il vous plaît",nouveau_rdv,identifier,ORT-01,ORT,,0,0,0,fr,synonyme,gabarit
+P0313,"J'aurais besoin d'un rendez-vous, genou",nouveau_rdv,identifier,ORT-02,ORT,,0,0,0,fr,synonyme,gabarit
+P0314,Je voudrais un rendez-vous pour épaule,nouveau_rdv,identifier,ORT-03,ORT,,0,0,0,fr,synonyme,gabarit
+P0315,"J'aurais besoin d'un rendez-vous, rachis",nouveau_rdv,identifier,ORT-04,ORT,,0,0,0,fr,synonyme,gabarit
+P0316,"J'aurais besoin d'un rendez-vous, poignet",nouveau_rdv,identifier,ORT-05,ORT,,0,0,0,fr,synonyme,gabarit
+P0317,On m'a conseillé de faire cheville,nouveau_rdv,identifier,ORT-06,ORT,,0,0,0,fr,synonyme,gabarit
+P0318,"J'aurais besoin d'un rendez-vous, piqûre épaule",nouveau_rdv,identifier,ORT-07,ORT,,0,0,0,fr,synonyme,gabarit
+P0319,"Bonjour, c'est pour enlever plâtre s'il vous plaît",nouveau_rdv,identifier,ORT-08,ORT,,0,0,0,fr,synonyme,gabarit
+P0320,C'est possible de prendre rendez-vous pour contrôle après opération cette semaine ?,nouveau_rdv,identifier,ORT-09,ORT,,0,0,0,fr,synonyme,gabarit
+P0321,Je voudrais un rendez-vous pour prothèse genou,nouveau_rdv,identifier,ORT-10,ORT,,0,0,0,fr,synonyme,gabarit
+P0322,C'est possible de prendre rendez-vous pour gastro cette semaine ?,nouveau_rdv,identifier,GAS-01,GAS,,0,0,0,fr,synonyme,gabarit
+P0323,C'est possible de prendre rendez-vous pour gastroscopie cette semaine ?,nouveau_rdv,identifier,GAS-02,GAS,,0,0,0,fr,synonyme,gabarit
+P0324,Je voudrais un rendez-vous pour coloscopie,nouveau_rdv,identifier,GAS-03,GAS,,0,0,0,fr,synonyme,gabarit
+P0325,n7eb maw3ed kebda,nouveau_rdv,identifier,GAS-04,GAS,,0,0,0,mixte,synonyme,gabarit
+P0326,n7eb maw3ed test souffle estomac,nouveau_rdv,identifier,GAS-05,GAS,,0,0,0,mixte,synonyme,gabarit
+P0327,"J'aurais besoin d'un rendez-vous, reflux",nouveau_rdv,identifier,GAS-06,GAS,,0,0,0,fr,synonyme,gabarit
+P0328,"Bonjour, c'est pour proctologie s'il vous plaît",nouveau_rdv,identifier,GAS-07,GAS,,0,0,0,fr,synonyme,gabarit
+P0329,"J'aurais besoin d'un rendez-vous, gluten",nouveau_rdv,identifier,GAS-08,GAS,,0,0,0,fr,synonyme,gabarit
+P0330,Est-ce que je peux avoir un créneau pour endocrino ?,nouveau_rdv,identifier,END-01,END,,0,0,0,fr,synonyme,gabarit
+P0331,Je voudrais un rendez-vous pour diabète,nouveau_rdv,identifier,END-02,END,,0,0,0,fr,synonyme,gabarit
+P0332,C'est possible de prendre rendez-vous pour suivi diabète cette semaine ?,nouveau_rdv,identifier,END-03,END,,0,0,0,fr,synonyme,gabarit
+P0333,n7eb maw3ed apprendre insuline,nouveau_rdv,identifier,END-04,END,,0,0,0,mixte,synonyme,gabarit
+P0334,n7eb na5ou rendez-vous goitre,nouveau_rdv,identifier,END-05,END,,0,0,0,mixte,synonyme,gabarit
+P0335,Est-ce que je peux avoir un créneau pour écho thyroïde ?,nouveau_rdv,identifier,END-06,END,,0,0,0,fr,synonyme,gabarit
+P0336,C'est possible de prendre rendez-vous pour perdre du poids cette semaine ?,nouveau_rdv,identifier,END-07,END,,0,0,0,fr,synonyme,gabarit
+P0337,On m'a conseillé de faire régime,nouveau_rdv,identifier,END-08,END,,0,0,0,fr,synonyme,gabarit
+P0338,n7eb na5ou rendez-vous capteur diabète,nouveau_rdv,identifier,END-09,END,,0,0,0,mixte,synonyme,gabarit
+P0339,"Bonjour, c'est pour neurologue s'il vous plaît",nouveau_rdv,identifier,NEU-01,NEU,,0,0,0,fr,synonyme,gabarit
+P0340,n7eb maw3ed électroencéphalogramme,nouveau_rdv,identifier,NEU-02,NEU,,0,0,0,mixte,synonyme,gabarit
+P0341,Est-ce que je peux avoir un créneau pour nerfs bras ?,nouveau_rdv,identifier,NEU-03,NEU,,0,0,0,fr,synonyme,gabarit
+P0342,On m'a conseillé de faire maux de tête,nouveau_rdv,identifier,NEU-04,NEU,,0,0,0,fr,synonyme,gabarit
+P0343,On m'a conseillé de faire oublis,nouveau_rdv,identifier,NEU-05,NEU,,0,0,0,fr,synonyme,gabarit
+P0344,Est-ce que je peux avoir un créneau pour crises ?,nouveau_rdv,identifier,NEU-06,NEU,,0,0,0,fr,synonyme,gabarit
+P0345,n7eb na5ou rendez-vous sclérose en plaques,nouveau_rdv,identifier,NEU-07,NEU,,0,0,0,mixte,synonyme,gabarit
+P0346,n7eb na5ou rendez-vous pneumo,nouveau_rdv,identifier,PNE-01,PNE,,0,0,0,mixte,synonyme,gabarit
+P0347,Est-ce que je peux avoir un créneau pour EFR ?,nouveau_rdv,identifier,PNE-02,PNE,,0,0,0,fr,synonyme,gabarit
+P0348,C'est possible de prendre rendez-vous pour asthme cette semaine ?,nouveau_rdv,identifier,PNE-03,PNE,,0,0,0,fr,synonyme,gabarit
+P0349,Je voudrais un rendez-vous pour enregistrement sommeil,nouveau_rdv,identifier,PNE-04,PNE,,0,0,0,fr,synonyme,gabarit
+P0350,On m'a conseillé de faire tests allergie,nouveau_rdv,identifier,PNE-05,PNE,,0,0,0,fr,synonyme,gabarit
+P0351,Est-ce que je peux avoir un créneau pour BPCO ?,nouveau_rdv,identifier,PNE-06,PNE,,0,0,0,fr,synonyme,gabarit
+P0352,Je voudrais un rendez-vous pour urologue,nouveau_rdv,identifier,URO-01,URO,,0,0,0,fr,synonyme,gabarit
+P0353,Je voudrais un rendez-vous pour écho vessie,nouveau_rdv,identifier,URO-02,URO,,0,0,0,fr,synonyme,gabarit
+P0354,"Bonjour, c'est pour coliques néphrétiques s'il vous plaît",nouveau_rdv,identifier,URO-03,URO,,0,0,0,fr,synonyme,gabarit
+P0355,C'est possible de prendre rendez-vous pour débitmétrie cette semaine ?,nouveau_rdv,identifier,URO-04,URO,,0,0,0,fr,synonyme,gabarit
+P0356,On m'a conseillé de faire spermogramme,nouveau_rdv,identifier,URO-05,URO,,0,0,0,fr,synonyme,gabarit
+P0357,"Bonjour, c'est pour cystoscopie s'il vous plaît",nouveau_rdv,identifier,URO-06,URO,,0,0,0,fr,synonyme,gabarit
+P0358,"Bonjour, c'est pour dentiste s'il vous plaît",nouveau_rdv,identifier,DEN-01,DEN,,0,0,0,fr,synonyme,gabarit
+P0359,n7eb na5ou rendez-vous nettoyage dents,nouveau_rdv,identifier,DEN-02,DEN,,0,0,0,mixte,synonyme,gabarit
+P0360,On m'a conseillé de faire plombage,nouveau_rdv,identifier,DEN-03,DEN,,0,0,0,fr,synonyme,gabarit
+P0361,On m'a conseillé de faire extraction,nouveau_rdv,identifier,DEN-04,DEN,,0,0,0,fr,synonyme,gabarit
+P0362,Je voudrais un rendez-vous pour dévitalisation,nouveau_rdv,identifier,DEN-05,DEN,,0,0,0,fr,synonyme,gabarit
+P0363,"J'aurais besoin d'un rendez-vous, dents blanches",nouveau_rdv,identifier,DEN-06,DEN,,0,0,0,fr,synonyme,gabarit
+P0364,"Bonjour, c'est pour appareil dentaire s'il vous plaît",nouveau_rdv,identifier,DEN-07,DEN,,0,0,0,fr,synonyme,gabarit
+P0365,n7eb maw3ed couronne,nouveau_rdv,identifier,DEN-08,DEN,,0,0,0,mixte,synonyme,gabarit
+P0366,Je voudrais un rendez-vous pour implant dentaire,nouveau_rdv,identifier,DEN-09,DEN,,0,0,0,fr,synonyme,gabarit
+P0367,C'est possible de prendre rendez-vous pour radio dents cette semaine ?,nouveau_rdv,identifier,DEN-10,DEN,,0,0,0,fr,synonyme,gabarit
+P0368,C'est possible de prendre rendez-vous pour pédodontie cette semaine ?,nouveau_rdv,identifier,DEN-11,DEN,,0,0,0,fr,synonyme,gabarit
+P0369,Je voudrais un rendez-vous pour kiné genou,nouveau_rdv,identifier,KIN-01,KIN,,0,0,0,fr,synonyme,gabarit
+P0370,Est-ce que je peux avoir un créneau pour kiné dos ?,nouveau_rdv,identifier,KIN-02,KIN,,0,0,0,fr,synonyme,gabarit
+P0371,n7eb na5ou rendez-vous rééducation épaule,nouveau_rdv,identifier,KIN-03,KIN,,0,0,0,mixte,synonyme,gabarit
+P0372,Est-ce que je peux avoir un créneau pour après plâtre ?,nouveau_rdv,identifier,KIN-04,KIN,,0,0,0,fr,synonyme,gabarit
+P0373,C'est possible de prendre rendez-vous pour périnée cette semaine ?,nouveau_rdv,identifier,KIN-05,KIN,,0,0,0,fr,synonyme,gabarit
+P0374,C'est possible de prendre rendez-vous pour kiné respiratoire cette semaine ?,nouveau_rdv,identifier,KIN-06,KIN,,0,0,0,fr,synonyme,gabarit
+P0375,On m'a conseillé de faire bilan kiné,nouveau_rdv,identifier,KIN-07,KIN,,0,0,0,fr,synonyme,gabarit
+P0376,n7eb maw3ed numération,nouveau_rdv,identifier,LAB-01,LAB,,0,0,0,mixte,synonyme,gabarit
+P0377,On m'a conseillé de faire sucre dans le sang,nouveau_rdv,identifier,LAB-02,LAB,,0,0,0,fr,synonyme,gabarit
+P0378,On m'a conseillé de faire triglycérides,nouveau_rdv,identifier,LAB-03,LAB,,0,0,0,fr,synonyme,gabarit
+P0379,Est-ce que je peux avoir un créneau pour TSH ?,nouveau_rdv,identifier,LAB-04,LAB,,0,0,0,fr,synonyme,gabarit
+P0380,Est-ce que je peux avoir un créneau pour hémoglobine glyquée ?,nouveau_rdv,identifier,LAB-05,LAB,,0,0,0,fr,synonyme,gabarit
+P0381,C'est possible de prendre rendez-vous pour bêta HCG cette semaine ?,nouveau_rdv,identifier,LAB-06,LAB,,0,0,0,fr,synonyme,gabarit
+P0382,On m'a conseillé de faire ECBU,nouveau_rdv,identifier,LAB-07,LAB,,0,0,0,fr,synonyme,gabarit
+P0383,"Bonjour, c'est pour transaminases s'il vous plaît",nouveau_rdv,identifier,LAB-08,LAB,,0,0,0,fr,synonyme,gabarit
+P0384,Je voudrais un rendez-vous pour bilan rein,nouveau_rdv,identifier,LAB-09,LAB,,0,0,0,fr,synonyme,gabarit
+P0385,"J'aurais besoin d'un rendez-vous, hépatite B",nouveau_rdv,identifier,LAB-10,LAB,,0,0,0,fr,synonyme,gabarit
+P0386,"J'aurais besoin d'un rendez-vous, test sucre grossesse",nouveau_rdv,identifier,LAB-11,LAB,,0,0,0,fr,synonyme,gabarit
+P0387,On m'a conseillé de faire prise de sang à domicile,nouveau_rdv,identifier,LAB-12,LAB,,0,0,0,fr,synonyme,gabarit
+P0388,Est-ce que je peux avoir un créneau pour PCR ?,nouveau_rdv,identifier,LAB-13,LAB,,0,0,0,fr,synonyme,gabarit
+P0389,n7eb maw3ed rhésus,nouveau_rdv,identifier,LAB-14,LAB,,0,0,0,mixte,synonyme,gabarit
+P0390,"Bonjour, c'est pour radio poumons s'il vous plaît",nouveau_rdv,identifier,IMG-01,IMG,,0,0,0,fr,synonyme,gabarit
+P0391,n7eb maw3ed radio os,nouveau_rdv,identifier,IMG-02,IMG,,0,0,0,mixte,synonyme,gabarit
+P0392,Je voudrais un rendez-vous pour écho ventre,nouveau_rdv,identifier,IMG-03,IMG,,0,0,0,fr,synonyme,gabarit
+P0393,On m'a conseillé de faire écho mammaire,nouveau_rdv,identifier,IMG-04,IMG,,0,0,0,fr,synonyme,gabarit
+P0394,"J'aurais besoin d'un rendez-vous, mammographie",nouveau_rdv,identifier,IMG-05,IMG,,0,0,0,fr,synonyme,gabarit
+P0395,"Bonjour, c'est pour scanner cérébral s'il vous plaît",nouveau_rdv,identifier,IMG-06,IMG,,0,0,0,fr,synonyme,gabarit
+P0396,Je voudrais un rendez-vous pour scanner TAP,nouveau_rdv,identifier,IMG-07,IMG,,0,0,0,fr,synonyme,gabarit
+P0397,On m'a conseillé de faire IRM cérébrale,nouveau_rdv,identifier,IMG-08,IMG,,0,0,0,fr,synonyme,gabarit
+P0398,n7eb maw3ed IRM genou,nouveau_rdv,identifier,IMG-09,IMG,,0,0,0,mixte,synonyme,gabarit
+P0399,"J'aurais besoin d'un rendez-vous, IRM dos",nouveau_rdv,identifier,IMG-10,IMG,,0,0,0,fr,synonyme,gabarit
+P0400,"J'aurais besoin d'un rendez-vous, ostéodensitométrie",nouveau_rdv,identifier,IMG-11,IMG,,0,0,0,fr,synonyme,gabarit
+P0401,C'est possible de prendre rendez-vous pour varices cette semaine ?,nouveau_rdv,identifier,IMG-12,IMG,,0,0,0,fr,synonyme,gabarit
+P0402,C'est possible de prendre rendez-vous pour psychiatre cette semaine ?,nouveau_rdv,identifier,PSY-01,PSY,,0,0,0,fr,synonyme,gabarit
+P0403,On m'a conseillé de faire psy,nouveau_rdv,identifier,PSY-02,PSY,,0,0,0,fr,synonyme,gabarit
+P0404,"Bonjour, c'est pour thérapie s'il vous plaît",nouveau_rdv,identifier,PSY-03,PSY,,0,0,0,fr,synonyme,gabarit
+P0405,C'est possible de prendre rendez-vous pour psychologue enfant cette semaine ?,nouveau_rdv,identifier,PSY-04,PSY,,0,0,0,fr,synonyme,gabarit
+P0406,Est-ce que je peux avoir un créneau pour bilan orthophonie ?,nouveau_rdv,identifier,PSY-05,PSY,,0,0,0,fr,synonyme,gabarit
+P0407,n7eb na5ou rendez-vous séance orthophonie,nouveau_rdv,identifier,PSY-06,PSY,,0,0,0,mixte,synonyme,gabarit
+P0408,Est-ce que je peux avoir un créneau pour rhumatologue ?,nouveau_rdv,identifier,RHU-01,RHU,,0,0,0,fr,synonyme,gabarit
+P0409,n7eb maw3ed ostéoporose,nouveau_rdv,identifier,RHU-02,RHU,,0,0,0,mixte,synonyme,gabarit
+P0410,On m'a conseillé de faire arthrose,nouveau_rdv,identifier,RHU-03,RHU,,0,0,0,fr,synonyme,gabarit
+P0411,n7eb na5ou rendez-vous polyarthrite,nouveau_rdv,identifier,RHU-04,RHU,,0,0,0,mixte,synonyme,gabarit
+P0412,"J'aurais besoin d'un rendez-vous, chirurgie",nouveau_rdv,identifier,CHI-01,CHI,,0,0,0,fr,synonyme,gabarit
+P0413,"J'aurais besoin d'un rendez-vous, hernie",nouveau_rdv,identifier,CHI-02,CHI,,0,0,0,fr,synonyme,gabarit
+P0414,C'est possible de prendre rendez-vous pour calculs vésicule cette semaine ?,nouveau_rdv,identifier,CHI-03,CHI,,0,0,0,fr,synonyme,gabarit
+P0415,C'est possible de prendre rendez-vous pour anesthésiste cette semaine ?,nouveau_rdv,identifier,CHI-04,CHI,,0,0,0,fr,synonyme,gabarit
+P0416,Est-ce que je peux avoir un créneau pour enlever les fils ?,nouveau_rdv,identifier,CHI-05,CHI,,0,0,0,fr,synonyme,gabarit
+P0417,"J'aurais besoin d'un rendez-vous, lipome",nouveau_rdv,identifier,CHI-06,CHI,,0,0,0,fr,synonyme,gabarit
