@@ -187,12 +187,79 @@ Les verdicts suivent bien la dégradation réelle du WER.
 Ces erreurs portent sur des mots du domaine. La recherche floue du Bot (étape 5) devra tolérer des
 écritures approchées.
 
-### Latence et limites
+### Latence : banc sur machine libre (`scripts/bench_latence.py` → `results/latence_resume.md`)
 
-- Latence moyenne de whisper-small + prompt : **≈ 4,5 s** pour une phrase de ≈ 4 s sur ce PC.
-  Elle a été mesurée pendant que d'autres calculs tournaient : **à remesurer** sur machine libre.
-  Avec le TTS, l'objectif < 5 s par tour est donc serré. Pistes : whisper-base sur audio propre,
-  `beam_size` plus petit, GPU.
+Conditions : PC AMD, 12 cœurs logiques, CPU seulement, **aucun autre calcul en cours**, 6 fils
+d'exécution pour chaque moteur. Mêmes 24 audios (≈ 4 s chacun), même prompt, `beam_size = 5`.
+Une transcription d'échauffement n'est pas comptée.
+
+**Comparer deux implémentations du même modèle :**
+- **openai-whisper** : le code d'origine d'OpenAI (PyTorch, nombres en float32).
+- **faster-whisper** : les **mêmes poids**, exécutés par CTranslate2, un moteur optimisé pour
+  l'inférence, et ici **quantifiés en int8**. La quantification range chaque poids sur 8 bits au
+  lieu de 32 : 4× moins de mémoire, calculs plus rapides, et une légère perte de précision.
+
+| Moteur | WER propre | WER SNR 10 dB | Latence STT : moy. / 90ᵉ c. / max (s) | RTF |
+|---|---|---|---|---|
+| openai-whisper base (float32) | 7,7 % | 43,5 % | 4,17 / 5,10 / 5,63 | 1,06 |
+| openai-whisper small (float32) | **3,7 %** | **13,8 %** | 12,18 / 13,56 / 15,34 | 3,09 |
+| faster-whisper base (int8) | 9,3 % | 38,6 % | 6,23 / 10,45 / 13,13 | 1,58 |
+| **faster-whisper small (int8)** | 4,1 % | 19,5 % | **3,16 / 3,45 / 3,81** | **0,80** |
+| faster-whisper small (float32) | **3,7 %** | **13,8 %** | 4,17 / 4,68 / 5,13 | 1,06 |
+
+*RTF (real-time factor)* = temps de calcul ÷ durée de l'audio. En dessous de 1, on transcrit plus
+vite que le patient ne parle.
+
+**Ce qu'on apprend :**
+- **faster-whisper ne change pas le modèle** : en float32, il donne **exactement les mêmes 24
+  transcriptions** que l'original, mais **3 fois plus vite** (4,2 s au lieu de 12,2 s).
+- **La quantification int8** fait gagner encore 25 % de temps (4,2 → 3,2 s), pour une petite perte :
+  WER 3,7 → 4,1 % sur audio propre, mais 13,8 → 19,5 % dans le bruit. C'est le prix à payer.
+- **« base » n'est pas plus rapide en pratique.** Sur certaines phrases, faster-whisper base met
+  jusqu'à 13 s, et ses transcriptions finissent par un « … » parasite. Hypothèse (non vérifiée) :
+  Whisper juge ce segment de mauvaise qualité et le **redécode** à une « température » plus haute
+  (mécanisme de repli). Le petit modèle, moins sûr de lui, déclenche ce repli plus souvent.
+  En plus, il fait 2 à 3 fois plus d'erreurs.
+- **Temps de chargement** : faster-whisper charge en 2 à 3 s. Les chiffres d'openai-whisper
+  (139 s et 452 s dans le tableau brut) **incluent le premier téléchargement** du modèle et ne
+  mesurent donc pas le chargement. Dans tous les cas, ce temps n'est payé qu'une fois, au démarrage.
+
+**Le tour complet audio → audio** = qualité (5 ms) + STT + routage et Bot (2 ms) + TTS.
+TTS mesuré : gTTS 1,07 s en moyenne (réseau, jusqu'à 2,6 s) ; pyttsx3 0,14 s (hors ligne) ;
+phrase en cache ≈ 0 s.
+
+| Moteur STT | Tour avec gTTS : moy. / 90ᵉ c. / max | Tour avec pyttsx3 | Tours < 5 s (gTTS / pyttsx3) |
+|---|---|---|---|
+| openai-whisper base | 5,25 / 6,63 / 7,22 s | 4,32 / 5,43 / 5,77 s | 42 % / 75 % |
+| openai-whisper small | 13,26 / 15,48 / 16,47 s | 12,33 / 13,73 / 15,47 s | 0 % / 0 % |
+| faster-whisper base (int8) | 7,31 / 11,98 / 13,70 s | 6,37 / 10,58 / 13,25 s | 17 % / 29 % |
+| **faster-whisper small (int8)** | **4,24 / 4,98 / 5,56 s** | **3,30 / 3,69 / 3,94 s** | **92 % / 100 %** |
+| faster-whisper small (float32) | 5,25 / 6,20 / 6,87 s | 4,32 / 4,83 / 5,28 s | 38 % / 92 % |
+
+### Recommandation pour rester sous 5 s par tour
+
+**faster-whisper small en int8** (c'est le réglage par défaut de `stt.py`) :
+- c'est le **seul** moteur qui tient l'objectif, et c'est aussi le plus rapide des cinq ;
+- sa précision reste proche du meilleur sur audio propre (4,1 % contre 3,7 %).
+
+**Côté TTS**, trois réglages possibles :
+- **Phrases fixes** (« pouvez-vous répéter ? », transfert, script d'urgence) : toujours en
+  **cache**, donc 0 s.
+- **pyttsx3** pour les réponses nouvelles : **100 %** des tours sous 5 s (max 3,9 s), mais une voix
+  plus robotique.
+- **gTTS** : voix plus naturelle, **92 %** des tours sous 5 s, mais quelques tours dépassent (max
+  5,6 s) quand le réseau est lent.
+
+**Limites de cette mesure :**
+- Les phrases de test durent ≈ 4 s. Le temps de calcul suit la durée de l'audio (RTF 0,8) : une
+  phrase de 8 s demanderait ≈ 6,4 s de STT, et dépasserait l'objectif quel que soit le TTS. Pour les
+  longues phrases, pistes **non mesurées** ici : `beam_size` plus petit (1 au lieu de 5), découpage
+  en morceaux, ou GPU.
+- Dans le bruit, l'int8 perd en précision (19,5 % contre 13,8 % à 10 dB). Ces tours sont alors
+  souvent jugés « dégradés » et le patient est invité à **confirmer**, ce qui limite le risque.
+
+### Autres limites
+
 - Les audios de test sont des **voix de synthèse** : le WER réel avec de vraies voix (accent
   tunisien, hésitations, téléphone) sera plus élevé. À compléter avec des enregistrements dans
   `data/audio/input/voix/`.

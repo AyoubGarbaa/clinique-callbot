@@ -72,7 +72,7 @@ class WhisperSTT:
 
     def __init__(self, model_size: str = "small", language: str | None = "fr",
                  use_domain_prompt: bool = True, device: str = "cpu",
-                 compute_type: str = "int8", beam_size: int = 5):
+                 compute_type: str = "int8", beam_size: int = 5, cpu_threads: int = 0):
         from faster_whisper import WhisperModel  # import tardif : lourd
 
         self.model_size = model_size
@@ -80,7 +80,9 @@ class WhisperSTT:
         self.beam_size = beam_size
         self.prompt = build_domain_prompt() if use_domain_prompt else None
         self.engine = f"faster-whisper-{model_size}" + ("+prompt" if use_domain_prompt else "")
+        # cpu_threads = 0 : valeur par défaut de CTranslate2 (4 fils d'exécution)
         self.model = WhisperModel(model_size, device=device, compute_type=compute_type,
+                                  cpu_threads=cpu_threads,
                                   download_root=str(ROOT / "models" / "whisper"))
 
     def transcribe(self, audio: str | Path | np.ndarray, already_preprocessed: bool = False

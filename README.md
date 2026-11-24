@@ -43,6 +43,7 @@ python scripts/make_test_audios.py   # 24 audios de test + 2 pièges
 python scripts/eval_stt.py           # WER / confiance / latence -> results/
 python scripts/demo_tts.py           # réponses types (2 moteurs TTS) + grille d'écoute
 python scripts/demo_wp2.py data/audio/input/tts/A02.wav --bruit 8
+python scripts/bench_latence.py      # latence sur machine libre (+ pip install torch openai-whisper)
 # Étape 4 — urgence + qualification + FAQ (détails : docs/etape4_wp3_qualification.md)
 python scripts/eval_qualification.py --etiquette mon_essai   # -> results/qualification_resume.md
 # Étape 5 — Bot niveau 1 (détails : docs/etape5_wp4_bot.md)
