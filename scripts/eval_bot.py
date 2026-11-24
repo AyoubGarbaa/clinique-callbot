@@ -104,6 +104,14 @@ def resume(res: pd.DataFrame) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--etiquette", default="run")
+    # Nature du changement depuis l'exécution précédente — à distinguer dans le rapport :
+    #   evaluation_aveugle    règles écrites sans avoir vu les phrases
+    #   ajustement_regles     règles du Bot modifiées après analyse des erreurs (score optimiste)
+    #   correction_donnees    catalogue corrigé (mot-clé manquant…), règles inchangées
+    #   correction_etiquetage phrases de test mal étiquetées corrigées, règles inchangées
+    ap.add_argument("--nature", default="ajustement_regles",
+                    choices=["evaluation_aveugle", "ajustement_regles", "correction_donnees",
+                             "correction_etiquetage"])
     args = ap.parse_args()
 
     df = pd.read_csv(PHRASES, dtype=str).fillna("")
@@ -179,7 +187,8 @@ def main() -> None:
     (RESULTS / "bot_resume.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
-    ligne = dict(date=datetime.now().isoformat(timespec="seconds"), etiquette=args.etiquette)
+    ligne = dict(date=datetime.now().isoformat(timespec="seconds"), etiquette=args.etiquette,
+                 nature=args.nature)
     for j in jeux:
         for k in ("top1", "top3", "direct", "erreur_confiante"):
             ligne[f"{j}_{k}"] = round(stats[j][k], 4)

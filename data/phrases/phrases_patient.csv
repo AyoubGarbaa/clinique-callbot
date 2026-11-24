@@ -280,12 +280,12 @@ P0278,Je voudrais un rendez-vous pour pré-op cardio,nouveau_rdv,identifier,CAR-
 P0279,"Bonjour, c'est pour certificat cardio sport s'il vous plaît",nouveau_rdv,identifier,CAR-10,CAR,,0,0,0,fr,synonyme,gabarit
 P0280,Est-ce que je peux avoir un créneau pour doppler carotides ?,nouveau_rdv,identifier,CAR-11,CAR,,0,0,0,fr,synonyme,gabarit
 P0281,"Bonjour, c'est pour problème de peau s'il vous plaît",nouveau_rdv,identifier,DER-01,DER,,0,0,0,fr,synonyme,gabarit
-P0282,"Bonjour, c'est pour naevus s'il vous plaît",nouveau_rdv,identifier,DER-02,DER,,0,0,0,fr,synonyme,gabarit
+P0282,"Bonjour, c'est pour grains de beauté s'il vous plaît",nouveau_rdv,identifier,DER-02,DER,,0,0,0,fr,synonyme,gabarit
 P0283,"J'aurais besoin d'un rendez-vous, acné",nouveau_rdv,identifier,DER-03,DER,,0,0,0,fr,synonyme,gabarit
 P0284,n7eb na5ou rendez-vous verrues,nouveau_rdv,identifier,DER-04,DER,,0,0,0,mixte,synonyme,gabarit
 P0285,"Bonjour, c'est pour biopsie peau s'il vous plaît",nouveau_rdv,identifier,DER-05,DER,,0,0,0,fr,synonyme,gabarit
 P0286,Je voudrais un rendez-vous pour cheveux,nouveau_rdv,identifier,DER-06,DER,,0,0,0,fr,synonyme,gabarit
-P0287,Je voudrais un rendez-vous pour démangeaisons,nouveau_rdv,identifier,DER-07,DER,,0,0,0,fr,synonyme,gabarit
+P0287,C'est possible de prendre rendez-vous pour allergie peau cette semaine ?,nouveau_rdv,identifier,DER-07,DER,,0,0,0,fr,synonyme,gabarit
 P0288,n7eb na5ou rendez-vous peeling,nouveau_rdv,identifier,DER-08,DER,,0,0,0,mixte,synonyme,gabarit
 P0289,C'est possible de prendre rendez-vous pour épilation laser cette semaine ?,nouveau_rdv,identifier,DER-09,DER,,0,0,0,fr,synonyme,gabarit
 P0290,C'est possible de prendre rendez-vous pour injection rides cette semaine ?,nouveau_rdv,identifier,DER-10,DER,,0,0,0,fr,synonyme,gabarit
@@ -294,125 +294,124 @@ P0292,"J'aurais besoin d'un rendez-vous, gorge",nouveau_rdv,identifier,ORL-01,OR
 P0293,n7eb maw3ed sam3,nouveau_rdv,identifier,ORL-02,ORL,,0,0,0,mixte,synonyme,gabarit
 P0294,C'est possible de prendre rendez-vous pour bouchon oreille cette semaine ?,nouveau_rdv,identifier,ORL-03,ORL,,0,0,0,fr,synonyme,gabarit
 P0295,Je voudrais un rendez-vous pour fibroscopie nasale,nouveau_rdv,identifier,ORL-04,ORL,,0,0,0,fr,synonyme,gabarit
-P0296,Je voudrais un rendez-vous pour vertiges,nouveau_rdv,identifier,ORL-05,ORL,,0,0,0,fr,synonyme,gabarit
-P0297,n7eb maw3ed sinusite,nouveau_rdv,identifier,ORL-06,ORL,,0,0,0,mixte,synonyme,gabarit
-P0298,n7eb maw3ed sifflements oreille,nouveau_rdv,identifier,ORL-07,ORL,,0,0,0,mixte,synonyme,gabarit
-P0299,"Bonjour, c'est pour tympan s'il vous plaît",nouveau_rdv,identifier,ORL-08,ORL,,0,0,0,fr,synonyme,gabarit
-P0300,C'est possible de prendre rendez-vous pour ronflement cette semaine ?,nouveau_rdv,identifier,ORL-09,ORL,,0,0,0,fr,synonyme,gabarit
-P0301,"J'aurais besoin d'un rendez-vous, ORL enfant",nouveau_rdv,identifier,ORL-10,ORL,,0,0,0,fr,synonyme,gabarit
-P0302,Je voudrais un rendez-vous pour consultation yeux,nouveau_rdv,identifier,OPH-01,OPH,,0,0,0,fr,synonyme,gabarit
-P0303,"J'aurais besoin d'un rendez-vous, voir flou",nouveau_rdv,identifier,OPH-02,OPH,,0,0,0,fr,synonyme,gabarit
-P0304,Je voudrais un rendez-vous pour fond d'oeil,nouveau_rdv,identifier,OPH-03,OPH,,0,0,0,fr,synonyme,gabarit
-P0305,On m'a conseillé de faire glaucome,nouveau_rdv,identifier,OPH-04,OPH,,0,0,0,fr,synonyme,gabarit
-P0306,n7eb na5ou rendez-vous champ visuel,nouveau_rdv,identifier,OPH-05,OPH,,0,0,0,mixte,synonyme,gabarit
-P0307,"Bonjour, c'est pour OCT s'il vous plaît",nouveau_rdv,identifier,OPH-06,OPH,,0,0,0,fr,synonyme,gabarit
-P0308,n7eb maw3ed cataracte,nouveau_rdv,identifier,OPH-07,OPH,,0,0,0,mixte,synonyme,gabarit
-P0309,Je voudrais un rendez-vous pour yeux enfant,nouveau_rdv,identifier,OPH-08,OPH,,0,0,0,fr,synonyme,gabarit
-P0310,C'est possible de prendre rendez-vous pour lentilles de contact cette semaine ?,nouveau_rdv,identifier,OPH-09,OPH,,0,0,0,fr,synonyme,gabarit
-P0311,n7eb maw3ed laser yeux,nouveau_rdv,identifier,OPH-10,OPH,,0,0,0,mixte,synonyme,gabarit
-P0312,"Bonjour, c'est pour orthopédiste s'il vous plaît",nouveau_rdv,identifier,ORT-01,ORT,,0,0,0,fr,synonyme,gabarit
-P0313,"J'aurais besoin d'un rendez-vous, genou",nouveau_rdv,identifier,ORT-02,ORT,,0,0,0,fr,synonyme,gabarit
-P0314,Je voudrais un rendez-vous pour épaule,nouveau_rdv,identifier,ORT-03,ORT,,0,0,0,fr,synonyme,gabarit
-P0315,"J'aurais besoin d'un rendez-vous, rachis",nouveau_rdv,identifier,ORT-04,ORT,,0,0,0,fr,synonyme,gabarit
-P0316,"J'aurais besoin d'un rendez-vous, poignet",nouveau_rdv,identifier,ORT-05,ORT,,0,0,0,fr,synonyme,gabarit
-P0317,On m'a conseillé de faire cheville,nouveau_rdv,identifier,ORT-06,ORT,,0,0,0,fr,synonyme,gabarit
-P0318,"J'aurais besoin d'un rendez-vous, piqûre épaule",nouveau_rdv,identifier,ORT-07,ORT,,0,0,0,fr,synonyme,gabarit
-P0319,"Bonjour, c'est pour enlever plâtre s'il vous plaît",nouveau_rdv,identifier,ORT-08,ORT,,0,0,0,fr,synonyme,gabarit
-P0320,C'est possible de prendre rendez-vous pour contrôle après opération cette semaine ?,nouveau_rdv,identifier,ORT-09,ORT,,0,0,0,fr,synonyme,gabarit
-P0321,Je voudrais un rendez-vous pour prothèse genou,nouveau_rdv,identifier,ORT-10,ORT,,0,0,0,fr,synonyme,gabarit
-P0322,C'est possible de prendre rendez-vous pour gastro cette semaine ?,nouveau_rdv,identifier,GAS-01,GAS,,0,0,0,fr,synonyme,gabarit
-P0323,C'est possible de prendre rendez-vous pour gastroscopie cette semaine ?,nouveau_rdv,identifier,GAS-02,GAS,,0,0,0,fr,synonyme,gabarit
-P0324,Je voudrais un rendez-vous pour coloscopie,nouveau_rdv,identifier,GAS-03,GAS,,0,0,0,fr,synonyme,gabarit
-P0325,n7eb maw3ed kebda,nouveau_rdv,identifier,GAS-04,GAS,,0,0,0,mixte,synonyme,gabarit
-P0326,n7eb maw3ed test souffle estomac,nouveau_rdv,identifier,GAS-05,GAS,,0,0,0,mixte,synonyme,gabarit
-P0327,"J'aurais besoin d'un rendez-vous, reflux",nouveau_rdv,identifier,GAS-06,GAS,,0,0,0,fr,synonyme,gabarit
-P0328,"Bonjour, c'est pour proctologie s'il vous plaît",nouveau_rdv,identifier,GAS-07,GAS,,0,0,0,fr,synonyme,gabarit
-P0329,"J'aurais besoin d'un rendez-vous, gluten",nouveau_rdv,identifier,GAS-08,GAS,,0,0,0,fr,synonyme,gabarit
-P0330,Est-ce que je peux avoir un créneau pour endocrino ?,nouveau_rdv,identifier,END-01,END,,0,0,0,fr,synonyme,gabarit
-P0331,Je voudrais un rendez-vous pour diabète,nouveau_rdv,identifier,END-02,END,,0,0,0,fr,synonyme,gabarit
-P0332,C'est possible de prendre rendez-vous pour suivi diabète cette semaine ?,nouveau_rdv,identifier,END-03,END,,0,0,0,fr,synonyme,gabarit
-P0333,n7eb maw3ed apprendre insuline,nouveau_rdv,identifier,END-04,END,,0,0,0,mixte,synonyme,gabarit
-P0334,n7eb na5ou rendez-vous goitre,nouveau_rdv,identifier,END-05,END,,0,0,0,mixte,synonyme,gabarit
-P0335,Est-ce que je peux avoir un créneau pour écho thyroïde ?,nouveau_rdv,identifier,END-06,END,,0,0,0,fr,synonyme,gabarit
-P0336,C'est possible de prendre rendez-vous pour perdre du poids cette semaine ?,nouveau_rdv,identifier,END-07,END,,0,0,0,fr,synonyme,gabarit
-P0337,On m'a conseillé de faire régime,nouveau_rdv,identifier,END-08,END,,0,0,0,fr,synonyme,gabarit
-P0338,n7eb na5ou rendez-vous capteur diabète,nouveau_rdv,identifier,END-09,END,,0,0,0,mixte,synonyme,gabarit
-P0339,"Bonjour, c'est pour neurologue s'il vous plaît",nouveau_rdv,identifier,NEU-01,NEU,,0,0,0,fr,synonyme,gabarit
-P0340,n7eb maw3ed électroencéphalogramme,nouveau_rdv,identifier,NEU-02,NEU,,0,0,0,mixte,synonyme,gabarit
-P0341,Est-ce que je peux avoir un créneau pour nerfs bras ?,nouveau_rdv,identifier,NEU-03,NEU,,0,0,0,fr,synonyme,gabarit
-P0342,On m'a conseillé de faire maux de tête,nouveau_rdv,identifier,NEU-04,NEU,,0,0,0,fr,synonyme,gabarit
-P0343,On m'a conseillé de faire oublis,nouveau_rdv,identifier,NEU-05,NEU,,0,0,0,fr,synonyme,gabarit
-P0344,Est-ce que je peux avoir un créneau pour crises ?,nouveau_rdv,identifier,NEU-06,NEU,,0,0,0,fr,synonyme,gabarit
-P0345,n7eb na5ou rendez-vous sclérose en plaques,nouveau_rdv,identifier,NEU-07,NEU,,0,0,0,mixte,synonyme,gabarit
-P0346,n7eb na5ou rendez-vous pneumo,nouveau_rdv,identifier,PNE-01,PNE,,0,0,0,mixte,synonyme,gabarit
-P0347,Est-ce que je peux avoir un créneau pour EFR ?,nouveau_rdv,identifier,PNE-02,PNE,,0,0,0,fr,synonyme,gabarit
-P0348,C'est possible de prendre rendez-vous pour asthme cette semaine ?,nouveau_rdv,identifier,PNE-03,PNE,,0,0,0,fr,synonyme,gabarit
-P0349,Je voudrais un rendez-vous pour enregistrement sommeil,nouveau_rdv,identifier,PNE-04,PNE,,0,0,0,fr,synonyme,gabarit
-P0350,On m'a conseillé de faire tests allergie,nouveau_rdv,identifier,PNE-05,PNE,,0,0,0,fr,synonyme,gabarit
-P0351,Est-ce que je peux avoir un créneau pour BPCO ?,nouveau_rdv,identifier,PNE-06,PNE,,0,0,0,fr,synonyme,gabarit
-P0352,Je voudrais un rendez-vous pour urologue,nouveau_rdv,identifier,URO-01,URO,,0,0,0,fr,synonyme,gabarit
-P0353,Je voudrais un rendez-vous pour écho vessie,nouveau_rdv,identifier,URO-02,URO,,0,0,0,fr,synonyme,gabarit
-P0354,"Bonjour, c'est pour coliques néphrétiques s'il vous plaît",nouveau_rdv,identifier,URO-03,URO,,0,0,0,fr,synonyme,gabarit
-P0355,C'est possible de prendre rendez-vous pour débitmétrie cette semaine ?,nouveau_rdv,identifier,URO-04,URO,,0,0,0,fr,synonyme,gabarit
-P0356,On m'a conseillé de faire spermogramme,nouveau_rdv,identifier,URO-05,URO,,0,0,0,fr,synonyme,gabarit
-P0357,"Bonjour, c'est pour cystoscopie s'il vous plaît",nouveau_rdv,identifier,URO-06,URO,,0,0,0,fr,synonyme,gabarit
-P0358,"Bonjour, c'est pour dentiste s'il vous plaît",nouveau_rdv,identifier,DEN-01,DEN,,0,0,0,fr,synonyme,gabarit
-P0359,n7eb na5ou rendez-vous nettoyage dents,nouveau_rdv,identifier,DEN-02,DEN,,0,0,0,mixte,synonyme,gabarit
-P0360,On m'a conseillé de faire plombage,nouveau_rdv,identifier,DEN-03,DEN,,0,0,0,fr,synonyme,gabarit
-P0361,On m'a conseillé de faire extraction,nouveau_rdv,identifier,DEN-04,DEN,,0,0,0,fr,synonyme,gabarit
-P0362,Je voudrais un rendez-vous pour dévitalisation,nouveau_rdv,identifier,DEN-05,DEN,,0,0,0,fr,synonyme,gabarit
-P0363,"J'aurais besoin d'un rendez-vous, dents blanches",nouveau_rdv,identifier,DEN-06,DEN,,0,0,0,fr,synonyme,gabarit
-P0364,"Bonjour, c'est pour appareil dentaire s'il vous plaît",nouveau_rdv,identifier,DEN-07,DEN,,0,0,0,fr,synonyme,gabarit
-P0365,n7eb maw3ed couronne,nouveau_rdv,identifier,DEN-08,DEN,,0,0,0,mixte,synonyme,gabarit
-P0366,Je voudrais un rendez-vous pour implant dentaire,nouveau_rdv,identifier,DEN-09,DEN,,0,0,0,fr,synonyme,gabarit
-P0367,C'est possible de prendre rendez-vous pour radio dents cette semaine ?,nouveau_rdv,identifier,DEN-10,DEN,,0,0,0,fr,synonyme,gabarit
-P0368,C'est possible de prendre rendez-vous pour pédodontie cette semaine ?,nouveau_rdv,identifier,DEN-11,DEN,,0,0,0,fr,synonyme,gabarit
-P0369,Je voudrais un rendez-vous pour kiné genou,nouveau_rdv,identifier,KIN-01,KIN,,0,0,0,fr,synonyme,gabarit
-P0370,Est-ce que je peux avoir un créneau pour kiné dos ?,nouveau_rdv,identifier,KIN-02,KIN,,0,0,0,fr,synonyme,gabarit
-P0371,n7eb na5ou rendez-vous rééducation épaule,nouveau_rdv,identifier,KIN-03,KIN,,0,0,0,mixte,synonyme,gabarit
-P0372,Est-ce que je peux avoir un créneau pour après plâtre ?,nouveau_rdv,identifier,KIN-04,KIN,,0,0,0,fr,synonyme,gabarit
-P0373,C'est possible de prendre rendez-vous pour périnée cette semaine ?,nouveau_rdv,identifier,KIN-05,KIN,,0,0,0,fr,synonyme,gabarit
-P0374,C'est possible de prendre rendez-vous pour kiné respiratoire cette semaine ?,nouveau_rdv,identifier,KIN-06,KIN,,0,0,0,fr,synonyme,gabarit
-P0375,On m'a conseillé de faire bilan kiné,nouveau_rdv,identifier,KIN-07,KIN,,0,0,0,fr,synonyme,gabarit
-P0376,n7eb maw3ed numération,nouveau_rdv,identifier,LAB-01,LAB,,0,0,0,mixte,synonyme,gabarit
-P0377,On m'a conseillé de faire sucre dans le sang,nouveau_rdv,identifier,LAB-02,LAB,,0,0,0,fr,synonyme,gabarit
-P0378,On m'a conseillé de faire triglycérides,nouveau_rdv,identifier,LAB-03,LAB,,0,0,0,fr,synonyme,gabarit
-P0379,Est-ce que je peux avoir un créneau pour TSH ?,nouveau_rdv,identifier,LAB-04,LAB,,0,0,0,fr,synonyme,gabarit
-P0380,Est-ce que je peux avoir un créneau pour hémoglobine glyquée ?,nouveau_rdv,identifier,LAB-05,LAB,,0,0,0,fr,synonyme,gabarit
-P0381,C'est possible de prendre rendez-vous pour bêta HCG cette semaine ?,nouveau_rdv,identifier,LAB-06,LAB,,0,0,0,fr,synonyme,gabarit
-P0382,On m'a conseillé de faire ECBU,nouveau_rdv,identifier,LAB-07,LAB,,0,0,0,fr,synonyme,gabarit
-P0383,"Bonjour, c'est pour transaminases s'il vous plaît",nouveau_rdv,identifier,LAB-08,LAB,,0,0,0,fr,synonyme,gabarit
-P0384,Je voudrais un rendez-vous pour bilan rein,nouveau_rdv,identifier,LAB-09,LAB,,0,0,0,fr,synonyme,gabarit
-P0385,"J'aurais besoin d'un rendez-vous, hépatite B",nouveau_rdv,identifier,LAB-10,LAB,,0,0,0,fr,synonyme,gabarit
-P0386,"J'aurais besoin d'un rendez-vous, test sucre grossesse",nouveau_rdv,identifier,LAB-11,LAB,,0,0,0,fr,synonyme,gabarit
-P0387,On m'a conseillé de faire prise de sang à domicile,nouveau_rdv,identifier,LAB-12,LAB,,0,0,0,fr,synonyme,gabarit
-P0388,Est-ce que je peux avoir un créneau pour PCR ?,nouveau_rdv,identifier,LAB-13,LAB,,0,0,0,fr,synonyme,gabarit
-P0389,n7eb maw3ed rhésus,nouveau_rdv,identifier,LAB-14,LAB,,0,0,0,mixte,synonyme,gabarit
-P0390,"Bonjour, c'est pour radio poumons s'il vous plaît",nouveau_rdv,identifier,IMG-01,IMG,,0,0,0,fr,synonyme,gabarit
-P0391,n7eb maw3ed radio os,nouveau_rdv,identifier,IMG-02,IMG,,0,0,0,mixte,synonyme,gabarit
-P0392,Je voudrais un rendez-vous pour écho ventre,nouveau_rdv,identifier,IMG-03,IMG,,0,0,0,fr,synonyme,gabarit
-P0393,On m'a conseillé de faire écho mammaire,nouveau_rdv,identifier,IMG-04,IMG,,0,0,0,fr,synonyme,gabarit
-P0394,"J'aurais besoin d'un rendez-vous, mammographie",nouveau_rdv,identifier,IMG-05,IMG,,0,0,0,fr,synonyme,gabarit
-P0395,"Bonjour, c'est pour scanner cérébral s'il vous plaît",nouveau_rdv,identifier,IMG-06,IMG,,0,0,0,fr,synonyme,gabarit
-P0396,Je voudrais un rendez-vous pour scanner TAP,nouveau_rdv,identifier,IMG-07,IMG,,0,0,0,fr,synonyme,gabarit
-P0397,On m'a conseillé de faire IRM cérébrale,nouveau_rdv,identifier,IMG-08,IMG,,0,0,0,fr,synonyme,gabarit
-P0398,n7eb maw3ed IRM genou,nouveau_rdv,identifier,IMG-09,IMG,,0,0,0,mixte,synonyme,gabarit
-P0399,"J'aurais besoin d'un rendez-vous, IRM dos",nouveau_rdv,identifier,IMG-10,IMG,,0,0,0,fr,synonyme,gabarit
-P0400,"J'aurais besoin d'un rendez-vous, ostéodensitométrie",nouveau_rdv,identifier,IMG-11,IMG,,0,0,0,fr,synonyme,gabarit
-P0401,C'est possible de prendre rendez-vous pour varices cette semaine ?,nouveau_rdv,identifier,IMG-12,IMG,,0,0,0,fr,synonyme,gabarit
-P0402,C'est possible de prendre rendez-vous pour psychiatre cette semaine ?,nouveau_rdv,identifier,PSY-01,PSY,,0,0,0,fr,synonyme,gabarit
-P0403,On m'a conseillé de faire psy,nouveau_rdv,identifier,PSY-02,PSY,,0,0,0,fr,synonyme,gabarit
-P0404,"Bonjour, c'est pour thérapie s'il vous plaît",nouveau_rdv,identifier,PSY-03,PSY,,0,0,0,fr,synonyme,gabarit
-P0405,C'est possible de prendre rendez-vous pour psychologue enfant cette semaine ?,nouveau_rdv,identifier,PSY-04,PSY,,0,0,0,fr,synonyme,gabarit
-P0406,Est-ce que je peux avoir un créneau pour bilan orthophonie ?,nouveau_rdv,identifier,PSY-05,PSY,,0,0,0,fr,synonyme,gabarit
-P0407,n7eb na5ou rendez-vous séance orthophonie,nouveau_rdv,identifier,PSY-06,PSY,,0,0,0,mixte,synonyme,gabarit
-P0408,Est-ce que je peux avoir un créneau pour rhumatologue ?,nouveau_rdv,identifier,RHU-01,RHU,,0,0,0,fr,synonyme,gabarit
-P0409,n7eb maw3ed ostéoporose,nouveau_rdv,identifier,RHU-02,RHU,,0,0,0,mixte,synonyme,gabarit
-P0410,On m'a conseillé de faire arthrose,nouveau_rdv,identifier,RHU-03,RHU,,0,0,0,fr,synonyme,gabarit
-P0411,n7eb na5ou rendez-vous polyarthrite,nouveau_rdv,identifier,RHU-04,RHU,,0,0,0,mixte,synonyme,gabarit
-P0412,"J'aurais besoin d'un rendez-vous, chirurgie",nouveau_rdv,identifier,CHI-01,CHI,,0,0,0,fr,synonyme,gabarit
-P0413,"J'aurais besoin d'un rendez-vous, hernie",nouveau_rdv,identifier,CHI-02,CHI,,0,0,0,fr,synonyme,gabarit
-P0414,C'est possible de prendre rendez-vous pour calculs vésicule cette semaine ?,nouveau_rdv,identifier,CHI-03,CHI,,0,0,0,fr,synonyme,gabarit
-P0415,C'est possible de prendre rendez-vous pour anesthésiste cette semaine ?,nouveau_rdv,identifier,CHI-04,CHI,,0,0,0,fr,synonyme,gabarit
-P0416,Est-ce que je peux avoir un créneau pour enlever les fils ?,nouveau_rdv,identifier,CHI-05,CHI,,0,0,0,fr,synonyme,gabarit
-P0417,"J'aurais besoin d'un rendez-vous, lipome",nouveau_rdv,identifier,CHI-06,CHI,,0,0,0,fr,synonyme,gabarit
+P0296,Je voudrais un rendez-vous pour sinusite,nouveau_rdv,identifier,ORL-06,ORL,,0,0,0,fr,synonyme,gabarit
+P0297,n7eb maw3ed acouphènes,nouveau_rdv,identifier,ORL-07,ORL,,0,0,0,mixte,synonyme,gabarit
+P0298,n7eb maw3ed tympan,nouveau_rdv,identifier,ORL-08,ORL,,0,0,0,mixte,synonyme,gabarit
+P0299,"Bonjour, c'est pour apnée sommeil s'il vous plaît",nouveau_rdv,identifier,ORL-09,ORL,,0,0,0,fr,synonyme,gabarit
+P0300,n7eb na5ou rendez-vous ORL enfant,nouveau_rdv,identifier,ORL-10,ORL,,0,0,0,mixte,synonyme,gabarit
+P0301,"J'aurais besoin d'un rendez-vous, ophtalmo",nouveau_rdv,identifier,OPH-01,OPH,,0,0,0,fr,synonyme,gabarit
+P0302,n7eb na5ou rendez-vous mesure vue,nouveau_rdv,identifier,OPH-02,OPH,,0,0,0,mixte,synonyme,gabarit
+P0303,"J'aurais besoin d'un rendez-vous, fond d'oeil",nouveau_rdv,identifier,OPH-03,OPH,,0,0,0,fr,synonyme,gabarit
+P0304,n7eb maw3ed glaucome,nouveau_rdv,identifier,OPH-04,OPH,,0,0,0,mixte,synonyme,gabarit
+P0305,Est-ce que je peux avoir un créneau pour champ visuel ?,nouveau_rdv,identifier,OPH-05,OPH,,0,0,0,fr,synonyme,gabarit
+P0306,"Bonjour, c'est pour OCT s'il vous plaît",nouveau_rdv,identifier,OPH-06,OPH,,0,0,0,fr,synonyme,gabarit
+P0307,n7eb maw3ed cataracte,nouveau_rdv,identifier,OPH-07,OPH,,0,0,0,mixte,synonyme,gabarit
+P0308,Je voudrais un rendez-vous pour yeux enfant,nouveau_rdv,identifier,OPH-08,OPH,,0,0,0,fr,synonyme,gabarit
+P0309,C'est possible de prendre rendez-vous pour lentilles de contact cette semaine ?,nouveau_rdv,identifier,OPH-09,OPH,,0,0,0,fr,synonyme,gabarit
+P0310,n7eb maw3ed laser yeux,nouveau_rdv,identifier,OPH-10,OPH,,0,0,0,mixte,synonyme,gabarit
+P0311,"Bonjour, c'est pour orthopédiste s'il vous plaît",nouveau_rdv,identifier,ORT-01,ORT,,0,0,0,fr,synonyme,gabarit
+P0312,"J'aurais besoin d'un rendez-vous, genou",nouveau_rdv,identifier,ORT-02,ORT,,0,0,0,fr,synonyme,gabarit
+P0313,Je voudrais un rendez-vous pour épaule,nouveau_rdv,identifier,ORT-03,ORT,,0,0,0,fr,synonyme,gabarit
+P0314,"J'aurais besoin d'un rendez-vous, dos",nouveau_rdv,identifier,ORT-04,ORT,,0,0,0,fr,synonyme,gabarit
+P0315,"J'aurais besoin d'un rendez-vous, poignet",nouveau_rdv,identifier,ORT-05,ORT,,0,0,0,fr,synonyme,gabarit
+P0316,On m'a conseillé de faire cheville,nouveau_rdv,identifier,ORT-06,ORT,,0,0,0,fr,synonyme,gabarit
+P0317,"J'aurais besoin d'un rendez-vous, piqûre épaule",nouveau_rdv,identifier,ORT-07,ORT,,0,0,0,fr,synonyme,gabarit
+P0318,"Bonjour, c'est pour enlever plâtre s'il vous plaît",nouveau_rdv,identifier,ORT-08,ORT,,0,0,0,fr,synonyme,gabarit
+P0319,C'est possible de prendre rendez-vous pour contrôle après opération cette semaine ?,nouveau_rdv,identifier,ORT-09,ORT,,0,0,0,fr,synonyme,gabarit
+P0320,Je voudrais un rendez-vous pour prothèse genou,nouveau_rdv,identifier,ORT-10,ORT,,0,0,0,fr,synonyme,gabarit
+P0321,C'est possible de prendre rendez-vous pour gastro cette semaine ?,nouveau_rdv,identifier,GAS-01,GAS,,0,0,0,fr,synonyme,gabarit
+P0322,C'est possible de prendre rendez-vous pour gastroscopie cette semaine ?,nouveau_rdv,identifier,GAS-02,GAS,,0,0,0,fr,synonyme,gabarit
+P0323,Je voudrais un rendez-vous pour coloscopie,nouveau_rdv,identifier,GAS-03,GAS,,0,0,0,fr,synonyme,gabarit
+P0324,n7eb maw3ed kebda,nouveau_rdv,identifier,GAS-04,GAS,,0,0,0,mixte,synonyme,gabarit
+P0325,n7eb maw3ed test souffle estomac,nouveau_rdv,identifier,GAS-05,GAS,,0,0,0,mixte,synonyme,gabarit
+P0326,"J'aurais besoin d'un rendez-vous, reflux",nouveau_rdv,identifier,GAS-06,GAS,,0,0,0,fr,synonyme,gabarit
+P0327,"Bonjour, c'est pour proctologie s'il vous plaît",nouveau_rdv,identifier,GAS-07,GAS,,0,0,0,fr,synonyme,gabarit
+P0328,"J'aurais besoin d'un rendez-vous, gluten",nouveau_rdv,identifier,GAS-08,GAS,,0,0,0,fr,synonyme,gabarit
+P0329,Est-ce que je peux avoir un créneau pour endocrino ?,nouveau_rdv,identifier,END-01,END,,0,0,0,fr,synonyme,gabarit
+P0330,Je voudrais un rendez-vous pour diabète,nouveau_rdv,identifier,END-02,END,,0,0,0,fr,synonyme,gabarit
+P0331,C'est possible de prendre rendez-vous pour suivi diabète cette semaine ?,nouveau_rdv,identifier,END-03,END,,0,0,0,fr,synonyme,gabarit
+P0332,n7eb maw3ed apprendre insuline,nouveau_rdv,identifier,END-04,END,,0,0,0,mixte,synonyme,gabarit
+P0333,n7eb na5ou rendez-vous goitre,nouveau_rdv,identifier,END-05,END,,0,0,0,mixte,synonyme,gabarit
+P0334,Est-ce que je peux avoir un créneau pour écho thyroïde ?,nouveau_rdv,identifier,END-06,END,,0,0,0,fr,synonyme,gabarit
+P0335,C'est possible de prendre rendez-vous pour perdre du poids cette semaine ?,nouveau_rdv,identifier,END-07,END,,0,0,0,fr,synonyme,gabarit
+P0336,On m'a conseillé de faire régime,nouveau_rdv,identifier,END-08,END,,0,0,0,fr,synonyme,gabarit
+P0337,n7eb na5ou rendez-vous capteur diabète,nouveau_rdv,identifier,END-09,END,,0,0,0,mixte,synonyme,gabarit
+P0338,"Bonjour, c'est pour neurologue s'il vous plaît",nouveau_rdv,identifier,NEU-01,NEU,,0,0,0,fr,synonyme,gabarit
+P0339,n7eb maw3ed électroencéphalogramme,nouveau_rdv,identifier,NEU-02,NEU,,0,0,0,mixte,synonyme,gabarit
+P0340,Est-ce que je peux avoir un créneau pour nerfs bras ?,nouveau_rdv,identifier,NEU-03,NEU,,0,0,0,fr,synonyme,gabarit
+P0341,On m'a conseillé de faire migraine,nouveau_rdv,identifier,NEU-04,NEU,,0,0,0,fr,synonyme,gabarit
+P0342,On m'a conseillé de faire alzheimer,nouveau_rdv,identifier,NEU-05,NEU,,0,0,0,fr,synonyme,gabarit
+P0343,Est-ce que je peux avoir un créneau pour crises ?,nouveau_rdv,identifier,NEU-06,NEU,,0,0,0,fr,synonyme,gabarit
+P0344,n7eb na5ou rendez-vous sclérose en plaques,nouveau_rdv,identifier,NEU-07,NEU,,0,0,0,mixte,synonyme,gabarit
+P0345,n7eb na5ou rendez-vous pneumo,nouveau_rdv,identifier,PNE-01,PNE,,0,0,0,mixte,synonyme,gabarit
+P0346,Est-ce que je peux avoir un créneau pour EFR ?,nouveau_rdv,identifier,PNE-02,PNE,,0,0,0,fr,synonyme,gabarit
+P0347,C'est possible de prendre rendez-vous pour asthme cette semaine ?,nouveau_rdv,identifier,PNE-03,PNE,,0,0,0,fr,synonyme,gabarit
+P0348,Je voudrais un rendez-vous pour enregistrement sommeil,nouveau_rdv,identifier,PNE-04,PNE,,0,0,0,fr,synonyme,gabarit
+P0349,On m'a conseillé de faire tests allergie,nouveau_rdv,identifier,PNE-05,PNE,,0,0,0,fr,synonyme,gabarit
+P0350,Est-ce que je peux avoir un créneau pour BPCO ?,nouveau_rdv,identifier,PNE-06,PNE,,0,0,0,fr,synonyme,gabarit
+P0351,Je voudrais un rendez-vous pour urologue,nouveau_rdv,identifier,URO-01,URO,,0,0,0,fr,synonyme,gabarit
+P0352,Je voudrais un rendez-vous pour écho vessie,nouveau_rdv,identifier,URO-02,URO,,0,0,0,fr,synonyme,gabarit
+P0353,"Bonjour, c'est pour hsat s'il vous plaît",nouveau_rdv,identifier,URO-03,URO,,0,0,0,fr,synonyme,gabarit
+P0354,C'est possible de prendre rendez-vous pour débitmétrie cette semaine ?,nouveau_rdv,identifier,URO-04,URO,,0,0,0,fr,synonyme,gabarit
+P0355,On m'a conseillé de faire spermogramme,nouveau_rdv,identifier,URO-05,URO,,0,0,0,fr,synonyme,gabarit
+P0356,"Bonjour, c'est pour cystoscopie s'il vous plaît",nouveau_rdv,identifier,URO-06,URO,,0,0,0,fr,synonyme,gabarit
+P0357,"Bonjour, c'est pour dentiste s'il vous plaît",nouveau_rdv,identifier,DEN-01,DEN,,0,0,0,fr,synonyme,gabarit
+P0358,n7eb na5ou rendez-vous nettoyage dents,nouveau_rdv,identifier,DEN-02,DEN,,0,0,0,mixte,synonyme,gabarit
+P0359,On m'a conseillé de faire plombage,nouveau_rdv,identifier,DEN-03,DEN,,0,0,0,fr,synonyme,gabarit
+P0360,On m'a conseillé de faire extraction,nouveau_rdv,identifier,DEN-04,DEN,,0,0,0,fr,synonyme,gabarit
+P0361,Je voudrais un rendez-vous pour dévitalisation,nouveau_rdv,identifier,DEN-05,DEN,,0,0,0,fr,synonyme,gabarit
+P0362,"J'aurais besoin d'un rendez-vous, dents blanches",nouveau_rdv,identifier,DEN-06,DEN,,0,0,0,fr,synonyme,gabarit
+P0363,"Bonjour, c'est pour appareil dentaire s'il vous plaît",nouveau_rdv,identifier,DEN-07,DEN,,0,0,0,fr,synonyme,gabarit
+P0364,n7eb maw3ed couronne,nouveau_rdv,identifier,DEN-08,DEN,,0,0,0,mixte,synonyme,gabarit
+P0365,Je voudrais un rendez-vous pour implant dentaire,nouveau_rdv,identifier,DEN-09,DEN,,0,0,0,fr,synonyme,gabarit
+P0366,C'est possible de prendre rendez-vous pour radio dents cette semaine ?,nouveau_rdv,identifier,DEN-10,DEN,,0,0,0,fr,synonyme,gabarit
+P0367,C'est possible de prendre rendez-vous pour pédodontie cette semaine ?,nouveau_rdv,identifier,DEN-11,DEN,,0,0,0,fr,synonyme,gabarit
+P0368,Je voudrais un rendez-vous pour kiné genou,nouveau_rdv,identifier,KIN-01,KIN,,0,0,0,fr,synonyme,gabarit
+P0369,Est-ce que je peux avoir un créneau pour kiné dos ?,nouveau_rdv,identifier,KIN-02,KIN,,0,0,0,fr,synonyme,gabarit
+P0370,n7eb na5ou rendez-vous rééducation épaule,nouveau_rdv,identifier,KIN-03,KIN,,0,0,0,mixte,synonyme,gabarit
+P0371,Est-ce que je peux avoir un créneau pour après plâtre ?,nouveau_rdv,identifier,KIN-04,KIN,,0,0,0,fr,synonyme,gabarit
+P0372,C'est possible de prendre rendez-vous pour périnée cette semaine ?,nouveau_rdv,identifier,KIN-05,KIN,,0,0,0,fr,synonyme,gabarit
+P0373,C'est possible de prendre rendez-vous pour kiné respiratoire cette semaine ?,nouveau_rdv,identifier,KIN-06,KIN,,0,0,0,fr,synonyme,gabarit
+P0374,On m'a conseillé de faire bilan kiné,nouveau_rdv,identifier,KIN-07,KIN,,0,0,0,fr,synonyme,gabarit
+P0375,n7eb maw3ed numération,nouveau_rdv,identifier,LAB-01,LAB,,0,0,0,mixte,synonyme,gabarit
+P0376,On m'a conseillé de faire ta7lil sokkor,nouveau_rdv,identifier,LAB-02,LAB,,0,0,0,fr,synonyme,gabarit
+P0377,On m'a conseillé de faire triglycérides,nouveau_rdv,identifier,LAB-03,LAB,,0,0,0,fr,synonyme,gabarit
+P0378,Est-ce que je peux avoir un créneau pour TSH ?,nouveau_rdv,identifier,LAB-04,LAB,,0,0,0,fr,synonyme,gabarit
+P0379,Est-ce que je peux avoir un créneau pour hémoglobine glyquée ?,nouveau_rdv,identifier,LAB-05,LAB,,0,0,0,fr,synonyme,gabarit
+P0380,C'est possible de prendre rendez-vous pour bêta HCG cette semaine ?,nouveau_rdv,identifier,LAB-06,LAB,,0,0,0,fr,synonyme,gabarit
+P0381,On m'a conseillé de faire ECBU,nouveau_rdv,identifier,LAB-07,LAB,,0,0,0,fr,synonyme,gabarit
+P0382,"Bonjour, c'est pour transaminases s'il vous plaît",nouveau_rdv,identifier,LAB-08,LAB,,0,0,0,fr,synonyme,gabarit
+P0383,Je voudrais un rendez-vous pour bilan rein,nouveau_rdv,identifier,LAB-09,LAB,,0,0,0,fr,synonyme,gabarit
+P0384,"J'aurais besoin d'un rendez-vous, hépatite B",nouveau_rdv,identifier,LAB-10,LAB,,0,0,0,fr,synonyme,gabarit
+P0385,"J'aurais besoin d'un rendez-vous, test sucre grossesse",nouveau_rdv,identifier,LAB-11,LAB,,0,0,0,fr,synonyme,gabarit
+P0386,On m'a conseillé de faire prise de sang à domicile,nouveau_rdv,identifier,LAB-12,LAB,,0,0,0,fr,synonyme,gabarit
+P0387,Est-ce que je peux avoir un créneau pour PCR ?,nouveau_rdv,identifier,LAB-13,LAB,,0,0,0,fr,synonyme,gabarit
+P0388,n7eb maw3ed rhésus,nouveau_rdv,identifier,LAB-14,LAB,,0,0,0,mixte,synonyme,gabarit
+P0389,"Bonjour, c'est pour radio poumons s'il vous plaît",nouveau_rdv,identifier,IMG-01,IMG,,0,0,0,fr,synonyme,gabarit
+P0390,n7eb maw3ed radio os,nouveau_rdv,identifier,IMG-02,IMG,,0,0,0,mixte,synonyme,gabarit
+P0391,Je voudrais un rendez-vous pour écho ventre,nouveau_rdv,identifier,IMG-03,IMG,,0,0,0,fr,synonyme,gabarit
+P0392,On m'a conseillé de faire écho mammaire,nouveau_rdv,identifier,IMG-04,IMG,,0,0,0,fr,synonyme,gabarit
+P0393,"J'aurais besoin d'un rendez-vous, mammographie",nouveau_rdv,identifier,IMG-05,IMG,,0,0,0,fr,synonyme,gabarit
+P0394,"Bonjour, c'est pour scanner cérébral s'il vous plaît",nouveau_rdv,identifier,IMG-06,IMG,,0,0,0,fr,synonyme,gabarit
+P0395,Je voudrais un rendez-vous pour scanner TAP,nouveau_rdv,identifier,IMG-07,IMG,,0,0,0,fr,synonyme,gabarit
+P0396,On m'a conseillé de faire IRM cérébrale,nouveau_rdv,identifier,IMG-08,IMG,,0,0,0,fr,synonyme,gabarit
+P0397,n7eb maw3ed IRM genou,nouveau_rdv,identifier,IMG-09,IMG,,0,0,0,mixte,synonyme,gabarit
+P0398,"J'aurais besoin d'un rendez-vous, IRM dos",nouveau_rdv,identifier,IMG-10,IMG,,0,0,0,fr,synonyme,gabarit
+P0399,"J'aurais besoin d'un rendez-vous, ostéodensitométrie",nouveau_rdv,identifier,IMG-11,IMG,,0,0,0,fr,synonyme,gabarit
+P0400,C'est possible de prendre rendez-vous pour varices cette semaine ?,nouveau_rdv,identifier,IMG-12,IMG,,0,0,0,fr,synonyme,gabarit
+P0401,C'est possible de prendre rendez-vous pour psychiatre cette semaine ?,nouveau_rdv,identifier,PSY-01,PSY,,0,0,0,fr,synonyme,gabarit
+P0402,On m'a conseillé de faire psy,nouveau_rdv,identifier,PSY-02,PSY,,0,0,0,fr,synonyme,gabarit
+P0403,"Bonjour, c'est pour thérapie s'il vous plaît",nouveau_rdv,identifier,PSY-03,PSY,,0,0,0,fr,synonyme,gabarit
+P0404,C'est possible de prendre rendez-vous pour psychologue enfant cette semaine ?,nouveau_rdv,identifier,PSY-04,PSY,,0,0,0,fr,synonyme,gabarit
+P0405,Est-ce que je peux avoir un créneau pour bilan orthophonie ?,nouveau_rdv,identifier,PSY-05,PSY,,0,0,0,fr,synonyme,gabarit
+P0406,n7eb na5ou rendez-vous séance orthophonie,nouveau_rdv,identifier,PSY-06,PSY,,0,0,0,mixte,synonyme,gabarit
+P0407,Est-ce que je peux avoir un créneau pour rhumatologue ?,nouveau_rdv,identifier,RHU-01,RHU,,0,0,0,fr,synonyme,gabarit
+P0408,n7eb maw3ed ostéoporose,nouveau_rdv,identifier,RHU-02,RHU,,0,0,0,mixte,synonyme,gabarit
+P0409,On m'a conseillé de faire arthrose,nouveau_rdv,identifier,RHU-03,RHU,,0,0,0,fr,synonyme,gabarit
+P0410,n7eb na5ou rendez-vous polyarthrite,nouveau_rdv,identifier,RHU-04,RHU,,0,0,0,mixte,synonyme,gabarit
+P0411,"J'aurais besoin d'un rendez-vous, chirurgie",nouveau_rdv,identifier,CHI-01,CHI,,0,0,0,fr,synonyme,gabarit
+P0412,"J'aurais besoin d'un rendez-vous, hernie",nouveau_rdv,identifier,CHI-02,CHI,,0,0,0,fr,synonyme,gabarit
+P0413,C'est possible de prendre rendez-vous pour calculs vésicule cette semaine ?,nouveau_rdv,identifier,CHI-03,CHI,,0,0,0,fr,synonyme,gabarit
+P0414,C'est possible de prendre rendez-vous pour anesthésiste cette semaine ?,nouveau_rdv,identifier,CHI-04,CHI,,0,0,0,fr,synonyme,gabarit
+P0415,Est-ce que je peux avoir un créneau pour enlever les fils ?,nouveau_rdv,identifier,CHI-05,CHI,,0,0,0,fr,synonyme,gabarit
+P0416,"J'aurais besoin d'un rendez-vous, lipome",nouveau_rdv,identifier,CHI-06,CHI,,0,0,0,fr,synonyme,gabarit

@@ -134,6 +134,15 @@ def type_mot_cle(kw_complet: str, kw: str) -> str:
     return "acte"
 
 
+def est_symptome(mot_cle: str) -> bool:
+    """Vrai si un mot-clé brut du catalogue (« maux de tête ») décrit un symptôme.
+
+    Utilisé aussi par scripts/build_phrases.py : une phrase fabriquée à partir d'un
+    symptôme ne peut pas être étiquetée « prestation de spécialiste ».
+    """
+    return type_mot_cle(normaliser(mot_cle), " ".join(_sans_outils(mot_cle))) == "symptome"
+
+
 def charger_catalogue(d: Path = CATALOGUE_DIR):
     prestations: dict[str, Prestation] = {}
     with open(d / "catalogue.csv", encoding="utf-8") as f:

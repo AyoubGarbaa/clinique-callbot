@@ -206,7 +206,7 @@ SPECIALITES = [
     ]),
     ("LAB", "Laboratoire d'analyses", "laboratoire;labo;analyses;prise de sang;ta7lil;تحاليل", (None, None, None), [
         "Numération formule sanguine (NFS)|AN|10||NFS;numération;hémogramme",
-        "Glycémie à jeun|AN|10|J|glycémie;sucre dans le sang",
+        "Glycémie à jeun|AN|10|J|glycémie;sucre dans le sang;ta7lil sokkor;sokkor",
         "Bilan lipidique|AN|10|J|cholestérol;triglycérides;bilan lipidique",
         "Bilan thyroïdien (TSH)|AN|10||TSH;bilan thyroïde",
         "Hémoglobine glyquée (HbA1c)|AN|10||HbA1c;hémoglobine glyquée",

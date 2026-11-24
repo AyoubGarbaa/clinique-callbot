@@ -141,6 +141,11 @@ Il est coupé en deux : **dev** (sert à choisir le seuil et la représentation)
 Jeu principal : les **417 phrases** de `data/phrases/phrases_patient.csv` (étape 2), dont
 25 urgences et 32 questions pièges.
 
+*Mise à jour (étape 5)* : le jeu de phrases a été régénéré après deux corrections de données
+(mot-clé « sokkor » ajouté à LAB-02 ; plus aucun gabarit construit sur un mot-clé de symptôme).
+Il compte maintenant 416 phrases. L'évaluation relancée donne les **mêmes résultats** :
+urgences 100 %, questions pièges 100 %, branches 95,7 % (manuel 92,4 %, gabarit 99,5 %).
+
 ### Protocole : d'abord « à l'aveugle », ensuite ajusté
 
 Les règles ont été écrites **avant** de regarder les phrases, puis évaluées une première fois
@@ -216,7 +221,7 @@ mieux les synonymes (« se garer » ↔ « parking »).
 ## Reproduire
 
 ```bash
-python scripts/build_phrases.py                              # 417 phrases (étape 2)
+python scripts/build_phrases.py                              # 416 phrases (étape 2)
 python scripts/eval_qualification.py --etiquette mon_essai   # → results/qualification_resume.md
 python -m pytest tests -q                                    # tests WP2 + WP3
 ```

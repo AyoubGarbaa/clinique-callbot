@@ -105,7 +105,7 @@ identifie IMG-10 : on suit la demande du patient, on ne la juge pas.
 ## Résultats (`scripts/eval_bot.py` → `results/bot_resume.md`)
 
 Phrases « nouveau RDV » de l'étape 2 : 100 écrites à la main (65 à identifier, 20 ambiguës,
-15 symptômes seuls) et 182 générées par gabarits. Un 3e jeu, **gabarit+fautes**, ajoute des fautes
+15 symptômes seuls) et 182 générées par gabarits (181 après la correction d'étiquetage, voir plus bas). Un 3e jeu, **gabarit+fautes**, ajoute des fautes
 simulées (lettre supprimée, doublée ou inversée, graine fixe) pour imiter une transcription imparfaite.
 
 **Définitions**
@@ -136,7 +136,44 @@ manuelles, puisque les règles ont été corrigées en les regardant.
 reconnu comme symptôme. Le test se fait maintenant sur le mot-clé complet, et un test automatique
 le vérifie.
 
+### Corrections des DONNÉES (pas des règles)
+
+Après l'ajustement des règles, deux problèmes venaient des **données**, pas du Bot. On les a
+corrigés **sans toucher au code du Bot**, et chacun est enregistré à part dans
+`results/bot_historique.csv` (colonne `nature`) :
+
+1. **Correction de données** (`correction_donnees`) : « sokkor » (sucre, en dialecte) n'était un
+   mot-clé que du diabétologue (END-02). Or « ta7lil sokkor » veut dire « analyse de sucre ».
+   « sokkor » et « ta7lil sokkor » ont été ajoutés à la glycémie (LAB-02) dans
+   `scripts/build_catalogue.py`, puis le catalogue et les phrases ont été régénérés.
+   Le fichier généré `catalogue.csv` n'a pas été modifié à la main.
+   « n7eb na3mel ta7lil sokkor » donne maintenant LAB-02 en 1er, et le Bot **demande**
+   « glycémie ou diabétologue ? », ce qui est raisonnable puisque « sokkor » désigne les deux.
+2. **Correction d'étiquetage** (`correction_etiquetage`) : 7 phrases gabarits étaient fabriquées
+   à partir de mots-clés de **symptômes** (« rendez-vous pour vertiges », « …pour démangeaisons »,
+   « voir flou », « maux de tête », « oublis », « coliques néphrétiques », « sifflements oreille »)
+   et étiquetées chez un spécialiste. Ces étiquettes contredisaient le principe directeur : c'était
+   le **jeu de test** qui était faux, pas le Bot. `scripts/build_phrases.py` n'utilise plus que des
+   mots-clés qui ne sont pas des symptômes. Pour les reconnaître, il appelle la **même** fonction
+   que le Bot (`est_symptome`). Conséquences : ORL-05 (consultation vertiges), dont tous les
+   mots-clés sont des symptômes, n'a plus de phrase gabarit (181 au lieu de 182) ; 17 phrases
+   gabarits ont changé de texte ; les 235 phrases manuelles sont identiques.
+
+| Métrique | Après ajustement des règles | + correction « sokkor » | + correction d'étiquetage |
+|---|---|---|---|
+| top-1 manuel (65) | 96,9 % | **98,5 %** | **98,5 %** |
+| top-1 gabarit | 96,2 % (182) | 96,2 % (182) | **100 %** (181) |
+| top-1 gabarit + fautes | 90,7 % | 90,7 % | **96,1 %** |
+| erreur confiante — manuel | 1,5 % | **0 %** | **0 %** |
+| symptômes seuls → spécialiste | 0 % | 0 % | **0 %** |
+
+**Prudence** : la hausse des gabarits (96,2 % → 100 %) ne montre pas que le Bot s'est amélioré.
+Elle vient de ce que le test mesure maintenant la bonne chose. Le Bot n'a pas changé entre ces
+trois colonnes.
+
 ### Ce qu'apporte chaque élément (top-1 / erreur confiante)
+
+*(mesuré avant les corrections de données ci-dessus)*
 
 | Variante | manuel | gabarit | gabarit + fautes |
 |---|---|---|---|
@@ -148,17 +185,10 @@ le vérifie.
 - **La pénalité des paires** ne change pas le top-1, mais réduit les erreurs confiantes : quand le
   Bot hésite entre deux prestations confondables, il demande au lieu de deviner.
 
-### Erreurs restantes
+### Erreurs restantes (après les corrections)
 
-- **7 phrases gabarits, désaccord assumé avec l'étiquette.** Elles sont fabriquées à partir de
-  mots-clés de symptômes (« rendez-vous pour vertiges », « …pour démangeaisons », « voir flou »,
-  « maux de tête », « oublis », « coliques néphrétiques », « sifflements oreille »). Elles sont
-  étiquetées chez un spécialiste, mais le Bot propose la médecine générale, ce qu'exige le
-  principe directeur. Toutes les erreurs de gabarit sont de ce type.
-- « n7eb na3mel ta7lil sokkor » (analyse de sucre) → diabétologue au lieu de glycémie (LAB-02) :
-  « sokkor » n'est un mot-clé que du diabétologue. Il faudrait l'ajouter à LAB-02 dans le catalogue.
-- « on essaie d'avoir un enfant, il faut la gynéco » → le Bot **demande** entre gynécologie et
-  infertilité (GYN-11 est 2e) : ce n'est pas une erreur confiante.
+- Une seule erreur de top-1 : « on essaie d'avoir un enfant, il faut la gynéco ». Le Bot
+  **demande** entre gynécologie et infertilité (GYN-11 est 2e) : ce n'est pas une erreur confiante.
 - 3 phrases ambiguës identifiées sans clarification. Par exemple « une radio du genou », que le
   Bot identifie comme radio (IMG-02) : c'est un des candidats attendus.
 

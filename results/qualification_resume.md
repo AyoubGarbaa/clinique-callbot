@@ -1,13 +1,13 @@
 # Résultats qualification (étape 4 / WP3)
 
-Exécution « correction_nitnaffes » — 417 phrases de `data/phrases/phrases_patient.csv`.
+Exécution « correction_donnees_etiquetage » — 416 phrases de `data/phrases/phrases_patient.csv`.
 
 ## 1. Script d'urgence (vérifié avant la qualification)
 
 | Métrique | Valeur | Cible |
 |---|---|---|
 | Rappel (urgences détectées / 25) | **100.0 %** | 100 % |
-| Fausses alertes (sur 392 phrases non urgentes) | 0.0 % | le plus bas possible |
+| Fausses alertes (sur 391 phrases non urgentes) | 0.0 % | le plus bas possible |
 
 Urgences ratées : aucune.
 
@@ -15,13 +15,13 @@ Fausses alertes : aucune.
 
 ## 2. Qualification en 4 branches (phrases non urgentes)
 
-Accuracy globale : **95.7 %** sur 392 phrases ; « inconnue » (question fermée reposée) : 2.6 % ; phrases non urgentes envoyées au script d'urgence : 0.0 %.
+Accuracy globale : **95.7 %** sur 391 phrases ; « inconnue » (question fermée reposée) : 2.6 % ; phrases non urgentes envoyées au script d'urgence : 0.0 %.
 
 ### Par source
 
 | source | n | accuracy |
 |---|---|---|
-| gabarit | 182 | 99.5 % |
+| gabarit | 181 | 99.4 % |
 | manuel | 210 | 92.4 % |
 
 ### Par langue
@@ -29,8 +29,8 @@ Accuracy globale : **95.7 %** sur 392 phrases ; « inconnue » (question fermée
 | langue | n | accuracy |
 |---|---|---|
 | darija | 19 | 89.5 % |
-| fr | 341 | 95.6 % |
-| mixte | 32 | 100.0 % |
+| fr | 338 | 95.6 % |
+| mixte | 34 | 100.0 % |
 
 ### Par branche
 
@@ -38,7 +38,7 @@ Accuracy globale : **95.7 %** sur 392 phrases ; « inconnue » (question fermée
 |---|---|---|
 | autre | 64 | 76.6 % |
 | info_generale | 25 | 100.0 % |
-| nouveau_rdv | 285 | 99.3 % |
+| nouveau_rdv | 284 | 99.3 % |
 | rdv_existant | 18 | 100.0 % |
 
 ### Par difficulte
@@ -50,20 +50,20 @@ Accuracy globale : **95.7 %** sur 392 phrases ; « inconnue » (question fermée
 | contexte | 62 | 77.4 % |
 | direct | 95 | 97.9 % |
 | symptome_seulement | 15 | 100.0 % |
-| synonyme | 198 | 99.5 % |
+| synonyme | 197 | 99.5 % |
 
 ### Par frustration
 
 | frustration | n | accuracy |
 |---|---|---|
-| 0 | 372 | 99.2 % |
+| 0 | 371 | 99.2 % |
 | 1 | 20 | 30.0 % |
 
 ### Matrice de confusion (lignes = vraie branche, colonnes = prédite)
 
 | vraie \ prédite | nouveau_rdv | rdv_existant | info_generale | autre | inconnue | urgence |
 |---|---|---|---|---|---|---|
-| nouveau_rdv | 283 | 0 | 2 | 0 | 0 | 0 |
+| nouveau_rdv | 282 | 0 | 2 | 0 | 0 | 0 |
 | rdv_existant | 0 | 18 | 0 | 0 | 0 | 0 |
 | info_generale | 0 | 0 | 25 | 0 | 0 | 0 |
 | autre | 5 | 0 | 0 | 49 | 10 | 0 |
@@ -91,7 +91,7 @@ Bonne branche (urgence comprise) : 100.0 %.
 
 ## 6. Latence
 
-Urgence + qualification + FAQ : 0.57 ms par phrase en moyenne (max 10.1 ms) — négligeable devant le STT.
+Urgence + qualification + FAQ : 2.30 ms par phrase en moyenne (max 6.0 ms) — négligeable devant le STT.
 
 ## 7. Exemples d'erreurs de branche
 

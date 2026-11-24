@@ -140,7 +140,7 @@ KIN-05,KIN,Kinésithérapie-rééducation,séance,Rééducation périnéale,ré�
 KIN-06,KIN,Kinésithérapie-rééducation,séance,Kinésithérapie respiratoire de l'enfant,kiné respiratoire;bronchiolite kiné,30,0,1,0,,,
 KIN-07,KIN,Kinésithérapie-rééducation,bilan / certificat,Bilan kinésithérapique initial,bilan kiné;première séance kiné,45,0,1,0,,,
 LAB-01,LAB,Laboratoire d'analyses,analyse,Numération formule sanguine (NFS),NFS;numération;hémogramme,10,0,0,0,,,
-LAB-02,LAB,Laboratoire d'analyses,analyse,Glycémie à jeun,glycémie;sucre dans le sang,10,1,0,0,,,
+LAB-02,LAB,Laboratoire d'analyses,analyse,Glycémie à jeun,glycémie;sucre dans le sang;ta7lil sokkor;sokkor,10,1,0,0,,,
 LAB-03,LAB,Laboratoire d'analyses,analyse,Bilan lipidique,cholestérol;triglycérides;bilan lipidique,10,1,0,0,,,
 LAB-04,LAB,Laboratoire d'analyses,analyse,Bilan thyroïdien (TSH),TSH;bilan thyroïde,10,0,0,0,,,
 LAB-05,LAB,Laboratoire d'analyses,analyse,Hémoglobine glyquée (HbA1c),HbA1c;hémoglobine glyquée,10,0,0,0,,,

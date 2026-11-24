@@ -31,6 +31,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
+sys.path.insert(0, str(ROOT / "src"))
+from clinibot.bot import est_symptome  # noqa: E402  (même typage des mots-clés que le Bot)
 CATALOGUE = ROOT / "data" / "catalogue" / "catalogue.csv"
 OUT = ROOT / "data" / "phrases" / "phrases_patient.csv"
 
@@ -383,8 +385,17 @@ def main() -> int:
         t, p, lang = line.split("|")
         add(t, "nouveau_rdv", "identifier", p, langue=lang, difficulte="contexte")
 
+    # Correction d'étiquetage : un gabarit construit sur un mot-clé de SYMPTÔME
+    # (« rendez-vous pour vertiges ») décrit un symptôme ; l'étiqueter chez un
+    # spécialiste contredirait le principe directeur (symptômes → médecine générale).
+    # On n'utilise donc que des mots-clés qui ne sont pas des symptômes ; une
+    # prestation sans aucun mot-clé de ce genre n'a pas de phrase gabarit.
+    sans_gabarit = []
     for pid, r in cat.items():
-        kws = [k for k in r["mots_cles"].split(";") if k]
+        kws = [k for k in r["mots_cles"].split(";") if k and not est_symptome(k)]
+        if not kws:
+            sans_gabarit.append(pid)
+            continue
         kw = random.choice(kws)
         if random.random() < 0.15:
             t = random.choice(GABARITS_DARIJA).format(kw=kw)
@@ -412,6 +423,8 @@ def main() -> int:
 
     manuel = sum(r["source"] == "manuel" for r in rows)
     print(f"{len(rows)} phrases ({manuel} écrites à la main, {len(rows) - manuel} gabarits) → {OUT}")
+    if sans_gabarit:
+        print(f"Prestations sans gabarit (tous leurs mots-clés sont des symptômes) : {', '.join(sans_gabarit)}")
     return 0
 
 

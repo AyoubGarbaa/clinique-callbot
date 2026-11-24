@@ -19,7 +19,7 @@ Détecteur de frustration (MLP) en parallèle à chaque tour ; escalade humaine 
 ## Arborescence
 ```
 data/catalogue/   catalogue.csv (182 prestations), specialites.csv, medecins.csv, confusions.csv
-data/phrases/     phrases_patient.csv (417 phrases annotées)
+data/phrases/     phrases_patient.csv (416 phrases annotées)
 data/faq/         faq.csv (33 fiches fictives) · faq_test.csv (questions reformulées, dev / test)
 data/audio/       input/ (audios de test) · output/ (réponses générées, non versionné)
 src/clinibot/     code du pipeline (stt, tts, qualification, bot, frustration, agent, agenda, escalade)
@@ -54,7 +54,7 @@ Clés d'API : copier `.env.example` en `.env` (jamais commité).
 ## Données (WP1)
 - **Catalogue** : 182 prestations, 20 spécialités, 25 médecins fictifs, 30 paires confondables.
   Colonnes : spécialité, type, mots-clés (FR / dialecte / arabe), durée, à jeun, ordonnance, questions de sécurité, âge, sexe.
-- **Phrases patient** : 417 phrases (235 écrites à la main, 182 générées par gabarits).
+- **Phrases patient** : 416 phrases (235 écrites à la main, 181 générées par gabarits ; aucun gabarit construit sur un mot-clé de symptôme).
   Étiquettes : branche, action attendue, prestation(s), spécialité, sujet FAQ, urgence, frustration, question piège, langue, difficulté, source.
   Dont 32 questions pièges, 25 urgences, 20 frustrations, 10 phrases d'inquiétude (frustration = 0).
 - Les scores sont toujours rapportés **séparément** pour les phrases `manuel` et `gabarit` (les gabarits sont plus faciles).
@@ -141,7 +141,7 @@ gazetteer + recherche floue → si confiance faible : MLP → si probabilité < 
 
 ## Avancement
 - [x] Étape 1 — squelette du projet + catalogue fictif
-- [x] Étape 2 — 417 phrases patient annotées
+- [x] Étape 2 — 416 phrases patient annotées
 - [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
 - [x] Étape 4 — qualification 4 branches + FAQ (WP3)
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
