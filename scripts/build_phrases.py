@@ -267,7 +267,7 @@ URGENCES = [
     "Mon enfant est tout bleu|fr",
     "J'ai envie de mettre fin à mes jours|fr",
     "3andi wja3 9wi fi sadri|darija",
-    "ma najamch net3ana|darija",
+    "ma najjamch nitnaffes|darija",
     "baba ta7 w ma ywajebch|darija",
     "Je me suis brûlé gravement à la main|fr",
     "Ma femme a une réaction allergique, son visage gonfle|fr",
