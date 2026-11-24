@@ -1,0 +1,7 @@
+date,etiquette,n,rappel_urgence,fausses_alertes,accuracy_branche,acc_manuel,acc_gabarit,faq_test_caracteres,faq_test_mots,faq_bon_sujet_phrases
+2026-11-24T21:19:36,aveugle,417,0.56,0.0,0.8163,0.6905,0.9615,0.8276,0.8276,
+2026-11-24T21:22:08,essai,417,1.0,0.0,0.9388,0.919,0.9615,0.8276,0.8276,
+2026-11-24T21:23:14,essai2,417,1.0,0.0,0.9566,0.9238,0.9945,0.8276,0.8276,
+2026-11-24T21:24:03,apres_ajustement,417,1.0,0.0,0.9566,0.9238,0.9945,0.8276,0.8276,
+2026-11-24T21:26:35,apres_ajout_fiches_faq,417,1.0,0.0,0.9566,0.9238,0.9945,0.8276,0.8276,1.0
+2026-11-24T21:31:46,correction_nitnaffes,417,1.0,0.0,0.9566,0.9238,0.9945,0.8276,0.8276,1.0

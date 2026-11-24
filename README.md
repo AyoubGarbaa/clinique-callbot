@@ -20,6 +20,7 @@ Détecteur de frustration (MLP) en parallèle à chaque tour ; escalade humaine 
 ```
 data/catalogue/   catalogue.csv (182 prestations), specialites.csv, medecins.csv, confusions.csv
 data/phrases/     phrases_patient.csv (417 phrases annotées)
+data/faq/         faq.csv (33 fiches fictives) · faq_test.csv (questions reformulées, dev / test)
 data/audio/       input/ (audios de test) · output/ (réponses générées, non versionné)
 src/clinibot/     code du pipeline (stt, tts, qualification, bot, frustration, agent, agenda, escalade)
 scripts/          génération des données, entraînement, évaluation
@@ -42,6 +43,8 @@ python scripts/make_test_audios.py   # 24 audios de test + 2 pièges
 python scripts/eval_stt.py           # WER / confiance / latence -> results/
 python scripts/demo_tts.py           # réponses types (2 moteurs TTS) + grille d'écoute
 python scripts/demo_wp2.py data/audio/input/tts/A02.wav --bruit 8
+# Étape 4 — urgence + qualification + FAQ (détails : docs/etape4_wp3_qualification.md)
+python scripts/eval_qualification.py --etiquette mon_essai   # -> results/qualification_resume.md
 python -m pytest tests -q
 ```
 Clés d'API : copier `.env.example` en `.env` (jamais commité).
@@ -138,7 +141,7 @@ gazetteer + recherche floue → si confiance faible : MLP → si probabilité < 
 - [x] Étape 1 — squelette du projet + catalogue fictif
 - [x] Étape 2 — 417 phrases patient annotées
 - [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
-- [ ] Étape 4 — qualification 4 branches + FAQ (WP3)
+- [x] Étape 4 — qualification 4 branches + FAQ (WP3)
 - [ ] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [ ] Étape 6 — modèle 1 : détecteur de frustration (WP5)
 - [ ] Étape 7 — modèle 2 : classifieur de spécialité (extension)

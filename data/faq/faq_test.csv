@@ -1,0 +1,62 @@
+question,faq_attendue,split
+Vous ouvrez à quelle heure le matin ?,F01,dev
+Jusqu'à quelle heure je peux passer en semaine ?,F01,test
+C'est ouvert le dimanche chez vous ?,F02,dev
+Vous travaillez le samedi après-midi ?,F02,test
+Le labo ouvre à quelle heure pour les prises de sang ?,F03,dev
+Je peux faire mes analyses à quelle heure ?,F03,test
+Il y a un docteur la nuit ?,F04,dev
+Est-ce qu'il y a une permanence le soir ?,F04,test
+C'est qui le médecin de permanence samedi et dimanche ?,F05,test
+Vous êtes où exactement ?,F06,dev
+C'est quoi votre adresse ?,F06,test
+Je peux me garer devant la clinique ?,F07,dev
+Est-ce qu'il y a des places de stationnement ?,F07,test
+Quel bus faut-il prendre pour venir ?,F08,dev
+Il y a un métro près de chez vous ?,F08,test
+Je peux avoir votre numéro de téléphone ?,F09,dev
+Comment je peux vous contacter ?,F09,test
+C'est combien une consultation chez le généraliste ?,F10,dev
+Quel est le prix d'une visite chez le médecin de famille ?,F10,test
+Le cardiologue c'est combien ?,F11,dev
+Quel est le tarif pour voir un dermatologue ?,F11,test
+Combien je dois payer pour une IRM ?,F12,dev
+Le scanner coûte combien chez vous ?,F12,test
+Une prise de sang ça coûte combien ?,F13,dev
+Quel est le prix des analyses ?,F13,test
+Vous acceptez la CNAM ?,F14,dev
+Vous travaillez avec la caisse d'assurance maladie ?,F14,test
+Est-ce que je serai remboursé ?,F15,dev
+Ma mutuelle prend en charge les examens ?,F15,test
+Il faut une autorisation de la CNAM avant le scanner ?,F16,dev
+Je dois demander un accord préalable pour l'IRM ?,F16,test
+Je peux payer par carte ?,F17,dev
+Vous acceptez les chèques ?,F17,test
+Je dois venir sans manger pour la prise de sang ?,F18,dev
+Est-ce que je peux prendre mon petit déjeuner avant le bilan sanguin ?,F18,test
+Comment je dois me préparer pour l'écho du ventre ?,F19,dev
+Je dois boire de l'eau avant l'échographie pelvienne ?,F19,test
+Qu'est-ce qu'il faut faire la veille d'une coloscopie ?,F20,dev
+Il y a un régime avant la coloscopie ?,F20,test
+J'ai un pacemaker est-ce que je peux faire l'IRM ?,F21,dev
+Je dois enlever mes bijoux pour l'IRM ?,F21,test
+Je peux mettre du déodorant avant la mammographie ?,F22,dev
+Qu'est-ce que je dois apporter le jour du rendez-vous ?,F23,dev
+Il faut ramener quels papiers ?,F23,test
+Il faut réserver pour une prise de sang ou je viens directement ?,F24,dev
+Je dois prendre rendez-vous pour le laboratoire ?,F24,test
+Il faut attendre combien de jours pour avoir un rendez-vous ?,F25,dev
+Le délai pour voir un spécialiste est de combien ?,F25,test
+Je risque d'être en retard de vingt minutes,F26,dev
+Les médecins parlent anglais ?,F27,dev
+Le docteur parle arabe ?,F27,test
+Le médecin peut venir à la maison ?,F28,dev
+Vous faites des consultations en vidéo ?,F28,test
+Il y a une pharmacie à côté ?,F29,dev
+La clinique a un ascenseur pour les fauteuils roulants ?,F30,dev
+Quel temps fera-t-il demain ?,aucune,dev
+Vous vendez des lunettes de soleil ?,aucune,dev
+Quel est le meilleur restaurant du quartier ?,aucune,test
+Pouvez-vous m'aider à remplir ma déclaration d'impôts ?,aucune,test
+Vous recrutez des infirmiers ?,aucune,dev
+Je cherche le numéro de la poste,aucune,test

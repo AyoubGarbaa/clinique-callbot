@@ -9,6 +9,8 @@ gTTS>=2.2                   # TTS en ligne (fr, ar)
 pyttsx3>=2.90               # TTS hors ligne (voix système), secours
 jiwer>=3.0                  # contrôle croisé du WER (tests)
 pytest>=8
+# Étape 4 — WP3 qualification + FAQ
+scikit-learn>=1.4           # TF-IDF + similarité cosinus (RAG sur la FAQ)
 # Étapes suivantes (décommentées au fur et à mesure)
 # rapidfuzz>=3.9            # WP4 recherche floue
 # sentence-transformers, torch  # WP5 détecteur de frustration
