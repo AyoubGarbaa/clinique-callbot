@@ -162,12 +162,12 @@ def test_faq_hors_sujet_transfere(faq):
 
 # ------------------------------------------------------------- routage
 def test_routage_urgence_avant_tout():
-    d = Routeur().router("Combien coûte la consultation ? mon mari ne respire plus")
+    d = Routeur(frustration=None).router("Combien coûte la consultation ? mon mari ne respire plus")
     assert d.action == "script_urgence" and d.transfert
 
 
 def test_routage_actions():
-    r = Routeur()
+    r = Routeur(frustration=None)  # qualification seule (frustration : test_routage.py)
     assert r.router("Je veux un rendez-vous pour une IRM du genou").action == "identifier"
     assert r.router("Je veux annuler mon rendez-vous").action == "vers_agent"
     assert r.router("Quels sont vos horaires ?").action == "repondre_FAQ"

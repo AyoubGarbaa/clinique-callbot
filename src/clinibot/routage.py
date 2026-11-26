@@ -3,34 +3,51 @@
     texte ──► ① script d'urgence ── oui ──► message fixe (NUMERO_URGENCE) + TRANSFERT (NUMERO_TRANSFERT)
                      │ non
                      ▼
-              ② qualification (4 branches, règles)
+              ② détecteur de frustration (MLP, étape 6) ── frustré ──► excuse + TRANSFERT humain
+                     │ non
+                     ▼
+              ③ qualification (4 branches, règles)
                      ├─ nouveau_rdv   ──► Bot niveau 1 (bot.py) : identifier / clarifier / proposer_MG
                      ├─ rdv_existant  ──► agent virtuel (étape 8)
-                     ├─ info_generale ──► ③ RAG sur la FAQ ──► réponse, ou transfert si rien trouvé
+                     ├─ info_generale ──► ④ RAG sur la FAQ ──► réponse, ou transfert si rien trouvé
                      ├─ autre         ──► TRANSFERT humain (résultats, question médicale…)
                      └─ inconnue      ──► reposer la question fermée
 
 L'urgence passe AVANT tout : elle est testée à chaque tour, quelle que soit la
-branche en cours.
+branche en cours. Le détecteur de frustration n'est même pas appelé quand une urgence
+est trouvée : une urgence ne peut donc JAMAIS être traitée comme de la frustration
+(« il ne respire plus, vous ne comprenez rien ! » doit donner le 190, pas une excuse).
+
+Le seuil de décision du détecteur est celui choisi sur la validation à l'étape 6 ;
+il est enregistré avec le modèle (models/frustration_mlp.pt) et relu ici, jamais recopié.
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
+from typing import Callable
 
 from clinibot.bot import Bot
 from clinibot.faq import FAQ
+from clinibot.frustration import FICHIER_MODELE, DetecteurFrustration
 from clinibot.qualification import QUESTION_FERMEE, qualifier
 from clinibot.urgence import detecter_urgence
 
 MSG_TRANSFERT_AUTRE = ("Je ne peux pas répondre à cette demande, et je ne donne jamais d'avis "
                        "médical. Je vous mets en relation avec un membre de l'équipe, "
                        "merci de patienter.")
+MSG_FRUSTRATION = ("Je suis désolé pour ce désagrément. Je vous mets en relation avec un membre "
+                   "de l'équipe, merci de patienter.")
+
+# Un détecteur : texte → (frustré ?, probabilité). DetecteurFrustration en est un.
+Detecteur = Callable[[str], "tuple[bool, float]"]
+AUTO = "auto"
 
 
 @dataclass
 class DecisionRoutage:
-    etape: str                 # "urgence" | "qualification"
-    branche: str | None        # branche retenue (None si urgence)
+    etape: str                 # "urgence" | "frustration" | "qualification"
+    branche: str | None        # branche retenue (None si urgence ou frustration)
     action: str                # script_urgence · transferer_humain · repondre_FAQ
                                # · identifier · clarifier · proposer_MG (Bot)
                                # · vers_agent · question_fermee
@@ -40,9 +57,20 @@ class DecisionRoutage:
 
 
 class Routeur:
-    def __init__(self, faq: FAQ | None = None, bot: Bot | None = None):
+    def __init__(self, faq: FAQ | None = None, bot: Bot | None = None,
+                 frustration: Detecteur | None | str = AUTO):
+        """`frustration` : "auto" charge le MLP de l'étape 6 s'il existe ; None le désactive
+        (évaluation de la qualification seule) ; ou tout détecteur texte → (bool, proba)."""
         self.faq = faq or FAQ()
         self.bot = bot or Bot()
+        if frustration == AUTO:
+            if FICHIER_MODELE.exists():
+                frustration = DetecteurFrustration()
+            else:
+                warnings.warn(f"{FICHIER_MODELE} absent (scripts/train_frustration.py) : "
+                              "routage SANS détecteur de frustration.", stacklevel=2)
+                frustration = None
+        self.frustration = frustration
 
     def router(self, texte: str) -> DecisionRoutage:
         u = detecter_urgence(texte)
@@ -50,8 +78,16 @@ class Routeur:
             return DecisionRoutage("urgence", None, "script_urgence", u.message, True,
                                    {"groupes": u.groupes, "extraits": u.extraits})
 
+        det = {}
+        if self.frustration is not None:
+            frustre, p = self.frustration(texte)
+            det["proba_frustration"] = round(float(p), 3)
+            if frustre:
+                return DecisionRoutage("frustration", None, "transferer_humain", MSG_FRUSTRATION,
+                                       True, det)
+
         q = qualifier(texte)
-        det = {"scores": q.scores, "indices": q.indices, "ambigu": q.ambigu}
+        det |= {"scores": q.scores, "indices": q.indices, "ambigu": q.ambigu}
         if q.branche == "autre":
             return DecisionRoutage("qualification", "autre", "transferer_humain",
                                    MSG_TRANSFERT_AUTRE, True, det)

@@ -104,7 +104,7 @@ def main() -> None:
     if not PHRASES.exists():
         sys.exit(f"Fichier absent : {PHRASES.relative_to(ROOT)} — lancer d'abord scripts/build_phrases.py")
 
-    routeur = Routeur()
+    routeur = Routeur(frustration=None)  # qualification seule ; routage complet : eval_routage.py
     df = pd.read_csv(PHRASES, dtype=str).fillna("")
     df["branche"] = df["branche"].replace(ALIAS_BRANCHE)
     for col in ("urgence", "question_piege", "frustration"):

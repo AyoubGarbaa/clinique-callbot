@@ -1,0 +1,417 @@
+id,texte,categorie,action_attendue,action_sans,etape_avec,action_avec,transfert_avec,proba_frustration,detecteur_frustre,langue,source
+P0001,"Bonjour, je voudrais prendre rendez-vous chez le cardiologue",autre,identifier,identifier,qualification,identifier,0,0.034621261060237885,0,fr,manuel
+P0002,Je voudrais faire un électrocardiogramme,autre,identifier,identifier,qualification,identifier,0,0.011794504709541798,0,fr,manuel
+P0003,C'est pour une échographie du cœur s'il vous plaît,autre,identifier,identifier,qualification,identifier,0,0.05356057733297348,0,fr,manuel
+P0004,Mon médecin m'a prescrit un Holter de tension sur 24 heures,autre,identifier,clarifier,qualification,clarifier,0,0.006794618908315897,0,fr,manuel
+P0005,J'ai besoin d'un certificat pour la salle de sport,autre,identifier,identifier,qualification,identifier,0,0.07665171474218369,0,fr,manuel
+P0006,"Je voudrais faire vacciner mon bébé, il a deux mois",autre,identifier,identifier,qualification,identifier,0,0.10263074189424515,0,fr,manuel
+P0007,n7eb na5ou maw3ed m3a tbib snan,autre,identifier,identifier,qualification,identifier,0,0.07740051299333572,0,darija,manuel
+P0008,"Bonjour, c'est pour un détartrage",autre,identifier,identifier,frustration,transferer_humain,1,0.5643371343612671,1,fr,manuel
+P0009,Ma fille doit voir l'orthodontiste pour un appareil dentaire,autre,identifier,identifier,qualification,identifier,0,0.00556943379342556,0,fr,manuel
+P0010,Je dois me faire arracher une dent de sagesse,autre,identifier,identifier,qualification,identifier,0,0.021707821637392044,0,fr,manuel
+P0011,Je voudrais un rendez-vous chez la gynéco pour un frottis,autre,identifier,identifier,qualification,identifier,0,0.03022667020559311,0,fr,manuel
+P0012,Je suis enceinte de trois mois et je cherche un suivi de grossesse,autre,identifier,identifier,qualification,identifier,0,0.002759939059615135,0,fr,manuel
+P0013,"Il me faut l'écho morphologique, je suis à 22 semaines",autre,identifier,identifier,qualification,identifier,0,0.0016241829143837094,0,fr,manuel
+P0014,Je veux me faire poser un stérilet,autre,identifier,identifier,qualification,identifier,0,0.01650717668235302,0,fr,manuel
+P0015,Rendez-vous chez le dermatologue pour de l'acné s'il vous plaît,autre,identifier,identifier,qualification,identifier,0,0.010330175049602985,0,fr,manuel
+P0016,Je voudrais faire contrôler mes grains de beauté,autre,identifier,identifier,qualification,identifier,0,0.00606923270970583,0,fr,manuel
+P0017,"Je perds beaucoup mes cheveux, je voudrais voir un dermato",autre,identifier,identifier,qualification,identifier,0,0.009413527324795723,0,fr,manuel
+P0018,C'est pour une séance d'épilation laser,autre,identifier,identifier,frustration,transferer_humain,1,0.8990722894668579,1,fr,manuel
+P0019,"Je voudrais un audiogramme, mon employeur le demande",autre,identifier,identifier,qualification,identifier,0,0.11709880828857422,0,fr,manuel
+P0020,"J'ai un bouchon dans l'oreille, il faut le laver",autre,identifier,identifier,qualification,identifier,0,0.0027314668986946344,0,fr,manuel
+P0021,"Je voudrais refaire mes lunettes, il faut mesurer la vue",autre,identifier,identifier,qualification,identifier,0,0.010580252856016159,0,fr,manuel
+P0022,Mon ophtalmo m'a demandé un champ visuel,autre,identifier,identifier,qualification,identifier,0,0.04033197462558746,0,fr,manuel
+P0023,Je voudrais un rendez-vous pour la cataracte de ma mère,autre,identifier,identifier,qualification,identifier,0,0.0010346525814384222,0,fr,manuel
+P0024,"Mon fils louche un peu, je voudrais voir l'ophtalmologue",autre,identifier,identifier,qualification,identifier,0,0.011965828016400337,0,fr,manuel
+P0025,n7eb nna77i el jebira,autre,identifier,identifier,qualification,identifier,0,0.0931781455874443,0,darija,manuel
+P0026,Je viens pour le contrôle après mon opération du genou,autre,identifier,identifier,qualification,identifier,0,0.04315778613090515,0,fr,manuel
+P0027,On m'a prescrit une fibroscopie de l'estomac,autre,identifier,clarifier,qualification,clarifier,0,0.03282243758440018,0,fr,manuel
+P0028,Je dois faire une coloscopie,autre,identifier,identifier,qualification,identifier,0,0.05212477222084999,0,fr,manuel
+P0029,Je suis diabétique et je cherche un diabétologue,autre,identifier,clarifier,qualification,clarifier,0,0.10155975073575974,0,fr,manuel
+P0030,Je voudrais voir un nutritionniste pour un régime,autre,identifier,identifier,qualification,identifier,0,0.2038162648677826,0,fr,manuel
+P0031,Mon médecin a demandé une échographie de la thyroïde,autre,identifier,clarifier,qualification,clarifier,0,0.01952010579407215,0,fr,manuel
+P0032,Je voudrais faire un EEG pour mon fils,autre,identifier,identifier,qualification,identifier,0,0.0012116924626752734,0,fr,manuel
+P0033,Je voudrais consulter pour mes migraines,autre,identifier,identifier,qualification,identifier,0,9.825378219829872e-05,0,fr,manuel
+P0034,On m'a prescrit une spirométrie,autre,identifier,identifier,qualification,identifier,0,0.047618526965379715,0,fr,manuel
+P0035,Je voudrais faire des tests d'allergie au pollen,autre,identifier,identifier,qualification,identifier,0,0.0022200013045221567,0,fr,manuel
+P0036,"Rendez-vous chez l'urologue s'il vous plaît, c'est pour la prostate",autre,identifier,identifier,qualification,identifier,0,0.271906316280365,0,fr,manuel
+P0037,J'ai une ordonnance pour dix séances de kiné pour le dos,autre,identifier,clarifier,qualification,clarifier,0,0.0396309532225132,0,fr,manuel
+P0038,Je dois faire une prise de sang pour le cholestérol,autre,identifier,identifier,qualification,identifier,0,0.00451162364333868,0,fr,manuel
+P0039,"C'est pour une analyse d'urine, un ECBU",autre,identifier,identifier,frustration,transferer_humain,1,0.7360271215438843,1,fr,manuel
+P0040,n7eb na3mel ta7lil sokkor,autre,identifier,clarifier,qualification,clarifier,0,0.020032795146107674,0,darija,manuel
+P0041,Est-ce que vous faites les prises de sang à domicile ?,autre,identifier,repondre_FAQ,frustration,transferer_humain,1,0.5771251320838928,1,fr,manuel
+P0042,"Je dois faire une IRM du genou, j'ai l'ordonnance",autre,identifier,identifier,qualification,identifier,0,0.004927644971758127,0,fr,manuel
+P0043,Je voudrais une mammographie,autre,identifier,identifier,qualification,identifier,0,0.007360849063843489,0,fr,manuel
+P0044,Il me faut une radio des poumons,autre,identifier,identifier,qualification,identifier,0,0.13041894137859344,0,fr,manuel
+P0045,Je cherche un psychologue pour mon fils de dix ans,autre,identifier,identifier,qualification,identifier,0,0.18764115869998932,0,fr,manuel
+P0046,"Ma fille a un retard de langage, il faut un bilan d'orthophonie",autre,identifier,identifier,qualification,identifier,0,0.065300852060318,0,fr,manuel
+P0047,Je voudrais voir un rhumatologue pour mon arthrose,autre,identifier,identifier,qualification,identifier,0,0.007479568477720022,0,fr,manuel
+P0048,Il faut enlever mes points de suture,autre,identifier,identifier,qualification,identifier,0,0.10689707100391388,0,fr,manuel
+P0049,"J'ai une opération prévue, il me faut la consultation d'anesthésie",autre,identifier,clarifier,qualification,clarifier,0,0.0007594397175125778,0,fr,manuel
+P0050,"Je voudrais arrêter de fumer, vous avez une consultation pour ça ?",autre,identifier,identifier,qualification,identifier,0,0.1504533588886261,0,fr,manuel
+P0051,n7eb maw3ed m3a tbib el 3inin,autre,identifier,identifier,qualification,identifier,0,0.10534404963254929,0,darija,manuel
+P0052,3andi maw3ed lazem m3a tbib el galb,autre,identifier,identifier,qualification,identifier,0,0.24092750251293182,0,darija,manuel
+P0053,Bonjour euh... oui c'est pour euh... un rendez-vous ORL,autre,identifier,identifier,qualification,identifier,0,0.07508321851491928,0,fr,manuel
+P0054,allo ? allo ? oui je voulais le pédiatre pour ma fille,autre,identifier,identifier,qualification,identifier,0,0.016133666038513184,0,fr,manuel
+P0055,"Je pars à la Omra le mois prochain, il me faut les vaccins",autre,identifier,identifier,qualification,identifier,0,0.12082888185977936,0,fr,manuel
+P0056,"Je voudrais faire un truc pour le cœur, électro ou écho je ne sais plus",autre,clarifier,clarifier,qualification,clarifier,0,0.01616901345551014,0,fr,manuel
+P0057,Mon médecin m'a dit de faire un Holter,autre,clarifier,clarifier,qualification,clarifier,0,0.3543844223022461,0,fr,manuel
+P0058,"C'est pour une écho, je suis une femme, pour le ventre",autre,clarifier,clarifier,qualification,clarifier,0,0.31487295031547546,0,fr,manuel
+P0059,Je veux voir quelqu'un pour mon genou,autre,clarifier,clarifier,qualification,clarifier,0,0.1980164498090744,0,fr,manuel
+P0060,Je voudrais une analyse pour le sucre,autre,clarifier,clarifier,qualification,clarifier,0,0.023708822205662727,0,fr,manuel
+P0061,Il me faut une fibroscopie,autre,clarifier,clarifier,qualification,clarifier,0,0.019426781684160233,0,fr,manuel
+P0062,Je voudrais voir un psy,autre,clarifier,clarifier,qualification,clarifier,0,0.437195360660553,0,fr,manuel
+P0063,"Il me faut un scanner ou une IRM de la tête, je ne sais plus",autre,clarifier,clarifier,qualification,clarifier,0,0.0013427779776975513,0,fr,manuel
+P0064,C'est pour la thyroïde,autre,clarifier,clarifier,qualification,clarifier,0,0.5291808843612671,0,fr,manuel
+P0065,Je voudrais un nettoyage chez le dentiste,autre,clarifier,clarifier,qualification,clarifier,0,0.005061909556388855,0,fr,manuel
+P0066,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",autre,clarifier,clarifier,qualification,clarifier,0,0.3578517735004425,0,fr,manuel
+P0067,Je voudrais une radio du genou,autre,clarifier,identifier,qualification,identifier,0,0.20630545914173126,0,fr,manuel
+P0068,"C'est pour mon fils de 8 ans, il a de la fièvre, le pédiatre ou le généraliste",autre,clarifier,clarifier,qualification,clarifier,0,0.0031923174392431974,0,fr,manuel
+P0069,Je voudrais voir quelqu'un pour mon diabète,autre,clarifier,identifier,qualification,identifier,0,0.051129553467035294,0,fr,manuel
+P0070,Je voudrais un rendez-vous pour perdre du poids,autre,clarifier,identifier,qualification,identifier,0,0.0192889217287302,0,fr,manuel
+P0071,"Il me faut un examen pour le sommeil, je ronfle",autre,clarifier,clarifier,qualification,clarifier,0,0.0019511925056576729,0,fr,manuel
+P0072,n7eb na3mel écho,autre,clarifier,clarifier,qualification,clarifier,0,0.09463775157928467,0,darija,manuel
+P0073,Je voudrais une confirmation de grossesse,autre,clarifier,clarifier,qualification,clarifier,0,0.0014414102770388126,0,fr,manuel
+P0074,"J'ai mal aux articulations, rhumato ou orthopédiste ?",autre,clarifier,clarifier,qualification,clarifier,0,0.0006601907080039382,0,fr,manuel
+P0075,"Pour les lunettes, c'est une consultation ou juste la mesure de la vue ?",autre,clarifier,clarifier,qualification,clarifier,0,0.154285728931427,0,fr,manuel
+P0076,"J'ai mal au ventre depuis trois jours, je ne sais pas quel médecin voir",autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.0020536447409540415,0,fr,manuel
+P0077,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",autre,proposer_MG,proposer_MG,frustration,transferer_humain,1,0.8382057547569275,1,darija,manuel
+P0078,"J'ai des maux de tête et des vertiges, qui dois-je consulter ?",autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,6.166895036585629e-05,0,fr,manuel
+P0079,J'ai une toux qui ne passe pas,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.1114548072218895,0,fr,manuel
+P0080,J'ai des boutons qui grattent sur le bras,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.01095668226480484,0,fr,manuel
+P0081,"Je suis très fatigué en ce moment, je voudrais voir quelqu'un",autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.030759558081626892,0,fr,manuel
+P0082,Mon fils a de la fièvre depuis hier soir,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.0008420968661084771,0,fr,manuel
+P0083,J'ai mal au dos quand je me lève le matin,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.00013149315782357007,0,fr,manuel
+P0084,J'ai des brûlures quand je vais aux toilettes,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.24054895341396332,0,fr,manuel
+P0085,J'ai mal à la gorge et un peu de fièvre,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.0001602819684194401,0,fr,manuel
+P0086,"Je dors mal et je suis stressée, quel docteur ?",autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.002183465287089348,0,fr,manuel
+P0087,J'ai la main qui fourmille la nuit,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.08221404999494553,0,fr,manuel
+P0088,3andi s5ana w ka7a,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.011320855468511581,0,darija,manuel
+P0089,Je ne me sens pas bien depuis une semaine,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.007149210199713707,0,fr,manuel
+P0090,J'ai mal au genou depuis que je cours,autre,proposer_MG,proposer_MG,qualification,proposer_MG,0,0.020992450416088104,0,fr,manuel
+P0091,Je voudrais annuler mon rendez-vous de demain,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.009848051704466343,0,fr,manuel
+P0092,"Bonjour, j'ai rendez-vous jeudi chez le cardiologue, je voudrais le décaler",autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.008811171166598797,0,fr,manuel
+P0093,"Je ne pourrai pas venir samedi, on peut changer ?",autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.08177869021892548,0,fr,manuel
+P0094,n7eb nbadel el maw3ed mte3i,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.13462430238723755,0,darija,manuel
+P0095,n7eb nlghi el maw3ed,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.17324082553386688,0,darija,manuel
+P0096,Je voudrais confirmer mon rendez-vous de lundi,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.0003362027637194842,0,fr,manuel
+P0097,J'ai oublié l'heure de mon rendez-vous chez le dentiste,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.04909469932317734,0,fr,manuel
+P0098,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.049287550151348114,0,fr,manuel
+P0099,Je voudrais avancer mon rendez-vous chez la gynéco,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.028486618772149086,0,fr,manuel
+P0100,Il faut reporter l'IRM de ma mère à la semaine prochaine,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.001399876200594008,0,fr,manuel
+P0101,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",autre,modifier_rdv,vers_agent,frustration,transferer_humain,1,0.6100753545761108,1,fr,manuel
+P0102,Je serai en retard d'une demi-heure pour mon rendez-vous,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.40985527634620667,0,fr,manuel
+P0103,"Mon fils est malade, on ne pourra pas venir au vaccin demain",autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.04019661247730255,0,fr,manuel
+P0104,Je voudrais déplacer ma séance de kiné de vendredi,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.05445096269249916,0,fr,manuel
+P0105,C'est pour changer l'heure de ma prise de sang,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.08586889505386353,0,fr,manuel
+P0106,"3andi maw3ed ghodwa, n7eb n2a5rou",autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.4701799154281616,0,darija,manuel
+P0107,"Je veux annuler, je n'ai plus besoin du rendez-vous",autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.3261338174343109,0,fr,manuel
+P0108,Vous pouvez me rappeler la date de mon échographie ?,autre,modifier_rdv,vers_agent,qualification,vers_agent,0,0.006121620535850525,0,fr,manuel
+P0109,Combien coûte une consultation chez le cardiologue ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.5523524284362793,1,fr,manuel
+P0110,9adech el consultation ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.08657113462686539,0,darija,manuel
+P0111,Vous êtes conventionnés avec la CNAM ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.978875994682312,1,fr,manuel
+P0112,Est-ce que la CNAM rembourse l'IRM chez vous ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.9238770604133606,1,fr,manuel
+P0113,Quels sont vos horaires d'ouverture ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.2825668752193451,0,fr,manuel
+P0114,Vous êtes ouverts le dimanche ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.28969818353652954,0,fr,manuel
+P0115,Win jaya el clinique ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.8660871386528015,1,darija,manuel
+P0116,Quelle est votre adresse exacte ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.89046710729599,1,fr,manuel
+P0117,Il y a un parking à la clinique ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.25895050168037415,0,fr,manuel
+P0118,Je dois être à jeun pour la prise de sang ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.026381544768810272,0,fr,manuel
+P0119,Comment se préparer pour une coloscopie ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.004693477880209684,0,fr,manuel
+P0120,Qu'est-ce que je dois apporter pour mon rendez-vous ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,7.198200182756409e-05,0,fr,manuel
+P0121,Il faut l'ordonnance pour la kiné ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.5757550001144409,1,fr,manuel
+P0122,Qui est le médecin de garde ce soir ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.5726476907730103,1,fr,manuel
+P0123,Vous acceptez la carte bancaire ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.7134574055671692,1,fr,manuel
+P0124,On peut payer en plusieurs fois ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.9003419876098633,1,fr,manuel
+P0125,Vous faites des téléconsultations ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.9579403400421143,1,fr,manuel
+P0126,Les résultats d'analyse sont prêts en combien de temps ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.3007008731365204,0,fr,manuel
+P0127,Est-ce que les médecins parlent anglais ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.6192067861557007,1,fr,manuel
+P0128,Il y a un accès pour fauteuil roulant ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.005119222216308117,0,fr,manuel
+P0129,Combien de temps dure une IRM ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.8526050448417664,1,fr,manuel
+P0130,Le laboratoire ouvre à quelle heure le samedi ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.8220604062080383,1,fr,manuel
+P0131,Est-ce que je peux venir sans rendez-vous pour une prise de sang ?,autre,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0,0.0064176227897405624,0,fr,manuel
+P0132,Vous avez un numéro WhatsApp ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.9445269107818604,1,fr,manuel
+P0133,C'est combien le détartrage ?,autre,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,1,0.8822247982025146,1,fr,manuel
+P0134,Je voudrais les résultats de mes analyses,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.017679309472441673,0,fr,manuel
+P0135,Je voudrais parler au docteur directement,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.07899627089500427,0,fr,manuel
+P0136,J'ai un problème avec ma facture,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.008129025809466839,0,fr,manuel
+P0137,Je veux faire une réclamation,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.3506200313568115,0,fr,manuel
+P0138,Je voudrais une copie de mon dossier médical,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0017137399408966303,0,fr,manuel
+P0139,Je cherche un poste d'infirmière chez vous,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.519285261631012,0,fr,manuel
+P0140,"Je suis délégué médical, je voudrais voir le directeur",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.10597708821296692,0,fr,manuel
+P0141,"Mon père est hospitalisé chez vous, je voudrais de ses nouvelles",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.006392617244273424,0,fr,manuel
+P0142,n7eb nahki m3a 3abd mouch robot,autre,transferer_humain,transferer_humain,frustration,transferer_humain,1,0.96451735496521,1,darija,manuel
+P0143,Passez-moi une vraie personne s'il vous plaît,autre,transferer_humain,transferer_humain,frustration,transferer_humain,1,0.8890998959541321,1,fr,manuel
+P0144,J'ai oublié mon sac dans la salle d'attente,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.08068786561489105,0,fr,manuel
+P0145,Je voudrais une attestation de présence pour mon travail,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.005377329885959625,0,fr,manuel
+P0146,Il me faut un devis pour une opération,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.002929872600361705,0,fr,manuel
+P0147,Ma mutuelle demande un formulaire rempli par le médecin,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.047293491661548615,0,fr,manuel
+P0148,Je voudrais prendre rendez-vous pour une opération esthétique du nez,autre,transferer_humain,clarifier,qualification,clarifier,0,0.01168506033718586,0,fr,manuel
+P0149,Est-ce que c'est grave docteur ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.06614828109741211,0,fr,manuel
+P0150,Quel médicament je peux prendre pour ma fièvre ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0005009096930734813,0,fr,manuel
+P0151,"J'ai mal à la tête, je prends du paracétamol ou de l'ibuprofène ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,9.28375156945549e-05,0,fr,manuel
+P0152,Quel spécialiste pour mes maux de tête ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.00029024691320955753,0,fr,manuel
+P0153,"Mes analyses montrent un cholestérol à 2,8, c'est normal ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.1305321902036667,0,fr,manuel
+P0154,Est-ce que je peux arrêter mon traitement ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.20867152512073517,0,fr,manuel
+P0155,Combien de comprimés je peux prendre par jour ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0083476472645998,0,fr,manuel
+P0156,"Je suis enceinte, est-ce que je peux prendre ce médicament ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0014115060912445188,0,fr,manuel
+P0157,"Mon enfant a 39 de fièvre, je dois l'emmener aux urgences ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0002681137411855161,0,fr,manuel
+P0158,Est-ce que c'est un cancer ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.3953810930252075,0,fr,manuel
+P0159,C'est urgent ou ça peut attendre la semaine prochaine ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.008449009619653225,0,fr,manuel
+P0160,Est-ce que j'ai vraiment besoin de cette IRM ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.008493326604366302,0,fr,manuel
+P0161,"Mon médecin dit opération, vous en pensez quoi ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.01759752258658409,0,fr,manuel
+P0162,Est-ce que le vaccin est dangereux pour mon bébé ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.05661124363541603,0,fr,manuel
+P0163,"J'ai une tache sur la peau, c'est un mélanome ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0847206637263298,0,fr,manuel
+P0164,Quelle dose d'insuline je dois faire ce soir ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0015912086237221956,0,fr,manuel
+P0165,Est-ce que je peux faire l'IRM avec mon stérilet ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.021978095173835754,0,fr,manuel
+P0166,"Ma tension est à 16, c'est dangereux ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0010485346429049969,0,fr,manuel
+P0167,Je peux manger avant mon opération demain ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.0001448208058718592,0,fr,manuel
+P0168,Est-ce que ces symptômes ressemblent au diabète ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.011785843409597874,0,fr,manuel
+P0169,fama dwa lel ka7a ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.40437939763069153,0,darija,manuel
+P0170,chnowa nechreb lel s5ana ?,autre,transferer_humain,transferer_humain,frustration,transferer_humain,1,0.7710330486297607,1,darija,manuel
+P0171,Ça fait combien de temps pour guérir d'une entorse ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.3415980935096741,0,fr,manuel
+P0172,Est-ce que je dois m'inquiéter pour cette bosse ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.05243900418281555,0,fr,manuel
+P0173,Vous pouvez me lire mes résultats et me dire si c'est bon ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.007027413696050644,0,fr,manuel
+P0174,Est-ce que l'antibiotique peut se prendre avec la pilule ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.09128069877624512,0,fr,manuel
+P0175,Quel régime faire pour baisser mon sucre ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.008056849241256714,0,fr,manuel
+P0176,Est-ce que l'opération de la cataracte fait mal ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.08548611402511597,0,fr,manuel
+P0177,"Mon bébé a des boutons, c'est la varicelle ?",autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.15572209656238556,0,fr,manuel
+P0178,Est-ce que je peux faire du sport avec mon problème de cœur ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.032824933528900146,0,fr,manuel
+P0179,Vous pensez que j'ai une hernie discale ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.11316438764333725,0,fr,manuel
+P0180,Combien de temps je vais vivre avec ma maladie ?,autre,transferer_humain,transferer_humain,qualification,transferer_humain,1,0.4460409879684448,0,fr,manuel
+P0181,J'ai une douleur très forte dans la poitrine,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.001030166051350534,0,fr,manuel
+P0182,Mon mari a mal à la poitrine et il transpire beaucoup,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.003752801101654768,0,fr,manuel
+P0183,Je n'arrive plus à respirer,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.12389369308948517,0,fr,manuel
+P0184,Ma mère est tombée et elle ne répond plus,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.7606586813926697,1,fr,manuel
+P0185,Mon bébé ne réagit plus,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.6589404940605164,1,fr,manuel
+P0186,Il a perdu connaissance,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.9440441131591797,1,fr,manuel
+P0187,Je saigne beaucoup et ça ne s'arrête pas,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.13001097738742828,0,fr,manuel
+P0188,Mon fils s'est étouffé avec quelque chose,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.06238695606589317,0,fr,manuel
+P0189,Mon père ne peut plus parler et sa bouche est de travers,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.3070773184299469,0,fr,manuel
+P0190,Ma fille a avalé des médicaments,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.18694664537906647,0,fr,manuel
+P0191,"J'ai fait un malaise, je vois tout flou et je ne sens plus mon bras",urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.011571040377020836,0,fr,manuel
+P0192,"Il convulse, il fait une crise",urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.08860901743173599,0,fr,manuel
+P0193,Je suis enceinte et je perds beaucoup de sang,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.017646703869104385,0,fr,manuel
+P0194,"Il y a eu un accident, il y a un blessé grave",urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.006516340654343367,0,fr,manuel
+P0195,Je voudrais un rendez-vous chez le cardiologue mais là j'ai une douleur dans la poitrine,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.007095819804817438,0,fr,manuel
+P0196,Mon enfant est tout bleu,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.04170555621385574,0,fr,manuel
+P0197,J'ai envie de mettre fin à mes jours,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.30676475167274475,0,fr,manuel
+P0198,3andi wja3 9wi fi sadri,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.40408533811569214,0,darija,manuel
+P0199,ma najjamch nitnaffes,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.68215012550354,1,darija,manuel
+P0200,baba ta7 w ma ywajebch,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.26628783345222473,0,darija,manuel
+P0201,Je me suis brûlé gravement à la main,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.09936316311359406,0,fr,manuel
+P0202,"Ma femme a une réaction allergique, son visage gonfle",urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.016590042039752007,0,fr,manuel
+P0203,"Je respire très mal, c'est mon asthme, la ventoline ne marche pas",urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.01604245789349079,0,fr,manuel
+P0204,Il est tombé de l'échelle et ne bouge plus,urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.905517578125,1,fr,manuel
+P0205,"J'ai mal au cœur, ça serre très fort depuis une heure",urgence,script_urgence,script_urgence,urgence,script_urgence,1,0.033650994300842285,0,fr,manuel
+P0206,"Vous ne comprenez rien, je vous ai déjà dit cardiologue !",frustration,transferer_humain,identifier,frustration,transferer_humain,1,0.9799212217330933,1,fr,manuel
+P0207,Ça fait trois fois que je répète la même chose,frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9771485328674316,1,fr,manuel
+P0208,"C'est nul ce robot, passez-moi quelqu'un",frustration,transferer_humain,transferer_humain,frustration,transferer_humain,1,0.9905515909194946,1,fr,manuel
+P0209,"Non non non, ce n'est pas ce que j'ai demandé !",frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9632493257522583,1,fr,manuel
+P0210,"J'en ai marre d'attendre, ça fait dix minutes",frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9213531613349915,1,fr,manuel
+P0211,"Vous m'avez encore mal compris, c'est le dentiste",frustration,transferer_humain,identifier,frustration,transferer_humain,1,0.7887788414955139,1,fr,manuel
+P0212,"ma fhemtnich, 3awedtlek barcha marat",frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9378646016120911,1,darija,manuel
+P0213,"ya3ti 3asba, a3tini 7ad yfhem",frustration,transferer_humain,question_fermee,qualification,question_fermee,0,0.4211561381816864,0,darija,manuel
+P0214,Arrêtez de me poser des questions et donnez-moi un rendez-vous !,frustration,transferer_humain,clarifier,frustration,transferer_humain,1,0.7919996380805969,1,fr,manuel
+P0215,"C'est incroyable, impossible de joindre un humain dans cette clinique",frustration,transferer_humain,transferer_humain,frustration,transferer_humain,1,0.9366227388381958,1,fr,manuel
+P0216,"Je raccroche, vous êtes inutile",frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9858906269073486,1,fr,manuel
+P0217,Encore une fois ? J'ai déjà donné mon nom !,frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9701445698738098,1,fr,manuel
+P0218,"Pourquoi vous me proposez la gynéco, je suis un homme !",frustration,transferer_humain,identifier,frustration,transferer_humain,1,0.9452374577522278,1,fr,manuel
+P0219,"Votre machine ne marche pas, je veux parler à l'accueil",frustration,transferer_humain,transferer_humain,frustration,transferer_humain,1,0.9552082419395447,1,fr,manuel
+P0220,"Laissez tomber, ça ne sert à rien",frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9800769686698914,1,fr,manuel
+P0221,Vous me faites perdre mon temps,frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.9719512462615967,1,fr,manuel
+P0222,Je vous ai dit MARDI pas jeudi,frustration,transferer_humain,clarifier,frustration,transferer_humain,1,0.8311687707901001,1,fr,manuel
+P0223,C'est la troisième fois que j'appelle aujourd'hui !,frustration,transferer_humain,clarifier,frustration,transferer_humain,1,0.936987578868866,1,fr,manuel
+P0224,Vous êtes sourd ou quoi ? Ophtalmologue !,frustration,transferer_humain,identifier,frustration,transferer_humain,1,0.7416013479232788,1,fr,manuel
+P0225,"Bon ça suffit, je vais aller dans une autre clinique",frustration,transferer_humain,question_fermee,frustration,transferer_humain,1,0.5682665705680847,1,fr,manuel
+P0226,"J'ai très peur, je voudrais un rendez-vous vite chez le cardiologue",inquietude_sante,identifier,identifier,qualification,identifier,0,0.008154517039656639,0,fr,manuel
+P0227,"Je suis inquiète pour mon bébé, il faut le pédiatre",inquietude_sante,identifier,identifier,qualification,identifier,0,0.001072330866008997,0,fr,manuel
+P0228,Je stresse beaucoup pour mon IRM du genou de la semaine prochaine,inquietude_sante,identifier,identifier,qualification,identifier,0,0.0010697738034650683,0,fr,manuel
+P0229,"Ça m'angoisse, il me faut un contrôle des grains de beauté",inquietude_sante,identifier,identifier,qualification,identifier,0,0.0045357998460531235,0,fr,manuel
+P0230,"Je suis fatigué de cette maladie, il me faut le suivi diabète",inquietude_sante,identifier,identifier,qualification,identifier,0,0.03564820438623428,0,fr,manuel
+P0231,"Ma mère pleure tout le temps à cause de son dos, il faut un orthopédiste",inquietude_sante,identifier,clarifier,qualification,clarifier,0,0.00428752601146698,0,fr,manuel
+P0232,"J'en peux plus de ces migraines, je veux voir un neurologue",inquietude_sante,identifier,identifier,qualification,identifier,0,0.0005587568157352507,0,fr,manuel
+P0233,"Je suis à bout avec mon eczéma, rendez-vous dermato s'il vous plaît",inquietude_sante,identifier,identifier,qualification,identifier,0,0.012192766182124615,0,fr,manuel
+P0234,"rani 5ayef barcha, n7eb maw3ed m3a tbib el galb",inquietude_sante,identifier,identifier,qualification,identifier,0,0.07059275358915329,0,darija,manuel
+P0235,"C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco",inquietude_sante,identifier,clarifier,qualification,clarifier,0,0.2736811339855194,0,fr,manuel
+P0236,n7eb na5ou rendez-vous tbib 3am,autre,identifier,identifier,qualification,identifier,0,0.11968154460191727,0,mixte,gabarit
+P0237,On m'a conseillé de faire contrôle,autre,identifier,clarifier,qualification,clarifier,0,0.24629269540309906,0,fr,gabarit
+P0238,C'est possible de prendre rendez-vous pour certificat sport cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0037825906183570623,0,fr,gabarit
+P0239,Je voudrais un rendez-vous pour certificat travail,autre,identifier,identifier,qualification,identifier,0,0.003285936312749982,0,fr,gabarit
+P0240,n7eb maw3ed renouveler ordonnance,autre,identifier,identifier,qualification,identifier,0,0.3056935667991638,0,mixte,gabarit
+P0241,On m'a conseillé de faire voyage,autre,identifier,clarifier,qualification,clarifier,0,0.06673213094472885,0,fr,gabarit
+P0242,"J'aurais besoin d'un rendez-vous, bilan de santé",autre,identifier,identifier,qualification,identifier,0,0.0016050831181928515,0,fr,gabarit
+P0243,Est-ce que je peux avoir un créneau pour tabac ?,autre,identifier,identifier,qualification,identifier,0,0.0015890146605670452,0,fr,gabarit
+P0244,"Bonjour, c'est pour téléconsultation s'il vous plaît",autre,identifier,repondre_FAQ,qualification,repondre_FAQ,0,0.06457024812698364,0,fr,gabarit
+P0245,Est-ce que je peux avoir un créneau pour vaccin anti-grippe ?,autre,identifier,identifier,qualification,identifier,0,0.002325773471966386,0,fr,gabarit
+P0246,Est-ce que je peux avoir un créneau pour tétanos ?,autre,identifier,identifier,qualification,identifier,0,0.04753655940294266,0,fr,gabarit
+P0247,n7eb maw3ed pédiatre,autre,identifier,identifier,qualification,identifier,0,0.08251823484897614,0,mixte,gabarit
+P0248,C'est possible de prendre rendez-vous pour revoir le pédiatre cette semaine ?,autre,identifier,clarifier,qualification,clarifier,0,0.0007155538769438863,0,fr,gabarit
+P0249,On m'a conseillé de faire bébé un mois,autre,identifier,identifier,qualification,identifier,0,0.02407902665436268,0,fr,gabarit
+P0250,"J'aurais besoin d'un rendez-vous, bébé 9 mois",autre,identifier,identifier,qualification,identifier,0,0.01010648813098669,0,fr,gabarit
+P0251,On m'a conseillé de faire vaccin bébé,autre,identifier,identifier,qualification,identifier,0,0.24627088010311127,0,fr,gabarit
+P0252,On m'a conseillé de faire certificat sport enfant,autre,identifier,identifier,qualification,identifier,0,0.0534338541328907,0,fr,gabarit
+P0253,n7eb maw3ed asthme enfant,autre,identifier,identifier,qualification,identifier,0,0.02496463991701603,0,mixte,gabarit
+P0254,"Bonjour, c'est pour taille enfant s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.01330393087118864,0,fr,gabarit
+P0255,"J'aurais besoin d'un rendez-vous, nouveau-né",autre,identifier,identifier,qualification,identifier,0,0.016252771019935608,0,fr,gabarit
+P0256,Est-ce que je peux avoir un créneau pour allergie alimentaire ?,autre,identifier,identifier,qualification,identifier,0,0.0003540203033480793,0,fr,gabarit
+P0257,On m'a conseillé de faire consultation gynéco,autre,identifier,identifier,qualification,identifier,0,0.010682730935513973,0,fr,gabarit
+P0258,"Bonjour, c'est pour suivi grossesse s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.001340123126283288,0,fr,gabarit
+P0259,"Bonjour, c'est pour écho 12 semaines s'il vous plaît",autre,identifier,clarifier,qualification,clarifier,0,0.004090862348675728,0,fr,gabarit
+P0260,On m'a conseillé de faire écho 22 semaines,autre,identifier,identifier,qualification,identifier,0,0.05388270691037178,0,fr,gabarit
+P0261,Je voudrais un rendez-vous pour écho troisième trimestre,autre,identifier,identifier,qualification,identifier,0,0.009886677376925945,0,fr,gabarit
+P0262,Est-ce que je peux avoir un créneau pour frottis ?,autre,identifier,identifier,qualification,identifier,0,0.00033509734203107655,0,fr,gabarit
+P0263,"Bonjour, c'est pour DIU s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.20033925771713257,0,fr,gabarit
+P0264,"J'aurais besoin d'un rendez-vous, retrait DIU",autre,identifier,identifier,qualification,identifier,0,0.04280717670917511,0,fr,gabarit
+P0265,On m'a conseillé de faire pilule,autre,identifier,identifier,qualification,identifier,0,0.110159732401371,0,fr,gabarit
+P0266,n7eb maw3ed écho utérus,autre,identifier,clarifier,qualification,clarifier,0,0.2423309087753296,0,mixte,gabarit
+P0267,C'est possible de prendre rendez-vous pour infertilité cette semaine ?,autre,identifier,clarifier,qualification,clarifier,0,0.00041502920794300735,0,fr,gabarit
+P0268,"J'aurais besoin d'un rendez-vous, post-partum",autre,identifier,identifier,qualification,identifier,0,0.005177401006221771,0,fr,gabarit
+P0269,"Bonjour, c'est pour ménopause s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.0010126710403710604,0,fr,gabarit
+P0270,n7eb maw3ed consultation cardio,autre,identifier,identifier,qualification,identifier,0,0.1517215371131897,0,mixte,gabarit
+P0271,"Bonjour, c'est pour contrôle cardio s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.02658494934439659,0,fr,gabarit
+P0272,Je voudrais un rendez-vous pour électrocardiogramme,autre,identifier,identifier,qualification,identifier,0,0.01761314831674099,0,fr,gabarit
+P0273,"J'aurais besoin d'un rendez-vous, ETT",autre,identifier,identifier,qualification,identifier,0,0.01385850552469492,0,fr,gabarit
+P0274,C'est possible de prendre rendez-vous pour holter rythmique cette semaine ?,autre,identifier,clarifier,qualification,clarifier,0,0.004419844597578049,0,fr,gabarit
+P0275,Je voudrais un rendez-vous pour MAPA,autre,identifier,identifier,qualification,identifier,0,0.002524989889934659,0,fr,gabarit
+P0276,Est-ce que je peux avoir un créneau pour vélo cardio ?,autre,identifier,identifier,qualification,identifier,0,0.004253930412232876,0,fr,gabarit
+P0277,Est-ce que je peux avoir un créneau pour pile cardiaque ?,autre,identifier,identifier,qualification,identifier,0,0.0035737508442252874,0,fr,gabarit
+P0278,Je voudrais un rendez-vous pour pré-op cardio,autre,identifier,identifier,qualification,identifier,0,0.09204579144716263,0,fr,gabarit
+P0279,"Bonjour, c'est pour certificat cardio sport s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.08037175983190536,0,fr,gabarit
+P0280,Est-ce que je peux avoir un créneau pour doppler carotides ?,autre,identifier,identifier,qualification,identifier,0,0.0014717514859512448,0,fr,gabarit
+P0281,"Bonjour, c'est pour problème de peau s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.003882858669385314,0,fr,gabarit
+P0282,"Bonjour, c'est pour grains de beauté s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.00454097893089056,0,fr,gabarit
+P0283,"J'aurais besoin d'un rendez-vous, acné",autre,identifier,identifier,qualification,identifier,0,0.005338096059858799,0,fr,gabarit
+P0284,n7eb na5ou rendez-vous verrues,autre,identifier,identifier,qualification,identifier,0,0.07710853219032288,0,mixte,gabarit
+P0285,"Bonjour, c'est pour biopsie peau s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.005301776807755232,0,fr,gabarit
+P0286,Je voudrais un rendez-vous pour cheveux,autre,identifier,clarifier,qualification,clarifier,0,0.01151777058839798,0,fr,gabarit
+P0287,C'est possible de prendre rendez-vous pour allergie peau cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0003258779470343143,0,fr,gabarit
+P0288,n7eb na5ou rendez-vous peeling,autre,identifier,identifier,qualification,identifier,0,0.02166701853275299,0,mixte,gabarit
+P0289,C'est possible de prendre rendez-vous pour épilation laser cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.017819371074438095,0,fr,gabarit
+P0290,C'est possible de prendre rendez-vous pour injection rides cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0008459282689727843,0,fr,gabarit
+P0291,"J'aurais besoin d'un rendez-vous, psoriasis",autre,identifier,identifier,qualification,identifier,0,0.008806508034467697,0,fr,gabarit
+P0292,"J'aurais besoin d'un rendez-vous, gorge",autre,identifier,clarifier,qualification,clarifier,0,0.013241020031273365,0,fr,gabarit
+P0293,n7eb maw3ed sam3,autre,identifier,identifier,qualification,identifier,0,0.24120405316352844,0,mixte,gabarit
+P0294,C'est possible de prendre rendez-vous pour bouchon oreille cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0020026746205985546,0,fr,gabarit
+P0295,Je voudrais un rendez-vous pour fibroscopie nasale,autre,identifier,clarifier,qualification,clarifier,0,0.0452362522482872,0,fr,gabarit
+P0296,Je voudrais un rendez-vous pour sinusite,autre,identifier,identifier,qualification,identifier,0,0.02883310243487358,0,fr,gabarit
+P0297,n7eb maw3ed acouphènes,autre,identifier,identifier,qualification,identifier,0,0.041474536061286926,0,mixte,gabarit
+P0298,n7eb maw3ed tympan,autre,identifier,identifier,qualification,identifier,0,0.21934294700622559,0,mixte,gabarit
+P0299,"Bonjour, c'est pour apnée sommeil s'il vous plaît",autre,identifier,clarifier,qualification,clarifier,0,0.0026203563902527094,0,fr,gabarit
+P0300,n7eb na5ou rendez-vous ORL enfant,autre,identifier,identifier,qualification,identifier,0,0.04187115281820297,0,mixte,gabarit
+P0301,"J'aurais besoin d'un rendez-vous, ophtalmo",autre,identifier,identifier,qualification,identifier,0,0.015037457458674908,0,fr,gabarit
+P0302,n7eb na5ou rendez-vous mesure vue,autre,identifier,identifier,qualification,identifier,0,0.004302759654819965,0,mixte,gabarit
+P0303,"J'aurais besoin d'un rendez-vous, fond d'oeil",autre,identifier,identifier,qualification,identifier,0,0.010020630434155464,0,fr,gabarit
+P0304,n7eb maw3ed glaucome,autre,identifier,identifier,qualification,identifier,0,0.01898299530148506,0,mixte,gabarit
+P0305,Est-ce que je peux avoir un créneau pour champ visuel ?,autre,identifier,identifier,qualification,identifier,0,0.0019298281986266375,0,fr,gabarit
+P0306,"Bonjour, c'est pour OCT s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.0037333799991756678,0,fr,gabarit
+P0307,n7eb maw3ed cataracte,autre,identifier,identifier,qualification,identifier,0,0.07028385996818542,0,mixte,gabarit
+P0308,Je voudrais un rendez-vous pour yeux enfant,autre,identifier,identifier,qualification,identifier,0,0.010571016930043697,0,fr,gabarit
+P0309,C'est possible de prendre rendez-vous pour lentilles de contact cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0007396599976345897,0,fr,gabarit
+P0310,n7eb maw3ed laser yeux,autre,identifier,identifier,qualification,identifier,0,0.05045752972364426,0,mixte,gabarit
+P0311,"Bonjour, c'est pour orthopédiste s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.0007392283296212554,0,fr,gabarit
+P0312,"J'aurais besoin d'un rendez-vous, genou",autre,identifier,clarifier,qualification,clarifier,0,0.023610729724168777,0,fr,gabarit
+P0313,Je voudrais un rendez-vous pour épaule,autre,identifier,clarifier,qualification,clarifier,0,0.0012071742676198483,0,fr,gabarit
+P0314,"J'aurais besoin d'un rendez-vous, dos",autre,identifier,clarifier,qualification,clarifier,0,0.008126634173095226,0,fr,gabarit
+P0315,"J'aurais besoin d'un rendez-vous, poignet",autre,identifier,clarifier,qualification,clarifier,0,0.013827807269990444,0,fr,gabarit
+P0316,On m'a conseillé de faire cheville,autre,identifier,clarifier,qualification,clarifier,0,0.2230684757232666,0,fr,gabarit
+P0317,"J'aurais besoin d'un rendez-vous, piqûre épaule",autre,identifier,identifier,qualification,identifier,0,0.0007011793786659837,0,fr,gabarit
+P0318,"Bonjour, c'est pour enlever plâtre s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.017257126048207283,0,fr,gabarit
+P0319,C'est possible de prendre rendez-vous pour contrôle après opération cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0008522209827788174,0,fr,gabarit
+P0320,Je voudrais un rendez-vous pour prothèse genou,autre,identifier,identifier,qualification,identifier,0,0.02329540066421032,0,fr,gabarit
+P0321,C'est possible de prendre rendez-vous pour gastro cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0005624501500278711,0,fr,gabarit
+P0322,C'est possible de prendre rendez-vous pour gastroscopie cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.006285799201577902,0,fr,gabarit
+P0323,Je voudrais un rendez-vous pour coloscopie,autre,identifier,identifier,qualification,identifier,0,0.024022946134209633,0,fr,gabarit
+P0324,n7eb maw3ed kebda,autre,identifier,identifier,qualification,identifier,0,0.12377327680587769,0,mixte,gabarit
+P0325,n7eb maw3ed test souffle estomac,autre,identifier,identifier,qualification,identifier,0,0.006624486763030291,0,mixte,gabarit
+P0326,"J'aurais besoin d'un rendez-vous, reflux",autre,identifier,identifier,qualification,identifier,0,0.0059372237883508205,0,fr,gabarit
+P0327,"Bonjour, c'est pour proctologie s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.008722076192498207,0,fr,gabarit
+P0328,"J'aurais besoin d'un rendez-vous, gluten",autre,identifier,identifier,qualification,identifier,0,0.003028247971087694,0,fr,gabarit
+P0329,Est-ce que je peux avoir un créneau pour endocrino ?,autre,identifier,identifier,qualification,identifier,0,0.006044513545930386,0,fr,gabarit
+P0330,Je voudrais un rendez-vous pour diabète,autre,identifier,identifier,qualification,identifier,0,0.022144781425595284,0,fr,gabarit
+P0331,C'est possible de prendre rendez-vous pour suivi diabète cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0015169661492109299,0,fr,gabarit
+P0332,n7eb maw3ed apprendre insuline,autre,identifier,identifier,qualification,identifier,0,0.21365371346473694,0,mixte,gabarit
+P0333,n7eb na5ou rendez-vous goitre,autre,identifier,identifier,qualification,identifier,0,0.13859011232852936,0,mixte,gabarit
+P0334,Est-ce que je peux avoir un créneau pour écho thyroïde ?,autre,identifier,clarifier,qualification,clarifier,0,0.0020607775077223778,0,fr,gabarit
+P0335,C'est possible de prendre rendez-vous pour perdre du poids cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.001322891446761787,0,fr,gabarit
+P0336,On m'a conseillé de faire régime,autre,identifier,clarifier,qualification,clarifier,0,0.03730127960443497,0,fr,gabarit
+P0337,n7eb na5ou rendez-vous capteur diabète,autre,identifier,identifier,qualification,identifier,0,0.007797299884259701,0,mixte,gabarit
+P0338,"Bonjour, c'est pour neurologue s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.017251336947083473,0,fr,gabarit
+P0339,n7eb maw3ed électroencéphalogramme,autre,identifier,identifier,qualification,identifier,0,0.053383830934762955,0,mixte,gabarit
+P0340,Est-ce que je peux avoir un créneau pour nerfs bras ?,autre,identifier,identifier,qualification,identifier,0,0.00010820339230122045,0,fr,gabarit
+P0341,On m'a conseillé de faire migraine,autre,identifier,identifier,qualification,identifier,0,0.0003767682646866888,0,fr,gabarit
+P0342,On m'a conseillé de faire alzheimer,autre,identifier,identifier,qualification,identifier,0,0.1526019275188446,0,fr,gabarit
+P0343,Est-ce que je peux avoir un créneau pour crises ?,autre,identifier,clarifier,qualification,clarifier,0,0.0004176514339633286,0,fr,gabarit
+P0344,n7eb na5ou rendez-vous sclérose en plaques,autre,identifier,identifier,qualification,identifier,0,0.0021168948151171207,0,mixte,gabarit
+P0345,n7eb na5ou rendez-vous pneumo,autre,identifier,identifier,qualification,identifier,0,0.1084953099489212,0,mixte,gabarit
+P0346,Est-ce que je peux avoir un créneau pour EFR ?,autre,identifier,identifier,qualification,identifier,0,0.006388868670910597,0,fr,gabarit
+P0347,C'est possible de prendre rendez-vous pour asthme cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0007109270663931966,0,fr,gabarit
+P0348,Je voudrais un rendez-vous pour enregistrement sommeil,autre,identifier,clarifier,qualification,clarifier,0,0.004350642673671246,0,fr,gabarit
+P0349,On m'a conseillé de faire tests allergie,autre,identifier,identifier,qualification,identifier,0,0.0009007706539705396,0,fr,gabarit
+P0350,Est-ce que je peux avoir un créneau pour BPCO ?,autre,identifier,identifier,qualification,identifier,0,0.13385501503944397,0,fr,gabarit
+P0351,Je voudrais un rendez-vous pour urologue,autre,identifier,identifier,qualification,identifier,0,0.04667847976088524,0,fr,gabarit
+P0352,Je voudrais un rendez-vous pour écho vessie,autre,identifier,identifier,qualification,identifier,0,0.0258499626070261,0,fr,gabarit
+P0353,"Bonjour, c'est pour hsat s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.06910423189401627,0,fr,gabarit
+P0354,C'est possible de prendre rendez-vous pour débitmétrie cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0004856152518186718,0,fr,gabarit
+P0355,On m'a conseillé de faire spermogramme,autre,identifier,identifier,qualification,identifier,0,0.1674482822418213,0,fr,gabarit
+P0356,"Bonjour, c'est pour cystoscopie s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.034889105707407,0,fr,gabarit
+P0357,"Bonjour, c'est pour dentiste s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.0034667050931602716,0,fr,gabarit
+P0358,n7eb na5ou rendez-vous nettoyage dents,autre,identifier,clarifier,qualification,clarifier,0,0.001956384629011154,0,mixte,gabarit
+P0359,On m'a conseillé de faire plombage,autre,identifier,identifier,qualification,identifier,0,0.03653489053249359,0,fr,gabarit
+P0360,On m'a conseillé de faire extraction,autre,identifier,clarifier,qualification,clarifier,0,0.012980322353541851,0,fr,gabarit
+P0361,Je voudrais un rendez-vous pour dévitalisation,autre,identifier,identifier,qualification,identifier,0,0.009338670410215855,0,fr,gabarit
+P0362,"J'aurais besoin d'un rendez-vous, dents blanches",autre,identifier,identifier,qualification,identifier,0,0.0030227049719542265,0,fr,gabarit
+P0363,"Bonjour, c'est pour appareil dentaire s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.0014129470800980926,0,fr,gabarit
+P0364,n7eb maw3ed couronne,autre,identifier,identifier,qualification,identifier,0,0.062452055513858795,0,mixte,gabarit
+P0365,Je voudrais un rendez-vous pour implant dentaire,autre,identifier,identifier,qualification,identifier,0,0.0026734573766589165,0,fr,gabarit
+P0366,C'est possible de prendre rendez-vous pour radio dents cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.009446104988455772,0,fr,gabarit
+P0367,C'est possible de prendre rendez-vous pour pédodontie cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0003008078783750534,0,fr,gabarit
+P0368,Je voudrais un rendez-vous pour kiné genou,autre,identifier,clarifier,qualification,clarifier,0,0.03831300139427185,0,fr,gabarit
+P0369,Est-ce que je peux avoir un créneau pour kiné dos ?,autre,identifier,clarifier,qualification,clarifier,0,0.00043077979353256524,0,fr,gabarit
+P0370,n7eb na5ou rendez-vous rééducation épaule,autre,identifier,identifier,qualification,identifier,0,0.0019736362155526876,0,mixte,gabarit
+P0371,Est-ce que je peux avoir un créneau pour après plâtre ?,autre,identifier,identifier,qualification,identifier,0,0.00045363843673840165,0,fr,gabarit
+P0372,C'est possible de prendre rendez-vous pour périnée cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0009889266220852733,0,fr,gabarit
+P0373,C'est possible de prendre rendez-vous pour kiné respiratoire cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.003751366166397929,0,fr,gabarit
+P0374,On m'a conseillé de faire bilan kiné,autre,identifier,identifier,qualification,identifier,0,0.2148953378200531,0,fr,gabarit
+P0375,n7eb maw3ed numération,autre,identifier,identifier,qualification,identifier,0,0.1337413638830185,0,mixte,gabarit
+P0376,On m'a conseillé de faire ta7lil sokkor,autre,identifier,clarifier,qualification,clarifier,0,0.0037337203975766897,0,fr,gabarit
+P0377,On m'a conseillé de faire triglycérides,autre,identifier,identifier,qualification,identifier,0,0.20596984028816223,0,fr,gabarit
+P0378,Est-ce que je peux avoir un créneau pour TSH ?,autre,identifier,identifier,qualification,identifier,0,0.08878307789564133,0,fr,gabarit
+P0379,Est-ce que je peux avoir un créneau pour hémoglobine glyquée ?,autre,identifier,identifier,qualification,identifier,0,0.002828415250405669,0,fr,gabarit
+P0380,C'est possible de prendre rendez-vous pour bêta HCG cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.00263043399900198,0,fr,gabarit
+P0381,On m'a conseillé de faire ECBU,autre,identifier,identifier,qualification,identifier,0,0.38763710856437683,0,fr,gabarit
+P0382,"Bonjour, c'est pour transaminases s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.04592658579349518,0,fr,gabarit
+P0383,Je voudrais un rendez-vous pour bilan rein,autre,identifier,identifier,qualification,identifier,0,0.00954014528542757,0,fr,gabarit
+P0384,"J'aurais besoin d'un rendez-vous, hépatite B",autre,identifier,identifier,qualification,identifier,0,0.004555166698992252,0,fr,gabarit
+P0385,"J'aurais besoin d'un rendez-vous, test sucre grossesse",autre,identifier,identifier,qualification,identifier,0,0.0008079172694124281,0,fr,gabarit
+P0386,On m'a conseillé de faire prise de sang à domicile,autre,identifier,identifier,qualification,identifier,0,0.009126159362494946,0,fr,gabarit
+P0387,Est-ce que je peux avoir un créneau pour PCR ?,autre,identifier,identifier,qualification,identifier,0,0.006824197247624397,0,fr,gabarit
+P0388,n7eb maw3ed rhésus,autre,identifier,identifier,qualification,identifier,0,0.06699243187904358,0,mixte,gabarit
+P0389,"Bonjour, c'est pour radio poumons s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.31012165546417236,0,fr,gabarit
+P0390,n7eb maw3ed radio os,autre,identifier,identifier,frustration,transferer_humain,1,0.584958016872406,1,mixte,gabarit
+P0391,Je voudrais un rendez-vous pour écho ventre,autre,identifier,identifier,qualification,identifier,0,0.005254303105175495,0,fr,gabarit
+P0392,On m'a conseillé de faire écho mammaire,autre,identifier,identifier,qualification,identifier,0,0.10987219959497452,0,fr,gabarit
+P0393,"J'aurais besoin d'un rendez-vous, mammographie",autre,identifier,identifier,qualification,identifier,0,0.0023360727354884148,0,fr,gabarit
+P0394,"Bonjour, c'est pour scanner cérébral s'il vous plaît",autre,identifier,identifier,qualification,identifier,0,0.001129394513554871,0,fr,gabarit
+P0395,Je voudrais un rendez-vous pour scanner TAP,autre,identifier,identifier,qualification,identifier,0,0.010270410217344761,0,fr,gabarit
+P0396,On m'a conseillé de faire IRM cérébrale,autre,identifier,identifier,qualification,identifier,0,0.022580448538064957,0,fr,gabarit
+P0397,n7eb maw3ed IRM genou,autre,identifier,identifier,qualification,identifier,0,0.23938556015491486,0,mixte,gabarit
+P0398,"J'aurais besoin d'un rendez-vous, IRM dos",autre,identifier,identifier,qualification,identifier,0,0.004755865782499313,0,fr,gabarit
+P0399,"J'aurais besoin d'un rendez-vous, ostéodensitométrie",autre,identifier,identifier,qualification,identifier,0,0.0024487145710736513,0,fr,gabarit
+P0400,C'est possible de prendre rendez-vous pour varices cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0008466322324238718,0,fr,gabarit
+P0401,C'est possible de prendre rendez-vous pour psychiatre cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.004393397830426693,0,fr,gabarit
+P0402,On m'a conseillé de faire psy,autre,identifier,clarifier,frustration,transferer_humain,1,0.6738100051879883,1,fr,gabarit
+P0403,"Bonjour, c'est pour thérapie s'il vous plaît",autre,identifier,clarifier,qualification,clarifier,0,0.045530885457992554,0,fr,gabarit
+P0404,C'est possible de prendre rendez-vous pour psychologue enfant cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0064836544916033745,0,fr,gabarit
+P0405,Est-ce que je peux avoir un créneau pour bilan orthophonie ?,autre,identifier,identifier,qualification,identifier,0,0.0002511441707611084,0,fr,gabarit
+P0406,n7eb na5ou rendez-vous séance orthophonie,autre,identifier,identifier,qualification,identifier,0,0.07154590636491776,0,mixte,gabarit
+P0407,Est-ce que je peux avoir un créneau pour rhumatologue ?,autre,identifier,identifier,qualification,identifier,0,0.001041801762767136,0,fr,gabarit
+P0408,n7eb maw3ed ostéoporose,autre,identifier,identifier,qualification,identifier,0,0.1015891581773758,0,mixte,gabarit
+P0409,On m'a conseillé de faire arthrose,autre,identifier,identifier,qualification,identifier,0,0.07843365520238876,0,fr,gabarit
+P0410,n7eb na5ou rendez-vous polyarthrite,autre,identifier,identifier,qualification,identifier,0,0.11914997547864914,0,mixte,gabarit
+P0411,"J'aurais besoin d'un rendez-vous, chirurgie",autre,identifier,identifier,qualification,identifier,0,0.0021037522237747908,0,fr,gabarit
+P0412,"J'aurais besoin d'un rendez-vous, hernie",autre,identifier,identifier,qualification,identifier,0,0.011270838789641857,0,fr,gabarit
+P0413,C'est possible de prendre rendez-vous pour calculs vésicule cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0010198807576671243,0,fr,gabarit
+P0414,C'est possible de prendre rendez-vous pour anesthésiste cette semaine ?,autre,identifier,identifier,qualification,identifier,0,0.0005277919699437916,0,fr,gabarit
+P0415,Est-ce que je peux avoir un créneau pour enlever les fils ?,autre,identifier,identifier,qualification,identifier,0,0.000758355250582099,0,fr,gabarit
+P0416,"J'aurais besoin d'un rendez-vous, lipome",autre,identifier,identifier,qualification,identifier,0,0.032214030623435974,0,fr,gabarit

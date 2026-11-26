@@ -96,3 +96,34 @@ Deux scripts :
 Le 25/11, le PC a planté pendant l'expérience (jeu C). Les 5 jeux tournaient dans un seul
 lancement, qui n'écrit le tableau qu'à la fin : les résultats de A et B ont été perdus. Le 26/11, les 5 jeux ont été relancés un
 par un ; A a redonné exactement les mêmes chiffres que la veille (graine fixe).
+
+## Branchement dans le routeur (`src/clinibot/routage.py`)
+
+Ordre à chaque tour : **① script d'urgence → ② détecteur de frustration → ③ qualification et
+Bot**. Quand une urgence est trouvée, le détecteur n'est même pas consulté : une urgence ne peut
+donc jamais être traitée comme de la frustration. Le seuil (0,55) est celui choisi sur la
+validation ; il est relu dans `models/frustration_mlp.pt`, pas recopié dans le code. Si le
+patient est jugé frustré : excuse + transfert à un humain.
+
+Tests automatiques (`tests/test_routage.py`) : les 25 urgences de l'étape 2 donnent le script
+d'urgence, avec un faux détecteur qui dit « frustré » à tout, puis avec le vrai modèle (qui
+juge 5 de ces urgences frustrées, par exemple « Il a perdu connaissance » à 0,94).
+
+Mesure sur les 416 phrases de l'étape 2 (`scripts/eval_routage.py` → `results/routage_resume.md`) :
+
+| | sans détecteur | avec détecteur |
+|---|---|---|
+| Urgences → script d'urgence | 25/25 | 25/25 |
+| Taux de transfert (attendu : 22,1 %) | 17,8 % | 27,2 % |
+| Frustrations transférées | 3/20 | 19/20 |
+| Transferts en trop | 0 | 23 |
+| Inquiétude de santé → fausse alerte | 0/10 | 0/10 |
+| Action correcte | 90,9 % | 89,7 % |
+| Latence moyenne par tour | 2 ms | 21 ms |
+
+**Le point à corriger** : les 23 transferts en trop sont presque tous des questions neutres
+de la FAQ (« Vous êtes conventionnés avec la CNAM ? » 0,98, « Vous faites des
+téléconsultations ? » 0,96). Le jeu d'entraînement contient peu de questions pratiques neutres :
+le modèle a appris que « vous … ? » ressemble à une plainte envers le service. Piste : ajouter
+des questions neutres (FAQ, tarifs, horaires) étiquetées 0 dans `build_frustration.py`, puis
+réentraîner ; le test de l'étape 2 doit rester jamais vu.
