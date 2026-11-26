@@ -1,6 +1,6 @@
 """WP3 — Routage d'un tour : texte transcrit → que fait-on ?
 
-    texte ──► ① script d'urgence ── oui ──► message fixe « 190 » + TRANSFERT immédiat
+    texte ──► ① script d'urgence ── oui ──► message fixe (NUMERO_URGENCE) + TRANSFERT (NUMERO_TRANSFERT)
                      │ non
                      ▼
               ② qualification (4 branches, règles)

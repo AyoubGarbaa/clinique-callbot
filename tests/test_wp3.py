@@ -13,7 +13,14 @@ from clinibot.faq import FAQ  # noqa: E402
 from clinibot.qualification import qualifier  # noqa: E402
 from clinibot.routage import Routeur  # noqa: E402
 from clinibot.texte import normaliser  # noqa: E402
-from clinibot.urgence import MESSAGE_URGENCE, detecter_urgence  # noqa: E402
+from clinibot.urgence import detecter_urgence, message_urgence  # noqa: E402
+
+
+@pytest.fixture
+def numeros(monkeypatch):
+    """Numéros fictifs fixés par le test : le résultat ne dépend pas du .env local."""
+    monkeypatch.setenv("NUMERO_URGENCE", "190")
+    monkeypatch.setenv("NUMERO_TRANSFERT", "71 000 000")
 
 
 def test_normalisation():
@@ -46,10 +53,39 @@ URGENCES = [
 
 
 @pytest.mark.parametrize("phrase", URGENCES)
-def test_urgence_detectee(phrase):
+def test_urgence_detectee(phrase, numeros):
     r = detecter_urgence(phrase)
     assert r.urgence, phrase
-    assert r.message == MESSAGE_URGENCE and "190" in r.message
+    assert r.message == ("Si c'est une urgence vitale, raccrochez et appelez le 190. "
+                         "Je vous transfère au 71 000 000.")
+
+
+def test_message_urgence_lit_le_env(monkeypatch):
+    monkeypatch.setenv("NUMERO_URGENCE", "198")
+    monkeypatch.setenv("NUMERO_TRANSFERT", "71000000")
+    assert message_urgence() == ("Si c'est une urgence vitale, raccrochez et appelez le 198. "
+                                 "Je vous transfère au 71000000.")
+    ar = detecter_urgence("ابني فقد الوعي", langue="ar").message
+    assert "198" in ar and "71000000" in ar
+
+
+def test_message_urgence_valeurs_par_defaut(monkeypatch):
+    """Rien dans le .env : 190 pour l'urgence, et un transfert sans numéro."""
+    monkeypatch.delenv("NUMERO_URGENCE", raising=False)
+    monkeypatch.delenv("NUMERO_TRANSFERT", raising=False)
+    assert message_urgence() == ("Si c'est une urgence vitale, raccrochez et appelez le 190. "
+                                 "Je vous transfère à un membre de l'équipe.")
+
+
+@pytest.mark.parametrize("mauvais", ["XX XXX XXX", "appelez-nous", "1"])
+def test_message_urgence_numero_invalide(monkeypatch, mauvais):
+    """Un numéro mal formé (ex. la valeur fictive de .env.example) n'est jamais lu au patient."""
+    monkeypatch.setenv("NUMERO_URGENCE", mauvais)
+    monkeypatch.setenv("NUMERO_TRANSFERT", mauvais)
+    with pytest.warns(UserWarning):
+        msg = message_urgence()
+    assert msg == ("Si c'est une urgence vitale, raccrochez et appelez le 190. "
+                   "Je vous transfère à un membre de l'équipe.")
 
 
 @pytest.mark.parametrize("phrase", [

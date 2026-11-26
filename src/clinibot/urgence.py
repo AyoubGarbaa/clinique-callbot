@@ -3,7 +3,8 @@
 Règle du cahier des charges : si le patient décrit une situation d'urgence
 (douleur thoracique, difficulté à respirer, perte de connaissance, saignement
 important, enfant qui ne réagit pas…), l'agent lit un message fixe
-(« appelez le 190, le SAMU ») et transfère immédiatement à un humain.
+(« raccrochez et appelez le {NUMERO_URGENCE} », 190 par défaut) et transfère immédiatement
+au {NUMERO_TRANSFERT}. Les deux numéros sont lus dans le .env.
 Il ne pose AUCUNE question de tri et ne juge JAMAIS la gravité.
 
 Pourquoi des mots-clés et pas un modèle ?
@@ -21,12 +22,30 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from clinibot.config import numero
 from clinibot.texte import compiler, normaliser
 
-MESSAGE_URGENCE = ("En cas d'urgence, raccrochez et appelez le 190, le SAMU. "
-                   "Je vous transfère immédiatement à un membre de l'équipe.")
-MESSAGE_URGENCE_AR = ("في حالة الطوارئ، أغلق الخط واتصل بالرقم 190، الإسعاف. "
-                      "سأحولك فورا إلى أحد أعضاء الفريق.")
+# Les deux numéros viennent du .env (NUMERO_URGENCE, NUMERO_TRANSFERT), jamais du code.
+NUMERO_URGENCE_DEFAUT = "190"   # SAMU en Tunisie : le message d'urgence n'est jamais sans numéro
+
+
+def numero_urgence() -> str:
+    return numero("NUMERO_URGENCE", NUMERO_URGENCE_DEFAUT)
+
+
+def numero_transfert() -> str | None:
+    """None si absent ou invalide : le message dit alors « un membre de l'équipe »."""
+    return numero("NUMERO_TRANSFERT")
+
+
+def message_urgence(langue: str = "fr") -> str:
+    """Message FIXE lu au patient. Relu à chaque appel : un changement du .env est pris en compte."""
+    u, t = numero_urgence(), numero_transfert()
+    if langue == "ar":
+        debut = f"إذا كانت حالة طوارئ تهدد الحياة، أغلق الخط واتصل بالرقم {u}. "
+        return debut + (f"سأحولك إلى الرقم {t}." if t else "سأحولك إلى أحد أعضاء الفريق.")
+    debut = f"Si c'est une urgence vitale, raccrochez et appelez le {u}. "
+    return debut + (f"Je vous transfère au {t}." if t else "Je vous transfère à un membre de l'équipe.")
 
 _ = r"(?:\w+ ){0,4}"  # jusqu'à 4 mots quelconques entre deux mots-clés
                        # (« douleur TRÈS FORTE DANS LA poitrine »)
@@ -116,5 +135,4 @@ def detecter_urgence(texte: str, langue: str = "fr") -> ResultatUrgence:
             extraits.append(m.group(0))
     if not groupes:
         return ResultatUrgence(False)
-    msg = MESSAGE_URGENCE_AR if langue == "ar" else MESSAGE_URGENCE
-    return ResultatUrgence(True, groupes, extraits, msg)
+    return ResultatUrgence(True, groupes, extraits, message_urgence(langue))

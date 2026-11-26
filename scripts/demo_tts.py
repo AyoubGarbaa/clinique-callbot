@@ -19,6 +19,7 @@ sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
 
 from clinibot.speech_gate import MSG_REPEAT, MSG_TRANSFER  # noqa: E402
 from clinibot.tts import synthesize  # noqa: E402
+from clinibot.urgence import message_urgence  # noqa: E402
 
 OUT = ROOT / "data" / "audio" / "output" / "tts_demo"
 
@@ -33,8 +34,7 @@ REPONSES = {
                               "avec votre ordonnance et votre carte CNAM."),
     "R05_redemander": ("fr", MSG_REPEAT),
     "R06_transfert": ("fr", MSG_TRANSFER),
-    "R07_urgence": ("fr", "En cas d'urgence, raccrochez et appelez le 190, le SAMU. "
-                          "Je vous transfère immédiatement à un membre de l'équipe."),
+    "R07_urgence": ("fr", message_urgence("fr")),   # numéros lus dans le .env
     "R08_accueil_ar": ("ar", "مرحبا بكم في المصحة. هل تريد حجز موعد جديد؟"),
 }
 

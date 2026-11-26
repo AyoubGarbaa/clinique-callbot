@@ -50,7 +50,17 @@ python scripts/eval_qualification.py --etiquette mon_essai   # -> results/qualif
 python scripts/eval_bot.py --etiquette mon_essai             # -> results/bot_resume.md
 python -m pytest tests -q
 ```
-Clés d'API : copier `.env.example` en `.env` (jamais commité).
+Réglages : copier `.env.example` en `.env` (jamais commité) et remplir :
+
+| Variable | Rôle | Si absente ou invalide |
+|---|---|---|
+| `NUMERO_URGENCE` | numéro lu dans le script d'urgence (« raccrochez et appelez le … ») | 190 (SAMU) |
+| `NUMERO_TRANSFERT` | numéro vers lequel l'agent transfère l'appel | « un membre de l'équipe », sans numéro |
+| `LLM_API_KEY` | clé d'API du LLM (étape 8) | — |
+
+Message d'urgence : « Si c'est une urgence vitale, raccrochez et appelez le {NUMERO_URGENCE}.
+Je vous transfère au {NUMERO_TRANSFERT}. » Un numéro n'accepte que des chiffres, des espaces et
+un « + » initial : une valeur mal formée n'est jamais lue au patient.
 
 ## Données (WP1)
 - **Catalogue** : 182 prestations, 20 spécialités, 25 médecins fictifs, 30 paires confondables.

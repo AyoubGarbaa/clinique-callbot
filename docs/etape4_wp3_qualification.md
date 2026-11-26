@@ -13,7 +13,7 @@
      │
      ▼
  ① Script d'urgence     mots-clés FR / dialecte / arabe            urgence.detecter_urgence
-     ├── urgence ──► « raccrochez et appelez le 190, le SAMU » + TRANSFERT immédiat
+     ├── urgence ──► « raccrochez et appelez le {NUMERO_URGENCE} » + TRANSFERT au {NUMERO_TRANSFERT}
      ▼
  ② Qualification        score de mots-clés pondérés, 4 branches     qualification.qualifier
      ├── nouveau_rdv   ──► Bot niveau 1 (étape 5)
@@ -39,8 +39,10 @@ Chaque motif existe en français, en dialecte tunisien écrit en lettres latines
 (« waja3 fi sadri », « ghma 3lih ») et en arabe (« ألم في الصدر »).
 
 Si un motif est trouvé, l'agent lit **toujours le même message** :
-« En cas d'urgence, raccrochez et appelez le 190, le SAMU. Je vous transfère immédiatement
-à un membre de l'équipe. » Il ne pose **aucune** question et ne juge **jamais** la gravité.
+« Si c'est une urgence vitale, raccrochez et appelez le {NUMERO_URGENCE}. Je vous transfère
+au {NUMERO_TRANSFERT}. » Les deux numéros sont lus dans le `.env` (voir le README) ; sans réglage,
+le numéro d'urgence vaut 190 (SAMU) et le transfert se fait « à un membre de l'équipe ».
+Il ne pose **aucune** question et ne juge **jamais** la gravité.
 
 **Pourquoi des mots-clés et pas un modèle ?**
 - instantané et gratuit (pas d'appel réseau) ;
