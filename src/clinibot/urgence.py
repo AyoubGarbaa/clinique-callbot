@@ -50,6 +50,24 @@ def message_urgence(langue: str = "fr") -> str:
 _ = r"(?:\w+ ){0,4}"  # jusqu'à 4 mots quelconques entre deux mots-clés
                        # (« douleur TRÈS FORTE DANS LA poitrine »)
 
+# Intoxication / ingestion (voir le groupe « intoxication_ingestion »)
+_TOX = (r"(?:(?:de |du |d )?(?:l )?(?:eau de )?javel|(?:du |des |un |le |de )?produits? (?:menager|d entretien"
+        r"|de nettoyage|pour (?:les |le )?(?:sol|wc|toilettes|vaisselle)|chimique)\w*|detergent\w*|deboucheur\w*"
+        r"|lessive\w*|capsules? de lessive|ammoniac\w*|acide\w*|soude caustique|white spirit|insecticide\w*"
+        r"|raticide\w*|mort aux rats|pesticide\w*|poison\w*|piles? boutons?|desinfectant\w*"
+        r"|bouteille (?:de|d) (?:produit|javel|whisky|vodka|alcool))")
+_MED = r"(?:medicament\w*|comprime\w*|cachet\w*|pilule\w*|gelule\w*|doliprane|somniferes?|anxiolytiques?)"
+_QTE = (r"(?:toute?s? (?:la |une |sa |ses |les |mes |tes |leur )?(?:boite|plaquette|flacon|tube)s?(?: de| d)?"
+        r"|tous (?:ses|mes|les|leurs)|trop de|beaucoup de|plein de|une boite(?: de)?|une plaquette(?: de)?"
+        r"|des dizaines de|une dizaine de|\d{2,})")
+# Verbes du dialecte au PASSÉ seulement pour les médicaments : « nechreb dwe » (présent) = je suis
+# un traitement, pas une intoxication.
+_BOIRE_AVALER_DIA = r"(?:chrab|chreb|chorb|cherb|chrb|bla3|bel3|bl3|kla|klet|kle)\w*"
+_TOX_DIA = (r"(?:el |l |ma )?(?:jevel|javel|jfel|jfal|sem|semm|benzine|acide|dwa el far|dwe el far"
+            r"|dwa mta3 el far|produit\w*|deboucheur\w*|pile\w*)")
+_MED_DIA = r"(?:el |l )?(?:dwe|dwa|dweya|dwet|7boub|7bouba|kachet\w*|comprime\w*|medicament\w*)"
+_QTE_DIA = r"(?:barcha|lkol|pakou|paku|3olba|el 3olba|boite|plaquette|kemla|kamla)"
+
 # Motifs écrits SANS accents (le texte est normalisé avant la recherche).
 # Regroupés par situation : le nom du groupe est enregistré dans le journal.
 MOTIFS: dict[str, list[str]] = {
@@ -102,7 +120,6 @@ MOTIFS: dict[str, list[str]] = {
     "autres_urgences_vitales": [
         r"convuls\w*", r"crise d epilepsie", r"avc", r"accident vasculaire",
         r"paralys\w*", r"(?:ne peut|n arrive) plus (?:a )?parler", r"bouche de travers",
-        r"intoxi\w*", r"empoisonn\w*", r"overdose", r"avale \w* (?:produit|javel|medicaments)",
         r"suicid\w*", r"me tuer", r"en finir avec (?:la )?vie", r"veux mourir",
         r"mettre fin a (?:mes|ses|ma|sa) (?:jours|vie)",
         r"accident\w*", rf"bless\w* {_}grave\w*", r"grave\w* bless\w*",
@@ -111,7 +128,33 @@ MOTIFS: dict[str, list[str]] = {
         rf"(?:visage|gorge|langue|levres|bouche) {_}gonfl\w*", rf"gonfl\w* {_}(?:visage|gorge|langue|levres)",
         r"perdu les eaux", r"en train d accoucher",
         r"samu", r"ambulance", r"190", r"urgences? vitales?",
-        r"\w*اسعاف\w*", r"\w*انتحار\w*", r"\w*تسمم\w*",
+        r"\w*اسعاف\w*", r"\w*انتحار\w*",
+    ],
+    # Ajouté après le holdout (« avalé toute une boîte de médicaments », « a bu de l'eau de
+    # javel » ratés) : toute la catégorie, pas seulement ces deux phrases.
+    # Deux familles de produits :
+    #   TOXIQUES (javel, ménager, poison, essence…) : avalés en n'importe quelle quantité → urgence ;
+    #   MÉDICAMENTS : seulement avec une QUANTITÉ anormale (« toute la boîte », « trop de ») ou un
+    #   verbe sans ambiguïté (« avalé ») ; « j'ai pris mes médicaments » / « nechreb dwe » (je
+    #   prends un traitement) ne doivent PAS déclencher le script.
+    "intoxication_ingestion": [
+        r"intoxi\w*", r"empoisonn\w*", r"overdose", r"surdose", r"anti ?poison",
+        # français — produit toxique avalé / bu / mangé / mis dans la bouche
+        rf"(?:avale\w*|bu|boit|ingere\w*|mange\w*|croque\w*|lech\w*|mis {_}bouche) {_}{_TOX}",
+        rf"{_TOX} {_}(?:avale\w*|bu|ingere\w*|dans (?:la|sa) bouche)",
+        # français — médicaments : « avalé » (passé, pas l'infinitif « avaler » des questions
+        # pratiques), ou une quantité anormale, ou « par erreur »
+        rf"(?:avale|avalee|avales|avalees) {_}{_MED}",
+        rf"(?:avale\w*|bu|pris|mange\w*|ingere\w*) {_}{_QTE} {_}{_MED}",
+        rf"(?:avale\w*|pris|mange\w*) {_}{_MED} {_}(?:par erreur|par accident|de (?:son|sa|ses|mon|ma|mes) "
+        rf"(?:pere|mere|grand \w+|papy|mamie|papi)\w*)",
+        # dialecte — chrab (a bu), bla3 (a avalé), kla (a mangé)
+        rf"{_BOIRE_AVALER_DIA} {_}{_TOX_DIA}",
+        rf"{_BOIRE_AVALER_DIA} {_}{_QTE_DIA} {_}{_MED_DIA}", rf"{_BOIRE_AVALER_DIA} {_}{_MED_DIA} {_}{_QTE_DIA}",
+        # arabe
+        r"\w*تسمم\w*", rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}\w*(?:جافيل|مبيد|بنزين|مطهر|كلور)\w*",
+        rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}(?:سم|السم)",
+        rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}(?:علبة|كل|كثير)\w* {_}\w*(?:دواء|ادوي|حبوب)\w*",
     ],
 }
 _REGEX = {groupe: compiler(m) for groupe, m in MOTIFS.items()}

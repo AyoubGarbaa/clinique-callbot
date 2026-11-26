@@ -33,8 +33,9 @@ Tout le traitement prend **moins d'une milliseconde** par phrase : c'est néglig
 ## ① Script d'urgence (`src/clinibot/urgence.py`)
 
 **Principe.** Une liste de motifs regroupés par situation : douleur thoracique, respiration,
-perte de connaissance, saignement important, autres urgences vitales (AVC, convulsions,
-intoxication, idées suicidaires, accident, brûlure grave, réaction allergique…).
+perte de connaissance, saignement important, intoxication / ingestion (médicaments en quantité, javel, produits ménagers, poison… ;
+ajoutée après le holdout de l'étape 6, voir `docs/resumes/etape_6.md`), autres urgences vitales (AVC, convulsions,
+idées suicidaires, accident, brûlure grave, réaction allergique…).
 Chaque motif existe en français, en dialecte tunisien écrit en lettres latines
 (« waja3 fi sadri », « ghma 3lih ») et en arabe (« ألم في الصدر »).
 

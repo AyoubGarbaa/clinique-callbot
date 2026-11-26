@@ -182,6 +182,27 @@ d'urgence par mots-clés ne détecte que **23 urgences sur 25**, avec ou sans d�
 - « Mon enfant a bu de l'eau de javel » : aucun motif pour « bu ».
 
 Sur les 416 phrases, le rappel était de 100 %, parce que les motifs avaient été écrits en les
-regardant. Le holdout montre que ce rappel ne se généralise pas complètement. Ces deux motifs
-**n'ont pas encore été corrigés** : les corriger à partir du holdout le rendrait, lui aussi,
-déjà vu.
+regardant. Le holdout montre que ce rappel ne se généralise pas complètement.
+
+**Correction : toute la catégorie « intoxication / ingestion »** (`results/urgence_historique.md`).
+On n'a pas seulement ajouté les deux phrases ratées. On a ajouté toute la catégorie : médicaments
+avalés ou pris en quantité anormale (« toute la plaquette », « trop de »), javel, produits
+ménagers, déboucheur, lessive, acide, poison, mort aux rats, piles, overdose, en français, en
+dialecte (chrab, bla3, kla + jevel, dwe, 7boub…), en mélange et en arabe. Les médicaments ne
+déclenchent le script qu'avec « avalé », une quantité anormale ou « par erreur » : « j'ai pris
+mes médicaments », « dois-je avaler le comprimé ? » et « nechreb dwe kol nhar » (je prends mon
+traitement chaque jour) ne déclenchent pas l'alerte. 24 phrases nouvelles d'intoxication et
+11 phrases de traitement normal sont testées automatiquement (`tests/test_wp3.py`).
+
+| | officielle (avant correction) | après correction |
+|---|---|---|
+| Urgences → script, 416 phrases | 25/25 | 25/25 |
+| **Urgences → script, holdout** | **23/25 (score officiel)** | 25/25 (après correction, plus à l'aveugle) |
+| Fausses alertes : 416 · holdout · 532 · FAQ (94) · audios | 0 · 0 · 0 · 0 · 0 | 0 · 0 · 0 · 0 · 0 |
+
+Un premier essai exigeait une quantité pour tous les médicaments. Il ratait « Ma fille a avalé
+des médicaments » (416 phrases), qui était détectée avant. Le script de comparaison l'a signalé,
+et le motif a été corrigé : une correction ne doit jamais faire baisser le rappel.
+Le score officiel reste 23/25. Le score « après correction » n'est plus à l'aveugle, puisque le
+holdout a guidé la correction. Pour mesurer à nouveau à l'aveugle, il faudra de nouvelles
+phrases d'urgence, idéalement écrites par quelqu'un d'autre.

@@ -121,7 +121,12 @@ def main() -> int:
           "ont été regardées avant d'écrire les nouvelles données de la v2 : ce jeu n'est **plus "
           "complètement inédit** et favorise la v2. Le vrai test inédit est `holdout_securite.csv` "
           "(91 phrases écrites avant l'entraînement de la v2, jamais utilisées pour entraîner, "
-          "choisir le seuil ou corriger des données).", ""]
+          "choisir le seuil ou corriger des données).", "",
+          "> **Script d'urgence.** Il a été corrigé APRÈS la première évaluation du holdout (catégorie "
+          "« intoxication / ingestion »). Le score officiel du holdout est celui d'avant correction, "
+          "**23/25** (commit 5da5e38, `urgence_historique.md`). Si ce fichier est régénéré avec le "
+          "script corrigé, la ligne « urgences → script » du holdout est un score **après correction**, "
+          "plus à l'aveugle.", ""]
     details, histo = [], {v: {"version": v, "seuil": d.seuil} for v, d in dets.items()}
     ok_urgences = True
 

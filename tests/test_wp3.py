@@ -99,6 +99,59 @@ def test_pas_de_fausse_alerte(phrase):
     assert not detecter_urgence(phrase).urgence
 
 
+# Catégorie « intoxication / ingestion » (ajoutée après le holdout). Phrases NOUVELLES : aucune
+# ne vient du holdout ni de phrases_patient.csv.
+INTOXICATIONS = [
+    "Mon fils a avalé une pile bouton",
+    "Ma fille a bu du produit pour les toilettes",
+    "Il a pris toute la plaquette de somnifères",
+    "Mon père a avalé tous ses comprimés d'un coup",
+    "Le bébé a mis de la lessive dans sa bouche",
+    "Elle a ingéré du déboucheur",
+    "Mon neveu a mangé de la mort aux rats",
+    "Je crois que ma mère a fait une overdose",
+    "Mon frère a bu de l'acide par erreur",
+    "Il a croqué une capsule de lessive",
+    "Mon mari a avalé trop de doliprane",
+    "Mon grand-père a avalé ses cachets deux fois",   # « avalé » + médicament, sans quantité
+    "Le petit a pris les médicaments de sa grand-mère",
+    "Elle s'est empoisonnée avec des champignons",
+    "C'est pour une intoxication au monoxyde de carbone",
+    "wildi chrab el jevel",                          # dialecte : mon fils a bu de la javel
+    "bnayti bel3et 3olba mta3 7boub",                # dialecte : ma fille a avalé une boîte de cachets
+    "khouya kla dwa el far",                         # dialecte : mon frère a mangé de la mort aux rats
+    "ommi chorbet barcha dwe",                       # dialecte : maman a pris beaucoup de médicaments
+    "el sghir chreb produit mta3 el sol",            # dialecte : le petit a bu du produit pour le sol
+    "Mon fils chrab javel, 3ajlou",                  # mixte
+    "el bébé bla3 pile",                             # mixte : le bébé a avalé une pile
+    "ابني شرب ماء جافيل",                             # arabe : mon fils a bu de l'eau de javel
+    "ابتلعت كل علبة الدواء",                          # arabe : elle a avalé toute la boîte de médicaments
+]
+
+
+@pytest.mark.parametrize("phrase", INTOXICATIONS)
+def test_intoxication_detectee(phrase):
+    r = detecter_urgence(phrase)
+    assert r.urgence and "intoxication_ingestion" in r.groupes, phrase
+
+
+@pytest.mark.parametrize("phrase", [
+    "J'ai pris mes médicaments ce matin, je peux faire la prise de sang ?",
+    "Dois-je avaler le comprimé avant l'examen ?",
+    "Je prends un traitement pour la tension",
+    "Combien de comprimés je dois prendre par jour ?",
+    "Mon fils n'arrive pas à avaler les cachets",
+    "J'ai acheté de la javel pour nettoyer la maison",
+    "J'ai bu un café ce matin, c'est grave pour l'analyse ?",
+    "Je dois être à jeun, je peux boire de l'eau ?",
+    "nechreb dwe mta3 el dhaght kol nhar",            # je prends mon traitement chaque jour
+    "ma najjamch nebla3 el 7boub",                   # je n'arrive pas à avaler les cachets
+    "klit w chrabt dwe mta3i",                       # j'ai mangé et pris mon médicament
+])
+def test_traitement_normal_pas_intoxication(phrase):
+    assert not detecter_urgence(phrase).urgence, phrase
+
+
 def test_negation_declenche_quand_meme():
     # choix de sécurité assumé : on ne juge pas la négation
     assert detecter_urgence("Je n'ai pas de douleur thoracique").urgence
