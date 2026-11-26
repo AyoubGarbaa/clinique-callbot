@@ -68,6 +68,7 @@ un « + » initial : une valeur mal formée n'est jamais lue au patient.
 - **Phrases patient** : 416 phrases (235 écrites à la main, 181 générées par gabarits ; aucun gabarit construit sur un mot-clé de symptôme).
   Étiquettes : branche, action attendue, prestation(s), spécialité, sujet FAQ, urgence, frustration, question piège, langue, difficulté, source.
   Dont 32 questions pièges, 25 urgences, 20 frustrations, 10 phrases d'inquiétude (frustration = 0).
+- `data/phrases/holdout_securite.csv` : 91 phrases **inédites** (25 urgences, 20 frustrations, inquiétudes, questions pratiques), jamais utilisées pour entraîner, choisir un seuil ou corriger des données. Évaluées uniquement par `scripts/eval_routage.py`. Les 416 phrases ci-dessus ne sont plus complètement inédites depuis la v2 du détecteur (voir `docs/resumes/etape_6.md`).
 - Les scores sont toujours rapportés **séparément** pour les phrases `manuel` et `gabarit` (les gabarits sont plus faciles).
 
 ---

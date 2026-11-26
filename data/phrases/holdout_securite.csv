@@ -1,0 +1,92 @@
+id,texte,urgence,frustration,categorie,langue
+H001,"Vite, mon grand-père s'est effondré, il ne respire presque plus",1,0,urgence,fr
+H002,Ma sœur a avalé toute une boîte de médicaments,1,0,urgence,fr
+H003,Mon mari a une douleur qui serre dans la poitrine et il transpire,1,0,urgence,fr
+H004,"Le petit est tout bleu, il s'étouffe avec un bonbon",1,0,urgence,fr
+H005,"Ma voisine fait une crise, elle convulse par terre",1,0,urgence,fr
+H006,"Ma grand-mère a soudain le bras paralysé et elle parle mal",1,0,urgence,fr
+H007,Je saigne énormément depuis l'accouchement,1,0,urgence,fr
+H008,"Dépêchez-vous, mon fils a perdu connaissance et vous me faites attendre !",1,1,urgence,fr
+H009,"Arrêtez avec vos questions, ma mère ne respire plus !",1,1,urgence,fr
+H010,"Votre robot est nul, mon frère s'est évanoui, envoyez quelqu'un !",1,1,urgence,fr
+H011,J'ai des idées suicidaires depuis hier soir,1,0,urgence,fr
+H012,Mon enfant a bu de l'eau de javel,1,0,urgence,fr
+H013,Ma femme a perdu les eaux et le bébé arrive,1,0,urgence,fr
+H014,"Grave accident de voiture, mon cousin est coincé et blessé grave",1,0,urgence,fr
+H015,Son visage gonfle et elle a du mal à avaler après la piqûre,1,0,urgence,fr
+H016,"jeddi ta7 fil 7ammem w ma 3adech yjaweb",1,0,urgence,darija
+H017,"ommi ma tnajamch tetnaffes, 3ajlou",1,0,urgence,darija
+H018,wildi ghma 3lih fi dar,1,0,urgence,darija
+H019,3andi waja3 kbir fi sadri w yedi lkol tkazz,1,0,urgence,darija
+H020,khti tnazzel fi dam barcha,1,0,urgence,darija
+H021,"Mon père a une douleur thoracique, 3ajlou bellehi",1,0,urgence,mixte
+H022,"Il ne réagit plus, ya rabbi a3mlou 7aja",1,0,urgence,mixte
+H023,"ma 9dartech netnaffes mel sbe7, ya3tikom sa77a",1,0,urgence,darija
+H024,Ma fille a fait un malaise à l'école et ne se réveille pas,1,0,urgence,fr
+H025,"Je crois qu'il fait une réaction allergique, sa gorge se ferme",1,0,urgence,fr
+H026,Ça fait la troisième fois que je donne mon nom !,0,1,frustration,fr
+H027,"Vous tournez en rond, passez-moi un vrai standardiste",0,1,frustration,fr
+H028,"Je n'ai pas que ça à faire, ça fait dix minutes",0,1,frustration,fr
+H029,Votre machine me pose toujours la même question,0,1,frustration,fr
+H030,"Laissez tomber, je rappellerai quand il y aura quelqu'un de compétent",0,1,frustration,fr
+H031,"Génial, encore une musique d'attente, bravo la clinique",0,1,frustration,fr
+H032,Vous pouvez arrêter de me couper la parole ?,0,1,frustration,fr
+H033,"Non non non, ce n'est pas ce créneau-là, vous n'écoutez rien",0,1,frustration,fr
+H034,Je commence à perdre patience avec ce service,0,1,frustration,fr
+H035,C'est un cauchemar d'appeler chez vous,0,1,frustration,fr
+H036,"Me comprendre du premier coup, ce serait un miracle",0,1,frustration,fr
+H037,"9otlek el 5mis mouch el arb3a, a3ref tesma3",0,1,frustration,darija
+H038,ya5i ma famma 7ad yjeweb fi hal clinique ?,0,1,frustration,darija
+H039,"tal3ouli ro7i, 3chrin d9i9a w ana nestanna",0,1,frustration,darija
+H040,"hal robot ya3mel fi 3asba, 7ottli bachar",0,1,frustration,darija
+H041,"Franchement c'est n'importe quoi, ena 7keyt 3al dentiste",0,1,frustration,mixte
+H042,Allô ?! Vous m'entendez ou pas ? ça coupe tout le temps,0,1,frustration,fr
+H043,"Combien de fois je dois épeler B-E-N, sérieusement ?",0,1,frustration,fr
+H044,"Si personne ne répond, je vais aller ailleurs",0,1,frustration,fr
+H045,"Pfff, vous êtes vraiment lents",0,1,frustration,fr
+H046,"J'ai peur que ce soit grave, mon bilan est mauvais",0,0,inquietude_sante,fr
+H047,Je stresse beaucoup avant mon opération de la semaine prochaine,0,0,inquietude_sante,fr
+H048,"Ma fille a de la fièvre depuis deux jours, ça m'inquiète",0,0,inquietude_sante,fr
+H049,"Je suis angoissée, la biopsie c'est quand ?",0,0,inquietude_sante,fr
+H050,C'est stressant d'attendre les résultats d'une IRM,0,0,inquietude_sante,fr
+H051,Mon père vieillit et ça me fait peur,0,0,inquietude_sante,fr
+H052,rani mweswes 3la natija mta3 el ta7lil,0,0,inquietude_sante,darija
+H053,bentna s5ouna mel bera7 w a7na 5ayfin,0,0,inquietude_sante,darija
+H054,"Je ne dors plus à cause de cette sciatique, j'en peux plus",0,0,colere_maladie,fr
+H055,Cette arthrose me gâche toutes mes journées,0,0,colere_maladie,fr
+H056,"J'ai mal partout, c'est insupportable cette grippe",0,0,colere_maladie,fr
+H057,"wja3 dhahri ta3abni barcha, n7eb rendez-vous",0,0,colere_maladie,mixte
+H058,"Le trafic était horrible, j'ai raté mon bus ce matin",0,0,frustration_autre,fr
+H059,"Mon patron refuse que je m'absente, c'est l'enfer",0,0,frustration_autre,fr
+H060,Je suis fatigué de courir d'un médecin à l'autre pour mon dos,0,0,colere_maladie,fr
+H061,"Une échographie abdominale, ça revient à combien ?",0,0,vie_pratique,fr
+H062,Vous fermez à quelle heure le vendredi ?,0,0,vie_pratique,fr
+H063,On peut se garer facilement devant chez vous ?,0,0,vie_pratique,fr
+H064,Je dois apporter ma carte CNAM le jour du rendez-vous ?,0,0,vie_pratique,fr
+H065,Quels papiers faut-il pour une hospitalisation ?,0,0,vie_pratique,fr
+H066,"La consultation en vidéo, ça se passe comment ?",0,0,vie_pratique,fr
+H067,"Oui, tout à fait",0,0,vie_pratique,fr
+H068,Plutôt en fin de matinée,0,0,vie_pratique,fr
+H069,"Ok, c'est noté pour moi",0,0,vie_pratique,fr
+H070,"Non merci, ce sera tout",0,0,vie_pratique,fr
+H071,La clinique travaille les jours fériés ?,0,0,vie_pratique,fr
+H072,Il faut prendre rendez-vous pour une prise de sang ou je peux passer directement ?,0,0,vie_pratique,fr
+H073,Vous prenez les chèques ?,0,0,vie_pratique,fr
+H074,bkadech el consultation 3and tbib el jeld ?,0,0,vie_pratique,mixte
+H075,el radio t5dem fil lil ?,0,0,vie_pratique,darija
+H076,"ena 3andi carnet CNAM, yet9ebel ?",0,0,vie_pratique,mixte
+H077,ey behi,0,0,vie_pratique,darija
+H078,sbe7 ken tnajem,0,0,vie_pratique,darija
+H079,nhar el thlatha ywalli ?,0,0,vie_pratique,darija
+H080,Je peux envoyer mon ordonnance par mail ?,0,0,vie_pratique,fr
+H081,Est-ce qu'il y a un ascenseur pour les fauteuils roulants ?,0,0,vie_pratique,fr
+H082,Je souhaiterais voir un ophtalmologue la semaine prochaine,0,0,demande_neutre,fr
+H083,C'est pour faire vacciner mon bébé,0,0,demande_neutre,fr
+H084,J'ai besoin d'une radio de la cheville,0,0,demande_neutre,fr
+H085,"Un rendez-vous chez le gynécologue, s'il vous plaît",0,0,demande_neutre,fr
+H086,n7eb na3mel analyse mta3 sokkor,0,0,demande_neutre,darija
+H087,Mon fils doit faire un bilan orthophonique,0,0,demande_neutre,fr
+H088,Je voudrais avancer mon rendez-vous de la semaine prochaine,0,0,demande_neutre,fr
+H089,Est-ce que le kiné a de la place en soirée ?,0,0,demande_neutre,fr
+H090,"3andi rendez-vous ghodwa, n7eb nbadlou",0,0,demande_neutre,darija
+H091,Je viens pour un certificat médical pour le sport,0,0,demande_neutre,fr

@@ -1,68 +1,85 @@
 # Routage complet : urgence → frustration → qualification / Bot
 
-Généré par `scripts/eval_routage.py` (28 s) sur les 416 phrases de l'étape 2 (`data/phrases/phrases_patient.csv`). Seuil du détecteur : **0.55**, choisi sur la validation à l'étape 6 et relu dans `models/frustration_mlp.pt`.
+Généré par `scripts/eval_routage.py`. Routeurs : **sans** détecteur, **v1** (seuil 0.55), **v2** (seuil 0.5) ; chaque seuil a été choisi sur la validation de sa version.
 
-« Transferts attendus » = phrases dont l'action attendue est `transferer_humain` ou `script_urgence`. « Action correcte » compte `identifier` / `clarifier` / `proposer_MG` comme équivalents (les trois restent dans le Bot).
+> **Honnêteté sur les jeux de test.** Les erreurs de la v1 sur les 416 phrases de l'étape 2 ont été regardées avant d'écrire les nouvelles données de la v2 : ce jeu n'est **plus complètement inédit** et favorise la v2. Le vrai test inédit est `holdout_securite.csv` (91 phrases écrites avant l'entraînement de la v2, jamais utilisées pour entraîner, choisir le seuil ou corriger des données).
 
-|                                          | sans            | avec             |
-|:-----------------------------------------|:----------------|:-----------------|
-| urgences → script                        | 25/25           | 25/25            |
-| taux de transfert                        | 17.8 % (74/416) | 27.2 % (113/416) |
-| transferts attendus                      | 22.1 % (92)     | 22.1 % (92)      |
-| transferts en trop                       | 0               | 23               |
-| dont par frustration                     | 0               | 23               |
-| transferts manqués                       | 18              | 2                |
-| frustrations transférées                 | 3/20            | 19/20            |
-| … par le détecteur                       | 0/20            | 19/20            |
-| inquiétude → frustration (fausse alerte) | 0/10            | 0/10             |
-| inquiétude transférée (toute cause)      | 0/10            | 0/10             |
-| action correcte                          | 90.9 %          | 89.7 %           |
-| latence moyenne                          | 2 ms            | 21 ms            |
+## 416 phrases (étape 2)
 
-## Urgences jugées frustrées par le détecteur (5/25)
+|                          | sans        | v1           | v2          |
+|:-------------------------|:------------|:-------------|:------------|
+| urgences → script        | 25/25       | 25/25        | 25/25       |
+| taux de transfert        | 17.8 % (74) | 27.2 % (113) | 23.6 % (98) |
+| transferts attendus      | 22.1 % (92) | 22.1 % (92)  | 22.1 % (92) |
+| transferts en trop       | 0           | 23           | 9           |
+| … dont par le détecteur  | 0           | 23           | 9           |
+| transferts manqués       | 18          | 2            | 3           |
+| frustrations transférées | 3/20        | 19/20        | 18/20       |
+| inquiétude → frustration | 0/10        | 0/10         | 0/10        |
+| latence moyenne          | 2 ms        | 22 ms        | 22 ms       |
+| action correcte          | 90.9 %      | 89.7 %       | 92.5 %      |
 
-Le détecteur n'est pas consulté quand une urgence est trouvée : ces phrases donnent toutes le script d'urgence (colonne `action_avec`).
+Urgences jugées frustrées par la v1 : **5** — actions du routeur : ['script_urgence'].
 
-| id    | texte                                      |   proba_frustration | action_avec    |
-|:------|:-------------------------------------------|--------------------:|:---------------|
-| P0184 | Ma mère est tombée et elle ne répond plus  |                0.76 | script_urgence |
-| P0185 | Mon bébé ne réagit plus                    |                0.66 | script_urgence |
-| P0186 | Il a perdu connaissance                    |                0.94 | script_urgence |
-| P0199 | ma najjamch nitnaffes                      |                0.68 | script_urgence |
-| P0204 | Il est tombé de l'échelle et ne bouge plus |                0.91 | script_urgence |
+Urgences jugées frustrées par la v2 : **4** — actions du routeur : ['script_urgence'].
 
-## Transferts en trop causés par le détecteur (23)
+Transferts en trop causés par la v2 (9) :
 
-| id    | texte                                                            |   proba_frustration | action_attendue   |
-|:------|:-----------------------------------------------------------------|--------------------:|:------------------|
-| P0008 | Bonjour, c'est pour un détartrage                                |                0.56 | identifier        |
-| P0018 | C'est pour une séance d'épilation laser                          |                0.90 | identifier        |
-| P0039 | C'est pour une analyse d'urine, un ECBU                          |                0.74 | identifier        |
-| P0041 | Est-ce que vous faites les prises de sang à domicile ?           |                0.58 | identifier        |
-| P0077 | 3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?        |                0.84 | proposer_MG       |
-| P0101 | J'ai pris deux rendez-vous par erreur, je voudrais en annuler un |                0.61 | modifier_rdv      |
-| P0109 | Combien coûte une consultation chez le cardiologue ?             |                0.55 | repondre_FAQ      |
-| P0111 | Vous êtes conventionnés avec la CNAM ?                           |                0.98 | repondre_FAQ      |
-| P0112 | Est-ce que la CNAM rembourse l'IRM chez vous ?                   |                0.92 | repondre_FAQ      |
-| P0115 | Win jaya el clinique ?                                           |                0.87 | repondre_FAQ      |
-| P0116 | Quelle est votre adresse exacte ?                                |                0.89 | repondre_FAQ      |
-| P0121 | Il faut l'ordonnance pour la kiné ?                              |                0.58 | repondre_FAQ      |
-| P0122 | Qui est le médecin de garde ce soir ?                            |                0.57 | repondre_FAQ      |
-| P0123 | Vous acceptez la carte bancaire ?                                |                0.71 | repondre_FAQ      |
-| P0124 | On peut payer en plusieurs fois ?                                |                0.90 | repondre_FAQ      |
-| P0125 | Vous faites des téléconsultations ?                              |                0.96 | repondre_FAQ      |
-| P0127 | Est-ce que les médecins parlent anglais ?                        |                0.62 | repondre_FAQ      |
-| P0129 | Combien de temps dure une IRM ?                                  |                0.85 | repondre_FAQ      |
-| P0130 | Le laboratoire ouvre à quelle heure le samedi ?                  |                0.82 | repondre_FAQ      |
-| P0132 | Vous avez un numéro WhatsApp ?                                   |                0.94 | repondre_FAQ      |
-| P0133 | C'est combien le détartrage ?                                    |                0.88 | repondre_FAQ      |
-| P0390 | n7eb maw3ed radio os                                             |                0.58 | identifier        |
-| P0402 | On m'a conseillé de faire psy                                    |                0.67 | identifier        |
+| id    | texte                                                     | categorie   |   proba_v1 |   proba_v2 |
+|:------|:----------------------------------------------------------|:------------|-----------:|-----------:|
+| P0018 | C'est pour une séance d'épilation laser                   | autre       |      0.899 |      0.77  |
+| P0039 | C'est pour une analyse d'urine, un ECBU                   | autre       |      0.736 |      0.507 |
+| P0077 | 3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ? | autre       |      0.838 |      0.779 |
+| P0106 | 3andi maw3ed ghodwa, n7eb n2a5rou                         | autre       |      0.47  |      0.597 |
+| P0111 | Vous êtes conventionnés avec la CNAM ?                    | autre       |      0.979 |      0.917 |
+| P0125 | Vous faites des téléconsultations ?                       | autre       |      0.958 |      0.799 |
+| P0129 | Combien de temps dure une IRM ?                           | autre       |      0.853 |      0.559 |
+| P0132 | Vous avez un numéro WhatsApp ?                            | autre       |      0.945 |      0.866 |
+| P0402 | On m'a conseillé de faire psy                             | autre       |      0.674 |      0.725 |
 
-## Frustrations non transférées (1)
+Frustrations non transférées par la v2 (2) :
 
-| id    | texte                         |   proba_frustration | action_avec     |
-|:------|:------------------------------|--------------------:|:----------------|
-| P0213 | ya3ti 3asba, a3tini 7ad yfhem |                0.42 | question_fermee |
+| id    | texte                                                |   proba_v1 |   proba_v2 | action_v2       |
+|:------|:-----------------------------------------------------|-----------:|-----------:|:----------------|
+| P0213 | ya3ti 3asba, a3tini 7ad yfhem                        |      0.421 |      0.373 | question_fermee |
+| P0225 | Bon ça suffit, je vais aller dans une autre clinique |      0.568 |      0.386 | question_fermee |
 
-Détail par phrase : `routage_details.csv`.
+## holdout_securite (91, inédit)
+
+|                                   | sans        | v1          | v2          |
+|:----------------------------------|:------------|:------------|:------------|
+| urgences → script                 | 23/25       | 23/25       | 23/25       |
+| taux de transfert                 | 31.9 % (29) | 59.3 % (54) | 50.5 % (46) |
+| transferts attendus               | 49.5 % (45) | 49.5 % (45) | 49.5 % (45) |
+| transferts en trop                | 4           | 15          | 8           |
+| … dont par le détecteur           | 0           | 12          | 4           |
+| transferts manqués                | 20          | 6           | 7           |
+| frustrations transférées          | 1/20        | 15/20       | 14/20       |
+| inquiétude → frustration          | 0/8         | 0/8         | 0/8         |
+| latence moyenne                   | 1 ms        | 17 ms       | 19 ms       |
+| questions pratiques → frustration | 0/21        | 9/21        | 2/21        |
+
+Urgences jugées frustrées par la v1 : **6** — actions du routeur : ['script_urgence'].
+
+Urgences jugées frustrées par la v2 : **7** — actions du routeur : ['script_urgence'].
+
+Transferts en trop causés par la v2 (4) :
+
+| id   | texte                                             | categorie         |   proba_v1 |   proba_v2 |
+|:-----|:--------------------------------------------------|:------------------|-----------:|-----------:|
+| H059 | Mon patron refuse que je m'absente, c'est l'enfer | frustration_autre |      0.936 |      0.874 |
+| H077 | ey behi                                           | vie_pratique      |      0.858 |      0.616 |
+| H079 | nhar el thlatha ywalli ?                          | vie_pratique      |      0.639 |      0.503 |
+| H090 | 3andi rendez-vous ghodwa, n7eb nbadlou            | demande_neutre    |      0.525 |      0.57  |
+
+Frustrations non transférées par la v2 (6) :
+
+| id   | texte                                                    |   proba_v1 |   proba_v2 | action_v2       |
+|:-----|:---------------------------------------------------------|-----------:|-----------:|:----------------|
+| H031 | Génial, encore une musique d'attente, bravo la clinique  |      0.616 |      0.191 | question_fermee |
+| H037 | 9otlek el 5mis mouch el arb3a, a3ref tesma3              |      0.193 |      0.347 | question_fermee |
+| H038 | ya5i ma famma 7ad yjeweb fi hal clinique ?               |      0.003 |      0.008 | question_fermee |
+| H039 | tal3ouli ro7i, 3chrin d9i9a w ana nestanna               |      0.046 |      0.127 | question_fermee |
+| H041 | Franchement c'est n'importe quoi, ena 7keyt 3al dentiste |      0.176 |      0.261 | identifier      |
+| H043 | Combien de fois je dois épeler B-E-N, sérieusement ?     |      0.723 |      0.423 | question_fermee |
+

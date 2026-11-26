@@ -8,8 +8,11 @@ Suit la section « Modèle 1 » du README :
     4. seuil de décision 0,30 → 0,70 choisi sur la validation ;
     5. références : règles / lexique, régression logistique sur les mêmes embeddings ;
     6. validation croisée 5 plis (train + val, par groupe) pour la variance du score ;
-    7. UN SEUL passage sur le test : interne (15 %) et externe (416 phrases de l'étape 2,
-       jamais vues : 20 frustrées, 10 inquiétudes, 25 urgences).
+    7. UN SEUL passage sur le test : interne (15 %) et externe (416 phrases de l'étape 2 :
+       20 frustrées, 10 inquiétudes, 25 urgences). ATTENTION (v2) : on a regardé les erreurs
+       de la v1 sur ces 416 phrases avant d'ajouter les questions pratiques ; ce jeu n'est
+       donc plus complètement inédit. Le vrai test inédit est data/phrases/holdout_securite.csv,
+       évalué une seule fois par scripts/eval_routage.py.
 
 Sorties (results/) :
     grid_frustration.csv          tous les essais de la grille
@@ -281,12 +284,16 @@ def main() -> int:
     # --- 6. Résumé -------------------------------------------------------------------------
     pct = lambda v: f"{v:.2f}"  # noqa: E731
     md = [
-        "# Détecteur de frustration — résultats (étape 6 / WP5, modèle 1)", "",
+        "# Détecteur de frustration — résultats v2 (étape 6 / WP5, modèle 1)", "",
+        "v2 = v1 + 50 questions pratiques et réponses courtes neutres (catégorie `vie_pratique`). "
+        "Résultats de la v1 : `frustration_resume_v1.md` ; comparaison v1 / v2 : `frustration_historique.md`.", "",
         f"Généré par `scripts/train_frustration.py` (graine {GRAINE}, {time.time() - t0:.0f} s).", "",
         "## Données", "",
         f"- `data/phrases/frustration.csv` : {len(df)} phrases ({int(y.sum())} frustrées), "
         f"découpage par groupe : train {tr.sum()} · val {va.sum()} · test {te.sum()}.",
-        f"- Test externe : les {len(ext)} phrases de l'étape 2 (jamais vues ; {int(yext.sum())} frustrées, "
+        f"- Test externe : les {len(ext)} phrases de l'étape 2 (jamais utilisées pour entraîner ni pour choisir le seuil, "
+        "mais PLUS inédites depuis la v2 : leurs erreurs ont guidé l'ajout des questions pratiques ; "
+        "le vrai test inédit est `holdout_securite.csv`, voir `routage_resume.md` ; {int(yext.sum())} frustrées, "
         f"{(ext.categorie == 'inquietude_sante').sum()} inquiétudes, {(ext.categorie == 'urgence').sum()} urgences).",
         f"- Embeddings gelés : `{MODELE_EMB}` (384 dim.).", "",
         "Répartition par catégorie (stratifiée, par groupe) :", "",

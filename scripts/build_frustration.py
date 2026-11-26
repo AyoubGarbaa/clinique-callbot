@@ -34,9 +34,11 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.stdout.reconfigure(encoding="utf-8")  # console Windows (cp1252)
 sys.path.insert(0, str(ROOT / "src"))
 from clinibot.texte import normaliser  # noqa: E402
+from rapidfuzz import fuzz, process  # noqa: E402
 
 OUT = ROOT / "data" / "phrases" / "frustration.csv"
 EXTERNE = ROOT / "data" / "phrases" / "phrases_patient.csv"
+HOLDOUT = ROOT / "data" / "phrases" / "holdout_securite.csv"   # vrai test inédit (v2)
 
 # ===================================================================== 1 = FRUSTRATION
 # Format : "texte|langue"   (la catégorie est donnée par la clé du dictionnaire)
@@ -309,7 +311,72 @@ NEGATIFS = {
         "Je voudrais parler à quelqu'un pour un dossier administratif|fr",
         "n7eb nahki m3a el accueil 3al facture|mixte",
     ],
+    # v2 — questions pratiques neutres et réponses courtes. Le modèle v1 prenait des questions
+    # de FAQ (« Vous … ? ») pour des plaintes envers le service. Phrases NOUVELLES : aucune n'est
+    # copiée ni reformulée depuis phrases_patient.csv (contrôle exact + flou dans main()).
+    # Nom de catégorie choisi pour être trié APRÈS les autres : le découpage des anciennes
+    # phrases reste identique à la v1 (decouper parcourt les catégories dans l'ordre alphabétique).
+    "vie_pratique": [
+        # tarifs
+        "Combien je dois payer pour une radio du poignet ?|fr",
+        "Quel est le prix d'un bilan thyroïdien ?|fr",
+        "La séance de kiné est à combien ?|fr",
+        "Une consultation d'ORL coûte combien chez vous ?|fr",
+        "9adech soum el radio mta3 el rkba ?|mixte",
+        "el bilan sanguin b9adech ?|mixte",
+        # horaires
+        "Vous ouvrez à partir de quelle heure le matin ?|fr",
+        "Le centre d'imagerie est ouvert pendant le ramadan ?|fr",
+        "Jusqu'à quelle heure je peux appeler le secrétariat ?|fr",
+        "Les visites aux patients hospitalisés, c'est à quelle heure ?|fr",
+        "el pharmacie mta3kom t7ell fil lil ?|darija",
+        "el accueil y7ell 9bal el tmanya ?|darija",
+        # accès
+        "Comment on vient chez vous en bus ?|fr",
+        "C'est loin de la gare ?|fr",
+        "Le stationnement est gratuit ?|fr",
+        "famma parking 9rib mel clinique ?|mixte",
+        # CNAM, assurance, paiement
+        "La CNAM couvre les séances de rééducation ?|fr",
+        "Il faut une prise en charge CNAM avant l'opération ?|fr",
+        "Ma mutuelle prend en charge les lunettes chez vous ?|fr",
+        "Je peux régler la facture sur place après l'examen ?|fr",
+        "Il y a un distributeur de billets dans la clinique ?|fr",
+        "el CNAM t5alles el ta7lil wala la ?|mixte",
+        # documents
+        "Je dois venir avec ma carte d'identité ?|fr",
+        "Mon carnet de santé, je l'apporte ?|fr",
+        "Quels documents pour inscrire un nouveau patient ?|fr",
+        "Il faut les anciennes radios pour le rendez-vous ?|fr",
+        "lazem nji b carte d'identité ?|mixte",
+        # téléconsultation, services
+        "La téléconsultation est remboursée ?|fr",
+        "On peut faire le suivi de grossesse en visio ?|fr",
+        "Vous parlez arabe à l'accueil ?|fr",
+        "On peut venir accompagné pour l'examen ?|fr",
+        "Est-ce que je reçois un SMS de rappel ?|fr",
+        "Le compte rendu, je le récupère le jour même ?|fr",
+        # réponses courtes
+        "Oui volontiers|fr",
+        "Ça me va|fr",
+        "Le matin de préférence|fr",
+        "En début d'après-midi|fr",
+        "D'accord, très bien|fr",
+        "Entendu|fr",
+        "Non, c'est bon|fr",
+        "Parfait, à jeudi alors|fr",
+        "Oui c'est moi|fr",
+        "Exact|fr",
+        "Lundi ou mardi, peu importe|fr",
+        "Très bien, je serai là|fr",
+        "ey, ma3lich|darija",
+        "behi, el sbe7 a7sen|darija",
+        "la, yezzi haka|darija",
+        "d'accord, ya3tik sa77a|mixte",
+        "ok merci, nji nhar el jem3a|mixte",
+    ],
 }
+SEUIL_FLOU = 85   # similarité RapidFuzz (0–100) au-delà de laquelle deux phrases sont « trop proches »
 
 # ===================================================================== GABARITS
 # début + cœur + fin. Le GROUPE est le cœur : ses variantes restent dans le même découpage.
@@ -398,11 +465,25 @@ def main() -> int:
     doublons = {t for t in norm if norm.count(t) > 1}
     if doublons:
         raise ValueError(f"doublons : {doublons}")
-    with open(EXTERNE, encoding="utf-8") as f:
-        externes = {normaliser(r["texte"]) for r in csv.DictReader(f)}
+    externes = set()
+    for chemin in (EXTERNE, HOLDOUT):
+        with open(chemin, encoding="utf-8") as f:
+            externes |= {normaliser(r["texte"]) for r in csv.DictReader(f)}
     communs = set(norm) & externes
     if communs:
-        raise ValueError(f"phrases déjà présentes dans le jeu de test externe : {communs}")
+        raise ValueError(f"phrases déjà présentes dans un jeu de test : {communs}")
+    # Contrôle flou : une phrase manuelle ne doit pas être une quasi-copie d'une phrase de test
+    # (ex. une ponctuation ou un mot changé). Les réponses de 1–2 mots sont trop courtes pour ce
+    # calcul ; le contrôle exact ci-dessus suffit pour elles.
+    proches = []
+    for r, t in zip(rows, norm):
+        if r["source"] != "manuel" or len(t.split()) < 3:
+            continue
+        m = process.extractOne(t, externes, scorer=fuzz.token_sort_ratio, score_cutoff=SEUIL_FLOU)
+        if m:
+            proches.append((r["texte"], m[0], round(m[1])))
+    if proches:
+        raise ValueError("phrases trop proches d'un jeu de test :\n" + "\n".join(map(str, proches)))
 
     for i, r in enumerate(rows, 1):
         r["id"] = f"F{i:04d}"

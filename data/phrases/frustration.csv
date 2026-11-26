@@ -229,255 +229,305 @@ F0227,J'aimerais parler à l'infirmière s'il vous plaît,0,demande_humain_calme
 F0228,Est-ce que je peux avoir la secrétaire du docteur ?,0,demande_humain_calme,fr,manuel,M228
 F0229,Je voudrais parler à quelqu'un pour un dossier administratif,0,demande_humain_calme,fr,manuel,M229
 F0230,n7eb nahki m3a el accueil 3al facture,0,demande_humain_calme,mixte,manuel,M230
-F0231,"Bon, vous ne m'écoutez pas",1,incomprehension,fr,gabarit,G100
-F0232,"Mais enfin, vous ne m'écoutez pas, ça m'énerve",1,incomprehension,fr,gabarit,G100
-F0233,"Franchement, vous ne m'écoutez pas, c'est pénible",1,incomprehension,fr,gabarit,G100
-F0234,"Ya rabbi, vous ne m'écoutez pas, c'est pas sérieux",1,incomprehension,mixte,gabarit,G100
-F0235,Vous ne m'écoutez pas,1,incomprehension,fr,gabarit,G100
-F0236,"Bon, vous ne m'écoutez pas, ça m'énerve",1,incomprehension,fr,gabarit,G100
-F0237,"Franchement, vous ne m'écoutez pas",1,incomprehension,fr,gabarit,G100
-F0238,"Bref, vous ne m'écoutez pas, ça m'énerve",1,incomprehension,fr,gabarit,G100
-F0239,"Bref, vous ne m'écoutez pas, c'est pas sérieux",1,incomprehension,fr,gabarit,G100
-F0240,"Franchement, vous ne comprenez pas ce que je dis, sayé",1,incomprehension,mixte,gabarit,G101
-F0241,"Ya rabbi, vous ne comprenez pas ce que je dis, passez-moi quelqu'un",1,incomprehension,mixte,gabarit,G101
-F0242,"Vous ne comprenez pas ce que je dis, c'est pénible",1,incomprehension,fr,gabarit,G101
-F0243,"Sérieusement, vous ne comprenez pas ce que je dis, je vais raccrocher",1,incomprehension,fr,gabarit,G101
-F0244,"Mais enfin, vous ne comprenez pas ce que je dis, c'est pénible",1,incomprehension,fr,gabarit,G101
-F0245,"Franchement, vous ne comprenez pas ce que je dis, je vais raccrocher",1,incomprehension,fr,gabarit,G101
-F0246,"Bon, vous ne comprenez pas ce que je dis !",1,incomprehension,fr,gabarit,G101
-F0247,"Sérieusement, vous ne comprenez pas ce que je dis !",1,incomprehension,fr,gabarit,G101
-F0248,"Oh là là, vous ne comprenez pas ce que je dis, je vais raccrocher",1,incomprehension,fr,gabarit,G101
-F0249,"Ya rabbi, je l'ai déjà répété plusieurs fois, passez-moi quelqu'un",1,repetition,mixte,gabarit,G102
-F0250,"Je l'ai déjà répété plusieurs fois, sayé",1,repetition,mixte,gabarit,G102
-F0251,"Bref, je l'ai déjà répété plusieurs fois !",1,repetition,fr,gabarit,G102
-F0252,"Sérieusement, je l'ai déjà répété plusieurs fois !",1,repetition,fr,gabarit,G102
-F0253,"Bref, je l'ai déjà répété plusieurs fois, passez-moi quelqu'un",1,repetition,fr,gabarit,G102
-F0254,"Ya rabbi, je l'ai déjà répété plusieurs fois, je vais raccrocher",1,repetition,mixte,gabarit,G102
-F0255,"Ya rabbi, je l'ai déjà répété plusieurs fois, ça m'énerve",1,repetition,mixte,gabarit,G102
-F0256,"Bon, je l'ai déjà répété plusieurs fois",1,repetition,fr,gabarit,G102
-F0257,"Franchement, je l'ai déjà répété plusieurs fois, passez-moi quelqu'un",1,repetition,fr,gabarit,G102
-F0258,"Bon, vous me redemandez encore la même chose, ça m'énerve",1,repetition,fr,gabarit,G103
-F0259,"Bon, vous me redemandez encore la même chose, c'est pas sérieux",1,repetition,fr,gabarit,G103
-F0260,"Mais enfin, vous me redemandez encore la même chose, sayé",1,repetition,mixte,gabarit,G103
-F0261,"Oh là là, vous me redemandez encore la même chose, c'est pénible",1,repetition,fr,gabarit,G103
-F0262,"Oh là là, vous me redemandez encore la même chose, je vais raccrocher",1,repetition,fr,gabarit,G103
-F0263,"Franchement, vous me redemandez encore la même chose, passez-moi quelqu'un",1,repetition,fr,gabarit,G103
-F0264,"Bon, vous me redemandez encore la même chose, c'est pénible",1,repetition,fr,gabarit,G103
-F0265,"Bref, vous me redemandez encore la même chose, ça m'énerve",1,repetition,fr,gabarit,G103
-F0266,"Écoutez, vous me redemandez encore la même chose, sayé",1,repetition,mixte,gabarit,G103
-F0267,"Sérieusement, ça fait trop longtemps que j'attends, passez-moi quelqu'un",1,attente,fr,gabarit,G104
-F0268,"Bref, ça fait trop longtemps que j'attends, ça m'énerve",1,attente,fr,gabarit,G104
-F0269,"Oh là là, ça fait trop longtemps que j'attends",1,attente,fr,gabarit,G104
-F0270,"Franchement, ça fait trop longtemps que j'attends",1,attente,fr,gabarit,G104
-F0271,"Oh là là, ça fait trop longtemps que j'attends, c'est pas sérieux",1,attente,fr,gabarit,G104
-F0272,"Mais enfin, ça fait trop longtemps que j'attends !",1,attente,fr,gabarit,G104
-F0273,"Franchement, ça fait trop longtemps que j'attends, je vais raccrocher",1,attente,fr,gabarit,G104
-F0274,"Franchement, ça fait trop longtemps que j'attends, sayé",1,attente,mixte,gabarit,G104
-F0275,"Sérieusement, ça fait trop longtemps que j'attends, sayé",1,attente,mixte,gabarit,G104
-F0276,"Écoutez, votre système ne fonctionne pas, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G105
-F0277,"Écoutez, votre système ne fonctionne pas, ça m'énerve",1,insulte_systeme,fr,gabarit,G105
-F0278,"Bref, votre système ne fonctionne pas, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G105
-F0279,"Ya rabbi, votre système ne fonctionne pas, c'est pas sérieux",1,insulte_systeme,mixte,gabarit,G105
-F0280,"Oh là là, votre système ne fonctionne pas, ça m'énerve",1,insulte_systeme,fr,gabarit,G105
-F0281,"Écoutez, votre système ne fonctionne pas, sayé",1,insulte_systeme,mixte,gabarit,G105
-F0282,"Bon, votre système ne fonctionne pas",1,insulte_systeme,fr,gabarit,G105
-F0283,"Bon, votre système ne fonctionne pas, c'est pénible",1,insulte_systeme,fr,gabarit,G105
-F0284,"Écoutez, votre système ne fonctionne pas, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G105
-F0285,"Ya rabbi, ce robot ne sert à rien !",1,insulte_systeme,mixte,gabarit,G106
-F0286,"Sérieusement, ce robot ne sert à rien, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G106
-F0287,"Ya rabbi, ce robot ne sert à rien, sayé",1,insulte_systeme,mixte,gabarit,G106
-F0288,"Bref, ce robot ne sert à rien, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G106
-F0289,"Bref, ce robot ne sert à rien",1,insulte_systeme,fr,gabarit,G106
-F0290,"Bon, ce robot ne sert à rien, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G106
-F0291,"Oh là là, ce robot ne sert à rien !",1,insulte_systeme,fr,gabarit,G106
-F0292,"Mais enfin, ce robot ne sert à rien, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G106
-F0293,"Écoutez, ce robot ne sert à rien, sayé",1,insulte_systeme,mixte,gabarit,G106
-F0294,"Je veux parler à un humain, pas à une machine, passez-moi quelqu'un",1,demande_humain_agacee,fr,gabarit,G107
-F0295,"Bref, je veux parler à un humain, pas à une machine, c'est pénible",1,demande_humain_agacee,fr,gabarit,G107
-F0296,"Bref, je veux parler à un humain, pas à une machine !",1,demande_humain_agacee,fr,gabarit,G107
-F0297,"Mais enfin, je veux parler à un humain, pas à une machine, ça m'énerve",1,demande_humain_agacee,fr,gabarit,G107
-F0298,"Écoutez, je veux parler à un humain, pas à une machine, je vais raccrocher",1,demande_humain_agacee,fr,gabarit,G107
-F0299,"Écoutez, je veux parler à un humain, pas à une machine",1,demande_humain_agacee,fr,gabarit,G107
-F0300,"Ya rabbi, je veux parler à un humain, pas à une machine, je vais raccrocher",1,demande_humain_agacee,mixte,gabarit,G107
-F0301,"Allô ? je veux parler à un humain, pas à une machine",1,demande_humain_agacee,fr,gabarit,G107
-F0302,"Bon, je veux parler à un humain, pas à une machine, je vais raccrocher",1,demande_humain_agacee,fr,gabarit,G107
-F0303,"Mais enfin, on ne s'en sort pas avec vous, ça m'énerve",1,incomprehension,fr,gabarit,G108
-F0304,"On ne s'en sort pas avec vous, ça m'énerve",1,incomprehension,fr,gabarit,G108
-F0305,"Ya rabbi, on ne s'en sort pas avec vous !",1,incomprehension,mixte,gabarit,G108
-F0306,"Bon, on ne s'en sort pas avec vous, sayé",1,incomprehension,mixte,gabarit,G108
-F0307,"Bon, on ne s'en sort pas avec vous, c'est pénible",1,incomprehension,fr,gabarit,G108
-F0308,"Écoutez, on ne s'en sort pas avec vous, sayé",1,incomprehension,mixte,gabarit,G108
-F0309,"Bref, on ne s'en sort pas avec vous, c'est pénible",1,incomprehension,fr,gabarit,G108
-F0310,"Mais enfin, on ne s'en sort pas avec vous, c'est pas sérieux",1,incomprehension,fr,gabarit,G108
-F0311,"Franchement, on ne s'en sort pas avec vous, ça m'énerve",1,incomprehension,fr,gabarit,G108
-F0312,"Mais enfin, vous me faites perdre un temps fou, c'est pas sérieux",1,attente,fr,gabarit,G109
-F0313,"Oh là là, vous me faites perdre un temps fou, sayé",1,attente,mixte,gabarit,G109
-F0314,"Bref, vous me faites perdre un temps fou, sayé",1,attente,mixte,gabarit,G109
-F0315,"Bon, vous me faites perdre un temps fou, ça m'énerve",1,attente,fr,gabarit,G109
-F0316,"Franchement, vous me faites perdre un temps fou !",1,attente,fr,gabarit,G109
-F0317,"Oh là là, vous me faites perdre un temps fou",1,attente,fr,gabarit,G109
-F0318,"Ya rabbi, vous me faites perdre un temps fou, ça m'énerve",1,attente,mixte,gabarit,G109
-F0319,Vous me faites perdre un temps fou !,1,attente,fr,gabarit,G109
-F0320,"Vous me faites perdre un temps fou, ça m'énerve",1,attente,fr,gabarit,G109
-F0321,"Bon, c'est toujours la même chose avec votre service",1,insulte_systeme,fr,gabarit,G110
-F0322,"Oh là là, c'est toujours la même chose avec votre service !",1,insulte_systeme,fr,gabarit,G110
-F0323,"Bref, c'est toujours la même chose avec votre service, ça m'énerve",1,insulte_systeme,fr,gabarit,G110
-F0324,"Mais enfin, c'est toujours la même chose avec votre service, sayé",1,insulte_systeme,mixte,gabarit,G110
-F0325,"Franchement, c'est toujours la même chose avec votre service, c'est pénible",1,insulte_systeme,fr,gabarit,G110
-F0326,"Ya rabbi, c'est toujours la même chose avec votre service, sayé",1,insulte_systeme,mixte,gabarit,G110
-F0327,"Franchement, c'est toujours la même chose avec votre service, sayé",1,insulte_systeme,mixte,gabarit,G110
-F0328,"Sérieusement, c'est toujours la même chose avec votre service, ça m'énerve",1,insulte_systeme,fr,gabarit,G110
-F0329,"Sérieusement, c'est toujours la même chose avec votre service, je vais raccrocher",1,insulte_systeme,fr,gabarit,G110
-F0330,"Sérieusement, j'en ai assez de ce répondeur, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G111
-F0331,Allô ? j'en ai assez de ce répondeur,1,insulte_systeme,fr,gabarit,G111
-F0332,"Bon, j'en ai assez de ce répondeur",1,insulte_systeme,fr,gabarit,G111
-F0333,"Sérieusement, j'en ai assez de ce répondeur, je vais raccrocher",1,insulte_systeme,fr,gabarit,G111
-F0334,"Bon, j'en ai assez de ce répondeur, ça m'énerve",1,insulte_systeme,fr,gabarit,G111
-F0335,"Franchement, j'en ai assez de ce répondeur, ça m'énerve",1,insulte_systeme,fr,gabarit,G111
-F0336,"Bref, j'en ai assez de ce répondeur, sayé",1,insulte_systeme,mixte,gabarit,G111
-F0337,"Écoutez, j'en ai assez de ce répondeur, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G111
-F0338,"Écoutez, j'en ai assez de ce répondeur, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G111
-F0339,"Allô ? ma fhemtnich, ça m'énerve",1,incomprehension,mixte,gabarit,G112
-F0340,"Bon, ma fhemtnich, sayé",1,incomprehension,mixte,gabarit,G112
-F0341,"Bref, ma fhemtnich !",1,incomprehension,mixte,gabarit,G112
-F0342,Ma fhemtnich,1,incomprehension,mixte,gabarit,G112
-F0343,"Bon, ma fhemtnich, ça m'énerve",1,incomprehension,mixte,gabarit,G112
-F0344,"Écoutez, ma fhemtnich, c'est pas sérieux",1,incomprehension,mixte,gabarit,G112
-F0345,"Allô ? ma fhemtnich, sayé",1,incomprehension,mixte,gabarit,G112
-F0346,"Franchement, ma fhemtnich, c'est pas sérieux",1,incomprehension,mixte,gabarit,G112
-F0347,"Ma fhemtnich, c'est pénible",1,incomprehension,mixte,gabarit,G112
-F0348,"Sérieusement, 3awedtlek barcha marat",1,repetition,mixte,gabarit,G113
-F0349,"Sérieusement, 3awedtlek barcha marat, passez-moi quelqu'un",1,repetition,mixte,gabarit,G113
-F0350,"Allô ? 3awedtlek barcha marat, passez-moi quelqu'un",1,repetition,mixte,gabarit,G113
-F0351,"Sérieusement, 3awedtlek barcha marat, sayé",1,repetition,mixte,gabarit,G113
-F0352,"Écoutez, 3awedtlek barcha marat, ça m'énerve",1,repetition,mixte,gabarit,G113
-F0353,"Mais enfin, 3awedtlek barcha marat, ça m'énerve",1,repetition,mixte,gabarit,G113
-F0354,3awedtlek barcha marat,1,repetition,mixte,gabarit,G113
-F0355,"Oh là là, 3awedtlek barcha marat",1,repetition,mixte,gabarit,G113
-F0356,"3awedtlek barcha marat, sayé",1,repetition,mixte,gabarit,G113
-F0357,"Ya3tik sa77a, j'ai peur pour mon fils, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G000
-F0358,"Ya3tik sa77a, j'ai peur pour mon fils, s'il vous plaît",0,inquietude_sante,mixte,gabarit,G000
-F0359,"J'ai peur pour mon fils, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G000
-F0360,"Bonjour, j'ai peur pour mon fils, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G000
-F0361,"Excusez-moi, j'ai peur pour mon fils",0,inquietude_sante,fr,gabarit,G000
-F0362,"Bonjour, j'ai peur pour mon fils, c'est possible ?",0,inquietude_sante,fr,gabarit,G000
-F0363,"Alors, j'ai peur pour mon fils, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G000
-F0364,"Bonjour, j'ai peur pour mon fils, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G000
-F0365,"Alors, j'ai peur pour mon fils, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G000
-F0366,"Je suis très inquiète pour ma mère, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G001
-F0367,"Bonjour, je suis très inquiète pour ma mère, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G001
-F0368,"Ya3tik sa77a, je suis très inquiète pour ma mère, merci",0,inquietude_sante,mixte,gabarit,G001
-F0369,"Écoutez, je suis très inquiète pour ma mère, s'il vous plaît",0,inquietude_sante,fr,gabarit,G001
-F0370,"Franchement, je suis très inquiète pour ma mère, s'il vous plaît",0,inquietude_sante,fr,gabarit,G001
-F0371,"Écoutez, je suis très inquiète pour ma mère, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G001
-F0372,"Excusez-moi, je suis très inquiète pour ma mère, c'est possible ?",0,inquietude_sante,fr,gabarit,G001
-F0373,"Franchement, je suis très inquiète pour ma mère, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G001
-F0374,"Bonjour, je suis très inquiète pour ma mère",0,inquietude_sante,fr,gabarit,G001
-F0375,"Bon, ça m'angoisse cette histoire d'examen, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G002
-F0376,"Bonjour, ça m'angoisse cette histoire d'examen",0,inquietude_sante,fr,gabarit,G002
-F0377,"Ya3tik sa77a, ça m'angoisse cette histoire d'examen, s'il vous plaît",0,inquietude_sante,mixte,gabarit,G002
-F0378,"Ya3tik sa77a, ça m'angoisse cette histoire d'examen, merci",0,inquietude_sante,mixte,gabarit,G002
-F0379,"Excusez-moi, ça m'angoisse cette histoire d'examen, merci",0,inquietude_sante,fr,gabarit,G002
-F0380,"Bonjour, ça m'angoisse cette histoire d'examen, s'il vous plaît",0,inquietude_sante,fr,gabarit,G002
-F0381,"Franchement, ça m'angoisse cette histoire d'examen, merci",0,inquietude_sante,fr,gabarit,G002
-F0382,"Excusez-moi, ça m'angoisse cette histoire d'examen, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G002
-F0383,"Ya3tik sa77a, ça m'angoisse cette histoire d'examen, c'est possible ?",0,inquietude_sante,mixte,gabarit,G002
-F0384,"Écoutez, j'en ai marre de cette douleur à l'épaule, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G003
-F0385,"Ya3tik sa77a, j'en ai marre de cette douleur à l'épaule",0,colere_maladie,mixte,gabarit,G003
-F0386,"Ya3tik sa77a, j'en ai marre de cette douleur à l'épaule, merci",0,colere_maladie,mixte,gabarit,G003
-F0387,"Bonjour, j'en ai marre de cette douleur à l'épaule, s'il vous plaît",0,colere_maladie,fr,gabarit,G003
-F0388,"Écoutez, j'en ai marre de cette douleur à l'épaule",0,colere_maladie,fr,gabarit,G003
-F0389,"Bonjour, j'en ai marre de cette douleur à l'épaule, c'est possible ?",0,colere_maladie,fr,gabarit,G003
-F0390,"Ya3tik sa77a, j'en ai marre de cette douleur à l'épaule, s'il vous plaît",0,colere_maladie,mixte,gabarit,G003
-F0391,"Écoutez, j'en ai marre de cette douleur à l'épaule, merci",0,colere_maladie,fr,gabarit,G003
-F0392,"Alors, j'en ai marre de cette douleur à l'épaule, c'est possible ?",0,colere_maladie,fr,gabarit,G003
-F0393,"Franchement, je n'en peux plus de cette toux, s'il vous plaît",0,colere_maladie,fr,gabarit,G004
-F0394,"Écoutez, je n'en peux plus de cette toux, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G004
-F0395,"Bon, je n'en peux plus de cette toux, merci",0,colere_maladie,fr,gabarit,G004
-F0396,Je n'en peux plus de cette toux,0,colere_maladie,fr,gabarit,G004
-F0397,"Vous savez, je n'en peux plus de cette toux, ya3tik sa77a",0,colere_maladie,mixte,gabarit,G004
-F0398,"Écoutez, je n'en peux plus de cette toux",0,colere_maladie,fr,gabarit,G004
-F0399,"Je n'en peux plus de cette toux, merci",0,colere_maladie,fr,gabarit,G004
-F0400,"Excusez-moi, je n'en peux plus de cette toux, c'est possible ?",0,colere_maladie,fr,gabarit,G004
-F0401,"Écoutez, je n'en peux plus de cette toux, s'il vous plaît",0,colere_maladie,fr,gabarit,G004
-F0402,"Bon, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
-F0403,"Vous savez, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
-F0404,Ce mal de tête me rend fou,0,colere_maladie,fr,gabarit,G005
-F0405,"Bonjour, ce mal de tête me rend fou, c'est possible ?",0,colere_maladie,fr,gabarit,G005
-F0406,"Excusez-moi, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
-F0407,"Ce mal de tête me rend fou, ya3tik sa77a",0,colere_maladie,mixte,gabarit,G005
-F0408,"Franchement, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
-F0409,"Ya3tik sa77a, ce mal de tête me rend fou, s'il vous plaît",0,colere_maladie,mixte,gabarit,G005
-F0410,"Vous savez, ce mal de tête me rend fou, s'il vous plaît",0,colere_maladie,fr,gabarit,G005
-F0411,"Je voudrais un rendez-vous chez le cardiologue, merci",0,demande_neutre,fr,gabarit,G006
-F0412,"Franchement, je voudrais un rendez-vous chez le cardiologue, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G006
-F0413,"Alors, je voudrais un rendez-vous chez le cardiologue, c'est possible ?",0,demande_neutre,fr,gabarit,G006
-F0414,"Bonjour, je voudrais un rendez-vous chez le cardiologue, merci",0,demande_neutre,fr,gabarit,G006
-F0415,"Ya3tik sa77a, je voudrais un rendez-vous chez le cardiologue, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G006
-F0416,"Vous savez, je voudrais un rendez-vous chez le cardiologue, il me faut un rendez-vous",0,demande_neutre,fr,gabarit,G006
-F0417,"Excusez-moi, je voudrais un rendez-vous chez le cardiologue, s'il vous plaît",0,demande_neutre,fr,gabarit,G006
-F0418,"Excusez-moi, je voudrais un rendez-vous chez le cardiologue, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G006
-F0419,"Excusez-moi, je voudrais un rendez-vous chez le cardiologue, vous avez quelque chose ?",0,demande_neutre,fr,gabarit,G006
-F0420,"C'est pour une prise de sang, s'il vous plaît",0,demande_neutre,fr,gabarit,G007
-F0421,"Franchement, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
-F0422,"Vous savez, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
-F0423,"Alors, c'est pour une prise de sang, merci",0,demande_neutre,fr,gabarit,G007
-F0424,"Excusez-moi, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
-F0425,"Bonjour, c'est pour une prise de sang, vous avez quelque chose ?",0,demande_neutre,fr,gabarit,G007
-F0426,"C'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
-F0427,"Bon, c'est pour une prise de sang, s'il vous plaît",0,demande_neutre,fr,gabarit,G007
-F0428,"Alors, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
-F0429,"Bon, les embouteillages m'ont mis en retard, merci",0,frustration_autre,fr,gabarit,G008
-F0430,"Écoutez, les embouteillages m'ont mis en retard, ya3tik sa77a",0,frustration_autre,mixte,gabarit,G008
-F0431,"Alors, les embouteillages m'ont mis en retard, s'il vous plaît",0,frustration_autre,fr,gabarit,G008
-F0432,"Les embouteillages m'ont mis en retard, c'est possible ?",0,frustration_autre,fr,gabarit,G008
-F0433,"Alors, les embouteillages m'ont mis en retard, vous avez quelque chose ?",0,frustration_autre,fr,gabarit,G008
-F0434,"Franchement, les embouteillages m'ont mis en retard, merci",0,frustration_autre,fr,gabarit,G008
-F0435,"Bonjour, les embouteillages m'ont mis en retard, ya3tik sa77a",0,frustration_autre,mixte,gabarit,G008
-F0436,"Écoutez, les embouteillages m'ont mis en retard, merci",0,frustration_autre,fr,gabarit,G008
-F0437,"Ya3tik sa77a, les embouteillages m'ont mis en retard, vous avez quelque chose ?",0,frustration_autre,mixte,gabarit,G008
-F0438,"Ya3tik sa77a, mon travail m'empêche de venir en semaine, merci",0,frustration_autre,mixte,gabarit,G009
-F0439,Mon travail m'empêche de venir en semaine,0,frustration_autre,fr,gabarit,G009
-F0440,"Écoutez, mon travail m'empêche de venir en semaine, s'il vous plaît",0,frustration_autre,fr,gabarit,G009
-F0441,"Écoutez, mon travail m'empêche de venir en semaine",0,frustration_autre,fr,gabarit,G009
-F0442,"Bonjour, mon travail m'empêche de venir en semaine, il me faut un rendez-vous",0,frustration_autre,fr,gabarit,G009
-F0443,"Vous savez, mon travail m'empêche de venir en semaine, merci",0,frustration_autre,fr,gabarit,G009
-F0444,"Franchement, mon travail m'empêche de venir en semaine, vous avez quelque chose ?",0,frustration_autre,fr,gabarit,G009
-F0445,"Ya3tik sa77a, mon travail m'empêche de venir en semaine",0,frustration_autre,mixte,gabarit,G009
-F0446,"Vous savez, mon travail m'empêche de venir en semaine, il me faut un rendez-vous",0,frustration_autre,fr,gabarit,G009
-F0447,"Alors, plutôt mardi que jeudi, merci",0,correction_neutre,fr,gabarit,G010
-F0448,"Plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,fr,gabarit,G010
-F0449,"Vous savez, plutôt mardi que jeudi",0,correction_neutre,fr,gabarit,G010
-F0450,"Ya3tik sa77a, plutôt mardi que jeudi, ya3tik sa77a",0,correction_neutre,mixte,gabarit,G010
-F0451,"Ya3tik sa77a, plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,mixte,gabarit,G010
-F0452,"Franchement, plutôt mardi que jeudi, il me faut un rendez-vous",0,correction_neutre,fr,gabarit,G010
-F0453,"Franchement, plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,fr,gabarit,G010
-F0454,"Bonjour, plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,fr,gabarit,G010
-F0455,"Écoutez, plutôt mardi que jeudi, il me faut un rendez-vous",0,correction_neutre,fr,gabarit,G010
-F0456,"Écoutez, le plus tôt possible serait bien, c'est possible ?",0,urgence_calme,fr,gabarit,G011
-F0457,"Vous savez, le plus tôt possible serait bien, merci",0,urgence_calme,fr,gabarit,G011
-F0458,"Vous savez, le plus tôt possible serait bien, c'est possible ?",0,urgence_calme,fr,gabarit,G011
-F0459,"Écoutez, le plus tôt possible serait bien, il me faut un rendez-vous",0,urgence_calme,fr,gabarit,G011
-F0460,"Excusez-moi, le plus tôt possible serait bien, s'il vous plaît",0,urgence_calme,fr,gabarit,G011
-F0461,"Excusez-moi, le plus tôt possible serait bien, il me faut un rendez-vous",0,urgence_calme,fr,gabarit,G011
-F0462,"Écoutez, le plus tôt possible serait bien, vous avez quelque chose ?",0,urgence_calme,fr,gabarit,G011
-F0463,"Ya3tik sa77a, le plus tôt possible serait bien, ya3tik sa77a",0,urgence_calme,mixte,gabarit,G011
-F0464,"Le plus tôt possible serait bien, merci",0,urgence_calme,fr,gabarit,G011
-F0465,"Écoutez, rani 5ayef 3la bnayti, s'il vous plaît",0,inquietude_sante,mixte,gabarit,G012
-F0466,"Vous savez, rani 5ayef 3la bnayti, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G012
-F0467,"Franchement, rani 5ayef 3la bnayti, vous avez quelque chose ?",0,inquietude_sante,mixte,gabarit,G012
-F0468,"Bon, rani 5ayef 3la bnayti, vous avez quelque chose ?",0,inquietude_sante,mixte,gabarit,G012
-F0469,"Alors, rani 5ayef 3la bnayti, il me faut un rendez-vous",0,inquietude_sante,mixte,gabarit,G012
-F0470,"Bon, rani 5ayef 3la bnayti, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G012
-F0471,"Excusez-moi, rani 5ayef 3la bnayti, c'est possible ?",0,inquietude_sante,mixte,gabarit,G012
-F0472,"Bonjour, rani 5ayef 3la bnayti, merci",0,inquietude_sante,mixte,gabarit,G012
-F0473,"Ya3tik sa77a, rani 5ayef 3la bnayti, c'est possible ?",0,inquietude_sante,mixte,gabarit,G012
-F0474,"Franchement, fadit men hal 7assasiya",0,colere_maladie,mixte,gabarit,G013
-F0475,"Alors, fadit men hal 7assasiya, c'est possible ?",0,colere_maladie,mixte,gabarit,G013
-F0476,"Écoutez, fadit men hal 7assasiya, s'il vous plaît",0,colere_maladie,mixte,gabarit,G013
-F0477,"Alors, fadit men hal 7assasiya, s'il vous plaît",0,colere_maladie,mixte,gabarit,G013
-F0478,Fadit men hal 7assasiya,0,colere_maladie,mixte,gabarit,G013
-F0479,"Alors, fadit men hal 7assasiya, vous avez quelque chose ?",0,colere_maladie,mixte,gabarit,G013
-F0480,"Bonjour, fadit men hal 7assasiya, vous avez quelque chose ?",0,colere_maladie,mixte,gabarit,G013
-F0481,"Vous savez, fadit men hal 7assasiya, c'est possible ?",0,colere_maladie,mixte,gabarit,G013
-F0482,"Vous savez, fadit men hal 7assasiya, vous avez quelque chose ?",0,colere_maladie,mixte,gabarit,G013
+F0231,Combien je dois payer pour une radio du poignet ?,0,vie_pratique,fr,manuel,M231
+F0232,Quel est le prix d'un bilan thyroïdien ?,0,vie_pratique,fr,manuel,M232
+F0233,La séance de kiné est à combien ?,0,vie_pratique,fr,manuel,M233
+F0234,Une consultation d'ORL coûte combien chez vous ?,0,vie_pratique,fr,manuel,M234
+F0235,9adech soum el radio mta3 el rkba ?,0,vie_pratique,mixte,manuel,M235
+F0236,el bilan sanguin b9adech ?,0,vie_pratique,mixte,manuel,M236
+F0237,Vous ouvrez à partir de quelle heure le matin ?,0,vie_pratique,fr,manuel,M237
+F0238,Le centre d'imagerie est ouvert pendant le ramadan ?,0,vie_pratique,fr,manuel,M238
+F0239,Jusqu'à quelle heure je peux appeler le secrétariat ?,0,vie_pratique,fr,manuel,M239
+F0240,"Les visites aux patients hospitalisés, c'est à quelle heure ?",0,vie_pratique,fr,manuel,M240
+F0241,el pharmacie mta3kom t7ell fil lil ?,0,vie_pratique,darija,manuel,M241
+F0242,el accueil y7ell 9bal el tmanya ?,0,vie_pratique,darija,manuel,M242
+F0243,Comment on vient chez vous en bus ?,0,vie_pratique,fr,manuel,M243
+F0244,C'est loin de la gare ?,0,vie_pratique,fr,manuel,M244
+F0245,Le stationnement est gratuit ?,0,vie_pratique,fr,manuel,M245
+F0246,famma parking 9rib mel clinique ?,0,vie_pratique,mixte,manuel,M246
+F0247,La CNAM couvre les séances de rééducation ?,0,vie_pratique,fr,manuel,M247
+F0248,Il faut une prise en charge CNAM avant l'opération ?,0,vie_pratique,fr,manuel,M248
+F0249,Ma mutuelle prend en charge les lunettes chez vous ?,0,vie_pratique,fr,manuel,M249
+F0250,Je peux régler la facture sur place après l'examen ?,0,vie_pratique,fr,manuel,M250
+F0251,Il y a un distributeur de billets dans la clinique ?,0,vie_pratique,fr,manuel,M251
+F0252,el CNAM t5alles el ta7lil wala la ?,0,vie_pratique,mixte,manuel,M252
+F0253,Je dois venir avec ma carte d'identité ?,0,vie_pratique,fr,manuel,M253
+F0254,"Mon carnet de santé, je l'apporte ?",0,vie_pratique,fr,manuel,M254
+F0255,Quels documents pour inscrire un nouveau patient ?,0,vie_pratique,fr,manuel,M255
+F0256,Il faut les anciennes radios pour le rendez-vous ?,0,vie_pratique,fr,manuel,M256
+F0257,lazem nji b carte d'identité ?,0,vie_pratique,mixte,manuel,M257
+F0258,La téléconsultation est remboursée ?,0,vie_pratique,fr,manuel,M258
+F0259,On peut faire le suivi de grossesse en visio ?,0,vie_pratique,fr,manuel,M259
+F0260,Vous parlez arabe à l'accueil ?,0,vie_pratique,fr,manuel,M260
+F0261,On peut venir accompagné pour l'examen ?,0,vie_pratique,fr,manuel,M261
+F0262,Est-ce que je reçois un SMS de rappel ?,0,vie_pratique,fr,manuel,M262
+F0263,"Le compte rendu, je le récupère le jour même ?",0,vie_pratique,fr,manuel,M263
+F0264,Oui volontiers,0,vie_pratique,fr,manuel,M264
+F0265,Ça me va,0,vie_pratique,fr,manuel,M265
+F0266,Le matin de préférence,0,vie_pratique,fr,manuel,M266
+F0267,En début d'après-midi,0,vie_pratique,fr,manuel,M267
+F0268,"D'accord, très bien",0,vie_pratique,fr,manuel,M268
+F0269,Entendu,0,vie_pratique,fr,manuel,M269
+F0270,"Non, c'est bon",0,vie_pratique,fr,manuel,M270
+F0271,"Parfait, à jeudi alors",0,vie_pratique,fr,manuel,M271
+F0272,Oui c'est moi,0,vie_pratique,fr,manuel,M272
+F0273,Exact,0,vie_pratique,fr,manuel,M273
+F0274,"Lundi ou mardi, peu importe",0,vie_pratique,fr,manuel,M274
+F0275,"Très bien, je serai là",0,vie_pratique,fr,manuel,M275
+F0276,"ey, ma3lich",0,vie_pratique,darija,manuel,M276
+F0277,"behi, el sbe7 a7sen",0,vie_pratique,darija,manuel,M277
+F0278,"la, yezzi haka",0,vie_pratique,darija,manuel,M278
+F0279,"d'accord, ya3tik sa77a",0,vie_pratique,mixte,manuel,M279
+F0280,"ok merci, nji nhar el jem3a",0,vie_pratique,mixte,manuel,M280
+F0281,"Bon, vous ne m'écoutez pas",1,incomprehension,fr,gabarit,G100
+F0282,"Mais enfin, vous ne m'écoutez pas, ça m'énerve",1,incomprehension,fr,gabarit,G100
+F0283,"Franchement, vous ne m'écoutez pas, c'est pénible",1,incomprehension,fr,gabarit,G100
+F0284,"Ya rabbi, vous ne m'écoutez pas, c'est pas sérieux",1,incomprehension,mixte,gabarit,G100
+F0285,Vous ne m'écoutez pas,1,incomprehension,fr,gabarit,G100
+F0286,"Bon, vous ne m'écoutez pas, ça m'énerve",1,incomprehension,fr,gabarit,G100
+F0287,"Franchement, vous ne m'écoutez pas",1,incomprehension,fr,gabarit,G100
+F0288,"Bref, vous ne m'écoutez pas, ça m'énerve",1,incomprehension,fr,gabarit,G100
+F0289,"Bref, vous ne m'écoutez pas, c'est pas sérieux",1,incomprehension,fr,gabarit,G100
+F0290,"Franchement, vous ne comprenez pas ce que je dis, sayé",1,incomprehension,mixte,gabarit,G101
+F0291,"Ya rabbi, vous ne comprenez pas ce que je dis, passez-moi quelqu'un",1,incomprehension,mixte,gabarit,G101
+F0292,"Vous ne comprenez pas ce que je dis, c'est pénible",1,incomprehension,fr,gabarit,G101
+F0293,"Sérieusement, vous ne comprenez pas ce que je dis, je vais raccrocher",1,incomprehension,fr,gabarit,G101
+F0294,"Mais enfin, vous ne comprenez pas ce que je dis, c'est pénible",1,incomprehension,fr,gabarit,G101
+F0295,"Franchement, vous ne comprenez pas ce que je dis, je vais raccrocher",1,incomprehension,fr,gabarit,G101
+F0296,"Bon, vous ne comprenez pas ce que je dis !",1,incomprehension,fr,gabarit,G101
+F0297,"Sérieusement, vous ne comprenez pas ce que je dis !",1,incomprehension,fr,gabarit,G101
+F0298,"Oh là là, vous ne comprenez pas ce que je dis, je vais raccrocher",1,incomprehension,fr,gabarit,G101
+F0299,"Ya rabbi, je l'ai déjà répété plusieurs fois, passez-moi quelqu'un",1,repetition,mixte,gabarit,G102
+F0300,"Je l'ai déjà répété plusieurs fois, sayé",1,repetition,mixte,gabarit,G102
+F0301,"Bref, je l'ai déjà répété plusieurs fois !",1,repetition,fr,gabarit,G102
+F0302,"Sérieusement, je l'ai déjà répété plusieurs fois !",1,repetition,fr,gabarit,G102
+F0303,"Bref, je l'ai déjà répété plusieurs fois, passez-moi quelqu'un",1,repetition,fr,gabarit,G102
+F0304,"Ya rabbi, je l'ai déjà répété plusieurs fois, je vais raccrocher",1,repetition,mixte,gabarit,G102
+F0305,"Ya rabbi, je l'ai déjà répété plusieurs fois, ça m'énerve",1,repetition,mixte,gabarit,G102
+F0306,"Bon, je l'ai déjà répété plusieurs fois",1,repetition,fr,gabarit,G102
+F0307,"Franchement, je l'ai déjà répété plusieurs fois, passez-moi quelqu'un",1,repetition,fr,gabarit,G102
+F0308,"Bon, vous me redemandez encore la même chose, ça m'énerve",1,repetition,fr,gabarit,G103
+F0309,"Bon, vous me redemandez encore la même chose, c'est pas sérieux",1,repetition,fr,gabarit,G103
+F0310,"Mais enfin, vous me redemandez encore la même chose, sayé",1,repetition,mixte,gabarit,G103
+F0311,"Oh là là, vous me redemandez encore la même chose, c'est pénible",1,repetition,fr,gabarit,G103
+F0312,"Oh là là, vous me redemandez encore la même chose, je vais raccrocher",1,repetition,fr,gabarit,G103
+F0313,"Franchement, vous me redemandez encore la même chose, passez-moi quelqu'un",1,repetition,fr,gabarit,G103
+F0314,"Bon, vous me redemandez encore la même chose, c'est pénible",1,repetition,fr,gabarit,G103
+F0315,"Bref, vous me redemandez encore la même chose, ça m'énerve",1,repetition,fr,gabarit,G103
+F0316,"Écoutez, vous me redemandez encore la même chose, sayé",1,repetition,mixte,gabarit,G103
+F0317,"Sérieusement, ça fait trop longtemps que j'attends, passez-moi quelqu'un",1,attente,fr,gabarit,G104
+F0318,"Bref, ça fait trop longtemps que j'attends, ça m'énerve",1,attente,fr,gabarit,G104
+F0319,"Oh là là, ça fait trop longtemps que j'attends",1,attente,fr,gabarit,G104
+F0320,"Franchement, ça fait trop longtemps que j'attends",1,attente,fr,gabarit,G104
+F0321,"Oh là là, ça fait trop longtemps que j'attends, c'est pas sérieux",1,attente,fr,gabarit,G104
+F0322,"Mais enfin, ça fait trop longtemps que j'attends !",1,attente,fr,gabarit,G104
+F0323,"Franchement, ça fait trop longtemps que j'attends, je vais raccrocher",1,attente,fr,gabarit,G104
+F0324,"Franchement, ça fait trop longtemps que j'attends, sayé",1,attente,mixte,gabarit,G104
+F0325,"Sérieusement, ça fait trop longtemps que j'attends, sayé",1,attente,mixte,gabarit,G104
+F0326,"Écoutez, votre système ne fonctionne pas, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G105
+F0327,"Écoutez, votre système ne fonctionne pas, ça m'énerve",1,insulte_systeme,fr,gabarit,G105
+F0328,"Bref, votre système ne fonctionne pas, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G105
+F0329,"Ya rabbi, votre système ne fonctionne pas, c'est pas sérieux",1,insulte_systeme,mixte,gabarit,G105
+F0330,"Oh là là, votre système ne fonctionne pas, ça m'énerve",1,insulte_systeme,fr,gabarit,G105
+F0331,"Écoutez, votre système ne fonctionne pas, sayé",1,insulte_systeme,mixte,gabarit,G105
+F0332,"Bon, votre système ne fonctionne pas",1,insulte_systeme,fr,gabarit,G105
+F0333,"Bon, votre système ne fonctionne pas, c'est pénible",1,insulte_systeme,fr,gabarit,G105
+F0334,"Écoutez, votre système ne fonctionne pas, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G105
+F0335,"Ya rabbi, ce robot ne sert à rien !",1,insulte_systeme,mixte,gabarit,G106
+F0336,"Sérieusement, ce robot ne sert à rien, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G106
+F0337,"Ya rabbi, ce robot ne sert à rien, sayé",1,insulte_systeme,mixte,gabarit,G106
+F0338,"Bref, ce robot ne sert à rien, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G106
+F0339,"Bref, ce robot ne sert à rien",1,insulte_systeme,fr,gabarit,G106
+F0340,"Bon, ce robot ne sert à rien, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G106
+F0341,"Oh là là, ce robot ne sert à rien !",1,insulte_systeme,fr,gabarit,G106
+F0342,"Mais enfin, ce robot ne sert à rien, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G106
+F0343,"Écoutez, ce robot ne sert à rien, sayé",1,insulte_systeme,mixte,gabarit,G106
+F0344,"Je veux parler à un humain, pas à une machine, passez-moi quelqu'un",1,demande_humain_agacee,fr,gabarit,G107
+F0345,"Bref, je veux parler à un humain, pas à une machine, c'est pénible",1,demande_humain_agacee,fr,gabarit,G107
+F0346,"Bref, je veux parler à un humain, pas à une machine !",1,demande_humain_agacee,fr,gabarit,G107
+F0347,"Mais enfin, je veux parler à un humain, pas à une machine, ça m'énerve",1,demande_humain_agacee,fr,gabarit,G107
+F0348,"Écoutez, je veux parler à un humain, pas à une machine, je vais raccrocher",1,demande_humain_agacee,fr,gabarit,G107
+F0349,"Écoutez, je veux parler à un humain, pas à une machine",1,demande_humain_agacee,fr,gabarit,G107
+F0350,"Ya rabbi, je veux parler à un humain, pas à une machine, je vais raccrocher",1,demande_humain_agacee,mixte,gabarit,G107
+F0351,"Allô ? je veux parler à un humain, pas à une machine",1,demande_humain_agacee,fr,gabarit,G107
+F0352,"Bon, je veux parler à un humain, pas à une machine, je vais raccrocher",1,demande_humain_agacee,fr,gabarit,G107
+F0353,"Mais enfin, on ne s'en sort pas avec vous, ça m'énerve",1,incomprehension,fr,gabarit,G108
+F0354,"On ne s'en sort pas avec vous, ça m'énerve",1,incomprehension,fr,gabarit,G108
+F0355,"Ya rabbi, on ne s'en sort pas avec vous !",1,incomprehension,mixte,gabarit,G108
+F0356,"Bon, on ne s'en sort pas avec vous, sayé",1,incomprehension,mixte,gabarit,G108
+F0357,"Bon, on ne s'en sort pas avec vous, c'est pénible",1,incomprehension,fr,gabarit,G108
+F0358,"Écoutez, on ne s'en sort pas avec vous, sayé",1,incomprehension,mixte,gabarit,G108
+F0359,"Bref, on ne s'en sort pas avec vous, c'est pénible",1,incomprehension,fr,gabarit,G108
+F0360,"Mais enfin, on ne s'en sort pas avec vous, c'est pas sérieux",1,incomprehension,fr,gabarit,G108
+F0361,"Franchement, on ne s'en sort pas avec vous, ça m'énerve",1,incomprehension,fr,gabarit,G108
+F0362,"Mais enfin, vous me faites perdre un temps fou, c'est pas sérieux",1,attente,fr,gabarit,G109
+F0363,"Oh là là, vous me faites perdre un temps fou, sayé",1,attente,mixte,gabarit,G109
+F0364,"Bref, vous me faites perdre un temps fou, sayé",1,attente,mixte,gabarit,G109
+F0365,"Bon, vous me faites perdre un temps fou, ça m'énerve",1,attente,fr,gabarit,G109
+F0366,"Franchement, vous me faites perdre un temps fou !",1,attente,fr,gabarit,G109
+F0367,"Oh là là, vous me faites perdre un temps fou",1,attente,fr,gabarit,G109
+F0368,"Ya rabbi, vous me faites perdre un temps fou, ça m'énerve",1,attente,mixte,gabarit,G109
+F0369,Vous me faites perdre un temps fou !,1,attente,fr,gabarit,G109
+F0370,"Vous me faites perdre un temps fou, ça m'énerve",1,attente,fr,gabarit,G109
+F0371,"Bon, c'est toujours la même chose avec votre service",1,insulte_systeme,fr,gabarit,G110
+F0372,"Oh là là, c'est toujours la même chose avec votre service !",1,insulte_systeme,fr,gabarit,G110
+F0373,"Bref, c'est toujours la même chose avec votre service, ça m'énerve",1,insulte_systeme,fr,gabarit,G110
+F0374,"Mais enfin, c'est toujours la même chose avec votre service, sayé",1,insulte_systeme,mixte,gabarit,G110
+F0375,"Franchement, c'est toujours la même chose avec votre service, c'est pénible",1,insulte_systeme,fr,gabarit,G110
+F0376,"Ya rabbi, c'est toujours la même chose avec votre service, sayé",1,insulte_systeme,mixte,gabarit,G110
+F0377,"Franchement, c'est toujours la même chose avec votre service, sayé",1,insulte_systeme,mixte,gabarit,G110
+F0378,"Sérieusement, c'est toujours la même chose avec votre service, ça m'énerve",1,insulte_systeme,fr,gabarit,G110
+F0379,"Sérieusement, c'est toujours la même chose avec votre service, je vais raccrocher",1,insulte_systeme,fr,gabarit,G110
+F0380,"Sérieusement, j'en ai assez de ce répondeur, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G111
+F0381,Allô ? j'en ai assez de ce répondeur,1,insulte_systeme,fr,gabarit,G111
+F0382,"Bon, j'en ai assez de ce répondeur",1,insulte_systeme,fr,gabarit,G111
+F0383,"Sérieusement, j'en ai assez de ce répondeur, je vais raccrocher",1,insulte_systeme,fr,gabarit,G111
+F0384,"Bon, j'en ai assez de ce répondeur, ça m'énerve",1,insulte_systeme,fr,gabarit,G111
+F0385,"Franchement, j'en ai assez de ce répondeur, ça m'énerve",1,insulte_systeme,fr,gabarit,G111
+F0386,"Bref, j'en ai assez de ce répondeur, sayé",1,insulte_systeme,mixte,gabarit,G111
+F0387,"Écoutez, j'en ai assez de ce répondeur, c'est pas sérieux",1,insulte_systeme,fr,gabarit,G111
+F0388,"Écoutez, j'en ai assez de ce répondeur, passez-moi quelqu'un",1,insulte_systeme,fr,gabarit,G111
+F0389,"Allô ? ma fhemtnich, ça m'énerve",1,incomprehension,mixte,gabarit,G112
+F0390,"Bon, ma fhemtnich, sayé",1,incomprehension,mixte,gabarit,G112
+F0391,"Bref, ma fhemtnich !",1,incomprehension,mixte,gabarit,G112
+F0392,Ma fhemtnich,1,incomprehension,mixte,gabarit,G112
+F0393,"Bon, ma fhemtnich, ça m'énerve",1,incomprehension,mixte,gabarit,G112
+F0394,"Écoutez, ma fhemtnich, c'est pas sérieux",1,incomprehension,mixte,gabarit,G112
+F0395,"Allô ? ma fhemtnich, sayé",1,incomprehension,mixte,gabarit,G112
+F0396,"Franchement, ma fhemtnich, c'est pas sérieux",1,incomprehension,mixte,gabarit,G112
+F0397,"Ma fhemtnich, c'est pénible",1,incomprehension,mixte,gabarit,G112
+F0398,"Sérieusement, 3awedtlek barcha marat",1,repetition,mixte,gabarit,G113
+F0399,"Sérieusement, 3awedtlek barcha marat, passez-moi quelqu'un",1,repetition,mixte,gabarit,G113
+F0400,"Allô ? 3awedtlek barcha marat, passez-moi quelqu'un",1,repetition,mixte,gabarit,G113
+F0401,"Sérieusement, 3awedtlek barcha marat, sayé",1,repetition,mixte,gabarit,G113
+F0402,"Écoutez, 3awedtlek barcha marat, ça m'énerve",1,repetition,mixte,gabarit,G113
+F0403,"Mais enfin, 3awedtlek barcha marat, ça m'énerve",1,repetition,mixte,gabarit,G113
+F0404,3awedtlek barcha marat,1,repetition,mixte,gabarit,G113
+F0405,"Oh là là, 3awedtlek barcha marat",1,repetition,mixte,gabarit,G113
+F0406,"3awedtlek barcha marat, sayé",1,repetition,mixte,gabarit,G113
+F0407,"Ya3tik sa77a, j'ai peur pour mon fils, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G000
+F0408,"Ya3tik sa77a, j'ai peur pour mon fils, s'il vous plaît",0,inquietude_sante,mixte,gabarit,G000
+F0409,"J'ai peur pour mon fils, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G000
+F0410,"Bonjour, j'ai peur pour mon fils, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G000
+F0411,"Excusez-moi, j'ai peur pour mon fils",0,inquietude_sante,fr,gabarit,G000
+F0412,"Bonjour, j'ai peur pour mon fils, c'est possible ?",0,inquietude_sante,fr,gabarit,G000
+F0413,"Alors, j'ai peur pour mon fils, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G000
+F0414,"Bonjour, j'ai peur pour mon fils, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G000
+F0415,"Alors, j'ai peur pour mon fils, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G000
+F0416,"Je suis très inquiète pour ma mère, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G001
+F0417,"Bonjour, je suis très inquiète pour ma mère, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G001
+F0418,"Ya3tik sa77a, je suis très inquiète pour ma mère, merci",0,inquietude_sante,mixte,gabarit,G001
+F0419,"Écoutez, je suis très inquiète pour ma mère, s'il vous plaît",0,inquietude_sante,fr,gabarit,G001
+F0420,"Franchement, je suis très inquiète pour ma mère, s'il vous plaît",0,inquietude_sante,fr,gabarit,G001
+F0421,"Écoutez, je suis très inquiète pour ma mère, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G001
+F0422,"Excusez-moi, je suis très inquiète pour ma mère, c'est possible ?",0,inquietude_sante,fr,gabarit,G001
+F0423,"Franchement, je suis très inquiète pour ma mère, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G001
+F0424,"Bonjour, je suis très inquiète pour ma mère",0,inquietude_sante,fr,gabarit,G001
+F0425,"Bon, ça m'angoisse cette histoire d'examen, il me faut un rendez-vous",0,inquietude_sante,fr,gabarit,G002
+F0426,"Bonjour, ça m'angoisse cette histoire d'examen",0,inquietude_sante,fr,gabarit,G002
+F0427,"Ya3tik sa77a, ça m'angoisse cette histoire d'examen, s'il vous plaît",0,inquietude_sante,mixte,gabarit,G002
+F0428,"Ya3tik sa77a, ça m'angoisse cette histoire d'examen, merci",0,inquietude_sante,mixte,gabarit,G002
+F0429,"Excusez-moi, ça m'angoisse cette histoire d'examen, merci",0,inquietude_sante,fr,gabarit,G002
+F0430,"Bonjour, ça m'angoisse cette histoire d'examen, s'il vous plaît",0,inquietude_sante,fr,gabarit,G002
+F0431,"Franchement, ça m'angoisse cette histoire d'examen, merci",0,inquietude_sante,fr,gabarit,G002
+F0432,"Excusez-moi, ça m'angoisse cette histoire d'examen, vous avez quelque chose ?",0,inquietude_sante,fr,gabarit,G002
+F0433,"Ya3tik sa77a, ça m'angoisse cette histoire d'examen, c'est possible ?",0,inquietude_sante,mixte,gabarit,G002
+F0434,"Écoutez, j'en ai marre de cette douleur à l'épaule, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G003
+F0435,"Ya3tik sa77a, j'en ai marre de cette douleur à l'épaule",0,colere_maladie,mixte,gabarit,G003
+F0436,"Ya3tik sa77a, j'en ai marre de cette douleur à l'épaule, merci",0,colere_maladie,mixte,gabarit,G003
+F0437,"Bonjour, j'en ai marre de cette douleur à l'épaule, s'il vous plaît",0,colere_maladie,fr,gabarit,G003
+F0438,"Écoutez, j'en ai marre de cette douleur à l'épaule",0,colere_maladie,fr,gabarit,G003
+F0439,"Bonjour, j'en ai marre de cette douleur à l'épaule, c'est possible ?",0,colere_maladie,fr,gabarit,G003
+F0440,"Ya3tik sa77a, j'en ai marre de cette douleur à l'épaule, s'il vous plaît",0,colere_maladie,mixte,gabarit,G003
+F0441,"Écoutez, j'en ai marre de cette douleur à l'épaule, merci",0,colere_maladie,fr,gabarit,G003
+F0442,"Alors, j'en ai marre de cette douleur à l'épaule, c'est possible ?",0,colere_maladie,fr,gabarit,G003
+F0443,"Franchement, je n'en peux plus de cette toux, s'il vous plaît",0,colere_maladie,fr,gabarit,G004
+F0444,"Écoutez, je n'en peux plus de cette toux, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G004
+F0445,"Bon, je n'en peux plus de cette toux, merci",0,colere_maladie,fr,gabarit,G004
+F0446,Je n'en peux plus de cette toux,0,colere_maladie,fr,gabarit,G004
+F0447,"Vous savez, je n'en peux plus de cette toux, ya3tik sa77a",0,colere_maladie,mixte,gabarit,G004
+F0448,"Écoutez, je n'en peux plus de cette toux",0,colere_maladie,fr,gabarit,G004
+F0449,"Je n'en peux plus de cette toux, merci",0,colere_maladie,fr,gabarit,G004
+F0450,"Excusez-moi, je n'en peux plus de cette toux, c'est possible ?",0,colere_maladie,fr,gabarit,G004
+F0451,"Écoutez, je n'en peux plus de cette toux, s'il vous plaît",0,colere_maladie,fr,gabarit,G004
+F0452,"Bon, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
+F0453,"Vous savez, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
+F0454,Ce mal de tête me rend fou,0,colere_maladie,fr,gabarit,G005
+F0455,"Bonjour, ce mal de tête me rend fou, c'est possible ?",0,colere_maladie,fr,gabarit,G005
+F0456,"Excusez-moi, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
+F0457,"Ce mal de tête me rend fou, ya3tik sa77a",0,colere_maladie,mixte,gabarit,G005
+F0458,"Franchement, ce mal de tête me rend fou, il me faut un rendez-vous",0,colere_maladie,fr,gabarit,G005
+F0459,"Ya3tik sa77a, ce mal de tête me rend fou, s'il vous plaît",0,colere_maladie,mixte,gabarit,G005
+F0460,"Vous savez, ce mal de tête me rend fou, s'il vous plaît",0,colere_maladie,fr,gabarit,G005
+F0461,"Je voudrais un rendez-vous chez le cardiologue, merci",0,demande_neutre,fr,gabarit,G006
+F0462,"Franchement, je voudrais un rendez-vous chez le cardiologue, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G006
+F0463,"Alors, je voudrais un rendez-vous chez le cardiologue, c'est possible ?",0,demande_neutre,fr,gabarit,G006
+F0464,"Bonjour, je voudrais un rendez-vous chez le cardiologue, merci",0,demande_neutre,fr,gabarit,G006
+F0465,"Ya3tik sa77a, je voudrais un rendez-vous chez le cardiologue, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G006
+F0466,"Vous savez, je voudrais un rendez-vous chez le cardiologue, il me faut un rendez-vous",0,demande_neutre,fr,gabarit,G006
+F0467,"Excusez-moi, je voudrais un rendez-vous chez le cardiologue, s'il vous plaît",0,demande_neutre,fr,gabarit,G006
+F0468,"Excusez-moi, je voudrais un rendez-vous chez le cardiologue, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G006
+F0469,"Excusez-moi, je voudrais un rendez-vous chez le cardiologue, vous avez quelque chose ?",0,demande_neutre,fr,gabarit,G006
+F0470,"C'est pour une prise de sang, s'il vous plaît",0,demande_neutre,fr,gabarit,G007
+F0471,"Franchement, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
+F0472,"Vous savez, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
+F0473,"Alors, c'est pour une prise de sang, merci",0,demande_neutre,fr,gabarit,G007
+F0474,"Excusez-moi, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
+F0475,"Bonjour, c'est pour une prise de sang, vous avez quelque chose ?",0,demande_neutre,fr,gabarit,G007
+F0476,"C'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
+F0477,"Bon, c'est pour une prise de sang, s'il vous plaît",0,demande_neutre,fr,gabarit,G007
+F0478,"Alors, c'est pour une prise de sang, ya3tik sa77a",0,demande_neutre,mixte,gabarit,G007
+F0479,"Bon, les embouteillages m'ont mis en retard, merci",0,frustration_autre,fr,gabarit,G008
+F0480,"Écoutez, les embouteillages m'ont mis en retard, ya3tik sa77a",0,frustration_autre,mixte,gabarit,G008
+F0481,"Alors, les embouteillages m'ont mis en retard, s'il vous plaît",0,frustration_autre,fr,gabarit,G008
+F0482,"Les embouteillages m'ont mis en retard, c'est possible ?",0,frustration_autre,fr,gabarit,G008
+F0483,"Alors, les embouteillages m'ont mis en retard, vous avez quelque chose ?",0,frustration_autre,fr,gabarit,G008
+F0484,"Franchement, les embouteillages m'ont mis en retard, merci",0,frustration_autre,fr,gabarit,G008
+F0485,"Bonjour, les embouteillages m'ont mis en retard, ya3tik sa77a",0,frustration_autre,mixte,gabarit,G008
+F0486,"Écoutez, les embouteillages m'ont mis en retard, merci",0,frustration_autre,fr,gabarit,G008
+F0487,"Ya3tik sa77a, les embouteillages m'ont mis en retard, vous avez quelque chose ?",0,frustration_autre,mixte,gabarit,G008
+F0488,"Ya3tik sa77a, mon travail m'empêche de venir en semaine, merci",0,frustration_autre,mixte,gabarit,G009
+F0489,Mon travail m'empêche de venir en semaine,0,frustration_autre,fr,gabarit,G009
+F0490,"Écoutez, mon travail m'empêche de venir en semaine, s'il vous plaît",0,frustration_autre,fr,gabarit,G009
+F0491,"Écoutez, mon travail m'empêche de venir en semaine",0,frustration_autre,fr,gabarit,G009
+F0492,"Bonjour, mon travail m'empêche de venir en semaine, il me faut un rendez-vous",0,frustration_autre,fr,gabarit,G009
+F0493,"Vous savez, mon travail m'empêche de venir en semaine, merci",0,frustration_autre,fr,gabarit,G009
+F0494,"Franchement, mon travail m'empêche de venir en semaine, vous avez quelque chose ?",0,frustration_autre,fr,gabarit,G009
+F0495,"Ya3tik sa77a, mon travail m'empêche de venir en semaine",0,frustration_autre,mixte,gabarit,G009
+F0496,"Vous savez, mon travail m'empêche de venir en semaine, il me faut un rendez-vous",0,frustration_autre,fr,gabarit,G009
+F0497,"Alors, plutôt mardi que jeudi, merci",0,correction_neutre,fr,gabarit,G010
+F0498,"Plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,fr,gabarit,G010
+F0499,"Vous savez, plutôt mardi que jeudi",0,correction_neutre,fr,gabarit,G010
+F0500,"Ya3tik sa77a, plutôt mardi que jeudi, ya3tik sa77a",0,correction_neutre,mixte,gabarit,G010
+F0501,"Ya3tik sa77a, plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,mixte,gabarit,G010
+F0502,"Franchement, plutôt mardi que jeudi, il me faut un rendez-vous",0,correction_neutre,fr,gabarit,G010
+F0503,"Franchement, plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,fr,gabarit,G010
+F0504,"Bonjour, plutôt mardi que jeudi, c'est possible ?",0,correction_neutre,fr,gabarit,G010
+F0505,"Écoutez, plutôt mardi que jeudi, il me faut un rendez-vous",0,correction_neutre,fr,gabarit,G010
+F0506,"Écoutez, le plus tôt possible serait bien, c'est possible ?",0,urgence_calme,fr,gabarit,G011
+F0507,"Vous savez, le plus tôt possible serait bien, merci",0,urgence_calme,fr,gabarit,G011
+F0508,"Vous savez, le plus tôt possible serait bien, c'est possible ?",0,urgence_calme,fr,gabarit,G011
+F0509,"Écoutez, le plus tôt possible serait bien, il me faut un rendez-vous",0,urgence_calme,fr,gabarit,G011
+F0510,"Excusez-moi, le plus tôt possible serait bien, s'il vous plaît",0,urgence_calme,fr,gabarit,G011
+F0511,"Excusez-moi, le plus tôt possible serait bien, il me faut un rendez-vous",0,urgence_calme,fr,gabarit,G011
+F0512,"Écoutez, le plus tôt possible serait bien, vous avez quelque chose ?",0,urgence_calme,fr,gabarit,G011
+F0513,"Ya3tik sa77a, le plus tôt possible serait bien, ya3tik sa77a",0,urgence_calme,mixte,gabarit,G011
+F0514,"Le plus tôt possible serait bien, merci",0,urgence_calme,fr,gabarit,G011
+F0515,"Écoutez, rani 5ayef 3la bnayti, s'il vous plaît",0,inquietude_sante,mixte,gabarit,G012
+F0516,"Vous savez, rani 5ayef 3la bnayti, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G012
+F0517,"Franchement, rani 5ayef 3la bnayti, vous avez quelque chose ?",0,inquietude_sante,mixte,gabarit,G012
+F0518,"Bon, rani 5ayef 3la bnayti, vous avez quelque chose ?",0,inquietude_sante,mixte,gabarit,G012
+F0519,"Alors, rani 5ayef 3la bnayti, il me faut un rendez-vous",0,inquietude_sante,mixte,gabarit,G012
+F0520,"Bon, rani 5ayef 3la bnayti, ya3tik sa77a",0,inquietude_sante,mixte,gabarit,G012
+F0521,"Excusez-moi, rani 5ayef 3la bnayti, c'est possible ?",0,inquietude_sante,mixte,gabarit,G012
+F0522,"Bonjour, rani 5ayef 3la bnayti, merci",0,inquietude_sante,mixte,gabarit,G012
+F0523,"Ya3tik sa77a, rani 5ayef 3la bnayti, c'est possible ?",0,inquietude_sante,mixte,gabarit,G012
+F0524,"Franchement, fadit men hal 7assasiya",0,colere_maladie,mixte,gabarit,G013
+F0525,"Alors, fadit men hal 7assasiya, c'est possible ?",0,colere_maladie,mixte,gabarit,G013
+F0526,"Écoutez, fadit men hal 7assasiya, s'il vous plaît",0,colere_maladie,mixte,gabarit,G013
+F0527,"Alors, fadit men hal 7assasiya, s'il vous plaît",0,colere_maladie,mixte,gabarit,G013
+F0528,Fadit men hal 7assasiya,0,colere_maladie,mixte,gabarit,G013
+F0529,"Alors, fadit men hal 7assasiya, vous avez quelque chose ?",0,colere_maladie,mixte,gabarit,G013
+F0530,"Bonjour, fadit men hal 7assasiya, vous avez quelque chose ?",0,colere_maladie,mixte,gabarit,G013
+F0531,"Vous savez, fadit men hal 7assasiya, c'est possible ?",0,colere_maladie,mixte,gabarit,G013
+F0532,"Vous savez, fadit men hal 7assasiya, vous avez quelque chose ?",0,colere_maladie,mixte,gabarit,G013

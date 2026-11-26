@@ -1,11 +1,13 @@
-# Détecteur de frustration — résultats (étape 6 / WP5, modèle 1)
+# Détecteur de frustration — résultats v2 (étape 6 / WP5, modèle 1)
 
-Généré par `scripts/train_frustration.py` (graine 42, 109 s).
+v2 = v1 + 50 questions pratiques et réponses courtes neutres (catégorie `vie_pratique`). Résultats de la v1 : `frustration_resume_v1.md` ; comparaison v1 / v2 : `frustration_historique.md`.
+
+Généré par `scripts/train_frustration.py` (graine 42, 100 s).
 
 ## Données
 
-- `data/phrases/frustration.csv` : 482 phrases (250 frustrées), découpage par groupe : train 335 · val 78 · test 69.
-- Test externe : les 416 phrases de l'étape 2 (jamais vues ; 20 frustrées, 10 inquiétudes, 25 urgences).
+- `data/phrases/frustration.csv` : 532 phrases (250 frustrées), découpage par groupe : train 370 · val 86 · test 76.
+- Test externe : les 416 phrases de l'étape 2 (jamais utilisées pour entraîner ni pour choisir le seuil, mais PLUS inédites depuis la v2 : leurs erreurs ont guidé l'ajout des questions pratiques ; le vrai test inédit est `holdout_securite.csv`, voir `routage_resume.md` ; {int(yext.sum())} frustrées, 10 inquiétudes, 25 urgences).
 - Embeddings gelés : `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` (384 dim.).
 
 Répartition par catégorie (stratifiée, par groupe) :
@@ -29,26 +31,27 @@ Répartition par catégorie (stratifiée, par groupe) :
 | repetition             |      31 |     7 |      7 |
 | sarcasme               |       8 |     2 |      2 |
 | urgence_calme          |      12 |     3 |      2 |
+| vie_pratique           |      35 |     8 |      7 |
 
 ## Recherche en grille (108 configurations, sélection sur la validation)
 
-Meilleure : **lr=0.01 b=16 h=[128-64] d=0.3 wd=0** — 57 601 paramètres entraînables.
-F1 validation 0.930 au seuil 0.55 ; arrêt à l'époque 12, meilleure époque 2.
+Meilleure : **lr=0.01 b=32 h=[64] d=0.3 wd=0** — 24 705 paramètres entraînables.
+F1 validation 0.929 au seuil 0.5 ; arrêt à l'époque 14, meilleure époque 4.
 
 Les 10 meilleures configurations :
 
 |   rang |    lr |   batch | couches   |   dropout |   weight_decay |   f1_val |   seuil |   perte_val |   meilleure_epoque |
 |-------:|------:|--------:|:----------|----------:|---------------:|---------:|--------:|------------:|-------------------:|
-|      1 | 0.01  |      16 | 128-64    |       0.3 |         0      |   0.9302 |    0.55 |      0.299  |                  2 |
-|      2 | 0.01  |      16 | 128       |       0.5 |         0.0001 |   0.9195 |    0.35 |      0.2971 |                  2 |
-|      3 | 0.01  |      16 | 128       |       0.3 |         0.0001 |   0.9195 |    0.35 |      0.3093 |                  2 |
-|      4 | 0.01  |      16 | 128       |       0.3 |         0      |   0.9195 |    0.35 |      0.3118 |                  2 |
-|      5 | 0.001 |      16 | 128-64    |       0.5 |         0.0001 |   0.907  |    0.45 |      0.3004 |                  6 |
-|      6 | 0.001 |      16 | 128       |       0.5 |         0      |   0.907  |    0.5  |      0.3056 |                 11 |
-|      7 | 0.001 |      32 | 128       |       0.5 |         0.0001 |   0.907  |    0.5  |      0.3058 |                 18 |
-|      8 | 0.001 |      16 | 128       |       0.5 |         0.0001 |   0.907  |    0.5  |      0.3062 |                 11 |
-|      9 | 0.001 |      16 | 128       |       0.2 |         0.0001 |   0.907  |    0.5  |      0.3065 |                  9 |
-|     10 | 0.01  |      16 | 64        |       0.5 |         0      |   0.907  |    0.45 |      0.3068 |                  4 |
+|      1 | 0.01  |      32 | 64        |       0.3 |         0      |   0.9286 |    0.5  |      0.3042 |                  4 |
+|      2 | 0.01  |      32 | 128       |       0.5 |         0      |   0.9286 |    0.55 |      0.3132 |                  4 |
+|      3 | 0.01  |      32 | 64        |       0.2 |         0      |   0.9286 |    0.5  |      0.3206 |                  4 |
+|      4 | 0.01  |      32 | 64        |       0.2 |         0.0001 |   0.9286 |    0.5  |      0.3231 |                  4 |
+|      5 | 0.01  |      32 | 128-64    |       0.5 |         0      |   0.9195 |    0.45 |      0.304  |                  4 |
+|      6 | 0.01  |      32 | 64        |       0.5 |         0      |   0.9176 |    0.45 |      0.3113 |                  4 |
+|      7 | 0.001 |      16 | 128       |       0.2 |         0      |   0.9176 |    0.45 |      0.3142 |                 10 |
+|      8 | 0.001 |      16 | 128       |       0.2 |         0.0001 |   0.9176 |    0.45 |      0.316  |                 10 |
+|      9 | 0.001 |      32 | 128       |       0.5 |         0      |   0.9176 |    0.45 |      0.3167 |                 18 |
+|     10 | 0.01  |      32 | 64        |       0.5 |         0.0001 |   0.9176 |    0.45 |      0.3173 |                  4 |
 
 Effet de chaque hyperparamètre (F1 de validation moyen / max sur les configurations qui ont cette valeur) :
 
@@ -56,62 +59,62 @@ Effet de chaque hyperparamètre (F1 de validation moyen / max sur les configurat
 
 |     lr |   f1_moyen |   f1_max |   perte_val |   epoque |
 |-------:|-----------:|---------:|------------:|---------:|
-| 0.0001 |      0.898 |    0.907 |       0.319 |   80.417 |
-| 0.001  |      0.9   |    0.907 |       0.304 |   11.778 |
-| 0.01   |      0.894 |    0.93  |       0.31  |    2.167 |
+| 0.0001 |      0.892 |    0.907 |       0.337 |   81.556 |
+| 0.001  |      0.904 |    0.918 |       0.315 |   13.528 |
+| 0.01   |      0.894 |    0.929 |       0.328 |    2.833 |
 
 **batch**
 
 |   batch |   f1_moyen |   f1_max |   perte_val |   epoque |
 |--------:|-----------:|---------:|------------:|---------:|
-|      16 |      0.9   |    0.93  |       0.307 |   28.426 |
-|      32 |      0.894 |    0.907 |       0.315 |   34.481 |
+|      16 |      0.894 |    0.918 |       0.326 |   30.019 |
+|      32 |      0.899 |    0.929 |       0.327 |   35.259 |
 
 **couches**
 
 | couches   |   f1_moyen |   f1_max |   perte_val |   epoque |
 |:----------|-----------:|---------:|------------:|---------:|
-| 128       |      0.899 |    0.92  |       0.311 |   35.806 |
-| 128-64    |      0.897 |    0.93  |       0.308 |   18.722 |
-| 64        |      0.896 |    0.907 |       0.314 |   39.833 |
+| 128       |      0.893 |    0.929 |       0.329 |   36.639 |
+| 128-64    |      0.899 |    0.92  |       0.317 |   20.611 |
+| 64        |      0.897 |    0.929 |       0.333 |   40.667 |
 
 **dropout**
 
 |   dropout |   f1_moyen |   f1_max |   perte_val |   epoque |
 |----------:|-----------:|---------:|------------:|---------:|
-|       0.2 |      0.896 |    0.907 |       0.311 |   30.417 |
-|       0.3 |      0.899 |    0.93  |       0.311 |   30.944 |
-|       0.5 |      0.897 |    0.92  |       0.311 |   33     |
+|       0.2 |      0.896 |    0.929 |       0.326 |   31.278 |
+|       0.3 |      0.893 |    0.929 |       0.328 |   31.639 |
+|       0.5 |      0.9   |    0.929 |       0.326 |   35     |
 
 **weight_decay**
 
 |   weight_decay |   f1_moyen |   f1_max |   perte_val |   epoque |
 |---------------:|-----------:|---------:|------------:|---------:|
-|         0      |      0.897 |     0.93 |       0.311 |   31.352 |
-|         0.0001 |      0.897 |     0.92 |       0.312 |   31.556 |
+|         0      |      0.897 |    0.929 |       0.326 |   32.593 |
+|         0.0001 |      0.895 |    0.929 |       0.327 |   32.685 |
 
 ## Validation croisée 5 plis (train + val, par groupe)
 
-F1 = **0.892 ± 0.065** (plis : 0.953, 0.817, 0.953, 0.927, 0.808)
+F1 = **0.866 ± 0.049** (plis : 0.894, 0.902, 0.816, 0.920, 0.800)
 
 ## Références sur la validation
 
 - Règles / lexique : F1 0.698
-- Régression logistique (C=1) : F1 0.899 au seuil 0.4
-- MLP : F1 0.930 au seuil 0.55
+- Régression logistique (C=10) : F1 0.892 au seuil 0.4
+- MLP : F1 0.929 au seuil 0.5
 
 ## Test (un seul passage)
 
 P / R / F1 = test interne ; « ext. » = 416 phrases de l'étape 2. Colonnes de catégories : fausses alertes / nombre de phrases (toutes étiquetées 0).
 
-| Modèle                                 |    P |    R |   F1 |   F1 ext. |   P ext. |   R ext. | inquietude_sante   | colere_maladie   | frustration_autre   | inquiétude ext.   | urgences ext.   | autres ext.   |
-|:---------------------------------------|-----:|-----:|-----:|----------:|---------:|---------:|:-------------------|:-----------------|:--------------------|:------------------|:----------------|:--------------|
-| Règles / lexique                       | 0.88 | 0.39 | 0.54 |      0.79 |     0.83 |     0.75 | 0/8                | 2/8              | 0/4                 | 0/10              | 0/25            | 3/361         |
-| Régression logistique (C=1, seuil 0.4) | 0.77 | 0.94 | 0.85 |      0.46 |     0.31 |     0.95 | 2/8                | 2/8              | 2/4                 | 0/10              | 9/25            | 34/361        |
-| MLP (seuil 0.55)                       | 0.89 | 0.92 | 0.90 |      0.54 |     0.38 |     0.95 | 1/8                | 0/8              | 1/4                 | 0/10              | 5/25            | 26/361        |
+| Modèle                                  |    P |    R |   F1 |   F1 ext. |   P ext. |   R ext. | inquietude_sante   | colere_maladie   | frustration_autre   | inquiétude ext.   | urgences ext.   | autres ext.   |
+|:----------------------------------------|-----:|-----:|-----:|----------:|---------:|---------:|:-------------------|:-----------------|:--------------------|:------------------|:----------------|:--------------|
+| Règles / lexique                        | 0.88 | 0.39 | 0.54 |      0.79 |     0.83 |     0.75 | 0/8                | 2/8              | 0/4                 | 0/10              | 0/25            | 3/361         |
+| Régression logistique (C=10, seuil 0.4) | 0.83 | 0.94 | 0.88 |      0.67 |     0.51 |     0.95 | 2/8                | 0/8              | 1/4                 | 0/10              | 5/25            | 13/361        |
+| MLP (seuil 0.5)                         | 0.83 | 0.94 | 0.88 |      0.67 |     0.53 |     0.90 | 1/8                | 0/8              | 1/4                 | 0/10              | 4/25            | 12/361        |
 
-MLP par source (test interne) : manuel F1 0.90 · gabarit F1 0.00
+MLP par source (test interne) : manuel F1 0.88 · gabarit F1 0.00
 
-MLP par langue (test interne) : fr F1 0.95 (n=55) · mixte F1 0.86 (n=6) · darija F1 0.67 (n=8)
+MLP par langue (test interne) : fr F1 0.90 (n=60) · mixte F1 1.00 (n=7) · darija F1 0.67 (n=9)
 
 Figures : `frustration_courbes.png`, `frustration_confusion.png`, `frustration_pr.png`. Erreurs : `frustration_erreurs.csv`.

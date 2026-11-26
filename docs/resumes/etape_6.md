@@ -127,3 +127,61 @@ téléconsultations ? » 0,96). Le jeu d'entraînement contient peu de questions
 le modèle a appris que « vous … ? » ressemble à une plainte envers le service. Piste : ajouter
 des questions neutres (FAQ, tarifs, horaires) étiquetées 0 dans `build_frustration.py`, puis
 réentraîner ; le test de l'étape 2 doit rester jamais vu.
+
+## Version 2 du détecteur : questions pratiques neutres
+
+**Pourquoi.** Branchée dans le routeur, la v1 transférait 23 questions neutres sur les 416 phrases
+(« Vous êtes conventionnés avec la CNAM ? » 0,98). Elle n'avait presque jamais vu de questions
+pratiques pendant l'entraînement.
+
+**Ce qui a changé.** On a ajouté 50 phrases **nouvelles**, étiquetées 0, dans la catégorie
+`vie_pratique` : tarifs, horaires, accès, CNAM, documents, téléconsultation, et des réponses
+courtes (« Ça me va », « Le matin de préférence », « ey, ma3lich »), en français, en dialecte et
+en mélange. Aucune n'est copiée ni reformulée depuis `phrases_patient.csv`. Le script vérifie
+les phrases identiques (après normalisation), puis les phrases presque identiques (RapidFuzz,
+similarité ≥ 85, pour les phrases d'au moins 3 mots). Le nom de catégorie est trié après les
+autres : les 482 anciennes phrases gardent exactement le même découpage qu'en v1, ce qui a été
+vérifié. Même grille de 108 configurations, même graine. Le seuil a de nouveau été choisi sur la
+validation : 0,50, contre 0,55 en v1. Il n'a pas été choisi sur les 416 phrases.
+
+**Honnêteté sur les tests.** On a regardé les erreurs de la v1 sur les 416 phrases de l'étape 2
+avant d'écrire les données de la v2. Ce jeu n'est donc **plus complètement inédit**, et il
+favorise la v2. Le vrai test inédit est `data/phrases/holdout_securite.csv` : 91 phrases (25
+urgences, 20 frustrations, 15 inquiétudes ou colères contre la maladie, 31 questions et demandes
+neutres). Il a été écrit **avant** l'entraînement de la v2 et n'a servi ni à entraîner, ni à
+choisir le seuil, ni à corriger des données. Ses phrases ont été vérifiées : aucune n'est copiée
+ni presque identique à une phrase d'entraînement ou des 416. Sept ont été réécrites pour cette
+raison. Limite : il a été écrit par la même personne que les données d'entraînement, après avoir
+vu les erreurs de la v1. Un jeu écrit par quelqu'un d'autre serait plus indépendant.
+
+**Résultats** (`results/frustration_historique.md`, `results/routage_resume.md`) :
+
+| | v1 | v2 |
+|---|---|---|
+| Seuil (choisi sur la validation) | 0,55 | 0,50 |
+| F1 test interne | 0,87 | 0,88 |
+| F1 sur les 416 (plus inédit) | 0,54 | 0,67 |
+| **F1 sur holdout (inédit)** | **0,57** | **0,67** |
+| Précision sur holdout | 0,48 | 0,64 |
+| Rappel sur holdout | 0,70 | 0,70 |
+| Transferts en trop causés par le détecteur : 416 | 23 | 9 |
+| **Transferts en trop causés par le détecteur : holdout** | **12** | **4** |
+| Questions pratiques du holdout prises pour de la frustration | 9/21 | 2/21 |
+| Inquiétude → frustration (416 / holdout) | 0/10 · 0/8 | 0/10 · 0/8 |
+
+La v2 est meilleure sur le seul test inédit : 3 fois moins de transferts en trop, au même
+rappel. Mais le F1 sur ce test (0,67) reste **sous la cible de 0,80**. Le détecteur rate surtout
+la frustration en **dialecte** (« ya5i ma famma 7ad yjeweb fi hal clinique ? » 0,01) et le
+**sarcasme** (« Génial, encore une musique d'attente » 0,19). Le jeu d'entraînement contient
+peu de frustration en dialecte.
+
+**Point de sécurité trouvé par le holdout (sans rapport avec la frustration).** Le script
+d'urgence par mots-clés ne détecte que **23 urgences sur 25**, avec ou sans détecteur. Il rate :
+- « Ma sœur a avalé toute une boîte de médicaments » : le motif n'accepte qu'un mot entre
+  « avalé » et « médicaments » ;
+- « Mon enfant a bu de l'eau de javel » : aucun motif pour « bu ».
+
+Sur les 416 phrases, le rappel était de 100 %, parce que les motifs avaient été écrits en les
+regardant. Le holdout montre que ce rappel ne se généralise pas complètement. Ces deux motifs
+**n'ont pas encore été corrigés** : les corriger à partir du holdout le rendrait, lui aussi,
+déjà vu.

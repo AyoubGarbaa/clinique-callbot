@@ -65,12 +65,14 @@ def detecteur():
 
 
 def test_seuil_choisi_sur_la_validation(detecteur):
-    assert detecteur.seuil == 0.55      # results/frustration_resume.md
+    """Le seuil vient du modèle (choisi sur la validation, grille 0,3 → 0,7), pas du code."""
+    assert 0.3 <= detecteur.seuil <= 0.7
+    assert f"au seuil {detecteur.seuil}" in (ROOT / "results" / "frustration_resume.md").read_text(encoding="utf-8")
 
 
 def test_vraies_urgences_jugees_frustrees_donnent_le_script(detecteur):
-    """Les urgences que le vrai détecteur juge frustrées (5 sur 25 à l'étape 6) donnent
-    quand même le script d'urgence, comme toutes les autres."""
+    """Les urgences que le vrai détecteur juge frustrées (5 sur 25 pour la v1, 4 pour la v2)
+    donnent quand même le script d'urgence, comme toutes les autres."""
     frustrees = [p for p in URGENCES if detecteur(p)[0]]
     assert len(frustrees) >= 1, "le test ne couvre plus le cas dangereux : le revoir"
     routeur = Routeur(frustration=detecteur)
