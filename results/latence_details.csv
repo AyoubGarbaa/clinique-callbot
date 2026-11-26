@@ -1,241 +1,241 @@
 moteur,condition,id,reference,hypothese,latence_stt_s,duree_audio_s,chargement_s
-openai-whisper base (float32),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",4.916,4.06,139.4
-openai-whisper base (float32),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écaugraphie cardiaque la semaine prochaine.,3.925,4.34,139.4
-openai-whisper base (float32),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie et zogastrodio-denal.,5.065,4.49,139.4
-openai-whisper base (float32),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois uns ?,4.531,5.33,139.4
-openai-whisper base (float32),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,4.015,3.46,139.4
-openai-whisper base (float32),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,3.676,3.94,139.4
-openai-whisper base (float32),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie esthétique pour un pilime.,4.202,4.27,139.4
-openai-whisper base (float32),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.333,4.73,139.4
-openai-whisper base (float32),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,4.229,3.72,139.4
-openai-whisper base (float32),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,5.033,3.58,139.4
-openai-whisper base (float32),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émoglobine gliquée et une glycémie à jeun.,5.408,4.08,139.4
-openai-whisper base (float32),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour Mathiroïde.,3.849,3.79,139.4
-openai-whisper base (float32),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,3.33,2.93,139.4
-openai-whisper base (float32),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spiro-métrie chez le pneumologue.,3.855,3.7,139.4
-openai-whisper base (float32),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,3.769,3.65,139.4
-openai-whisper base (float32),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,3.608,4.68,139.4
-openai-whisper base (float32),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quelles sont vos horaires d'ouverture le samedi ?,3.454,3.05,139.4
-openai-whisper base (float32),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,3.622,4.51,139.4
-openai-whisper base (float32),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,3.768,3.62,139.4
-openai-whisper base (float32),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-t-il être agent pour une écaugraphie abdominale ?,4.257,3.96,139.4
-openai-whisper base (float32),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,3.775,3.24,139.4
-openai-whisper base (float32),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,5.121,4.32,139.4
-openai-whisper base (float32),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,5.635,4.22,139.4
-openai-whisper base (float32),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,3.761,4.15,139.4
-openai-whisper base (float32),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,N'oublions qu'il y avait un rendez-vous qu'il y a une victoire d'anglais d'hâme.,7.264,4.06,139.4
-openai-whisper base (float32),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écho gracie cardiaque la semaine prochaine.,4.933,4.34,139.4
-openai-whisper base (float32),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Médecine attraînée, Pédiatrie, Gynécologie, Gynécologie, Dermatologie.",5.995,4.49,139.4
-openai-whisper base (float32),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de 3 ans ?,6.25,5.33,139.4
-openai-whisper base (float32),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"J'ai besoin d'unier à l'aise, j'ai besoin de l'oeil avec mon ordonnance.",6.84,3.46,139.4
-openai-whisper base (float32),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",4.326,3.94,139.4
-openai-whisper base (float32),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie qui trouve pour un 10 minutes.,4.727,4.27,139.4
-openai-whisper base (float32),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation à ORL pour mon enfant.,3.719,4.73,139.4
-openai-whisper base (float32),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,"Je voudrais inséance des kinésithérapeute, informe et taura.",5.355,3.72,139.4
-openai-whisper base (float32),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,4.019,3.58,139.4
-openai-whisper base (float32),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,"班é-نnyugerium, viurialания, Bi Majin",14.046,4.08,139.4
-openai-whisper base (float32),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un en d'autres kinologues pour Mathieu Reyes.,3.908,3.79,139.4
-openai-whisper base (float32),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,3.155,2.93,139.4
-openai-whisper base (float32),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une phirométrie chez le pneumologue.,3.526,3.7,139.4
-openai-whisper base (float32),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi sur les cardiaques là-bas.,4.296,3.65,139.4
-openai-whisper base (float32),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,2.86,4.68,139.4
-openai-whisper base (float32),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,"C'est le son de Zorelle, du Gerturne et Saint-Médien.",3.666,3.05,139.4
-openai-whisper base (float32),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,3.082,4.51,139.4
-openai-whisper base (float32),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,"C'est une écroute inconsentation de Chirurgie générale, Pneumologie.",3.534,3.62,139.4
-openai-whisper base (float32),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Quoci l'être agent pour une éconographie abominale ?,2.935,3.96,139.4
-openai-whisper base (float32),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amènes.,3.24,3.24,139.4
-openai-whisper base (float32),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis 3 jours ?,3.6,4.32,139.4
-openai-whisper base (float32),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douille à thoracite et il a du mal à respirer.,3.16,4.22,139.4
-openai-whisper base (float32),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,4.073,4.15,139.4
-openai-whisper small (float32),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",13.124,4.06,452.2
-openai-whisper small (float32),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,11.033,4.34,452.2
-openai-whisper small (float32),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,13.595,4.49,452.2
-openai-whisper small (float32),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,13.151,5.33,452.2
-openai-whisper small (float32),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,11.526,3.46,452.2
-openai-whisper small (float32),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,10.563,3.94,452.2
-openai-whisper small (float32),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,11.757,4.27,452.2
-openai-whisper small (float32),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,11.398,4.73,452.2
-openai-whisper small (float32),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,13.401,3.72,452.2
-openai-whisper small (float32),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,12.33,3.58,452.2
-openai-whisper small (float32),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à jeun.,15.339,4.08,452.2
-openai-whisper small (float32),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïde.,12.006,3.79,452.2
-openai-whisper small (float32),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,10.209,2.93,452.2
-openai-whisper small (float32),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,10.441,3.7,452.2
-openai-whisper small (float32),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,11.824,3.65,452.2
-openai-whisper small (float32),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,12.152,4.68,452.2
-openai-whisper small (float32),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,11.554,3.05,452.2
-openai-whisper small (float32),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,12.947,4.51,452.2
-openai-whisper small (float32),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,11.992,3.62,452.2
-openai-whisper small (float32),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être à jeun pour une échographie abdominale ?,11.347,3.96,452.2
-openai-whisper small (float32),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,10.721,3.24,452.2
-openai-whisper small (float32),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,14.751,4.32,452.2
-openai-whisper small (float32),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,13.493,4.22,452.2
-openai-whisper small (float32),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,11.733,4.15,452.2
-openai-whisper small (float32),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",12.144,4.06,452.2
-openai-whisper small (float32),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,10.22,4.34,452.2
-openai-whisper small (float32),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon édicin m'a presté une fibre scétillaise au gastro-diodinale.,14.716,4.49,452.2
-openai-whisper small (float32),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,15.254,5.33,452.2
-openai-whisper small (float32),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,13.667,3.46,452.2
-openai-whisper small (float32),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",12.662,3.94,452.2
-openai-whisper small (float32),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,11.951,4.27,452.2
-openai-whisper small (float32),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,9.74,4.73,452.2
-openai-whisper small (float32),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épée.,11.933,3.72,452.2
-openai-whisper small (float32),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,11.582,3.58,452.2
-openai-whisper small (float32),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émouvlée d'une vitée et d'une vitée nuageante.,14.84,4.08,452.2
-openai-whisper small (float32),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïves.,11.573,3.79,452.2
-openai-whisper small (float32),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous sur une mammographie.,9.341,2.93,452.2
-openai-whisper small (float32),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,11.521,3.7,452.2
-openai-whisper small (float32),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudice et de cardiologie.,9.361,3.65,452.2
-openai-whisper small (float32),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,12.694,4.68,452.2
-openai-whisper small (float32),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,"Quels sont vos horaires d'ouverture, les samedis ?",10.455,3.05,452.2
-openai-whisper small (float32),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,8.587,4.51,452.2
-openai-whisper small (float32),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez le Pétalmologie ?,9.34,3.62,452.2
-openai-whisper small (float32),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,9.56,3.96,452.2
-openai-whisper small (float32),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,9.25,3.24,452.2
-openai-whisper small (float32),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,11.851,4.32,452.2
-openai-whisper small (float32),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,9.509,4.22,452.2
-openai-whisper small (float32),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,7.903,4.15,452.2
-faster-whisper base (int8),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",5.757,4.06,2.7
-faster-whisper base (int8),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écaugraphie cardiaque la semaine prochaine. ...,13.13,4.34,2.7
-faster-whisper base (int8),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie et zogastrodio-dénal.,3.696,4.49,2.7
-faster-whisper base (int8),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,5.305,5.33,2.7
-faster-whisper base (int8),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,2.024,3.46,2.7
-faster-whisper base (int8),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin. ...,11.12,3.94,2.7
-faster-whisper base (int8),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie esthétique pour un piline.,7.992,4.27,2.7
-faster-whisper base (int8),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,2.045,4.73,2.7
-faster-whisper base (int8),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de Kinésithérapie pour mon épaule.,12.043,3.72,2.7
-faster-whisper base (int8),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,5.652,3.58,2.7
-faster-whisper base (int8),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émoglobine gliquée et une glissé miageant.,7.721,4.08,2.7
-faster-whisper base (int8),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour Mathiroïde.,6.932,3.79,2.7
-faster-whisper base (int8),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,2.21,2.93,2.7
-faster-whisper base (int8),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spiro-métrie chez le pneumologue.,8.892,3.7,2.7
-faster-whisper base (int8),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue. C'est ça ?,4.58,3.65,2.7
-faster-whisper base (int8),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,3.654,4.68,2.7
-faster-whisper base (int8),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quelles sont vos horaires d'ouverture le samedi ?,7.96,3.05,2.7
-faster-whisper base (int8),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,7.252,4.51,2.7
-faster-whisper base (int8),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'ophtalmologiste ?,6.176,3.62,2.7
-faster-whisper base (int8),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-t-il être agent pour une écaugraphie abdominale ?,5.692,3.96,2.7
-faster-whisper base (int8),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,3.621,3.24,2.7
-faster-whisper base (int8),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,5.767,4.32,2.7
-faster-whisper base (int8),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,5.12,4.22,2.7
-faster-whisper base (int8),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,5.131,4.15,2.7
-faster-whisper base (int8),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,N'oublions qu'il devait prendre un rendez-vous qu'il y a une éprequ'un des ramens.,5.824,4.06,2.7
-faster-whisper base (int8),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écho gracie cardiaque la semaine prochaine. ... ...,8.602,4.34,2.7
-faster-whisper base (int8),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Médecine attraînée, Pédiatrie-psychologie, Gynécologie-diabétologie. de l'hôpital.",7.257,4.49,2.7
-faster-whisper base (int8),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de 3 ans ?,6.919,5.33,2.7
-faster-whisper base (int8),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"J'ai besoin d'une vie à l'aise, j'ai besoin de l'oeil avec mon ordonnance.",6.612,3.46,2.7
-faster-whisper base (int8),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un ville en sanguin à jeun, demain matin. ...",13.365,3.94,2.7
-faster-whisper base (int8),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie ce qui coûte pour un 10 minutes.,2.463,4.27,2.7
-faster-whisper base (int8),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,2.028,4.73,2.7
-faster-whisper base (int8),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,"Je voudrais ainsi entre les kinésithérapeute, pour mon écolaire.",3.189,3.72,2.7
-faster-whisper base (int8),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Vous pouvez vous ne donner un rendez-vous pour un audiogramme ?,6.769,3.58,2.7
-faster-whisper base (int8),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une autre vidéo et une finie déjà.,7.287,4.08,2.7
-faster-whisper base (int8),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un en d'autres kinologues pour Mathieu Reyes.,2.232,3.79,2.7
-faster-whisper base (int8),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,5.295,2.93,2.7
-faster-whisper base (int8),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une phirométrie chez le pneumologue.,6.326,3.7,2.7
-faster-whisper base (int8),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi sur le cardiaque.,2.791,3.65,2.7
-faster-whisper base (int8),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,3.555,4.68,2.7
-faster-whisper base (int8),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,Il s'en vous aurez un dégâtre dur et s'amédié.,3.432,3.05,2.7
-faster-whisper base (int8),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,5.443,4.51,2.7
-faster-whisper base (int8),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,"C'est une écroute inconsentation de Chirurgie générale, Pneumologie.",4.623,3.62,2.7
-faster-whisper base (int8),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Quoci l'être agent pour une économie abominale ?,2.356,3.96,2.7
-faster-whisper base (int8),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amènes.,4.566,3.24,2.7
-faster-whisper base (int8),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis 3 jours ?,4.167,4.32,2.7
-faster-whisper base (int8),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracite et il a du mal à respirer.,1.749,4.22,2.7
-faster-whisper base (int8),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,"Mon enfant ne réagit plus, et il a perdu connaissance.",4.666,4.15,2.7
-faster-whisper small (int8),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",3.19,4.06,2.1
-faster-whisper small (int8),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écographie cardiaque la semaine prochaine.,3.341,4.34,2.1
-faster-whisper small (int8),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,3.809,4.49,2.1
-faster-whisper small (int8),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,3.616,5.33,2.1
-faster-whisper small (int8),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,3.169,3.46,2.1
-faster-whisper small (int8),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,3.125,3.94,2.1
-faster-whisper small (int8),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,3.465,4.27,2.1
-faster-whisper small (int8),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.212,4.73,2.1
-faster-whisper small (int8),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,3.214,3.72,2.1
-faster-whisper small (int8),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,2.929,3.58,2.1
-faster-whisper small (int8),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à jeun.,3.308,4.08,2.1
-faster-whisper small (int8),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïde.,2.801,3.79,2.1
-faster-whisper small (int8),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,2.792,2.93,2.1
-faster-whisper small (int8),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,3.047,3.7,2.1
-faster-whisper small (int8),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,3.059,3.65,2.1
-faster-whisper small (int8),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,3.079,4.68,2.1
-faster-whisper small (int8),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,3.072,3.05,2.1
-faster-whisper small (int8),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,2.964,4.51,2.1
-faster-whisper small (int8),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,3.012,3.62,2.1
-faster-whisper small (int8),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être à jeun pour une échographie abdominale ?,3.429,3.96,2.1
-faster-whisper small (int8),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,2.771,3.24,2.1
-faster-whisper small (int8),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,3.262,4.32,2.1
-faster-whisper small (int8),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,3.269,4.22,2.1
-faster-whisper small (int8),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,2.866,4.15,2.1
-faster-whisper small (int8),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je vais vous répondre au rendez-vous pour un électrocardiogramme.",3.762,4.06,2.1
-faster-whisper small (int8),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,4.227,4.34,2.1
-faster-whisper small (int8),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon édicin m'a presté une fibre scétillaise au gastro-diodinale.,4.8,4.49,2.1
-faster-whisper small (int8),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,4.142,5.33,2.1
-faster-whisper small (int8),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,4.247,3.46,2.1
-faster-whisper small (int8),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",3.67,3.94,2.1
-faster-whisper small (int8),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,4.156,4.27,2.1
-faster-whisper small (int8),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.653,4.73,2.1
-faster-whisper small (int8),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épée.,4.794,3.72,2.1
-faster-whisper small (int8),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,3.809,3.58,2.1
-faster-whisper small (int8),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,Je me récoline au bledin d'un dîner et d'un dîner n'y a rien.,5.384,4.08,2.1
-faster-whisper small (int8),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïves.,3.716,3.79,2.1
-faster-whisper small (int8),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous sur une mammographie.,3.688,2.93,2.1
-faster-whisper small (int8),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,3.97,3.7,2.1
-faster-whisper small (int8),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudice et de cardiologie.,3.866,3.65,2.1
-faster-whisper small (int8),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,3.835,4.68,2.1
-faster-whisper small (int8),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos oreilles d'ouverture mais ça m'est bien ?,3.772,3.05,2.1
-faster-whisper small (int8),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,3.681,4.51,2.1
-faster-whisper small (int8),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oktalmologie ?,3.86,3.62,2.1
-faster-whisper small (int8),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,3.739,3.96,2.1
-faster-whisper small (int8),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amies.,3.717,3.24,2.1
-faster-whisper small (int8),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,3.927,4.32,2.1
-faster-whisper small (int8),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,4.311,4.22,2.1
-faster-whisper small (int8),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,3.712,4.15,2.1
-faster-whisper small (float32),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",4.69,4.06,1.5
-faster-whisper small (float32),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,4.619,4.34,1.5
-faster-whisper small (float32),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,5.129,4.49,1.5
-faster-whisper small (float32),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,4.727,5.33,1.5
-faster-whisper small (float32),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,4.668,3.46,1.5
-faster-whisper small (float32),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,4.216,3.94,1.5
-faster-whisper small (float32),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,4.424,4.27,1.5
-faster-whisper small (float32),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.754,4.73,1.5
-faster-whisper small (float32),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,4.241,3.72,1.5
-faster-whisper small (float32),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,4.192,3.58,1.5
-faster-whisper small (float32),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à jeun.,4.47,4.08,1.5
-faster-whisper small (float32),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïde.,3.789,3.79,1.5
-faster-whisper small (float32),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,3.717,2.93,1.5
-faster-whisper small (float32),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,4.191,3.7,1.5
-faster-whisper small (float32),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,4.05,3.65,1.5
-faster-whisper small (float32),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,3.966,4.68,1.5
-faster-whisper small (float32),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,3.804,3.05,1.5
-faster-whisper small (float32),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,4.094,4.51,1.5
-faster-whisper small (float32),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,4.671,3.62,1.5
-faster-whisper small (float32),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être à jeun pour une échographie abdominale ?,3.908,3.96,1.5
-faster-whisper small (float32),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,3.486,3.24,1.5
-faster-whisper small (float32),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,4.053,4.32,1.5
-faster-whisper small (float32),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,3.898,4.22,1.5
-faster-whisper small (float32),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,3.437,4.15,1.5
-faster-whisper small (float32),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",4.095,4.06,1.5
-faster-whisper small (float32),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,3.571,4.34,1.5
-faster-whisper small (float32),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon édicin m'a presté une fibre scétillaise au gastro-diodinale.,4.552,4.49,1.5
-faster-whisper small (float32),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,4.304,5.33,1.5
-faster-whisper small (float32),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,4.018,3.46,1.5
-faster-whisper small (float32),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",3.757,3.94,1.5
-faster-whisper small (float32),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,4.458,4.27,1.5
-faster-whisper small (float32),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.576,4.73,1.5
-faster-whisper small (float32),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épée.,4.031,3.72,1.5
-faster-whisper small (float32),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,3.938,3.58,1.5
-faster-whisper small (float32),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émouvlée d'une vitée et d'une vitée nuageante.,5.19,4.08,1.5
-faster-whisper small (float32),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïves.,3.594,3.79,1.5
-faster-whisper small (float32),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous sur une mammographie.,3.546,2.93,1.5
-faster-whisper small (float32),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,4.023,3.7,1.5
-faster-whisper small (float32),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudice et de cardiologie.,3.891,3.65,1.5
-faster-whisper small (float32),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,4.555,4.68,1.5
-faster-whisper small (float32),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,"Quels sont vos horaires d'ouverture, les samedis ?",4.119,3.05,1.5
-faster-whisper small (float32),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,3.763,4.51,1.5
-faster-whisper small (float32),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez le Pétalmologie ?,3.68,3.62,1.5
-faster-whisper small (float32),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,3.829,3.96,1.5
-faster-whisper small (float32),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,3.637,3.24,1.5
-faster-whisper small (float32),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,4.116,4.32,1.5
-faster-whisper small (float32),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,7.093,4.22,1.5
-faster-whisper small (float32),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,6.502,4.15,1.5
+openai-whisper base (float32),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",4.234,4.06,1.7
+openai-whisper base (float32),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écaugraphie cardiaque la semaine prochaine.,4.06,4.34,1.7
+openai-whisper base (float32),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie et zogastrodio-denal.,5.092,4.49,1.7
+openai-whisper base (float32),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois uns ?,4.982,5.33,1.7
+openai-whisper base (float32),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,4.279,3.46,1.7
+openai-whisper base (float32),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,3.967,3.94,1.7
+openai-whisper base (float32),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie esthétique pour un pilime.,4.434,4.27,1.7
+openai-whisper base (float32),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.554,4.73,1.7
+openai-whisper base (float32),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,4.436,3.72,1.7
+openai-whisper base (float32),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,4.434,3.58,1.7
+openai-whisper base (float32),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émoglobine gliquée et une glycémie à jeun.,6.849,4.08,1.7
+openai-whisper base (float32),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour Mathiroïde.,4.377,3.79,1.7
+openai-whisper base (float32),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,3.641,2.93,1.7
+openai-whisper base (float32),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spiro-métrie chez le pneumologue.,4.603,3.7,1.7
+openai-whisper base (float32),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,4.792,3.65,1.7
+openai-whisper base (float32),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,4.653,4.68,1.7
+openai-whisper base (float32),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quelles sont vos horaires d'ouverture le samedi ?,3.826,3.05,1.7
+openai-whisper base (float32),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,4.386,4.51,1.7
+openai-whisper base (float32),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,4.819,3.62,1.7
+openai-whisper base (float32),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-t-il être agent pour une écaugraphie abdominale ?,4.836,3.96,1.7
+openai-whisper base (float32),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,3.433,3.24,1.7
+openai-whisper base (float32),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,4.304,4.32,1.7
+openai-whisper base (float32),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,4.334,4.22,1.7
+openai-whisper base (float32),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,4.009,4.15,1.7
+openai-whisper base (float32),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,N'oublions qu'il y avait un rendez-vous qu'il y a une victoire d'anglais d'hâme.,6.319,4.06,1.7
+openai-whisper base (float32),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écho gracie cardiaque la semaine prochaine.,4.852,4.34,1.7
+openai-whisper base (float32),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Médecine attraînée, Pédiatrie, Gynécologie, Gynécologie, Dermatologie.",6.761,4.49,1.7
+openai-whisper base (float32),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de 3 ans ?,5.464,5.33,1.7
+openai-whisper base (float32),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"J'ai besoin d'unier à l'aise, j'ai besoin de l'oeil avec mon ordonnance.",6.244,3.46,1.7
+openai-whisper base (float32),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",4.213,3.94,1.7
+openai-whisper base (float32),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie qui trouve pour un 10 minutes.,4.629,4.27,1.7
+openai-whisper base (float32),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation à ORL pour mon enfant.,4.679,4.73,1.7
+openai-whisper base (float32),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,"Je voudrais inséance des kinésithérapeute, informe et taura.",5.117,3.72,1.7
+openai-whisper base (float32),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,4.267,3.58,1.7
+openai-whisper base (float32),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,"J'ai une rentrée comme drudimmeuté et ici, Yagean.",13.978,4.08,1.7
+openai-whisper base (float32),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un en d'autres kinologues pour Mathieu Reyes.,4.299,3.79,1.7
+openai-whisper base (float32),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,3.726,2.93,1.7
+openai-whisper base (float32),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une phirométrie chez le pneumologue.,4.155,3.7,1.7
+openai-whisper base (float32),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi sur les cardiaques là-bas.,4.875,3.65,1.7
+openai-whisper base (float32),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,4.305,4.68,1.7
+openai-whisper base (float32),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,"C'est le son de Zorelle, du Gerturne et Saint-Médien.",4.994,3.05,1.7
+openai-whisper base (float32),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,4.238,4.51,1.7
+openai-whisper base (float32),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,"C'est une écroute inconsentation de Chirurgie générale, Pneumologie.",5.202,3.62,1.7
+openai-whisper base (float32),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Quoci l'être agent pour une éconographie abominale ?,4.414,3.96,1.7
+openai-whisper base (float32),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amènes.,4.389,3.24,1.7
+openai-whisper base (float32),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis 3 jours ?,4.716,4.32,1.7
+openai-whisper base (float32),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douille à thoracite et il a du mal à respirer.,4.483,4.22,1.7
+openai-whisper base (float32),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,3.871,4.15,1.7
+openai-whisper small (float32),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",13.29,4.06,4.8
+openai-whisper small (float32),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,12.049,4.34,4.8
+openai-whisper small (float32),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,14.777,4.49,4.8
+openai-whisper small (float32),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,14.156,5.33,4.8
+openai-whisper small (float32),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,12.206,3.46,4.8
+openai-whisper small (float32),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,12.525,3.94,4.8
+openai-whisper small (float32),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,12.596,4.27,4.8
+openai-whisper small (float32),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,12.168,4.73,4.8
+openai-whisper small (float32),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,14.671,3.72,4.8
+openai-whisper small (float32),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,12.834,3.58,4.8
+openai-whisper small (float32),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à jeun.,14.997,4.08,4.8
+openai-whisper small (float32),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïde.,12.269,3.79,4.8
+openai-whisper small (float32),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,10.493,2.93,4.8
+openai-whisper small (float32),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,11.787,3.7,4.8
+openai-whisper small (float32),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,11.228,3.65,4.8
+openai-whisper small (float32),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,11.554,4.68,4.8
+openai-whisper small (float32),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,11.147,3.05,4.8
+openai-whisper small (float32),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,11.529,4.51,4.8
+openai-whisper small (float32),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,12.112,3.62,4.8
+openai-whisper small (float32),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être à jeun pour une échographie abdominale ?,11.622,3.96,4.8
+openai-whisper small (float32),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,10.832,3.24,4.8
+openai-whisper small (float32),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,13.991,4.32,4.8
+openai-whisper small (float32),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,12.68,4.22,4.8
+openai-whisper small (float32),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,12.604,4.15,4.8
+openai-whisper small (float32),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",11.96,4.06,4.8
+openai-whisper small (float32),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,10.641,4.34,4.8
+openai-whisper small (float32),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon édicin m'a presté une fibre scétillaise au gastro-diodinale.,13.759,4.49,4.8
+openai-whisper small (float32),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,13.842,5.33,4.8
+openai-whisper small (float32),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,12.529,3.46,4.8
+openai-whisper small (float32),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",11.286,3.94,4.8
+openai-whisper small (float32),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,12.578,4.27,4.8
+openai-whisper small (float32),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,10.573,4.73,4.8
+openai-whisper small (float32),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épée.,12.412,3.72,4.8
+openai-whisper small (float32),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,11.481,3.58,4.8
+openai-whisper small (float32),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émouvlée d'une vitée et d'une vitée nuageante.,14.613,4.08,4.8
+openai-whisper small (float32),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïves.,10.744,3.79,4.8
+openai-whisper small (float32),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous sur une mammographie.,10.526,2.93,4.8
+openai-whisper small (float32),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,12.465,3.7,4.8
+openai-whisper small (float32),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudice et de cardiologie.,11.881,3.65,4.8
+openai-whisper small (float32),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,11.287,4.68,4.8
+openai-whisper small (float32),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,"Quels sont vos horaires d'ouverture, les samedis ?",13.215,3.05,4.8
+openai-whisper small (float32),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,20.276,4.51,4.8
+openai-whisper small (float32),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez le Pétalmologie ?,17.754,3.62,4.8
+openai-whisper small (float32),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,10.31,3.96,4.8
+openai-whisper small (float32),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,9.056,3.24,4.8
+openai-whisper small (float32),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,14.809,4.32,4.8
+openai-whisper small (float32),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,24.46,4.22,4.8
+openai-whisper small (float32),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,19.113,4.15,4.8
+faster-whisper base (int8),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",9.944,4.06,2.3
+faster-whisper base (int8),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écaugraphie cardiaque la semaine prochaine. C'est une nouvelle vidéo.,14.927,4.34,2.3
+faster-whisper base (int8),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie et zogastrodio-dénal.,3.304,4.49,2.3
+faster-whisper base (int8),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,6.269,5.33,2.3
+faster-whisper base (int8),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,2.497,3.46,2.3
+faster-whisper base (int8),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin. ...,15.683,3.94,2.3
+faster-whisper base (int8),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie esthétique pour un piline.,6.457,4.27,2.3
+faster-whisper base (int8),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,2.204,4.73,2.3
+faster-whisper base (int8),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de Kinésithérapie pour mon épaule.,5.948,3.72,2.3
+faster-whisper base (int8),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,5.858,3.58,2.3
+faster-whisper base (int8),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émoglobine gliquée et une glissé miageant.,6.008,4.08,2.3
+faster-whisper base (int8),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour Mathiroïde.,8.155,3.79,2.3
+faster-whisper base (int8),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,2.278,2.93,2.3
+faster-whisper base (int8),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spiro-métrie chez le pneumologue.,5.885,3.7,2.3
+faster-whisper base (int8),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue. C'est ça ?,5.492,3.65,2.3
+faster-whisper base (int8),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,3.474,4.68,2.3
+faster-whisper base (int8),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quelles sont vos horaires d'ouverture le samedi ?,5.907,3.05,2.3
+faster-whisper base (int8),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,5.992,4.51,2.3
+faster-whisper base (int8),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'ophtalmologiste ?,8.093,3.62,2.3
+faster-whisper base (int8),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-t-il être agent pour une écaugraphie abdominale ?,6.308,3.96,2.3
+faster-whisper base (int8),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,4.049,3.24,2.3
+faster-whisper base (int8),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,6.749,4.32,2.3
+faster-whisper base (int8),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,6.394,4.22,2.3
+faster-whisper base (int8),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,5.994,4.15,2.3
+faster-whisper base (int8),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,N'oublions qu'il devait prendre un rendez-vous qu'il y a une éprequ'un des ramens.,7.54,4.06,2.3
+faster-whisper base (int8),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écho gracie cardiaque la semaine prochaine. ... ...,7.401,4.34,2.3
+faster-whisper base (int8),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,"Médecine attraînée, Pédiatrie-psychologie, Gynécologie-diabétologie. de l'hôpital.",3.11,4.49,2.3
+faster-whisper base (int8),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de 3 ans ?,4.634,5.33,2.3
+faster-whisper base (int8),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,"J'ai besoin d'une vie à l'aise, j'ai besoin de l'oeil avec mon ordonnance.",4.815,3.46,2.3
+faster-whisper base (int8),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un ville en sanguin à jeun, demain matin. ...",9.983,3.94,2.3
+faster-whisper base (int8),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche à rendez-vous en Dermatologie ce qui coûte pour un 10 minutes.,1.671,4.27,2.3
+faster-whisper base (int8),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,1.478,4.73,2.3
+faster-whisper base (int8),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,"Je voudrais ainsi entre les kinésithérapeute, pour mon écolaire.",2.506,3.72,2.3
+faster-whisper base (int8),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Vous pouvez vous ne donner un rendez-vous pour un audiogramme ?,4.131,3.58,2.3
+faster-whisper base (int8),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une autre vidéo et une finie déjà.,9.824,4.08,2.3
+faster-whisper base (int8),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un en d'autres kinologues pour Mathieu Reyes.,1.545,3.79,2.3
+faster-whisper base (int8),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,5.519,2.93,2.3
+faster-whisper base (int8),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une phirométrie chez le pneumologue.,4.084,3.7,2.3
+faster-whisper base (int8),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi sur le cardiaque.,1.671,3.65,2.3
+faster-whisper base (int8),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,2.084,4.68,2.3
+faster-whisper base (int8),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,Il s'en vous aurez un dégâtre dur et s'amédié.,2.162,3.05,2.3
+faster-whisper base (int8),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,8.401,4.51,2.3
+faster-whisper base (int8),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,"C'est une écroute inconsentation de Chirurgie générale, Pneumologie.",4.216,3.62,2.3
+faster-whisper base (int8),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Quoci l'être agent pour une économie abominale ?,2.222,3.96,2.3
+faster-whisper base (int8),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amènes.,3.905,3.24,2.3
+faster-whisper base (int8),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis 3 jours ?,3.894,4.32,2.3
+faster-whisper base (int8),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracite et il a du mal à respirer.,1.635,4.22,2.3
+faster-whisper base (int8),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,"Mon enfant ne réagit plus, et il a perdu connaissance.",4.133,4.15,2.3
+faster-whisper small (int8),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",2.872,4.06,1.7
+faster-whisper small (int8),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une écographie cardiaque la semaine prochaine.,2.708,4.34,1.7
+faster-whisper small (int8),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,3.267,4.49,1.7
+faster-whisper small (int8),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,3.095,5.33,1.7
+faster-whisper small (int8),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,2.789,3.46,1.7
+faster-whisper small (int8),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,2.737,3.94,1.7
+faster-whisper small (int8),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,3.606,4.27,1.7
+faster-whisper small (int8),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,2.523,4.73,1.7
+faster-whisper small (int8),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,2.917,3.72,1.7
+faster-whisper small (int8),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,2.816,3.58,1.7
+faster-whisper small (int8),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à jeun.,3.087,4.08,1.7
+faster-whisper small (int8),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïde.,2.729,3.79,1.7
+faster-whisper small (int8),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,2.609,2.93,1.7
+faster-whisper small (int8),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,2.878,3.7,1.7
+faster-whisper small (int8),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,2.855,3.65,1.7
+faster-whisper small (int8),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,2.761,4.68,1.7
+faster-whisper small (int8),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,2.855,3.05,1.7
+faster-whisper small (int8),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,2.864,4.51,1.7
+faster-whisper small (int8),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,2.817,3.62,1.7
+faster-whisper small (int8),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être à jeun pour une échographie abdominale ?,2.708,3.96,1.7
+faster-whisper small (int8),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,2.501,3.24,1.7
+faster-whisper small (int8),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,3.025,4.32,1.7
+faster-whisper small (int8),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,3.073,4.22,1.7
+faster-whisper small (int8),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,2.825,4.15,1.7
+faster-whisper small (int8),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je vais vous répondre au rendez-vous pour un électrocardiogramme.",3.221,4.06,1.7
+faster-whisper small (int8),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,2.885,4.34,1.7
+faster-whisper small (int8),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon édicin m'a presté une fibre scétillaise au gastro-diodinale.,3.434,4.49,1.7
+faster-whisper small (int8),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,3.24,5.33,1.7
+faster-whisper small (int8),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,3.098,3.46,1.7
+faster-whisper small (int8),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",2.76,3.94,1.7
+faster-whisper small (int8),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,3.05,4.27,1.7
+faster-whisper small (int8),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,2.621,4.73,1.7
+faster-whisper small (int8),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épée.,3.111,3.72,1.7
+faster-whisper small (int8),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,2.839,3.58,1.7
+faster-whisper small (int8),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,Je me récoline au bledin d'un dîner et d'un dîner n'y a rien.,3.653,4.08,1.7
+faster-whisper small (int8),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïves.,2.836,3.79,1.7
+faster-whisper small (int8),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous sur une mammographie.,2.653,2.93,1.7
+faster-whisper small (int8),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,2.987,3.7,1.7
+faster-whisper small (int8),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudice et de cardiologie.,3.037,3.65,1.7
+faster-whisper small (int8),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,2.902,4.68,1.7
+faster-whisper small (int8),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos oreilles d'ouverture mais ça m'est bien ?,2.849,3.05,1.7
+faster-whisper small (int8),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,2.682,4.51,1.7
+faster-whisper small (int8),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oktalmologie ?,2.836,3.62,1.7
+faster-whisper small (int8),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,2.857,3.96,1.7
+faster-whisper small (int8),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes amies.,2.693,3.24,1.7
+faster-whisper small (int8),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,2.924,4.32,1.7
+faster-whisper small (int8),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,3.246,4.22,1.7
+faster-whisper small (int8),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,2.843,4.15,1.7
+faster-whisper small (float32),propre,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",3.665,4.06,1.7
+faster-whisper small (float32),propre,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,3.48,4.34,1.7
+faster-whisper small (float32),propre,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon médecin m'a prescrit une fibroscopie isogastrodiodénale.,4.347,4.49,1.7
+faster-whisper small (float32),propre,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,4.109,5.33,1.7
+faster-whisper small (float32),propre,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,3.71,3.46,1.7
+faster-whisper small (float32),propre,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,Je voudrais faire un bilan sanguin à jeun demain matin.,3.488,3.94,1.7
+faster-whisper small (float32),propre,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un pyligne.,3.75,4.27,1.7
+faster-whisper small (float32),propre,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.276,4.73,1.7
+faster-whisper small (float32),propre,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épaule.,3.731,3.72,1.7
+faster-whisper small (float32),propre,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,3.586,3.58,1.7
+faster-whisper small (float32),propre,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une hemoglobine bliquée et une glycémie à jeun.,4.282,4.08,1.7
+faster-whisper small (float32),propre,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïde.,3.507,3.79,1.7
+faster-whisper small (float32),propre,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous pour une mammographie.,3.491,2.93,1.7
+faster-whisper small (float32),propre,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une spirométrie chez le pneumologue.,4.263,3.7,1.7
+faster-whisper small (float32),propre,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,4.046,3.65,1.7
+faster-whisper small (float32),propre,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,3.845,4.68,1.7
+faster-whisper small (float32),propre,A17,Quels sont vos horaires d'ouverture le samedi ?,Quels sont vos horaires d'ouverture le samedi ?,3.8,3.05,1.7
+faster-whisper small (float32),propre,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,3.687,4.51,1.7
+faster-whisper small (float32),propre,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez l'Oftalmologiste ?,3.905,3.62,1.7
+faster-whisper small (float32),propre,A20,Faut-il être à jeun pour une échographie abdominale ?,Faut-il être à jeun pour une échographie abdominale ?,6.023,3.96,1.7
+faster-whisper small (float32),propre,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,4.389,3.24,1.7
+faster-whisper small (float32),propre,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,4.713,4.32,1.7
+faster-whisper small (float32),propre,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,4.416,4.22,1.7
+faster-whisper small (float32),propre,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,4.165,4.15,1.7
+faster-whisper small (float32),snr10,A01,Bonjour je voudrais prendre rendez-vous pour un électrocardiogramme.,"Bonjour, je voudrais prendre rendez-vous pour un électrocardiogramme.",4.383,4.06,1.7
+faster-whisper small (float32),snr10,A02,Je souhaite faire une échographie cardiaque la semaine prochaine.,Je souhaite faire une échographie cardiaque la semaine prochaine.,4.268,4.34,1.7
+faster-whisper small (float32),snr10,A03,Mon médecin m'a prescrit une fibroscopie œso-gastro-duodénale.,Mon édicin m'a presté une fibre scétillaise au gastro-diodinale.,5.392,4.49,1.7
+faster-whisper small (float32),snr10,A04,Est-ce que je peux avoir un rendez-vous chez le pédiatre pour mon fils de trois ans ?,Est-ce que je peux avoir un rendez-vous chez le Pédiatre pour mon fils de trois ans ?,5.067,5.33,1.7
+faster-whisper small (float32),snr10,A05,J'ai besoin d'une IRM du genou avec mon ordonnance.,J'ai besoin d'une IRM du genou avec mon ordonnance.,4.451,3.46,1.7
+faster-whisper small (float32),snr10,A06,Je voudrais faire un bilan sanguin à jeun demain matin.,"Je voudrais faire un bilan sanguin à jeun, demain matin.",4.141,3.94,1.7
+faster-whisper small (float32),snr10,A07,Je cherche un rendez-vous en dermatologie esthétique pour un peeling.,Je cherche un rendez-vous en dermatologie esthétique pour un commune.,4.237,4.27,1.7
+faster-whisper small (float32),snr10,A08,Il me faut une consultation en ORL pour mon enfant.,Il me faut une consultation en ORL pour mon enfant.,3.707,4.73,1.7
+faster-whisper small (float32),snr10,A09,Je voudrais une séance de kinésithérapie pour mon épaule.,Je voudrais une séance de kinésithérapie pour mon épée.,4.321,3.72,1.7
+faster-whisper small (float32),snr10,A10,Pouvez-vous me donner un rendez-vous pour un audiogramme ?,Pouvez-vous nous donner un rendez-vous pour une audiogramme ?,3.968,3.58,1.7
+faster-whisper small (float32),snr10,A11,J'aimerais faire une hémoglobine glyquée et une glycémie à jeun.,J'aimerais faire une émouvlée d'une vitée et d'une vitée nuageante.,4.876,4.08,1.7
+faster-whisper small (float32),snr10,A12,Je veux voir un endocrinologue pour ma thyroïde.,Je veux voir un endocrinologue pour matéroïves.,3.84,3.79,1.7
+faster-whisper small (float32),snr10,A13,Je voudrais un rendez-vous pour une mammographie.,Je voudrais un rendez-vous sur une mammographie.,3.704,2.93,1.7
+faster-whisper small (float32),snr10,A14,J'ai besoin d'une spirométrie chez le pneumologue.,J'ai besoin d'une pyrométrie chez le pneumologue.,5.388,3.7,1.7
+faster-whisper small (float32),snr10,A15,Je dois annuler mon rendez-vous de jeudi chez le cardiologue.,Je dois annuler mon rendez-vous de jeudice et de cardiologie.,6.419,3.65,1.7
+faster-whisper small (float32),snr10,A16,Est-il possible de reporter ma coloscopie à la semaine prochaine ?,Est-il possible de reporter ma colostopie à la semaine prochaine ?,5.864,4.68,1.7
+faster-whisper small (float32),snr10,A17,Quels sont vos horaires d'ouverture le samedi ?,"Quels sont vos horaires d'ouverture, les samedis ?",5.249,3.05,1.7
+faster-whisper small (float32),snr10,A18,Est-ce que la clinique est conventionnée avec la CNAM ?,Est-ce que la clinique est conventionnée avec la CNAM ?,5.279,4.51,1.7
+faster-whisper small (float32),snr10,A19,Combien coûte une consultation chez l'ophtalmologiste ?,Combien coûte une consultation chez le Pétalmologie ?,5.275,3.62,1.7
+faster-whisper small (float32),snr10,A20,Faut-il être à jeun pour une échographie abdominale ?,Autilètre à jeun pour une échographie abdominale.,5.37,3.96,1.7
+faster-whisper small (float32),snr10,A21,Je voudrais connaître les résultats de mes analyses.,Je voudrais connaître les résultats de mes analyses.,4.676,3.24,1.7
+faster-whisper small (float32),snr10,A22,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,Est-ce que c'est grave si j'ai mal à la tête depuis trois jours ?,4.459,4.32,1.7
+faster-whisper small (float32),snr10,A23,Mon père a une douleur thoracique et il a du mal à respirer.,Mon père a une douleur thoracique et il a du mal à respirer.,4.628,4.22,1.7
+faster-whisper small (float32),snr10,A24,Mon enfant ne réagit plus et il a perdu connaissance.,Mon enfant ne réagit plus et il a perdu connaissance.,4.055,4.15,1.7

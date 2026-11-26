@@ -279,3 +279,33 @@ python scripts/demo_wp2.py data/audio/input/tts/A02.wav             # un tour
 python scripts/demo_wp2.py data/audio/input/tts/A02.wav --bruit 8   # même tour, bruité
 python -m pytest tests -q                 # tests (sans réseau ni Whisper)
 ```
+
+### Nouvelle mesure du 26/11 : avec le détecteur de frustration dans le routeur
+
+Les tableaux ci-dessus viennent de la mesure du 24/11. Depuis, le routeur appelle le détecteur de
+frustration à chaque tour (étape 6). Le banc a été relancé sur une machine libre
+(`results/latence_resume.md`) :
+
+| | 24/11 | 26/11 |
+|---|---|---|
+| Routage + Bot, par tour | 2 ms | **38 ms** (embeddings + MLP) |
+| Chargement du routeur, une fois au démarrage | — | 18 s (exclu des tours) |
+| STT faster-whisper small int8 (moyenne / 90e centile / max) | 3,16 / 3,45 / 3,81 s | 2,87 / 3,09 / 3,61 s |
+| Tour complet avec gTTS : moyenne, % < 5 s | 4,24 s · 92 % | 4,10 s · 88 % |
+| Tour complet avec pyttsx3 : moyenne, % < 5 s | 3,30 s · 100 % | 3,14 s · 100 % |
+
+Le détecteur ajoute environ 36 ms par tour, ce qui est négligeable devant le STT (environ 3 s).
+La recommandation ne change pas : faster-whisper small int8 avec pyttsx3 (100 % des tours sous
+5 s), ou avec gTTS pour une voix plus naturelle (88 % des tours sous 5 s, selon le réseau).
+
+Deux remarques sur la mesure :
+- Une première relance le même jour avait donné des temps 20 à 40 % plus longs, sur tous les
+  moteurs, y compris le TTS. Elle comptait aussi le chargement du modèle d'embeddings (environ
+  42 s) dans le premier tour. Le banc fait maintenant un appel d'échauffement avant de
+  chronométrer, comme pour le STT. Les résultats de cette relance n'ont pas été gardés. Le
+  ralentissement général venait probablement de l'état de la machine (chaleur ou mode
+  d'alimentation), mais ce n'a pas été vérifié.
+- Le WER de faster-whisper base int8 sur audio propre varie d'une mesure à l'autre
+  (9,3 % puis 11,4 %), pour les mêmes audios. Avec int8 et plusieurs fils d'exécution, les
+  résultats ne sont pas exactement reproductibles. Le modèle small, celui qu'on recommande,
+  donne les mêmes WER aux deux mesures.

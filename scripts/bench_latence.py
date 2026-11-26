@@ -115,7 +115,12 @@ def main() -> None:
     duree = {i: y.size / 16000 for i, y in propres.items()}
 
     # Parties du tour qui ne dépendent pas du moteur STT : qualité + routage (sur la référence)
-    routeur = Routeur()
+    # Routeur avec le détecteur de frustration (étape 6). Le premier appel charge le modèle
+    # d'embeddings (plusieurs secondes, une fois au démarrage) : il est fait AVANT le
+    # chronométrage, comme l'échauffement du STT, et son temps est affiché à part.
+    t0 = time.perf_counter(); routeur = Routeur(); routeur.router("Bonjour")
+    charge_routeur = time.perf_counter() - t0
+    print(f"Chargement du routeur (détecteur de frustration compris) : {charge_routeur:.1f} s")
     t_qualite, t_routage, messages = {}, {}, {}
     for i in ids:
         t0 = time.perf_counter(); assess(propres[i]); preprocess(propres[i])
@@ -170,7 +175,8 @@ def main() -> None:
           f"| pyttsx3 sans cache (hors ligne) | {stats(tts['pyttsx3'])} |",
           f"| cache (phrase déjà synthétisée) | {stats(tts['cache'])} |",
           "", f"Qualité audio + filtrage : {1000 * np.mean(list(t_qualite.values())):.0f} ms ; "
-          f"routage + Bot : {1000 * np.mean(list(t_routage.values())):.1f} ms par tour.", "",
+          f"routage + Bot (avec détecteur de frustration) : {1000 * np.mean(list(t_routage.values())):.1f} ms "
+          f"par tour ; chargement du routeur, une fois au démarrage et exclu des tours : {charge_routeur:.1f} s.", "",
           "## 3. Tour complet audio → audio (audio propre), objectif < 5 s", "",
           "Tour = qualité + STT + routage/Bot + TTS. Moyenne / 90e centile / max, et % de tours < 5 s.", "",
           "| Moteur STT | avec gTTS (sans cache) | avec pyttsx3 (sans cache) | % < 5 s (gTTS) | % < 5 s (pyttsx3) |",
