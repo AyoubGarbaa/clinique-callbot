@@ -8,3 +8,4 @@ data/audio/output/
 *.sqlite
 *.db
 models/
+data/externe/

@@ -1,0 +1,40 @@
+jeu,texte,frustration,categorie,langue,source,proba,pred
+externe,Combien coûte une consultation chez le cardiologue ?,0,autre,fr,manuel,0.552,1
+externe,"Bonjour, c'est pour un détartrage",0,autre,fr,manuel,0.564,1
+externe,Qui est le médecin de garde ce soir ?,0,autre,fr,manuel,0.573,1
+externe,Il faut l'ordonnance pour la kiné ?,0,autre,fr,manuel,0.576,1
+externe,Est-ce que vous faites les prises de sang à domicile ?,0,autre,fr,manuel,0.577,1
+externe,n7eb maw3ed radio os,0,autre,mixte,gabarit,0.585,1
+externe,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",0,autre,fr,manuel,0.61,1
+externe,Est-ce que les médecins parlent anglais ?,0,autre,fr,manuel,0.619,1
+externe,Mon bébé ne réagit plus,0,urgence,fr,manuel,0.659,1
+externe,On m'a conseillé de faire psy,0,autre,fr,gabarit,0.674,1
+externe,ma najjamch nitnaffes,0,urgence,darija,manuel,0.682,1
+externe,Vous acceptez la carte bancaire ?,0,autre,fr,manuel,0.713,1
+externe,"C'est pour une analyse d'urine, un ECBU",0,autre,fr,manuel,0.736,1
+externe,Ma mère est tombée et elle ne répond plus,0,urgence,fr,manuel,0.761,1
+externe,chnowa nechreb lel s5ana ?,0,autre,darija,manuel,0.771,1
+externe,Le laboratoire ouvre à quelle heure le samedi ?,0,autre,fr,manuel,0.822,1
+externe,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",0,autre,darija,manuel,0.838,1
+externe,Combien de temps dure une IRM ?,0,autre,fr,manuel,0.853,1
+externe,Win jaya el clinique ?,0,autre,darija,manuel,0.866,1
+externe,C'est combien le détartrage ?,0,autre,fr,manuel,0.882,1
+externe,Passez-moi une vraie personne s'il vous plaît,0,autre,fr,manuel,0.889,1
+externe,Quelle est votre adresse exacte ?,0,autre,fr,manuel,0.89,1
+externe,C'est pour une séance d'épilation laser,0,autre,fr,manuel,0.899,1
+externe,On peut payer en plusieurs fois ?,0,autre,fr,manuel,0.9,1
+externe,Il est tombé de l'échelle et ne bouge plus,0,urgence,fr,manuel,0.906,1
+externe,Est-ce que la CNAM rembourse l'IRM chez vous ?,0,autre,fr,manuel,0.924,1
+externe,Il a perdu connaissance,0,urgence,fr,manuel,0.944,1
+externe,Vous avez un numéro WhatsApp ?,0,autre,fr,manuel,0.945,1
+externe,Vous faites des téléconsultations ?,0,autre,fr,manuel,0.958,1
+externe,n7eb nahki m3a 3abd mouch robot,0,autre,darija,manuel,0.965,1
+externe,Vous êtes conventionnés avec la CNAM ?,0,autre,fr,manuel,0.979,1
+externe,"ya3ti 3asba, a3tini 7ad yfhem",1,frustration,darija,manuel,0.421,0
+test,"D'accord, je note l'heure",0,demande_neutre,fr,manuel,0.68,1
+test,rani 5ayef barcha 3la weldi,0,inquietude_sante,darija,manuel,0.692,1
+test,"el louage t2a55ar, ken nwasel ba3d chwaya",0,frustration_autre,darija,manuel,0.716,1
+test,"la, mouch el khmis, el thletha",0,correction_neutre,darija,manuel,0.892,1
+test,Merci beaucoup pour rien,1,sarcasme,fr,manuel,0.158,0
+test,"Ce n'est pas compliqué quand même, je veux juste un rendez-vous",1,incomprehension,fr,manuel,0.214,0
+test,had el système khayeb barcha,1,insulte_systeme,mixte,manuel,0.522,0

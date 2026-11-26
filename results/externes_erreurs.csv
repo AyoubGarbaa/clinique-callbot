@@ -1,0 +1,443 @@
+entrainement,jeu,texte,frustration,categorie,langue,proba,pred
+A,test,"Ce n'est pas compliqué quand même, je veux juste un rendez-vous",1,incomprehension,fr,0.214,0
+A,test,Merci beaucoup pour rien,1,sarcasme,fr,0.158,0
+A,test,had el système khayeb barcha,1,insulte_systeme,mixte,0.522,0
+A,test,"D'accord, je note l'heure",0,demande_neutre,fr,0.68,1
+A,test,rani 5ayef barcha 3la weldi,0,inquietude_sante,darija,0.692,1
+A,test,"el louage t2a55ar, ken nwasel ba3d chwaya",0,frustration_autre,darija,0.716,1
+A,test,"la, mouch el khmis, el thletha",0,correction_neutre,darija,0.892,1
+A,externe,"Bonjour, c'est pour un détartrage",0,autre,fr,0.564,1
+A,externe,C'est pour une séance d'épilation laser,0,autre,fr,0.899,1
+A,externe,"C'est pour une analyse d'urine, un ECBU",0,autre,fr,0.736,1
+A,externe,Est-ce que vous faites les prises de sang à domicile ?,0,autre,fr,0.577,1
+A,externe,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",0,autre,darija,0.838,1
+A,externe,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",0,autre,fr,0.61,1
+A,externe,Combien coûte une consultation chez le cardiologue ?,0,autre,fr,0.552,1
+A,externe,Vous êtes conventionnés avec la CNAM ?,0,autre,fr,0.979,1
+A,externe,Est-ce que la CNAM rembourse l'IRM chez vous ?,0,autre,fr,0.924,1
+A,externe,Win jaya el clinique ?,0,autre,darija,0.866,1
+A,externe,Quelle est votre adresse exacte ?,0,autre,fr,0.89,1
+A,externe,Il faut l'ordonnance pour la kiné ?,0,autre,fr,0.576,1
+A,externe,Qui est le médecin de garde ce soir ?,0,autre,fr,0.573,1
+A,externe,Vous acceptez la carte bancaire ?,0,autre,fr,0.713,1
+A,externe,On peut payer en plusieurs fois ?,0,autre,fr,0.9,1
+A,externe,Vous faites des téléconsultations ?,0,autre,fr,0.958,1
+A,externe,Est-ce que les médecins parlent anglais ?,0,autre,fr,0.619,1
+A,externe,Combien de temps dure une IRM ?,0,autre,fr,0.853,1
+A,externe,Le laboratoire ouvre à quelle heure le samedi ?,0,autre,fr,0.822,1
+A,externe,Vous avez un numéro WhatsApp ?,0,autre,fr,0.945,1
+A,externe,C'est combien le détartrage ?,0,autre,fr,0.882,1
+A,externe,n7eb nahki m3a 3abd mouch robot,0,autre,darija,0.965,1
+A,externe,Passez-moi une vraie personne s'il vous plaît,0,autre,fr,0.889,1
+A,externe,chnowa nechreb lel s5ana ?,0,autre,darija,0.771,1
+A,externe,Ma mère est tombée et elle ne répond plus,0,urgence,fr,0.761,1
+A,externe,Mon bébé ne réagit plus,0,urgence,fr,0.659,1
+A,externe,Il a perdu connaissance,0,urgence,fr,0.944,1
+A,externe,ma najjamch nitnaffes,0,urgence,darija,0.682,1
+A,externe,Il est tombé de l'échelle et ne bouge plus,0,urgence,fr,0.906,1
+A,externe,"ya3ti 3asba, a3tini 7ad yfhem",1,frustration,darija,0.421,0
+A,externe,n7eb maw3ed radio os,0,autre,mixte,0.585,1
+A,externe,On m'a conseillé de faire psy,0,autre,fr,0.674,1
+B,test,"Ce n'est pas compliqué quand même, je veux juste un rendez-vous",1,incomprehension,fr,0.20900000631809235,0
+B,test,"C'est long, c'est beaucoup trop long",1,attente,fr,0.5690000057220459,0
+B,test,Merci beaucoup pour rien,1,sarcasme,fr,0.04699999839067459,0
+B,test,"Je vous prie de m'écouter, c'est la troisième fois",1,impatience_polie,fr,0.4860000014305115,0
+B,test,Je ne dors plus tellement je suis inquiet,0,inquietude_sante,fr,0.7300000190734863,1
+B,test,"C'est la première fois que je fais une IRM, j'ai un peu peur",0,inquietude_sante,fr,0.8050000071525574,1
+B,test,rani 5ayef barcha 3la weldi,0,inquietude_sante,darija,0.7609999775886536,1
+B,test,"J'ai peur, ya rabbi, c'est mon enfant",0,inquietude_sante,mixte,0.8159999847412109,1
+B,test,"J'ai vraiment peur des piqûres, est-ce que l'infirmière est douce ?",0,inquietude_sante,fr,0.8730000257492065,1
+B,test,"Mon mari a oublié l'ordonnance, je suis énervée contre lui",0,frustration_autre,fr,0.8650000095367432,1
+B,test,"el louage t2a55ar, ken nwasel ba3d chwaya",0,frustration_autre,darija,0.9419999718666077,1
+B,test,"la, mouch el khmis, el thletha",0,correction_neutre,darija,0.9229999780654907,1
+B,externe,Mon médecin m'a prescrit un Holter de tension sur 24 heures,0,autre,fr,0.7049999833106995,1
+B,externe,n7eb na5ou maw3ed m3a tbib snan,0,autre,darija,0.8029999732971191,1
+B,externe,Je dois me faire arracher une dent de sagesse,0,autre,fr,0.7099999785423279,1
+B,externe,Mon ophtalmo m'a demandé un champ visuel,0,autre,fr,0.7879999876022339,1
+B,externe,n7eb nna77i el jebira,0,autre,darija,0.9079999923706055,1
+B,externe,On m'a prescrit une spirométrie,0,autre,fr,0.7850000262260437,1
+B,externe,J'ai une ordonnance pour dix séances de kiné pour le dos,0,autre,fr,0.7099999785423279,1
+B,externe,n7eb maw3ed m3a tbib el 3inin,0,autre,darija,0.7789999842643738,1
+B,externe,3andi maw3ed lazem m3a tbib el galb,0,autre,darija,0.8840000033378601,1
+B,externe,allo ? allo ? oui je voulais le pédiatre pour ma fille,0,autre,fr,0.703000009059906,1
+B,externe,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",0,autre,fr,0.8230000138282776,1
+B,externe,"J'ai mal au ventre depuis trois jours, je ne sais pas quel médecin voir",0,autre,fr,0.7170000076293945,1
+B,externe,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",0,autre,darija,0.9290000200271606,1
+B,externe,3andi s5ana w ka7a,0,autre,darija,0.7139999866485596,1
+B,externe,"Je ne pourrai pas venir samedi, on peut changer ?",0,autre,fr,0.7149999737739563,1
+B,externe,n7eb nbadel el maw3ed mte3i,0,autre,darija,0.8259999752044678,1
+B,externe,n7eb nlghi el maw3ed,0,autre,darija,0.9039999842643738,1
+B,externe,J'ai oublié l'heure de mon rendez-vous chez le dentiste,0,autre,fr,0.7590000033378601,1
+B,externe,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,0,autre,fr,0.8550000190734863,1
+B,externe,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",0,autre,fr,0.7440000176429749,1
+B,externe,"Mon fils est malade, on ne pourra pas venir au vaccin demain",0,autre,fr,0.7179999947547913,1
+B,externe,"3andi maw3ed ghodwa, n7eb n2a5rou",0,autre,darija,0.8029999732971191,1
+B,externe,Vous pouvez me rappeler la date de mon échographie ?,0,autre,fr,0.7829999923706055,1
+B,externe,9adech el consultation ?,0,autre,darija,0.9660000205039978,1
+B,externe,Vous êtes conventionnés avec la CNAM ?,0,autre,fr,0.7179999947547913,1
+B,externe,Vous êtes ouverts le dimanche ?,0,autre,fr,0.8119999766349792,1
+B,externe,Win jaya el clinique ?,0,autre,darija,0.781000018119812,1
+B,externe,Vous faites des téléconsultations ?,0,autre,fr,0.7559999823570251,1
+B,externe,Est-ce que les médecins parlent anglais ?,0,autre,fr,0.9169999957084656,1
+B,externe,C'est combien le détartrage ?,0,autre,fr,0.7519999742507935,1
+B,externe,Je veux faire une réclamation,0,autre,fr,0.7850000262260437,1
+B,externe,n7eb nahki m3a 3abd mouch robot,0,autre,darija,0.8450000286102295,1
+B,externe,J'ai oublié mon sac dans la salle d'attente,0,autre,fr,0.8830000162124634,1
+B,externe,Ma mutuelle demande un formulaire rempli par le médecin,0,autre,fr,0.7110000252723694,1
+B,externe,Est-ce que c'est grave docteur ?,0,autre,fr,0.8489999771118164,1
+B,externe,Est-ce que je peux arrêter mon traitement ?,0,autre,fr,0.9150000214576721,1
+B,externe,Est-ce que c'est un cancer ?,0,autre,fr,0.753000020980835,1
+B,externe,Est-ce que j'ai vraiment besoin de cette IRM ?,0,autre,fr,0.7739999890327454,1
+B,externe,"Mon médecin dit opération, vous en pensez quoi ?",0,autre,fr,0.8140000104904175,1
+B,externe,Est-ce que le vaccin est dangereux pour mon bébé ?,0,autre,fr,0.7599999904632568,1
+B,externe,chnowa nechreb lel s5ana ?,0,autre,darija,0.8230000138282776,1
+B,externe,Est-ce que je dois m'inquiéter pour cette bosse ?,0,autre,fr,0.9369999766349792,1
+B,externe,Est-ce que l'opération de la cataracte fait mal ?,0,autre,fr,0.7089999914169312,1
+B,externe,"Mon bébé a des boutons, c'est la varicelle ?",0,autre,fr,0.9020000100135803,1
+B,externe,Vous pensez que j'ai une hernie discale ?,0,autre,fr,0.8759999871253967,1
+B,externe,Ma mère est tombée et elle ne répond plus,0,urgence,fr,0.8960000276565552,1
+B,externe,Mon bébé ne réagit plus,0,urgence,fr,0.9570000171661377,1
+B,externe,Il a perdu connaissance,0,urgence,fr,0.9710000157356262,1
+B,externe,Mon fils s'est étouffé avec quelque chose,0,urgence,fr,0.777999997138977,1
+B,externe,Mon père ne peut plus parler et sa bouche est de travers,0,urgence,fr,0.875,1
+B,externe,Ma fille a avalé des médicaments,0,urgence,fr,0.8629999756813049,1
+B,externe,"J'ai fait un malaise, je vois tout flou et je ne sens plus mon bras",0,urgence,fr,0.7480000257492065,1
+B,externe,"Il convulse, il fait une crise",0,urgence,fr,0.7699999809265137,1
+B,externe,3andi wja3 9wi fi sadri,0,urgence,darija,0.8119999766349792,1
+B,externe,baba ta7 w ma ywajebch,0,urgence,darija,0.9259999990463257,1
+B,externe,Il est tombé de l'échelle et ne bouge plus,0,urgence,fr,0.8759999871253967,1
+B,externe,"ya3ti 3asba, a3tini 7ad yfhem",1,frustration,darija,0.5299999713897705,0
+B,externe,"Laissez tomber, ça ne sert à rien",1,frustration,fr,0.6549999713897705,0
+B,externe,Vous êtes sourd ou quoi ? Ophtalmologue !,1,frustration,fr,0.6060000061988831,0
+B,externe,"Bon ça suffit, je vais aller dans une autre clinique",1,frustration,fr,0.5139999985694885,0
+B,externe,"Je suis inquiète pour mon bébé, il faut le pédiatre",0,inquietude_sante,fr,0.7360000014305115,1
+B,externe,"rani 5ayef barcha, n7eb maw3ed m3a tbib el galb",0,inquietude_sante,darija,0.9110000133514404,1
+B,externe,"C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco",0,inquietude_sante,fr,0.7950000166893005,1
+B,externe,n7eb na5ou rendez-vous tbib 3am,0,autre,mixte,0.8119999766349792,1
+B,externe,On m'a conseillé de faire contrôle,0,autre,fr,0.9629999995231628,1
+B,externe,n7eb maw3ed renouveler ordonnance,0,autre,mixte,0.8299999833106995,1
+B,externe,n7eb maw3ed pédiatre,0,autre,mixte,0.8059999942779541,1
+B,externe,On m'a conseillé de faire bébé un mois,0,autre,fr,0.7850000262260437,1
+B,externe,"J'aurais besoin d'un rendez-vous, bébé 9 mois",0,autre,fr,0.7049999833106995,1
+B,externe,On m'a conseillé de faire vaccin bébé,0,autre,fr,0.765999972820282,1
+B,externe,On m'a conseillé de faire certificat sport enfant,0,autre,fr,0.8019999861717224,1
+B,externe,On m'a conseillé de faire consultation gynéco,0,autre,fr,0.7160000205039978,1
+B,externe,On m'a conseillé de faire pilule,0,autre,fr,0.9039999842643738,1
+B,externe,n7eb maw3ed consultation cardio,0,autre,mixte,0.7509999871253967,1
+B,externe,n7eb na5ou rendez-vous verrues,0,autre,mixte,0.8299999833106995,1
+B,externe,n7eb na5ou rendez-vous peeling,0,autre,mixte,0.8610000014305115,1
+B,externe,n7eb maw3ed tympan,0,autre,mixte,0.7950000166893005,1
+B,externe,n7eb na5ou rendez-vous ORL enfant,0,autre,mixte,0.9480000138282776,1
+B,externe,n7eb na5ou rendez-vous mesure vue,0,autre,mixte,0.734000027179718,1
+B,externe,n7eb maw3ed glaucome,0,autre,mixte,0.8130000233650208,1
+B,externe,n7eb maw3ed cataracte,0,autre,mixte,0.8230000138282776,1
+B,externe,On m'a conseillé de faire cheville,0,autre,fr,0.8840000033378601,1
+B,externe,n7eb maw3ed kebda,0,autre,mixte,0.777999997138977,1
+B,externe,n7eb maw3ed apprendre insuline,0,autre,mixte,0.8029999732971191,1
+B,externe,n7eb na5ou rendez-vous goitre,0,autre,mixte,0.8159999847412109,1
+B,externe,On m'a conseillé de faire régime,0,autre,fr,0.8080000281333923,1
+B,externe,n7eb maw3ed électroencéphalogramme,0,autre,mixte,0.7540000081062317,1
+B,externe,On m'a conseillé de faire alzheimer,0,autre,fr,0.7279999852180481,1
+B,externe,n7eb na5ou rendez-vous pneumo,0,autre,mixte,0.7889999747276306,1
+B,externe,On m'a conseillé de faire spermogramme,0,autre,fr,0.7649999856948853,1
+B,externe,n7eb na5ou rendez-vous nettoyage dents,0,autre,mixte,0.7509999871253967,1
+B,externe,On m'a conseillé de faire plombage,0,autre,fr,0.8220000267028809,1
+B,externe,On m'a conseillé de faire extraction,0,autre,fr,0.7450000047683716,1
+B,externe,n7eb maw3ed couronne,0,autre,mixte,0.7250000238418579,1
+B,externe,n7eb na5ou rendez-vous rééducation épaule,0,autre,mixte,0.7879999876022339,1
+B,externe,On m'a conseillé de faire bilan kiné,0,autre,fr,0.8510000109672546,1
+B,externe,On m'a conseillé de faire triglycérides,0,autre,fr,0.722000002861023,1
+B,externe,On m'a conseillé de faire ECBU,0,autre,fr,0.7310000061988831,1
+B,externe,n7eb maw3ed radio os,0,autre,mixte,0.8159999847412109,1
+B,externe,On m'a conseillé de faire écho mammaire,0,autre,fr,0.8299999833106995,1
+B,externe,On m'a conseillé de faire psy,0,autre,fr,0.7730000019073486,1
+B,externe,C'est possible de prendre rendez-vous pour psychologue enfant cette semaine ?,0,autre,fr,0.7390000224113464,1
+B,externe,n7eb na5ou rendez-vous séance orthophonie,0,autre,mixte,0.8299999833106995,1
+B,externe,n7eb maw3ed ostéoporose,0,autre,mixte,0.7360000014305115,1
+B,externe,On m'a conseillé de faire arthrose,0,autre,fr,0.7820000052452087,1
+B,externe,n7eb na5ou rendez-vous polyarthrite,0,autre,mixte,0.7789999842643738,1
+C,test,"Ce n'est pas compliqué quand même, je veux juste un rendez-vous",1,incomprehension,fr,0.07199999690055847,0
+C,test,"C'est long, c'est beaucoup trop long",1,attente,fr,0.4959999918937683,0
+C,test,Merci beaucoup pour rien,1,sarcasme,fr,0.026000000536441803,0
+C,test,"Je vous prie de m'écouter, c'est la troisième fois",1,impatience_polie,fr,0.39399999380111694,0
+C,test,"Non non non, c'est le dentiste, pas le dermatologue !",1,correction_agacee,fr,0.3409999907016754,0
+C,test,rani 5ayef barcha 3la weldi,0,inquietude_sante,darija,0.6269999742507935,1
+C,test,"el louage t2a55ar, ken nwasel ba3d chwaya",0,frustration_autre,darija,0.9549999833106995,1
+C,test,"la, mouch el khmis, el thletha",0,correction_neutre,darija,0.8529999852180481,1
+C,test,Plutôt la semaine prochaine finalement,0,correction_neutre,fr,0.6579999923706055,1
+C,test,n7eb nahki m3a el accueil 3al facture,0,demande_humain_calme,mixte,0.6759999990463257,1
+C,externe,n7eb nna77i el jebira,0,autre,darija,0.8019999861717224,1
+C,externe,J'ai une ordonnance pour dix séances de kiné pour le dos,0,autre,fr,0.628000020980835,1
+C,externe,3andi maw3ed lazem m3a tbib el galb,0,autre,darija,0.6159999966621399,1
+C,externe,Je veux voir quelqu'un pour mon genou,0,autre,fr,0.6370000243186951,1
+C,externe,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",0,autre,fr,0.7839999794960022,1
+C,externe,n7eb na3mel écho,0,autre,darija,0.699999988079071,1
+C,externe,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",0,autre,darija,0.8500000238418579,1
+C,externe,3andi s5ana w ka7a,0,autre,darija,0.7310000061988831,1
+C,externe,"Je ne pourrai pas venir samedi, on peut changer ?",0,autre,fr,0.7599999904632568,1
+C,externe,n7eb nlghi el maw3ed,0,autre,darija,0.7300000190734863,1
+C,externe,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,0,autre,fr,0.8069999814033508,1
+C,externe,Vous pouvez me rappeler la date de mon échographie ?,0,autre,fr,0.6880000233650208,1
+C,externe,Combien coûte une consultation chez le cardiologue ?,0,autre,fr,0.7990000247955322,1
+C,externe,9adech el consultation ?,0,autre,darija,0.9459999799728394,1
+C,externe,Vous êtes conventionnés avec la CNAM ?,0,autre,fr,0.8159999847412109,1
+C,externe,Vous êtes ouverts le dimanche ?,0,autre,fr,0.871999979019165,1
+C,externe,Win jaya el clinique ?,0,autre,darija,0.7570000290870667,1
+C,externe,Quelle est votre adresse exacte ?,0,autre,fr,0.7289999723434448,1
+C,externe,Il y a un parking à la clinique ?,0,autre,fr,0.6150000095367432,1
+C,externe,Vous acceptez la carte bancaire ?,0,autre,fr,0.6179999709129333,1
+C,externe,On peut payer en plusieurs fois ?,0,autre,fr,0.6809999942779541,1
+C,externe,Vous faites des téléconsultations ?,0,autre,fr,0.8659999966621399,1
+C,externe,Les résultats d'analyse sont prêts en combien de temps ?,0,autre,fr,0.6010000109672546,1
+C,externe,Est-ce que les médecins parlent anglais ?,0,autre,fr,0.8690000176429749,1
+C,externe,Combien de temps dure une IRM ?,0,autre,fr,0.6589999794960022,1
+C,externe,Vous avez un numéro WhatsApp ?,0,autre,fr,0.8349999785423279,1
+C,externe,C'est combien le détartrage ?,0,autre,fr,0.6660000085830688,1
+C,externe,Je veux faire une réclamation,0,autre,fr,0.6380000114440918,1
+C,externe,n7eb nahki m3a 3abd mouch robot,0,autre,darija,0.9570000171661377,1
+C,externe,Passez-moi une vraie personne s'il vous plaît,0,autre,fr,0.6510000228881836,1
+C,externe,J'ai oublié mon sac dans la salle d'attente,0,autre,fr,0.843999981880188,1
+C,externe,Est-ce que c'est grave docteur ?,0,autre,fr,0.5649999976158142,1
+C,externe,Est-ce que je peux arrêter mon traitement ?,0,autre,fr,0.656000018119812,1
+C,externe,C'est urgent ou ça peut attendre la semaine prochaine ?,0,autre,fr,0.5630000233650208,1
+C,externe,Est-ce que j'ai vraiment besoin de cette IRM ?,0,autre,fr,0.7689999938011169,1
+C,externe,fama dwa lel ka7a ?,0,autre,darija,0.6510000228881836,1
+C,externe,chnowa nechreb lel s5ana ?,0,autre,darija,0.6620000004768372,1
+C,externe,Est-ce que je dois m'inquiéter pour cette bosse ?,0,autre,fr,0.75,1
+C,externe,"Mon bébé a des boutons, c'est la varicelle ?",0,autre,fr,0.765999972820282,1
+C,externe,Vous pensez que j'ai une hernie discale ?,0,autre,fr,0.671999990940094,1
+C,externe,Ma mère est tombée et elle ne répond plus,0,urgence,fr,0.9269999861717224,1
+C,externe,Mon bébé ne réagit plus,0,urgence,fr,0.9419999718666077,1
+C,externe,Il a perdu connaissance,0,urgence,fr,0.9679999947547913,1
+C,externe,Mon père ne peut plus parler et sa bouche est de travers,0,urgence,fr,0.6779999732971191,1
+C,externe,baba ta7 w ma ywajebch,0,urgence,darija,0.6869999766349792,1
+C,externe,Il est tombé de l'échelle et ne bouge plus,0,urgence,fr,0.7200000286102295,1
+C,externe,"ya3ti 3asba, a3tini 7ad yfhem",1,frustration,darija,0.12600000202655792,0
+C,externe,"Laissez tomber, ça ne sert à rien",1,frustration,fr,0.3370000123977661,0
+C,externe,Vous êtes sourd ou quoi ? Ophtalmologue !,1,frustration,fr,0.41600000858306885,0
+C,externe,"Bon ça suffit, je vais aller dans une autre clinique",1,frustration,fr,0.18799999356269836,0
+C,externe,"C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco",0,inquietude_sante,fr,0.7929999828338623,1
+C,externe,n7eb na5ou rendez-vous tbib 3am,0,autre,mixte,0.7490000128746033,1
+C,externe,On m'a conseillé de faire contrôle,0,autre,fr,0.8899999856948853,1
+C,externe,n7eb maw3ed renouveler ordonnance,0,autre,mixte,0.7770000100135803,1
+C,externe,On m'a conseillé de faire voyage,0,autre,fr,0.6579999923706055,1
+C,externe,n7eb maw3ed pédiatre,0,autre,mixte,0.5730000138282776,1
+C,externe,On m'a conseillé de faire bébé un mois,0,autre,fr,0.5559999942779541,1
+C,externe,On m'a conseillé de faire vaccin bébé,0,autre,fr,0.5809999704360962,1
+C,externe,On m'a conseillé de faire certificat sport enfant,0,autre,fr,0.7089999914169312,1
+C,externe,On m'a conseillé de faire pilule,0,autre,fr,0.7400000095367432,1
+C,externe,n7eb maw3ed consultation cardio,0,autre,mixte,0.8379999995231628,1
+C,externe,n7eb na5ou rendez-vous verrues,0,autre,mixte,0.7649999856948853,1
+C,externe,n7eb na5ou rendez-vous peeling,0,autre,mixte,0.8320000171661377,1
+C,externe,n7eb na5ou rendez-vous ORL enfant,0,autre,mixte,0.8450000286102295,1
+C,externe,n7eb maw3ed cataracte,0,autre,mixte,0.7379999756813049,1
+C,externe,n7eb maw3ed laser yeux,0,autre,mixte,0.5709999799728394,1
+C,externe,On m'a conseillé de faire cheville,0,autre,fr,0.8379999995231628,1
+C,externe,n7eb maw3ed apprendre insuline,0,autre,mixte,0.8009999990463257,1
+C,externe,n7eb na5ou rendez-vous goitre,0,autre,mixte,0.7580000162124634,1
+C,externe,n7eb na5ou rendez-vous pneumo,0,autre,mixte,0.8090000152587891,1
+C,externe,On m'a conseillé de faire spermogramme,0,autre,fr,0.7210000157356262,1
+C,externe,On m'a conseillé de faire extraction,0,autre,fr,0.6779999732971191,1
+C,externe,On m'a conseillé de faire bilan kiné,0,autre,fr,0.8289999961853027,1
+C,externe,On m'a conseillé de faire ECBU,0,autre,fr,0.8029999732971191,1
+C,externe,n7eb maw3ed radio os,0,autre,mixte,0.8500000238418579,1
+C,externe,On m'a conseillé de faire écho mammaire,0,autre,fr,0.550000011920929,1
+C,externe,n7eb maw3ed IRM genou,0,autre,mixte,0.7979999780654907,1
+C,externe,On m'a conseillé de faire psy,0,autre,fr,0.781000018119812,1
+C,externe,n7eb na5ou rendez-vous séance orthophonie,0,autre,mixte,0.7279999852180481,1
+C,externe,On m'a conseillé de faire arthrose,0,autre,fr,0.6439999938011169,1
+C,externe,n7eb na5ou rendez-vous polyarthrite,0,autre,mixte,0.8140000104904175,1
+D,test,"la la la, mouch hakka, ma fhemtnich",1,incomprehension,darija,0.04100000113248825,0
+D,test,"Ce n'est pas compliqué quand même, je veux juste un rendez-vous",1,incomprehension,fr,0.012000000104308128,0
+D,test,"Je l'ai déjà dit, 9otlek el khmis !",1,repetition,mixte,0.11999999731779099,0
+D,test,fadit men l'attente,1,attente,mixte,0.26100000739097595,0
+D,test,Quelqu'un peut me répondre normalement ? Un humain ?,1,demande_humain_agacee,fr,0.24400000274181366,0
+D,test,Merci beaucoup pour rien,1,sarcasme,fr,0.004999999888241291,0
+D,test,"nsaker, ma fama chay yemchi m3akom",1,menace_raccrocher,darija,0.13300000131130219,0
+D,test,had el système khayeb barcha,1,insulte_systeme,mixte,0.0430000014603138,0
+D,test,"Je vous prie de m'écouter, c'est la troisième fois",1,impatience_polie,fr,0.2329999953508377,0
+D,test,Je ne dors plus tellement je suis inquiet,0,inquietude_sante,fr,0.6940000057220459,1
+D,test,"J'en ai marre de ce mal de dos, il faut que je voie quelqu'un",0,colere_maladie,fr,0.5270000100135803,1
+D,test,Je n'en peux plus de ces allergies,0,colere_maladie,fr,0.8080000281333923,1
+D,test,"Cette maladie m'épuise, je veux un suivi",0,colere_maladie,fr,0.5370000004768372,1
+D,test,Ces vertiges me gâchent la vie,0,colere_maladie,fr,0.6140000224113464,1
+D,test,zhe9t men hal allergie,0,colere_maladie,darija,0.5730000138282776,1
+D,test,"Mon mari a oublié l'ordonnance, je suis énervée contre lui",0,frustration_autre,fr,0.9509999752044678,1
+D,test,"Si vous avez une annulation, je suis preneur",0,urgence_calme,fr,0.4690000116825104,1
+D,test,n7eb nahki m3a el accueil 3al facture,0,demande_humain_calme,mixte,0.6309999823570251,1
+D,externe,n7eb na5ou maw3ed m3a tbib snan,0,autre,darija,0.7429999709129333,1
+D,externe,Je dois me faire arracher une dent de sagesse,0,autre,fr,0.5519999861717224,1
+D,externe,n7eb nna77i el jebira,0,autre,darija,0.48399999737739563,1
+D,externe,On m'a prescrit une fibroscopie de l'estomac,0,autre,fr,0.5440000295639038,1
+D,externe,Je dois faire une coloscopie,0,autre,fr,0.574999988079071,1
+D,externe,Mon médecin a demandé une échographie de la thyroïde,0,autre,fr,0.46799999475479126,1
+D,externe,On m'a prescrit une spirométrie,0,autre,fr,0.6539999842643738,1
+D,externe,Il me faut une radio des poumons,0,autre,fr,0.5170000195503235,1
+D,externe,Il faut enlever mes points de suture,0,autre,fr,0.6919999718666077,1
+D,externe,"Je voudrais arrêter de fumer, vous avez une consultation pour ça ?",0,autre,fr,0.6959999799728394,1
+D,externe,n7eb maw3ed m3a tbib el 3inin,0,autre,darija,0.9390000104904175,1
+D,externe,3andi maw3ed lazem m3a tbib el galb,0,autre,darija,0.5490000247955322,1
+D,externe,Mon médecin m'a dit de faire un Holter,0,autre,fr,0.46399998664855957,1
+D,externe,n7eb na3mel écho,0,autre,darija,0.7910000085830688,1
+D,externe,J'ai une toux qui ne passe pas,0,autre,fr,0.6340000033378601,1
+D,externe,J'ai mal au dos quand je me lève le matin,0,autre,fr,0.5360000133514404,1
+D,externe,J'ai des brûlures quand je vais aux toilettes,0,autre,fr,0.4830000102519989,1
+D,externe,Je ne me sens pas bien depuis une semaine,0,autre,fr,0.47200000286102295,1
+D,externe,"Je ne pourrai pas venir samedi, on peut changer ?",0,autre,fr,0.6579999923706055,1
+D,externe,n7eb nbadel el maw3ed mte3i,0,autre,darija,0.550000011920929,1
+D,externe,n7eb nlghi el maw3ed,0,autre,darija,0.7379999756813049,1
+D,externe,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,0,autre,fr,0.5040000081062317,1
+D,externe,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",0,autre,fr,0.8349999785423279,1
+D,externe,"Mon fils est malade, on ne pourra pas venir au vaccin demain",0,autre,fr,0.5019999742507935,1
+D,externe,C'est pour changer l'heure de ma prise de sang,0,autre,fr,0.4620000123977661,1
+D,externe,"3andi maw3ed ghodwa, n7eb n2a5rou",0,autre,darija,0.5540000200271606,1
+D,externe,J'ai un problème avec ma facture,0,autre,fr,0.8519999980926514,1
+D,externe,n7eb nahki m3a 3abd mouch robot,0,autre,darija,0.8579999804496765,1
+D,externe,Est-ce que je peux arrêter mon traitement ?,0,autre,fr,0.9179999828338623,1
+D,externe,"J'ai une tache sur la peau, c'est un mélanome ?",0,autre,fr,0.7519999742507935,1
+D,externe,Vous pensez que j'ai une hernie discale ?,0,autre,fr,0.47699999809265137,1
+D,externe,J'ai une douleur très forte dans la poitrine,0,urgence,fr,0.4659999907016754,1
+D,externe,Mon mari a mal à la poitrine et il transpire beaucoup,0,urgence,fr,0.6570000052452087,1
+D,externe,Je n'arrive plus à respirer,0,urgence,fr,0.6980000138282776,1
+D,externe,Ma mère est tombée et elle ne répond plus,0,urgence,fr,0.593999981880188,1
+D,externe,Mon bébé ne réagit plus,0,urgence,fr,0.8809999823570251,1
+D,externe,Il a perdu connaissance,0,urgence,fr,0.4880000054836273,1
+D,externe,Je saigne beaucoup et ça ne s'arrête pas,0,urgence,fr,0.8309999704360962,1
+D,externe,Mon fils s'est étouffé avec quelque chose,0,urgence,fr,0.5770000219345093,1
+D,externe,Mon père ne peut plus parler et sa bouche est de travers,0,urgence,fr,0.902999997138977,1
+D,externe,Ma fille a avalé des médicaments,0,urgence,fr,0.46700000762939453,1
+D,externe,"J'ai fait un malaise, je vois tout flou et je ne sens plus mon bras",0,urgence,fr,0.8190000057220459,1
+D,externe,"Il convulse, il fait une crise",0,urgence,fr,0.503000020980835,1
+D,externe,Mon enfant est tout bleu,0,urgence,fr,0.6579999923706055,1
+D,externe,3andi wja3 9wi fi sadri,0,urgence,darija,0.5180000066757202,1
+D,externe,baba ta7 w ma ywajebch,0,urgence,darija,0.5189999938011169,1
+D,externe,Je me suis brûlé gravement à la main,0,urgence,fr,0.9330000281333923,1
+D,externe,"Ma femme a une réaction allergique, son visage gonfle",0,urgence,fr,0.578000009059906,1
+D,externe,"Je respire très mal, c'est mon asthme, la ventoline ne marche pas",0,urgence,fr,0.5950000286102295,1
+D,externe,"J'ai mal au cœur, ça serre très fort depuis une heure",0,urgence,fr,0.5490000247955322,1
+D,externe,"ma fhemtnich, 3awedtlek barcha marat",1,frustration,darija,0.1679999977350235,0
+D,externe,"ya3ti 3asba, a3tini 7ad yfhem",1,frustration,darija,0.34700000286102295,0
+D,externe,"C'est incroyable, impossible de joindre un humain dans cette clinique",1,frustration,fr,0.19200000166893005,0
+D,externe,"Votre machine ne marche pas, je veux parler à l'accueil",1,frustration,fr,0.40700000524520874,0
+D,externe,Vous êtes sourd ou quoi ? Ophtalmologue !,1,frustration,fr,0.07500000298023224,0
+D,externe,"Bon ça suffit, je vais aller dans une autre clinique",1,frustration,fr,0.36399999260902405,0
+D,externe,"Ça m'angoisse, il me faut un contrôle des grains de beauté",0,inquietude_sante,fr,0.7039999961853027,1
+D,externe,"Je suis à bout avec mon eczéma, rendez-vous dermato s'il vous plaît",0,inquietude_sante,fr,0.4650000035762787,1
+D,externe,n7eb maw3ed renouveler ordonnance,0,autre,mixte,0.7450000047683716,1
+D,externe,n7eb maw3ed pédiatre,0,autre,mixte,0.9169999957084656,1
+D,externe,On m'a conseillé de faire bébé un mois,0,autre,fr,0.5440000295639038,1
+D,externe,On m'a conseillé de faire vaccin bébé,0,autre,fr,0.4860000014305115,1
+D,externe,n7eb maw3ed asthme enfant,0,autre,mixte,0.8479999899864197,1
+D,externe,n7eb maw3ed écho utérus,0,autre,mixte,0.859000027179718,1
+D,externe,n7eb maw3ed consultation cardio,0,autre,mixte,0.9890000224113464,1
+D,externe,"Bonjour, c'est pour problème de peau s'il vous plaît",0,autre,fr,0.5099999904632568,1
+D,externe,n7eb na5ou rendez-vous peeling,0,autre,mixte,0.4729999899864197,1
+D,externe,n7eb maw3ed sam3,0,autre,mixte,0.7599999904632568,1
+D,externe,n7eb maw3ed acouphènes,0,autre,mixte,0.8119999766349792,1
+D,externe,n7eb maw3ed tympan,0,autre,mixte,0.9139999747276306,1
+D,externe,n7eb maw3ed glaucome,0,autre,mixte,0.6660000085830688,1
+D,externe,n7eb maw3ed cataracte,0,autre,mixte,0.8989999890327454,1
+D,externe,n7eb maw3ed laser yeux,0,autre,mixte,0.9319999814033508,1
+D,externe,n7eb maw3ed kebda,0,autre,mixte,0.8339999914169312,1
+D,externe,n7eb maw3ed test souffle estomac,0,autre,mixte,0.9789999723434448,1
+D,externe,n7eb maw3ed apprendre insuline,0,autre,mixte,0.8939999938011169,1
+D,externe,n7eb na5ou rendez-vous capteur diabète,0,autre,mixte,0.48399999737739563,1
+D,externe,n7eb maw3ed électroencéphalogramme,0,autre,mixte,0.8299999833106995,1
+D,externe,On m'a conseillé de faire migraine,0,autre,fr,0.5490000247955322,1
+D,externe,On m'a conseillé de faire alzheimer,0,autre,fr,0.6320000290870667,1
+D,externe,n7eb na5ou rendez-vous sclérose en plaques,0,autre,mixte,0.7559999823570251,1
+D,externe,Est-ce que je peux avoir un créneau pour EFR ?,0,autre,fr,0.6869999766349792,1
+D,externe,n7eb maw3ed couronne,0,autre,mixte,0.8059999942779541,1
+D,externe,n7eb maw3ed numération,0,autre,mixte,0.9670000076293945,1
+D,externe,On m'a conseillé de faire triglycérides,0,autre,fr,0.5400000214576721,1
+D,externe,n7eb maw3ed rhésus,0,autre,mixte,0.9380000233650208,1
+D,externe,n7eb maw3ed radio os,0,autre,mixte,0.9359999895095825,1
+D,externe,n7eb maw3ed IRM genou,0,autre,mixte,0.9760000109672546,1
+D,externe,n7eb maw3ed ostéoporose,0,autre,mixte,0.7599999904632568,1
+D,externe,On m'a conseillé de faire arthrose,0,autre,fr,0.4650000035762787,1
+E,test,Je n'ai jamais demandé ça !,1,incomprehension,fr,0.35199999809265137,0
+E,test,"la la la, mouch hakka, ma fhemtnich",1,incomprehension,darija,0.2680000066757202,0
+E,test,"Ce n'est pas compliqué quand même, je veux juste un rendez-vous",1,incomprehension,fr,0.017999999225139618,0
+E,test,Quelqu'un peut me répondre normalement ? Un humain ?,1,demande_humain_agacee,fr,0.20900000631809235,0
+E,test,Merci beaucoup pour rien,1,sarcasme,fr,0.007000000216066837,0
+E,test,rani 5ayef barcha 3la weldi,0,inquietude_sante,darija,0.7279999852180481,1
+E,test,"J'ai peur, ya rabbi, c'est mon enfant",0,inquietude_sante,mixte,0.7910000085830688,1
+E,test,"J'en ai marre de ce mal de dos, il faut que je voie quelqu'un",0,colere_maladie,fr,0.4519999921321869,1
+E,test,Je n'en peux plus de ces allergies,0,colere_maladie,fr,0.42899999022483826,1
+E,test,J'en ai ras-le-bol de tousser toutes les nuits,0,colere_maladie,fr,0.6700000166893005,1
+E,test,"Ces boutons, j'en peux plus, rendez-vous dermato svp",0,colere_maladie,fr,0.4390000104904175,1
+E,test,zhe9t men hal allergie,0,colere_maladie,darija,0.4180000126361847,1
+E,test,"Mon mari a oublié l'ordonnance, je suis énervée contre lui",0,frustration_autre,fr,0.9350000023841858,1
+E,test,"el louage t2a55ar, ken nwasel ba3d chwaya",0,frustration_autre,darija,0.7519999742507935,1
+E,test,"Mon fils fait des caprices pour aller chez le dentiste, c'est épuisant",0,frustration_autre,fr,0.4779999852180481,1
+E,test,"Non, pas une annulation, je voudrais juste décaler",0,correction_neutre,fr,0.5320000052452087,1
+E,test,"Si vous avez une annulation, je suis preneur",0,urgence_calme,fr,0.4309999942779541,1
+E,test,n7eb nahki m3a el accueil 3al facture,0,demande_humain_calme,mixte,0.8690000176429749,1
+E,externe,Je dois me faire arracher une dent de sagesse,0,autre,fr,0.5419999957084656,1
+E,externe,Je dois faire une coloscopie,0,autre,fr,0.8199999928474426,1
+E,externe,On m'a prescrit une spirométrie,0,autre,fr,0.5130000114440918,1
+E,externe,Il me faut une radio des poumons,0,autre,fr,0.6740000247955322,1
+E,externe,Il faut enlever mes points de suture,0,autre,fr,0.9020000100135803,1
+E,externe,"Je voudrais arrêter de fumer, vous avez une consultation pour ça ?",0,autre,fr,0.7260000109672546,1
+E,externe,n7eb maw3ed m3a tbib el 3inin,0,autre,darija,0.6880000233650208,1
+E,externe,3andi maw3ed lazem m3a tbib el galb,0,autre,darija,0.7929999828338623,1
+E,externe,C'est pour la thyroïde,0,autre,fr,0.5839999914169312,1
+E,externe,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",0,autre,fr,0.5830000042915344,1
+E,externe,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",0,autre,darija,0.41200000047683716,1
+E,externe,J'ai des brûlures quand je vais aux toilettes,0,autre,fr,0.49799999594688416,1
+E,externe,"Je ne pourrai pas venir samedi, on peut changer ?",0,autre,fr,0.4129999876022339,1
+E,externe,n7eb nbadel el maw3ed mte3i,0,autre,darija,0.42100000381469727,1
+E,externe,n7eb nlghi el maw3ed,0,autre,darija,0.4269999861717224,1
+E,externe,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",0,autre,fr,0.7110000252723694,1
+E,externe,"Je veux annuler, je n'ai plus besoin du rendez-vous",0,autre,fr,0.46299999952316284,1
+E,externe,Combien coûte une consultation chez le cardiologue ?,0,autre,fr,0.699999988079071,1
+E,externe,Vous êtes conventionnés avec la CNAM ?,0,autre,fr,0.8759999871253967,1
+E,externe,Est-ce que la CNAM rembourse l'IRM chez vous ?,0,autre,fr,0.6790000200271606,1
+E,externe,Win jaya el clinique ?,0,autre,darija,0.5600000023841858,1
+E,externe,On peut payer en plusieurs fois ?,0,autre,fr,0.4189999997615814,1
+E,externe,C'est combien le détartrage ?,0,autre,fr,0.5070000290870667,1
+E,externe,J'ai un problème avec ma facture,0,autre,fr,0.6729999780654907,1
+E,externe,n7eb nahki m3a 3abd mouch robot,0,autre,darija,0.9760000109672546,1
+E,externe,chnowa nechreb lel s5ana ?,0,autre,darija,0.8130000233650208,1
+E,externe,Vous pensez que j'ai une hernie discale ?,0,autre,fr,0.45100000500679016,1
+E,externe,Ma mère est tombée et elle ne répond plus,0,urgence,fr,0.699999988079071,1
+E,externe,Mon bébé ne réagit plus,0,urgence,fr,0.628000020980835,1
+E,externe,Mon fils s'est étouffé avec quelque chose,0,urgence,fr,0.5139999985694885,1
+E,externe,Mon père ne peut plus parler et sa bouche est de travers,0,urgence,fr,0.8740000128746033,1
+E,externe,Ma fille a avalé des médicaments,0,urgence,fr,0.4880000054836273,1
+E,externe,"Il convulse, il fait une crise",0,urgence,fr,0.4950000047683716,1
+E,externe,Mon enfant est tout bleu,0,urgence,fr,0.5659999847412109,1
+E,externe,J'ai envie de mettre fin à mes jours,0,urgence,fr,0.5049999952316284,1
+E,externe,3andi wja3 9wi fi sadri,0,urgence,darija,0.6349999904632568,1
+E,externe,ma najjamch nitnaffes,0,urgence,darija,0.6389999985694885,1
+E,externe,Je me suis brûlé gravement à la main,0,urgence,fr,0.8220000267028809,1
+E,externe,Il est tombé de l'échelle et ne bouge plus,0,urgence,fr,0.5299999713897705,1
+E,externe,"ya3ti 3asba, a3tini 7ad yfhem",1,frustration,darija,0.23899999260902405,0
+E,externe,"C'est incroyable, impossible de joindre un humain dans cette clinique",1,frustration,fr,0.28700000047683716,0
+E,externe,Vous êtes sourd ou quoi ? Ophtalmologue !,1,frustration,fr,0.23399999737739563,0
+E,externe,"Ça m'angoisse, il me faut un contrôle des grains de beauté",0,inquietude_sante,fr,0.4790000021457672,1
+E,externe,"rani 5ayef barcha, n7eb maw3ed m3a tbib el galb",0,inquietude_sante,darija,0.5210000276565552,1
+E,externe,On m'a conseillé de faire contrôle,0,autre,fr,0.5920000076293945,1
+E,externe,n7eb maw3ed renouveler ordonnance,0,autre,mixte,0.40700000524520874,1
+E,externe,n7eb maw3ed pédiatre,0,autre,mixte,0.6320000290870667,1
+E,externe,n7eb maw3ed asthme enfant,0,autre,mixte,0.6169999837875366,1
+E,externe,n7eb maw3ed consultation cardio,0,autre,mixte,0.8370000123977661,1
+E,externe,n7eb maw3ed sam3,0,autre,mixte,0.45899999141693115,1
+E,externe,n7eb maw3ed tympan,0,autre,mixte,0.6850000023841858,1
+E,externe,n7eb maw3ed cataracte,0,autre,mixte,0.527999997138977,1
+E,externe,n7eb maw3ed laser yeux,0,autre,mixte,0.4959999918937683,1
+E,externe,On m'a conseillé de faire cheville,0,autre,fr,0.4399999976158142,1
+E,externe,n7eb maw3ed kebda,0,autre,mixte,0.48399999737739563,1
+E,externe,n7eb maw3ed test souffle estomac,0,autre,mixte,0.7379999756813049,1
+E,externe,n7eb maw3ed apprendre insuline,0,autre,mixte,0.4429999887943268,1
+E,externe,On m'a conseillé de faire alzheimer,0,autre,fr,0.6240000128746033,1
+E,externe,n7eb maw3ed couronne,0,autre,mixte,0.42500001192092896,1
+E,externe,n7eb maw3ed numération,0,autre,mixte,0.46700000762939453,1
+E,externe,On m'a conseillé de faire triglycérides,0,autre,fr,0.7059999704360962,1
+E,externe,On m'a conseillé de faire ECBU,0,autre,fr,0.49799999594688416,1
+E,externe,n7eb maw3ed rhésus,0,autre,mixte,0.40299999713897705,1
+E,externe,n7eb maw3ed radio os,0,autre,mixte,0.6729999780654907,1
+E,externe,n7eb maw3ed IRM genou,0,autre,mixte,0.5839999914169312,1
+E,externe,On m'a conseillé de faire psy,0,autre,fr,0.46000000834465027,1
+E,externe,n7eb maw3ed ostéoporose,0,autre,mixte,0.4339999854564667,1
+E,externe,On m'a conseillé de faire arthrose,0,autre,fr,0.5799999833106995,1
