@@ -146,11 +146,16 @@ gazetteer + recherche floue → si confiance faible : MLP → si probabilité < 
 - [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
 - [x] Étape 4 — qualification 4 branches + FAQ (WP3)
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
-- [ ] Étape 6 — modèle 1 : détecteur de frustration (WP5)
+- [x] Étape 6 — modèle 1 : détecteur de frustration (WP5) — voir `docs/resumes/etape_6.md`
 - [ ] Étape 7 — modèle 2 : classifieur de spécialité (extension)
 - [ ] Étape 8 — agent virtuel + agenda SQLite (WP6)
 - [ ] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7)
 - [ ] Étape 10 — évaluation complète et rapport
+
+## Données externes (étape 6, entraînement seulement, non versionnées)
+- EmoWOZ (Feng et al., LREC 2022) — licence CC BY-NC 4.0 : usage non commercial, citation obligatoire.
+- GoEmotions (Demszky et al., ACL 2020) — licence Apache 2.0.
+Reconstruites dans `data/externe/` par `scripts/build_emowoz.py` et `scripts/build_goemotions.py`.
 
 ## Intégrité
 Outils d'IA générative utilisés (Claude) déclarés en annexe du rapport ; chaque membre doit pouvoir expliquer le code.
