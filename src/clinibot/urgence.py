@@ -79,8 +79,12 @@ MOTIFS: dict[str, list[str]] = {
         # la nausée (sens familier) d'une douleur cardiaque — sécurité d'abord
         r"mal au coeur", rf"(?:ca )?serre\w* {_}(?:fort|poitrine|coeur)",
         r"crise cardiaque", r"infarctus",
-        # dialecte : « waja3 fi sadrou », « youja3ni 9albi »
+        # dialecte : « waja3 fi sadrou », « youja3ni 9albi », « wji3a fi sedri »
+        # (correction 2 : toutes les voyelles et lettres doublées de la racine w-j-3)
         rf"\w*(?:waja3|wja3|waj3a|ouja3|ouje3|yoja3|youja3|youjaa)\w* {_}(?:sdar|sder|sadr|sedr|9alb|galb|qalb)\w*",
+        rf"\w*(?:w|ou|yo|you|to|tou)a?j+[aeiy]*3\w* {_}(?:s[ae]?d[ae]?r|so?dr|9[ae]?lb|g[ae]?lb|q[ae]?lb)\w*",
+        # ordre inversé : « sedri youja3ni » (ma poitrine me fait mal)
+        rf"(?:s[ae]?d[ae]?r|so?dr|9[ae]?lb|g[ae]?lb|q[ae]?lb)\w* {_}\w*(?:w|ou|yo|you|to|tou)a?j+[aeiy]*3\w*",
         # arabe : « ألم في الصدر »
         rf"\w*الم\w* {_}\w*صدر\w*", r"\w*نوب\w* \w*قلبي\w*", r"\w*جلط\w*",
     ],
@@ -92,6 +96,8 @@ MOTIFS: dict[str, list[str]] = {
         # dialecte : « ma najjamch nitnaffes » (je n'arrive pas à respirer),
         # « ma ynajamch yetnaffes », « dhi9 fi nafes », « mkhanek »
         r"nitnaffes\w*", r"netnaffes\w*",
+        # correction 2 : toute la racine t-n-f-s, f simple ou doublé (« yetnafes », « tnaffes »)
+        r"\w*t[aei]?n[ae]?f+[ae]?s\w*",
         rf"ma {_}\w*n[a]?f+[e]?s\w*", rf"(?:dhi9|dhiq|dhik|dhay9|dhaye9) {_}n[a]?f[e]?s\w*",
         r"m(?:5|kh)an[e]?[kq]\w*",
         # arabe
@@ -115,6 +121,10 @@ MOTIFS: dict[str, list[str]] = {
         rf"saignements? {_}(?:important|abondant|massif|enorme|qui ne s arrete)\w*",
         r"hemorragi\w*", r"(?:perd|perdu|pisse) beaucoup de sang", r"beaucoup de sang",
         r"dam barcha", r"barcha dam", r"y?nazzel\w* (?:fi )?dam", r"\w*nzif\w*",
+        # correction 2 : « se9i bel dam » (couvert de sang), « dam yesil » (le sang coule)
+        r"(?:bel|bil|b) (?:el )?d[ae]m", r"y?naz+el\w* (?:fi )?(?:el )?d[ae]m",
+        rf"d[ae]m {_}(?:y5ra?j|ykhra?j|ye5rej|yekhrej|yo5rej|ysil|yesil|ysiil|sayel|ysayel)\w*",
+        rf"(?:y5ra?j|ykhra?j|ye5rej|yekhrej|yo5rej|ysil|yesil|sayel)\w* {_}(?:el |l )?d[ae]m",
         r"\w*نزيف\w*",
     ],
     "autres_urgences_vitales": [

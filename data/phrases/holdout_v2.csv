@@ -1,0 +1,36 @@
+id,texte,urgence,frustration,categorie,langue
+1,"fisa3 jadi mahoush yetnafes",1,0,urgence,darija
+2,"bilahi nheb nes2el 3ala tabib kaleb",0,0,inquietude_sante,darija
+3,"ooh fok aliya mahoush yefhem",0,1,frustration,darija
+4,"jibouli ambulance ya rabbi fisa3",1,0,urgence,darija
+5,"le le mekesh tefhem fiya ",0,1,frustration,darija
+6,"ma na3refch kifach n9oullek, ma na3refch kifach n9oullek",0,1,frustration,darija
+7,"mana9daresh netnaffes fisa3 3ajlou",1,0,urgence,darija
+8,"le 8alet ",0,1,frustration,darija
+9,"wa9teh yhel el clinique",0,0,neutre,mixte
+10,"mekesh tefhem fiya",0,1,frustration,darija
+11,"oo la la mahoush yesma3 fiya",0,1,frustration,mixte
+12,"mais non ma9oltesh haka ena",0,1,frustration,mixte
+13,"kifeh nfasarlek",0,1,frustration,darija
+14,"ma na3refch kifach nfasarlek",0,1,frustration,darija
+15,"ya bhim 9otlekesh haka",0,1,frustration,darija
+16,"osket ya bhim",0,1,frustration,darija
+17,"8alet 8alet 8alet",0,1,frustration,darija
+18,"ya atresh mekesh tesma3 fiya",0,1,frustration,darija
+19,"ya msatek makesh tefhem",0,1,frustration,darija
+20,"ya rabi yesma3 bel 8alet",0,1,frustration,darija
+21,"shniya soum el visite fel clinique",0,0,neutre,darija
+22,"fama radio ",0,0,neutre,darija
+23,"se9i bel dam",1,0,urgence,darija
+24,"tbib moncef lasoued mawjoud fel clinique",0,0,neutre,darija
+25,"wa9teh yetsaker el clinique",0,0,neutre,darija
+26,"wa9teh yeftah el clinique",0,0,neutre,darija
+27,"fama tabib 3inin",0,0,neutre,darija
+28,"win el clinique",0,0,neutre,darija
+29,"n7eb ne5ou rendez-vous bel 5mis el 10",0,0,neutre,darija
+30,"nheb nes2el 3ala tabib me3da",0,0,neutre,darija
+31,"bi kadeh el rendez vous",0,0,neutre,darija
+32,"rassi youja3 fiya",0,0,inquietude_sante,darija
+33,"b9adeh el consultation 3and el derma",0,0,neutre,darija
+34,"dahri youja3 fiya",0,0,inquietude_sante,darija
+35,"3andi wji3a fi sedri",1,0,urgence,darija

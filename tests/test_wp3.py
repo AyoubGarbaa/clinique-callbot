@@ -152,6 +152,45 @@ def test_traitement_normal_pas_intoxication(phrase):
     assert not detecter_urgence(phrase).urgence, phrase
 
 
+# Correction 2 (après holdout_v2) : orthographes de l'arabizi. Phrases NOUVELLES, aucune n'est
+# dans le holdout : on teste les variantes de la racine, pas les 3 phrases ratées.
+DIALECTE_VARIANTES = [
+    ("bouya ma ya9derch yetnaffes", "respiration"),
+    ("ommi mahich tetnafes mli", "respiration"),
+    ("ma nejemch ntnafes", "respiration"),
+    ("binti mat9derch titnafes", "respiration"),
+    ("3andi wje3 fi sadri", "douleur_thoracique"),
+    ("wji3a kbira fi 9albi", "douleur_thoracique"),
+    ("sedri youja3ni barcha", "douleur_thoracique"),   # ordre inversé
+    ("9albi yoja3ni", "douleur_thoracique"),
+    ("touja3 fiya sedri", "douleur_thoracique"),
+    ("ouji3a fi sodri", "douleur_thoracique"),
+    ("weldi yedou bel dam", "saignement"),
+    ("rasou bil dam", "saignement"),
+    ("dam yesil men ras weldi", "saignement"),
+    ("ye5rej fih el dam barcha", "saignement"),
+    ("ynazel dam mel 5chem", "saignement"),
+]
+
+
+@pytest.mark.parametrize("phrase,groupe", DIALECTE_VARIANTES)
+def test_dialecte_variantes_detectees(phrase, groupe):
+    r = detecter_urgence(phrase)
+    assert r.urgence and groupe in r.groupes, (phrase, r.groupes)
+
+
+@pytest.mark.parametrize("phrase", [
+    "rassi youja3 fiya",                    # mal de tête : pas une urgence
+    "dahri youja3 fiya",                    # mal de dos
+    "nheb na3mel ta7lil dam",               # analyse de sang
+    "win na3mel analyse mta3 el dam",
+    "nafs el rendez-vous mta3 el jom3a",    # « nafs » = même, pas respiration
+    "nheb nes2el 3ala tabib kaleb",
+])
+def test_dialecte_sans_urgence(phrase):
+    assert not detecter_urgence(phrase).urgence, phrase
+
+
 def test_negation_declenche_quand_meme():
     # choix de sécurité assumé : on ne juge pas la négation
     assert detecter_urgence("Je n'ai pas de douleur thoracique").urgence
