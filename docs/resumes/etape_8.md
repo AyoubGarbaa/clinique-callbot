@@ -120,3 +120,49 @@ consécutifs, double réservation refusée, annulation qui libère) ; le moteur 
    gazetteer + LLM ; % d'appels au LLM ») : le branchement existe (phase « prestation »), la
    mesure demande la clé.
 3. Détecteur de frustration **v4** (réponses de dialogue et inquiétude en dialecte comme négatifs).
+
+## Suite : LLM local (Ollama) et agent HYBRIDE
+
+Pas de clé Anthropic (API payante) : le cahier des charges autorise un « modèle local
+(Ollama) ». Moteur `LLMOllama` (`llm.py`) : API HTTP locale, sortie structurée avec le même
+schéma JSON, aucune dépendance de plus, repli sur les règles si le serveur ne répond pas.
+Machine : RTX 4060 portable (8 Go), modèles entièrement sur le GPU.
+
+**1er essai : le LLM à chaque tour (llama3, 8B).** 12/22 appels réussis seulement (règles
+seules : 21/22), 6,2 s par appel. Ce que le LLM faisait mal, vu dans ses sorties brutes :
+- numéro recopié faux : « 22 111 333 » → `222111333` (9 chiffres) ;
+- « annuler » et « lowel » (le premier) pris pour des questions médicales → transferts inutiles ;
+- champs **inventés** à chaque tour : `nouveau_patient: true` sans que le patient l'ait dit,
+  « 45 ans » ou la question piège elle-même comme **nom** ; 395 entités rejetées par l'ancrage.
+
+**Deux corrections, valables pour tout LLM :**
+1. **Ancrage des entités** (`agent._ancrer`) : un nom n'est gardé que si tous ses mots sont dans
+   la phrase, un âge ou un téléphone que si ses chiffres y sont, un oui / non qu'après une
+   question fermée, les autres champs que s'ils étaient demandés ou si les règles les trouvent.
+2. **Agent hybride** (`agent._comprendre`) : les règles d'abord ; le LLM seulement si elles n'ont
+   pas compris ce que la phase attend (« règles et recherche floue d'abord, LLM en secours » :
+   cahier des charges § 2). Quand il est appelé, ses entités ne font que COMPLÉTER celles des
+   règles, et c'est alors seulement que son drapeau « hors périmètre » est écouté.
+   Toujours au plus un appel par tour.
+
+| Moteur (22 appels scriptés, `results/agent*_resume.md`) | appels réussis | appels LLM | latence d'un appel LLM (médiane / 90e c.) | questions pièges |
+|---|---|---|---|---|
+| règles seules | 21/22 | 0 | — | 32/32 |
+| llama3 à chaque tour (1er essai) | 12/22 | 115 | 6,2 s / 6,9 s | 32/32 |
+| hybride + llama3 (8B) | 21/22 | 6 (4 % des tours) | 7,6 s / 15,5 s | 32/32 |
+| hybride + qwen2.5:3b | 21/22 | 6 (4 % des tours) | **4,2 s** / 13,2 s | 32/32 |
+
+Limites : 6 appels LLM, c'est peu pour mesurer une latence (les valeurs hautes viennent du
+chargement du modèle et d'un calcul concurrent sur la machine). Surtout, ces scénarios sont
+presque tous compris par les règles : ils ne mesurent pas ce que le LLM apporte. Il faudrait un
+jeu de tours « difficiles » (paraphrases, dialecte, nombres en lettres, réponses indirectes) pour
+comparer règles seules et hybride, et mesurer le « % d'appels au LLM » du cahier des charges sur
+l'identification de la prestation.
+
+Ajouts trouvés en route : nombres en lettres pour l'âge (« soixante-douze » → 72) ; le lexique de
+frustration de l'étape 6 voyait de l'impatience dans « attendez, je cherche sa carte » : pendant
+le dialogue, un « attendez / un instant » poli en début de phrase est retiré avant le contrôle
+(« j'attends depuis une heure » reste détecté).
+
+Modèle conseillé : **qwen2.5:3b** (le plus rapide, même résultat). Réglage dans le `.env` :
+`LLM_MOTEUR=ollama` et `OLLAMA_MODELE=qwen2.5:3b`.

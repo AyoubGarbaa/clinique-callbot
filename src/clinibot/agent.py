@@ -8,8 +8,14 @@
     ⑤ la phase en cours avance
 
 Premier tour : le Routeur des étapes 4–6 (urgence, frustration, qualification, FAQ, Bot), SANS LLM.
-Tours suivants : UN appel LLM au plus (llm.py), sortie JSON ; tout est revalidé :
+Tours suivants : les RÈGLES d'abord ; si elles n'ont pas compris ce que la phase attend, UN appel
+LLM (llm.py), sortie JSON ; tout ce qu'il renvoie est revalidé :
     - prestation : acceptée seulement si elle est parmi les candidats du GAZETTEER ;
+    - chaque entité doit être ANCRÉE dans la phrase ou attendue à cette phase (un LLM local
+      remplissait « nouveau_patient: true » sans que le patient l'ait dit, et prenait « 45 ans »
+      pour un nom) : nom dont tous les mots sont dans la phrase, âge et téléphone dont les chiffres
+      y sont, oui / non seulement après une question fermée, les autres champs seulement s'ils
+      étaient demandés ou si les règles trouvent la même valeur ;
     - téléphone (8 chiffres), âge (0–110), nom : règles ;
     - « reponse » du LLM : passée par la garde médicale (garde.py), sinon jetée ;
     - dates, médecins, questions de sécurité, récapitulatif, consignes : TOUJOURS des gabarits
@@ -43,8 +49,10 @@ import pandas as pd
 
 from .agenda import Agenda, Creneau
 from .bot import PRESTATION_MG, Bot
+from .escalade import FicheTransfert, fiche
 from .garde import MSG_HORS_PERIMETRE, contient_avis_medical
-from .llm import LLMRegles, ResultatLLM, creer_llm
+from .journal import Journal
+from .llm import _MOTS_COURANTS, LLMRegles, ResultatLLM, creer_llm
 from .qualification import qualifier
 from .frustration import regle_frustration
 from .routage import MSG_FRUSTRATION, Routeur
@@ -81,7 +89,16 @@ MSG_FIN = "Merci de votre appel, au revoir."
 _DEMANDE_HUMAIN = re.compile(r"\b(?:parler a (?:un|une|quelqu un)|un humain|une personne|un vrai|"
                              r"une vraie|standardiste|secretaire|operateur|operatrice|conseiller\w*|"
                              r"n7eb nahki m3a 3abd|nahki m3a insen|bnadem)\b")
-MAX_ESSAIS = 2              # questions reposées avant de passer la main
+MAX_ESSAIS = 2
+# « attendez, je cherche sa carte » : le lexique de l'étape 6 (attend…) y voit de l'impatience. Pendant
+# le dialogue, un « attendez / un instant » POLI en début de phrase est retiré avant le contrôle ;
+# « j'attends depuis 20 minutes » et « attendez, vous ne comprenez pas » restent détectés.
+_ATTENTE_POLIE = re.compile(r"^\s*(?:(?:attendez|attends|attendez moi|un instant|une seconde|un moment|"
+                            r"s'il vous plait|svp|euh)[\s,.!]*)+", re.IGNORECASE)
+
+
+def _sans_attente_polie(texte: str) -> str:
+    return _ATTENTE_POLIE.sub("", texte or "")              # questions reposées avant de passer la main
 
 
 @dataclass
@@ -113,7 +130,11 @@ class Etat:
 
 
 class Agent:
-    def __init__(self, routeur: Routeur | None = None, llm=None, agenda: Agenda | None = None):
+    def __init__(self, routeur: Routeur | None = None, llm=None, agenda: Agenda | None = None,
+                 journaux: Path | None = None):
+        """journaux : dossier des journaux anonymisés (journal.py) ; None = rien sur le disque
+        (tests, évaluations). Le démonstrateur passe journal.DOSSIER."""
+        self.journaux = journaux
         self.routeur = routeur or Routeur()
         self.bot: Bot = self.routeur.bot
         self.llm = llm or creer_llm()
@@ -123,12 +144,23 @@ class Agent:
     def conversation(self) -> "Conversation":
         return Conversation(self)
 
+    def prechauffer(self) -> None:
+        """Charge les modèles AVANT le 1er appel (sinon le 1er tour prend ~9 s : embeddings,
+        détecteur de frustration, classifieur ; et jusqu'à 90 s pour un LLM local)."""
+        self.routeur.router("Bonjour, je voudrais un rendez-vous")
+        self.bot.identifier("Je voudrais un rendez-vous")
+        if self.llm.nom != "regles":
+            self.llm.extraire({"phase": "infos", "champ_attendu": "age", "texte": "quarante ans",
+                               "connu": {}, "prestation": None, "candidats": [], "creneaux_proposes": []})
+
 
 class Conversation:
     def __init__(self, agent: Agent):
         self.a = agent
         self.e = Etat()
-        self.journal: list[dict] = []
+        self.journal: list[dict] = []                 # mémoire de l'appel (en clair, jamais écrite)
+        self.journal_anonyme = Journal(agent.journaux)  # ce qui est écrit sur le disque
+        self.fiche: FicheTransfert | None = None       # pour l'opérateur, si transfert
         self.appels_llm = 0
 
     # ------------------------------------------------------------------ tour
@@ -144,16 +176,56 @@ class Conversation:
             self.e.termine = True
         self.journal.append({"patient": texte, "agent": t.message, "action": t.action,
                              "phase": self.e.phase, **t.details})
+        noms = [self.e.patient["nom"]] if self.e.patient.get("nom") else []
+        self.journal_anonyme.tour(len(self.journal), texte, t.message, t.action, self.e.phase, t.details, noms)
+        if t.transfert:
+            pid = self.e.prestation_id
+            self.fiche = fiche(t.details.get("raison"), pid,
+                               self.a.catalogue.loc[pid, "prestation"] if pid else None,
+                               self.e.patient, texte, len(self.journal))
+        if self.e.termine:
+            self.terminer()
         return t
+
+    def transferer(self, raison: str, message: str, details: dict | None = None) -> Tour:
+        """Transfert décidé HORS de l'agent (ex. audio inexploitable, appel.py)."""
+        t = Tour(message, "transferer_humain", True, True, (details or {}) | {"raison": raison})
+        self.e.termine = True
+        self.journal.append({"patient": "", "agent": message, "action": t.action, "phase": self.e.phase,
+                             **t.details})
+        self.journal_anonyme.tour(len(self.journal), "", message, t.action, self.e.phase, t.details,
+                                  [self.e.patient["nom"]] if self.e.patient.get("nom") else [])
+        self.fiche = fiche(raison, self.e.prestation_id, None, self.e.patient, "", len(self.journal))
+        self.terminer()
+        return t
+
+    @property
+    def issue(self) -> str:
+        if self.fiche:
+            return "transfert"
+        if self.e.rdv is not None:
+            return "reporte" if self.e.branche == "rdv_existant" else "rdv"
+        if self.journal and "annule" in self.journal[-1]:
+            return "annule"
+        return "fin" if self.e.termine else "inacheve"
+
+    def terminer(self) -> None:
+        """Ligne de fin du journal anonymisé (une seule fois ; aussi si le patient raccroche)."""
+        if getattr(self, "_fin_ecrite", False):
+            return
+        self._fin_ecrite = True
+        self.journal_anonyme.fin(self.issue, self.e.prestation_id, self.e.patient,
+                                 self.fiche.categorie if self.fiche else None, len(self.journal), self.appels_llm)
 
     # ------------------------------------------------------------------ 1er tour : routeur, sans LLM
     def _accueil(self, texte: str) -> Tour:
         d = self.a.routeur.router(texte)
         det = {"etape": d.etape, "routeur": d.action}
         if d.action == "script_urgence":
-            return Tour(d.message, "script_urgence", True, True, det)
+            return Tour(d.message, "script_urgence", True, True, det | {"raison": "urgence"})
         if d.action == "transferer_humain":
-            return Tour(d.message, "transferer_humain", True, True, det)
+            raison = {"frustration": "frustration"}.get(d.etape, "hors_perimetre")   # « autre », FAQ sans réponse
+            return Tour(d.message, "transferer_humain", True, True, det | {"raison": raison})
         if d.action in ("repondre_FAQ", "question_fermee"):
             suite = " Puis-je faire autre chose pour vous ?" if d.action == "repondre_FAQ" else ""
             return Tour(d.message + suite, d.action, details=det)
@@ -178,23 +250,25 @@ class Conversation:
     def _dialogue(self, texte: str) -> Tour:
         u = detecter_urgence(texte)
         if u.urgence:
-            return Tour(u.message, "script_urgence", True, True, {"groupes": u.groupes})
+            return Tour(u.message, "script_urgence", True, True, {"groupes": u.groupes, "raison": "urgence"})
         if _DEMANDE_HUMAIN.search(normaliser(texte)):
             return Tour(MSG_HUMAIN, "transferer_humain", True, True, {"raison": "demande"})
         if qualifier(texte).branche == "autre":           # question médicale, résultats… (règles)
             return Tour(MSG_HORS_PERIMETRE, "transferer_humain", True, True, {"raison": "hors_perimetre"})
 
-        r = self._appel_llm(texte)
+        r = self._comprendre(texte)
         d = r.donnees
         ent = {k: v for k, v in (d.get("entites") or {}).items() if v is not None}
+        rejetees = d.pop("_rejetees", {})
         det = {"llm": r.moteur, "appel_api": r.appel_api, "cache": r.cache, "entites": ent,
+               "entites_rejetees": rejetees, "latence_llm_ms": round(r.latence_ms),
                "sentiment": d.get("sentiment"), "llm_prestation": d.get("prestation_id"),
                "jetons": (r.jetons_entree, r.jetons_sortie), "erreur_llm": r.erreur}
         if d.get("hors_perimetre"):
             return Tour(MSG_HORS_PERIMETRE, "transferer_humain", True, True, det | {"raison": "hors_perimetre_llm"})
 
         repondu = bool(ent) or bool(d.get("prestation_id"))
-        if regle_frustration(texte):
+        if regle_frustration(_sans_attente_polie(texte)):
             return Tour(MSG_FRUSTRATION, "transferer_humain", True, True, det | {"raison": "frustration_lexique"})
         if self.a.routeur.frustration is not None:
             frustre, p = self.a.routeur.frustration(texte)
@@ -212,7 +286,48 @@ class Conversation:
             t.message = f"{accuse} {t.message}"
         return t
 
-    def _appel_llm(self, texte: str) -> ResultatLLM:
+    def _comprendre(self, texte: str) -> ResultatLLM:
+        """Règles D'ABORD ; le LLM seulement si elles n'ont pas compris ce que la phase attend.
+
+        Cahier des charges : « règles et recherche floue d'abord, LLM en secours ». Mesuré avec
+        llama3 (8B, local) utilisé à chaque tour : 12/22 appels réussis contre 21/22 aux règles
+        seules (numéro recopié avec un chiffre de trop, « annuler » pris pour une question
+        médicale, champs déjà connus recopiés), 6 s par appel. Quand il est appelé, ses entités ne
+        COMPLÈTENT que ce que les règles n'ont pas trouvé (après ancrage).
+        """
+        entree = self._entree_llm(texte)
+        regles = LLMRegles().extraire(entree)
+        if self.a.llm.nom == "regles" or self._compris(texte, regles.donnees):
+            return regles
+        r = self.a.llm.extraire(entree)
+        self.appels_llm += int(r.appel_api)
+        if r.moteur == "regles":                        # le LLM a échoué : repli déjà fait
+            return r
+        d = r.donnees
+        ent_llm = {k: v for k, v in (d.get("entites") or {}).items() if v is not None}
+        ent_llm, rejetees = self._ancrer(texte, ent_llm)
+        ent = {k: v for k, v in regles.donnees["entites"].items() if v is not None}
+        for k, v in ent_llm.items():
+            ent.setdefault(k, v)                        # les règles passent avant
+        d["entites"] = ent
+        d["prestation_id"] = regles.donnees["prestation_id"] or d.get("prestation_id")
+        d["_rejetees"] = rejetees
+        return r
+
+    def _compris(self, texte: str, d: dict) -> bool:
+        """Les règles ont-elles trouvé ce que la phase attend ?"""
+        ent, ph = d["entites"], self.e.phase
+        if ph == "prestation":
+            return bool(d["prestation_id"]) or self.a.bot.identifier(texte).action == "identifier"
+        if ph in ("confirmer_mg", "securite", "confirmation", "annulation"):
+            return ent["oui_non"] is not None
+        if ph == "creneau":
+            return ent["choix_creneau"] is not None or ent["oui_non"] == "non" or ent["action_rdv"] == "reporter"
+        if ph == "rdv_action":
+            return ent["action_rdv"] is not None
+        return ent.get(self.e.champ_attendu) is not None   # infos, rdv_tel
+
+    def _entree_llm(self, texte: str) -> dict:
         e = self.e
         cat = self.a.catalogue
         entree = {
@@ -224,9 +339,37 @@ class Conversation:
             "candidats": [{"id": c, "nom": cat.loc[c, "prestation"]} for c in e.candidats],
             "creneaux_proposes": [c.lisible() for c in e.creneaux],
         }
-        r = self.a.llm.extraire(entree)
-        self.appels_llm += int(r.appel_api)
-        return r
+        self._entree = entree
+        return entree
+
+    def _ancrer(self, texte: str, ent: dict) -> tuple[dict, dict]:
+        """Garde les entités du LLM ancrées dans la phrase ou attendues ; renvoie (gardées, rejetées)."""
+        regles = LLMRegles().extraire(self._entree).donnees["entites"]
+        mots = set(normaliser(texte).split())
+        nombres = re.findall(r"\d+", texte)
+        chiffres = re.sub(r"\D", "", texte)
+        champ, phase = self.e.champ_attendu, self.e.phase
+        garde, rejet = {}, {}
+        for k, v in ent.items():
+            if k == "nom":
+                m = normaliser(str(v)).split()
+                bon = bool(m) and all(w in mots and w not in _MOTS_COURANTS for w in m)
+            elif k == "age":
+                bon = str(v) in nombres
+            elif k == "telephone":
+                tel = re.sub(r"\D", "", str(v))
+                bon = len(tel) >= 8 and tel[-8:] in chiffres
+            elif k == "choix_creneau":
+                bon = phase == "creneau"
+            elif k == "oui_non":
+                bon = (phase in ("confirmer_mg", "securite", "confirmation", "annulation", "creneau")
+                       or champ == "nouveau_patient")
+            elif k == "action_rdv":
+                bon = phase in ("rdv_action", "creneau")
+            else:                                  # nouveau_patient, prise_en_charge
+                bon = champ == k or regles.get(k) == v
+            (garde if bon else rejet)[k] = v
+        return garde, rejet
 
     @staticmethod
     def _accuse(reponse: str, det: dict) -> str:

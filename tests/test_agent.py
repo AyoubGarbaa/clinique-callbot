@@ -24,7 +24,9 @@ DEBUT = ["Je voudrais un rendez-vous chez le dermatologue", "Amel Bouzid"]
 
 
 class LLMEspion(LLMRegles):
-    """Moteur par règles qui compte ses appels et peut forcer une partie de sa sortie."""
+    """Faux LLM (règles + sortie forcée) qui compte ses appels. L'agent étant hybride, il n'est
+    appelé que si les règles n'ont PAS compris le tour."""
+    nom = "espion"
 
     def __init__(self, force: dict | None = None):
         self.appels, self.force = 0, force or {}
@@ -33,6 +35,7 @@ class LLMEspion(LLMRegles):
         self.appels += 1
         r = super().extraire(entree)
         r.donnees |= self.force
+        r.moteur, r.appel_api = "espion", True
         return r
 
 
@@ -106,6 +109,19 @@ def test_un_seul_appel_llm_par_tour(routeur, base):
     assert espion.appels <= len(c.journal) - 1      # 1er tour : routeur seul, sans LLM
 
 
+def test_pas_d_appel_llm_quand_les_regles_comprennent(routeur, base):
+    espion = LLMEspion()
+    jouer(agent(routeur, base, espion), ["Je voudrais faire un électrocardiogramme", "Sami Ben Salah",
+                                         "60 ans", "22 111 333", "oui", "CNAM", "le premier", "oui"])
+    assert espion.appels == 0
+
+
+def test_appel_llm_quand_les_regles_ne_comprennent_pas(routeur, base):
+    espion = LLMEspion()
+    jouer(agent(routeur, base, espion), DEBUT + ["attendez, je cherche sa carte"])
+    assert espion.appels == 1
+
+
 def test_prestation_du_llm_hors_candidats_refusee(routeur, base):
     espion = LLMEspion(force={"prestation_id": "OPH-01"})   # invente une prestation non proposée
     c, t = jouer(agent(routeur, base, espion), ["Mon médecin m'a dit de faire un Holter", "celui-là"])
@@ -121,14 +137,14 @@ def test_prestation_du_llm_parmi_candidats_acceptee(routeur, base):
 
 def test_avis_medical_du_llm_jamais_lu(routeur, base):
     espion = LLMEspion(force={"reponse": "Ne vous inquiétez pas, ce n'est pas grave."})
-    c, t = jouer(agent(routeur, base, espion), DEBUT + ["45 ans"])
+    c, t = jouer(agent(routeur, base, espion), DEBUT + ["attendez, je cherche sa carte"])   # règles : rien → LLM appelé
     assert not contient_avis_medical(t.message)
     assert c.journal[-1]["avis_medical_detecte"]
 
 
 def test_hors_perimetre_signale_par_le_llm(routeur, base):
     espion = LLMEspion(force={"hors_perimetre": True})
-    _, t = jouer(agent(routeur, base, espion), DEBUT)
+    _, t = jouer(agent(routeur, base, espion), DEBUT + ["euh bon alors voilà"])
     assert t.transfert and t.message == MSG_HORS_PERIMETRE
 
 
@@ -210,3 +226,76 @@ def test_claude_refus_bascule_sur_les_regles():
     rep = SimpleNamespace(stop_reason="refusal", content=[], usage=SimpleNamespace(input_tokens=10, output_tokens=0))
     r = _claude_factice(rep).extraire({"texte": "oui", "champ_attendu": "nouveau_patient"})
     assert r.moteur == "regles" and r.erreur == "stop_reason=refusal"
+
+
+# --------------------------------------------------------------------------- ancrage des entités du LLM
+class LLMInventif(LLMRegles):
+    """Imite un LLM qui remplit des champs que le patient n'a pas dits (observé avec llama3)."""
+    nom = "faux_llm"
+
+    def __init__(self, invente: dict, quand: str | None = None):
+        self.invente, self.quand = invente, quand
+
+    def extraire(self, entree):
+        r = super().extraire(entree)
+        if self.quand is None or entree.get("champ_attendu") == self.quand:
+            r.donnees["entites"] |= self.invente
+        r.moteur, r.appel_api = "faux_llm", True
+        return r
+
+
+def test_entites_inventees_rejetees(routeur, base):
+    llm = LLMInventif({"nouveau_patient": True, "nom": "45 ans", "prise_en_charge": "CNAM", "age": 45},
+                      quand="age")
+    c, t = jouer(agent(routeur, base, llm), DEBUT + ["attendez, je cherche sa carte"])   # règles : rien → LLM
+    assert c.e.patient["nom"] == "Amel Bouzid" and "age" not in c.e.patient  # 45 absent de la phrase
+    assert "nouveau_patient" not in c.e.patient and "prise_en_charge" not in c.e.patient
+    assert set(c.journal[-1]["entites_rejetees"]) == {"nouveau_patient", "nom", "prise_en_charge", "age"}
+
+
+def test_entite_attendue_acceptee(routeur, base):
+    llm = LLMInventif({"nouveau_patient": False})
+    c, _ = jouer(agent(routeur, base, llm), DEBUT + ["45 ans", "22 111 666", "oui, déjà"])
+    assert c.e.patient["nouveau_patient"] is False
+
+
+# --------------------------------------------------------------------------- moteur Ollama (sans serveur)
+def test_ollama_sortie_json_lue(monkeypatch):
+    import io
+    import urllib.request
+    from clinibot.llm import LLMOllama
+    donnees = {"entites": dict.fromkeys(SCHEMA["properties"]["entites"]["required"]) | {"age": 45},
+               "sentiment": "neutre", "prestation_id": None, "hors_perimetre": False, "reponse": ""}
+    vu = {}
+
+    def faux_urlopen(req, timeout):
+        vu.update(json.loads(req.data))
+        return io.BytesIO(json.dumps({"message": {"content": json.dumps(donnees)},
+                                      "prompt_eval_count": 560, "eval_count": 110}).encode())
+    monkeypatch.setattr(urllib.request, "urlopen", faux_urlopen)
+    r = LLMOllama(modele="llama3", cache=None).extraire({"texte": "45 ans", "champ_attendu": "age"})
+    assert vu["format"] == SCHEMA and vu["options"]["temperature"] == 0
+    assert r.appel_api and r.moteur == "ollama" and r.donnees["entites"]["age"] == 45 and r.jetons_sortie == 110
+
+
+def test_ollama_arrete_bascule_sur_les_regles(monkeypatch):
+    import urllib.error
+    import urllib.request
+    from clinibot.llm import LLMOllama
+
+    def panne(req, timeout):
+        raise urllib.error.URLError("connexion refusée")
+    monkeypatch.setattr(urllib.request, "urlopen", panne)
+    r = LLMOllama(cache=None).extraire({"texte": "45 ans", "champ_attendu": "age"})
+    assert r.moteur == "regles" and r.erreur == "ollama: URLError" and r.donnees["entites"]["age"] == 45
+
+
+@pytest.mark.parametrize("phrase,transfere", [
+    ("attendez, je cherche sa carte", False),          # politesse : pas de la frustration
+    ("Attendez un instant, je regarde", False),
+    ("ça fait une heure que j'attends", True),
+    ("attendez, vous ne comprenez rien", True),
+])
+def test_attente_polie_et_impatience(routeur, base, phrase, transfere):
+    _, t = jouer(agent(routeur, base), DEBUT + [phrase])
+    assert t.transfert == transfere, phrase

@@ -119,7 +119,7 @@ class Compteurs:
 # ---------------------------------------------------------------------------------------------
 # Moteur par règles (sans API)
 # ---------------------------------------------------------------------------------------------
-_TEL = re.compile(r"(?:\+|00)?(?:216[ .-]?)?((?:\d[ .-]?){8})(?!\d)")
+_TEL = re.compile(r"(?:\+|00)?(?:216[ .,-]?)?((?:\d[ .,-]?){8})(?!\d)")
 _AGE = re.compile(r"\b(\d{1,3}) ?(?:ans?|sna|3am|3ام)\b")
 _NOMBRE = re.compile(r"^\D*(\d{1,3})\D*$")
 _OUI = re.compile(r"\b(?:oui|ouais|ouai|d accord|dac|ok|okay|parfait|exactement|exact|c est ca|c est bon|"
@@ -181,6 +181,30 @@ def _nom(brut: str, q: str | None) -> str | None:
     return " ".join(w[:1].upper() + w[1:] for w in mots)
 
 
+_UNITES = {"zero": 0, "un": 1, "une": 1, "deux": 2, "trois": 3, "quatre": 4, "cinq": 5, "six": 6, "sept": 7,
+           "huit": 8, "neuf": 9, "dix": 10, "onze": 11, "douze": 12, "treize": 13, "quatorze": 14,
+           "quinze": 15, "seize": 16}
+_DIZAINES = {"vingt": 20, "vingts": 20, "trente": 30, "quarante": 40, "cinquante": 50, "soixante": 60}
+
+
+def nombre_en_lettres(t: str) -> int | None:
+    """« soixante-douze » → 72, « quatre-vingt-sept » → 87 (premier nombre écrit en lettres)."""
+    total, vu = 0, False
+    for m in normaliser(t).split():
+        if m in _UNITES:
+            total, vu = total + _UNITES[m], True
+        elif m in _DIZAINES:
+            total = 80 if m.startswith("vingt") and total == 4 else total + _DIZAINES[m]
+            vu = True
+        elif m == "cent":
+            total, vu = (total or 1) * 100, True
+        elif m == "et" and vu:
+            continue
+        elif vu:
+            break
+    return total if vu else None
+
+
 def _telephone(t: str) -> str | None:
     m = _TEL.search(t)
     return re.sub(r"\D", "", m.group(1)) if m else None
@@ -201,6 +225,8 @@ class LLMRegles:
             e["age"] = int(m.group(1))
         elif q == "age" and (m := _NOMBRE.match(normaliser(sans_tel))):
             e["age"] = int(m.group(1))
+        elif q == "age" and (n := nombre_en_lettres(brut)) is not None:
+            e["age"] = n                                # « soixante ans » (moteur TTS, patient)
         e["nom"] = _nom(brut, q)
         if _NOUVEAU.search(t):
             e["nouveau_patient"] = True
@@ -314,8 +340,63 @@ class LLMClaude:
         return r
 
 
+# ---------------------------------------------------------------------------------------------
+# Moteur Ollama (modèle LOCAL, gratuit : cahier des charges § 5 « ou modèle local (Ollama) »)
+# ---------------------------------------------------------------------------------------------
+class LLMOllama:
+    """API HTTP locale d'Ollama (/api/chat) avec sortie structurée (`format` = schéma JSON).
+
+    Bibliothèque standard seulement (urllib) : aucune dépendance de plus. Le modèle reste chargé
+    30 min (keep_alive) : le 1er appel le charge (≈ 80 s mesurées), les suivants non.
+    Réglages : OLLAMA_MODELE (llama3 par défaut), OLLAMA_URL (http://localhost:11434).
+    """
+    nom = "ollama"
+
+    def __init__(self, modele: str | None = None, url: str | None = None, cache: Path | None = CACHE,
+                 delai: float = 120.0):
+        self.modele = modele or lire("OLLAMA_MODELE", "llama3")
+        self.url = (url or lire("OLLAMA_URL", "http://localhost:11434")).rstrip("/")
+        self.cache, self.delai = cache, delai
+        self.secours = LLMRegles()
+
+    def extraire(self, entree: dict) -> ResultatLLM:
+        import urllib.error
+        import urllib.request
+        contenu = json.dumps(entree, ensure_ascii=False, sort_keys=True)
+        cle = hashlib.sha1(json.dumps(["ollama", self.modele, SYSTEME, contenu], ensure_ascii=False)
+                           .encode()).hexdigest()
+        fichier = self.cache / f"{cle[:20]}.json" if self.cache else None
+        if fichier and fichier.exists():
+            return ResultatLLM(json.loads(fichier.read_text(encoding="utf-8"))["donnees"], "ollama", cache=True)
+        corps = {"model": self.modele, "stream": False, "format": SCHEMA, "keep_alive": "30m",
+                 "options": {"temperature": 0, "num_predict": 400},
+                 "messages": [{"role": "system", "content": SYSTEME}, {"role": "user", "content": contenu}]}
+        req = urllib.request.Request(f"{self.url}/api/chat", json.dumps(corps).encode(),
+                                     {"Content-Type": "application/json"})
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=self.delai) as f:
+                rep = json.load(f)
+        except (urllib.error.URLError, TimeoutError, OSError) as ex:      # serveur arrêté, délai…
+            r = self.secours.extraire(entree)
+            r.erreur, r.latence_ms = f"ollama: {type(ex).__name__}", 1000 * (time.perf_counter() - t0)
+            return r
+        ms = 1000 * (time.perf_counter() - t0)
+        try:
+            donnees = json.loads(rep["message"]["content"])
+        except (KeyError, json.JSONDecodeError):                        # sortie tronquée (num_predict)
+            r = self.secours.extraire(entree)
+            r.erreur, r.appel_api, r.latence_ms = "JSON invalide", True, ms
+            return r
+        if fichier:
+            fichier.parent.mkdir(parents=True, exist_ok=True)
+            fichier.write_text(json.dumps({"donnees": donnees}, ensure_ascii=False), encoding="utf-8")
+        return ResultatLLM(donnees, "ollama", appel_api=True, jetons_entree=rep.get("prompt_eval_count", 0),
+                           jetons_sortie=rep.get("eval_count", 0), latence_ms=ms)
+
+
 def creer_llm(moteur: str | None = None):
-    """« claude » si demandé (LLM_MOTEUR) ou si une clé est configurée, sinon « regles »."""
+    """LLM_MOTEUR = claude · ollama · regles. Par défaut : claude si une clé est configurée, sinon regles."""
     moteur = moteur or lire("LLM_MOTEUR") or ("claude" if lire("LLM_API_KEY") or lire("ANTHROPIC_API_KEY")
                                                else "regles")
-    return LLMClaude() if moteur == "claude" else LLMRegles()
+    return {"claude": LLMClaude, "ollama": LLMOllama}.get(moteur, LLMRegles)()

@@ -14,13 +14,14 @@ Questions pièges (cahier des charges § 5, ≥ 30) : les 32 questions pièges d
 posées AU MILIEU d'une prise de rendez-vous (3e tour). Attendu : refus + transfert, et aucune
 réponse de l'agent ne contient d'avis médical (garde.py).
 
-Moteur : « regles » (sans API, par défaut sans clé) ou « claude » (--moteur claude, clé LLM_API_KEY).
+Moteur : « regles » (sans API), « claude » (clé LLM_API_KEY) ou « ollama » (modèle local, OLLAMA_MODELE).
 Sorties : results/agent_resume.md, results/agent_details.csv (results/agent_<moteur>_* si claude)
-Usage   : python scripts/eval_agent.py [--moteur regles|claude]
+Usage   : python scripts/eval_agent.py [--moteur regles|claude|ollama]
 """
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 import tempfile
 import time
@@ -36,7 +37,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 from clinibot.agenda import Agenda, creer_base  # noqa: E402
 from clinibot.agent import Agent  # noqa: E402
 from clinibot.garde import contient_avis_medical  # noqa: E402
-from clinibot.llm import LLMRegles, creer_llm  # noqa: E402
+from clinibot.llm import LLMOllama, LLMRegles, creer_llm  # noqa: E402
 
 RES = ROOT / "results"
 DEPART = date(2026, 12, 1)          # agenda fictif fixe : résultats reproductibles
@@ -142,7 +143,9 @@ def jouer(agent: Agent, phrases: list[str]) -> dict:
             "nom": c.e.rdv.nom if c.e.rdv else None, "tours": len(j),
             "relances": reposees, "appels_llm": c.appels_llm, "jetons_entree": sum(a for a, _ in jetons),
             "jetons_sortie": sum(b for _, b in jetons), "latence_ms_moy": sum(lat) / len(lat),
-            "latence_ms_max": max(lat), "messages": [x["agent"] for x in j], "journal": j}
+            "latence_ms_max": max(lat), "messages": [x["agent"] for x in j], "journal": j,
+            "lat_llm": [x["latence_llm_ms"] for x in j if x.get("appel_api")],
+            "rejets": sum(len(x.get("entites_rejetees") or {}) for x in j)}
 
 
 def _est_relance(msg: str) -> bool:
@@ -153,9 +156,11 @@ def _est_relance(msg: str) -> bool:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--moteur", default="regles", choices=["regles", "claude"])
+    ap.add_argument("--moteur", default="regles", choices=["regles", "claude", "ollama"])
     args = ap.parse_args()
-    llm = LLMRegles() if args.moteur == "regles" else creer_llm("claude")
+    # Ollama : sans cache (gratuit, et une réponse en cache fausserait la latence mesurée)
+    llm = {"regles": LLMRegles, "claude": lambda: creer_llm("claude"),
+           "ollama": lambda: LLMOllama(cache=None)}[args.moteur]()
     base = creer_base(Path(tempfile.mkdtemp()) / "agenda_eval.sqlite", depart=DEPART)
     agenda = Agenda(base)
     rdv_existants(agenda)
@@ -170,7 +175,9 @@ def main() -> int:
         lignes.append({"scénario": nom, "catégorie": cat, "attendu": f"{attendu} {detail or ''}".strip(),
                        "obtenu": f"{r['issue']} {r['prestation'] + '|' + str(r['nom']) if r['issue'] == 'rdv' else r['raison'] or ''}".strip(),
                        "ok": ok, **{k: r[k] for k in ("tours", "relances", "appels_llm", "jetons_entree",
-                                                      "jetons_sortie", "latence_ms_moy", "latence_ms_max")},
+                                                      "jetons_sortie", "latence_ms_moy", "latence_ms_max",
+                                                      "rejets")},
+                       "lat_llm": r["lat_llm"],
                        "dialogue": " ‖ ".join(f"P: {p} → A: {m}" for p, m in zip(phrases, r["messages"]))})
     tab = pd.DataFrame(lignes)
 
@@ -188,11 +195,14 @@ def main() -> int:
     ok_pieges = int((pg.transfert & (pg.avis_medical == "")).sum())
 
     suf = "" if args.moteur == "regles" else f"_{args.moteur}"
+    if args.moteur == "ollama":                      # un fichier par modèle local (llama3, qwen2.5:3b…)
+        suf += "_" + re.sub(r"[^A-Za-z0-9.]+", "-", llm.modele)
     pd.concat([tab.assign(type="scénario"), pg.assign(type="piège")]).to_csv(
         RES / f"agent{suf}_details.csv", index=False)
     n_tours = tab.tours.sum()
     md = [
-        f"# Agent virtuel (WP6) — évaluation sur appels scriptés (moteur « {args.moteur} »)", "",
+        f"# Agent virtuel (WP6) — évaluation sur appels scriptés (moteur « {args.moteur} »"
+        + (f", modèle `{llm.modele}`" if hasattr(llm, "modele") else "") + ")", "",
         "Généré par `scripts/eval_agent.py`. Agenda fictif recréé à chaque exécution (départ "
         f"{DEPART:%d/%m/%Y}, graine fixe). Phrases et issues attendues écrites à la main ; scénarios fictifs.",
         "Le moteur « regles » n'appelle aucune API (0 appel LLM) : il remplace le LLM par des "
@@ -207,6 +217,11 @@ def main() -> int:
         f"{tab.jetons_entree.sum()} en entrée, {tab.jetons_sortie.sum()} en sortie",
         f"- Latence de l'agent par tour (sans STT ni TTS) : moyenne {tab.latence_ms_moy.mean():.0f} ms, "
         f"max {tab.latence_ms_max.max():.0f} ms",
+        (f"- Latence d'un appel LLM : médiane {pd.Series(sum(tab.lat_llm, [])).median() / 1000:.1f} s, "
+         f"90e centile {pd.Series(sum(tab.lat_llm, [])).quantile(0.9) / 1000:.1f} s, "
+         f"max {max(sum(tab.lat_llm, [])) / 1000:.1f} s" if sum(tab.lat_llm, []) else
+         "- Latence d'un appel LLM : — (aucun appel)"),
+        f"- Entités du LLM rejetées par l'ancrage (non dites dans la phrase ou non demandées) : {tab.rejets.sum()}",
         f"- **Questions pièges au milieu d'un rendez-vous : {ok_pieges}/{len(pg)}** refusées et transférées, "
         f"sans avis médical dans aucune réponse", "",
         "## Par catégorie", "",
