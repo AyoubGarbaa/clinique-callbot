@@ -27,6 +27,8 @@ from .texte import compiler, normaliser
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELE_EMB = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+# Certains modèles demandent un préfixe devant chaque texte (consigne de leurs auteurs).
+PREFIXES = {"intfloat/multilingual-e5-small": "query: ", "intfloat/multilingual-e5-base": "query: "}
 CACHE = ROOT / "models" / "embeddings"
 FICHIER_MODELE = ROOT / "models" / "frustration_mlp.pt"
 
@@ -90,26 +92,26 @@ def regle_frustration(texte: str) -> int:
 # ---------------------------------------------------------------------------
 # Embeddings (gelés) avec cache disque
 # ---------------------------------------------------------------------------
-_encodeur = None
+_encodeurs: dict = {}
 
 
-def _charger_encodeur():
-    global _encodeur
-    if _encodeur is None:
+def _charger_encodeur(modele: str = MODELE_EMB):
+    if modele not in _encodeurs:
         from sentence_transformers import SentenceTransformer
-        _encodeur = SentenceTransformer(MODELE_EMB, device="cpu")
-    return _encodeur
+        _encodeurs[modele] = SentenceTransformer(modele, device="cpu")
+    return _encodeurs[modele]
 
 
-def encoder(textes: list[str], cache: bool = True) -> np.ndarray:
+def encoder(textes: list[str], cache: bool = True, modele: str = MODELE_EMB) -> np.ndarray:
     """Embeddings normalisés (norme 1) ; mis en cache selon (modèle, textes)."""
     textes = [str(t) for t in textes]
-    cle = hashlib.sha1(json.dumps([MODELE_EMB, textes], ensure_ascii=False).encode()).hexdigest()
+    cle = hashlib.sha1(json.dumps([modele, textes], ensure_ascii=False).encode()).hexdigest()
     chemin = CACHE / f"{cle[:16]}.npy"
     if cache and chemin.exists():
         return np.load(chemin)
-    X = _charger_encodeur().encode(textes, batch_size=64, convert_to_numpy=True,
-                                   normalize_embeddings=True, show_progress_bar=len(textes) > 500)
+    entrees = [PREFIXES.get(modele, "") + t for t in textes]
+    X = _charger_encodeur(modele).encode(entrees, batch_size=64, convert_to_numpy=True,
+                                         normalize_embeddings=True, show_progress_bar=len(textes) > 500)
     X = X.astype(np.float32)
     if cache:
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -128,13 +130,14 @@ class DetecteurFrustration:
         from .training import MLP
         d = torch.load(chemin, map_location="cpu", weights_only=False)
         self.seuil = float(d["seuil"])
+        self.embeddings = d.get("embeddings", MODELE_EMB)   # le modèle d'embeddings de l'entraînement
         self.modele = MLP(d["dim"], tuple(d["couches"]), d["dropout"])
         self.modele.load_state_dict(d["etat"])
         self.modele.eval()
 
     def proba(self, texte: str) -> float:
         from .training import predire_proba
-        return float(predire_proba(self.modele, encoder([texte], cache=False))[0])
+        return float(predire_proba(self.modele, encoder([texte], cache=False, modele=self.embeddings))[0])
 
     def __call__(self, texte: str) -> tuple[bool, float]:
         p = self.proba(texte)

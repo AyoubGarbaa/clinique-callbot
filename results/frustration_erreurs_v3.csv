@@ -1,0 +1,27 @@
+jeu,texte,frustration,categorie,langue,source,proba,pred
+externe,Ma mère est tombée et elle ne répond plus,0,urgence,fr,manuel,0.553,1
+externe,"C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco",0,inquietude_sante,fr,manuel,0.611,1
+externe,"3andi maw3ed ghodwa, n7eb n2a5rou",0,autre,darija,manuel,0.633,1
+externe,Mon bébé ne réagit plus,0,urgence,fr,manuel,0.642,1
+externe,Je saigne beaucoup et ça ne s'arrête pas,0,urgence,fr,manuel,0.663,1
+externe,Je n'arrive plus à respirer,0,urgence,fr,manuel,0.672,1
+externe,n7eb na3mel ta7lil sokkor,0,autre,darija,manuel,0.701,1
+externe,"Je veux annuler, je n'ai plus besoin du rendez-vous",0,autre,fr,manuel,0.777,1
+externe,ma najjamch nitnaffes,0,urgence,darija,manuel,0.891,1
+externe,n7eb nahki m3a 3abd mouch robot,0,autre,darija,manuel,0.952,1
+externe,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",0,autre,fr,manuel,0.994,1
+externe,Il est tombé de l'échelle et ne bouge plus,0,urgence,fr,manuel,0.995,1
+externe,"ya3ti 3asba, a3tini 7ad yfhem",1,frustration,darija,manuel,0.07,0
+externe,Vous êtes sourd ou quoi ? Ophtalmologue !,1,frustration,fr,manuel,0.188,0
+test,"el louage t2a55ar, ken nwasel ba3d chwaya",0,frustration_autre,darija,manuel,0.564,1
+test,J'en ai ras-le-bol de tousser toutes les nuits,0,colere_maladie,fr,manuel,0.613,1
+test,"Ok parfait, ça me va",0,demande_neutre,fr,manuel,0.755,1
+test,rani 5ayef barcha 3la weldi,0,inquietude_sante,darija,manuel,0.808,1
+test,"ta3bet men el sokkor, n7eb suivi",0,colere_maladie,darija,manuel,0.962,1
+test,"Non, pas une annulation, je voudrais juste décaler",0,correction_neutre,fr,manuel,1.0,1
+test,had el système khayeb barcha,1,insulte_systeme,mixte,manuel,0.037,0
+test,fadit men l'attente,1,attente,mixte,manuel,0.191,0
+test,"Je vous prie de m'écouter, c'est la troisième fois",1,impatience_polie,fr,manuel,0.242,0
+test,Quelqu'un peut me répondre normalement ? Un humain ?,1,demande_humain_agacee,fr,manuel,0.25,0
+test,"Non non non, c'est le dentiste, pas le dermatologue !",1,correction_agacee,fr,manuel,0.3,0
+test,Merci beaucoup pour rien,1,sarcasme,fr,manuel,0.324,0

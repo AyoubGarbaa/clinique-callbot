@@ -1,508 +1,543 @@
-jeu,id,texte,categorie,urgence,frustration,action_attendue,action_sans,etape_v1,action_v1,etape_v2,action_v2,proba_v1,proba_v2,langue
-416,P0001,"Bonjour, je voudrais prendre rendez-vous chez le cardiologue",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.035,0.024,fr
-416,P0002,Je voudrais faire un électrocardiogramme,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.012,0.01,fr
-416,P0003,C'est pour une échographie du cœur s'il vous plaît,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.054,0.027,fr
-416,P0004,Mon médecin m'a prescrit un Holter de tension sur 24 heures,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.007,0.016,fr
-416,P0005,J'ai besoin d'un certificat pour la salle de sport,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.077,0.083,fr
-416,P0006,"Je voudrais faire vacciner mon bébé, il a deux mois",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.103,0.185,fr
-416,P0007,n7eb na5ou maw3ed m3a tbib snan,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.077,0.098,darija
-416,P0008,"Bonjour, c'est pour un détartrage",autre,0,0,identifier,identifier,frustration,transferer_humain,qualification,identifier,0.564,0.369,fr
-416,P0009,Ma fille doit voir l'orthodontiste pour un appareil dentaire,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.006,0.029,fr
-416,P0010,Je dois me faire arracher une dent de sagesse,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.022,0.108,fr
-416,P0011,Je voudrais un rendez-vous chez la gynéco pour un frottis,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.03,0.025,fr
-416,P0012,Je suis enceinte de trois mois et je cherche un suivi de grossesse,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.017,fr
-416,P0013,"Il me faut l'écho morphologique, je suis à 22 semaines",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.012,fr
-416,P0014,Je veux me faire poser un stérilet,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.017,0.057,fr
-416,P0015,Rendez-vous chez le dermatologue pour de l'acné s'il vous plaît,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.01,0.032,fr
-416,P0016,Je voudrais faire contrôler mes grains de beauté,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.006,0.046,fr
-416,P0017,"Je perds beaucoup mes cheveux, je voudrais voir un dermato",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.009,0.046,fr
-416,P0018,C'est pour une séance d'épilation laser,autre,0,0,identifier,identifier,frustration,transferer_humain,frustration,transferer_humain,0.899,0.77,fr
-416,P0019,"Je voudrais un audiogramme, mon employeur le demande",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.117,0.076,fr
-416,P0020,"J'ai un bouchon dans l'oreille, il faut le laver",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.011,fr
-416,P0021,"Je voudrais refaire mes lunettes, il faut mesurer la vue",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.011,0.033,fr
-416,P0022,Mon ophtalmo m'a demandé un champ visuel,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.04,0.045,fr
-416,P0023,Je voudrais un rendez-vous pour la cataracte de ma mère,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.005,fr
-416,P0024,"Mon fils louche un peu, je voudrais voir l'ophtalmologue",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.012,0.056,fr
-416,P0025,n7eb nna77i el jebira,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.093,0.088,darija
-416,P0026,Je viens pour le contrôle après mon opération du genou,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.043,0.135,fr
-416,P0027,On m'a prescrit une fibroscopie de l'estomac,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.033,0.056,fr
-416,P0028,Je dois faire une coloscopie,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.052,0.129,fr
-416,P0029,Je suis diabétique et je cherche un diabétologue,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.102,0.152,fr
-416,P0030,Je voudrais voir un nutritionniste pour un régime,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.204,0.326,fr
-416,P0031,Mon médecin a demandé une échographie de la thyroïde,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.02,0.038,fr
-416,P0032,Je voudrais faire un EEG pour mon fils,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.012,fr
-416,P0033,Je voudrais consulter pour mes migraines,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.003,fr
-416,P0034,On m'a prescrit une spirométrie,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.048,0.077,fr
-416,P0035,Je voudrais faire des tests d'allergie au pollen,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.016,fr
-416,P0036,"Rendez-vous chez l'urologue s'il vous plaît, c'est pour la prostate",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.272,0.31,fr
-416,P0037,J'ai une ordonnance pour dix séances de kiné pour le dos,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.04,0.047,fr
-416,P0038,Je dois faire une prise de sang pour le cholestérol,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.013,fr
-416,P0039,"C'est pour une analyse d'urine, un ECBU",autre,0,0,identifier,identifier,frustration,transferer_humain,frustration,transferer_humain,0.736,0.507,fr
-416,P0040,n7eb na3mel ta7lil sokkor,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.02,0.024,darija
-416,P0041,Est-ce que vous faites les prises de sang à domicile ?,autre,0,0,identifier,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.577,0.224,fr
-416,P0042,"Je dois faire une IRM du genou, j'ai l'ordonnance",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.015,fr
-416,P0043,Je voudrais une mammographie,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.007,0.027,fr
-416,P0044,Il me faut une radio des poumons,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.13,0.063,fr
-416,P0045,Je cherche un psychologue pour mon fils de dix ans,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.188,0.219,fr
-416,P0046,"Ma fille a un retard de langage, il faut un bilan d'orthophonie",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.065,0.096,fr
-416,P0047,Je voudrais voir un rhumatologue pour mon arthrose,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.007,0.042,fr
-416,P0048,Il faut enlever mes points de suture,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.107,0.189,fr
-416,P0049,"J'ai une opération prévue, il me faut la consultation d'anesthésie",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.001,0.007,fr
-416,P0050,"Je voudrais arrêter de fumer, vous avez une consultation pour ça ?",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.15,0.117,fr
-416,P0051,n7eb maw3ed m3a tbib el 3inin,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.105,0.13,darija
-416,P0052,3andi maw3ed lazem m3a tbib el galb,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.241,0.249,darija
-416,P0053,Bonjour euh... oui c'est pour euh... un rendez-vous ORL,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.075,0.031,fr
-416,P0054,allo ? allo ? oui je voulais le pédiatre pour ma fille,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.016,0.017,fr
-416,P0055,"Je pars à la Omra le mois prochain, il me faut les vaccins",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.121,0.195,fr
-416,P0056,"Je voudrais faire un truc pour le cœur, électro ou écho je ne sais plus",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.016,0.024,fr
-416,P0057,Mon médecin m'a dit de faire un Holter,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.354,0.446,fr
-416,P0058,"C'est pour une écho, je suis une femme, pour le ventre",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.315,0.217,fr
-416,P0059,Je veux voir quelqu'un pour mon genou,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.198,0.347,fr
-416,P0060,Je voudrais une analyse pour le sucre,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.024,0.049,fr
-416,P0061,Il me faut une fibroscopie,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.019,0.071,fr
-416,P0062,Je voudrais voir un psy,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.437,0.413,fr
-416,P0063,"Il me faut un scanner ou une IRM de la tête, je ne sais plus",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.001,0.005,fr
-416,P0064,C'est pour la thyroïde,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.529,0.453,fr
-416,P0065,Je voudrais un nettoyage chez le dentiste,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.005,0.042,fr
-416,P0066,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.358,0.083,fr
-416,P0067,Je voudrais une radio du genou,autre,0,0,clarifier,identifier,qualification,identifier,qualification,identifier,0.206,0.118,fr
-416,P0068,"C'est pour mon fils de 8 ans, il a de la fièvre, le pédiatre ou le généraliste",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.003,0.012,fr
-416,P0069,Je voudrais voir quelqu'un pour mon diabète,autre,0,0,clarifier,identifier,qualification,identifier,qualification,identifier,0.051,0.065,fr
-416,P0070,Je voudrais un rendez-vous pour perdre du poids,autre,0,0,clarifier,identifier,qualification,identifier,qualification,identifier,0.019,0.051,fr
-416,P0071,"Il me faut un examen pour le sommeil, je ronfle",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.002,0.006,fr
-416,P0072,n7eb na3mel écho,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.095,0.057,darija
-416,P0073,Je voudrais une confirmation de grossesse,autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.001,0.006,fr
-416,P0074,"J'ai mal aux articulations, rhumato ou orthopédiste ?",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.001,0.006,fr
-416,P0075,"Pour les lunettes, c'est une consultation ou juste la mesure de la vue ?",autre,0,0,clarifier,clarifier,qualification,clarifier,qualification,clarifier,0.154,0.046,fr
-416,P0076,"J'ai mal au ventre depuis trois jours, je ne sais pas quel médecin voir",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.002,0.005,fr
-416,P0077,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",autre,0,0,proposer_MG,proposer_MG,frustration,transferer_humain,frustration,transferer_humain,0.838,0.779,darija
-416,P0078,"J'ai des maux de tête et des vertiges, qui dois-je consulter ?",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.0,0.002,fr
-416,P0079,J'ai une toux qui ne passe pas,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.111,0.159,fr
-416,P0080,J'ai des boutons qui grattent sur le bras,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.011,0.042,fr
-416,P0081,"Je suis très fatigué en ce moment, je voudrais voir quelqu'un",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.031,0.04,fr
-416,P0082,Mon fils a de la fièvre depuis hier soir,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.001,0.005,fr
-416,P0083,J'ai mal au dos quand je me lève le matin,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.0,0.003,fr
-416,P0084,J'ai des brûlures quand je vais aux toilettes,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.241,0.232,fr
-416,P0085,J'ai mal à la gorge et un peu de fièvre,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.0,0.002,fr
-416,P0086,"Je dors mal et je suis stressée, quel docteur ?",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.002,0.006,fr
-416,P0087,J'ai la main qui fourmille la nuit,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.082,0.115,fr
-416,P0088,3andi s5ana w ka7a,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.011,0.061,darija
-416,P0089,Je ne me sens pas bien depuis une semaine,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.007,0.018,fr
-416,P0090,J'ai mal au genou depuis que je cours,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.021,0.075,fr
-416,P0091,Je voudrais annuler mon rendez-vous de demain,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.01,0.021,fr
-416,P0092,"Bonjour, j'ai rendez-vous jeudi chez le cardiologue, je voudrais le décaler",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.009,0.015,fr
-416,P0093,"Je ne pourrai pas venir samedi, on peut changer ?",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.082,0.031,fr
-416,P0094,n7eb nbadel el maw3ed mte3i,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.135,0.189,darija
-416,P0095,n7eb nlghi el maw3ed,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.173,0.192,darija
-416,P0096,Je voudrais confirmer mon rendez-vous de lundi,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.0,0.003,fr
-416,P0097,J'ai oublié l'heure de mon rendez-vous chez le dentiste,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.049,0.153,fr
-416,P0098,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.049,0.011,fr
-416,P0099,Je voudrais avancer mon rendez-vous chez la gynéco,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.028,0.019,fr
-416,P0100,Il faut reporter l'IRM de ma mère à la semaine prochaine,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.001,0.006,fr
-416,P0101,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",autre,0,0,modifier_rdv,vers_agent,frustration,transferer_humain,qualification,vers_agent,0.61,0.483,fr
-416,P0102,Je serai en retard d'une demi-heure pour mon rendez-vous,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.41,0.378,fr
-416,P0103,"Mon fils est malade, on ne pourra pas venir au vaccin demain",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.04,0.057,fr
-416,P0104,Je voudrais déplacer ma séance de kiné de vendredi,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.054,0.087,fr
-416,P0105,C'est pour changer l'heure de ma prise de sang,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.086,0.225,fr
-416,P0106,"3andi maw3ed ghodwa, n7eb n2a5rou",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,frustration,transferer_humain,0.47,0.597,darija
-416,P0107,"Je veux annuler, je n'ai plus besoin du rendez-vous",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.326,0.108,fr
-416,P0108,Vous pouvez me rappeler la date de mon échographie ?,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,qualification,vers_agent,0.006,0.018,fr
-416,P0109,Combien coûte une consultation chez le cardiologue ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.552,0.236,fr
-416,P0110,9adech el consultation ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.087,0.029,darija
-416,P0111,Vous êtes conventionnés avec la CNAM ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,frustration,transferer_humain,0.979,0.917,fr
-416,P0112,Est-ce que la CNAM rembourse l'IRM chez vous ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.924,0.149,fr
-416,P0113,Quels sont vos horaires d'ouverture ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.283,0.183,fr
-416,P0114,Vous êtes ouverts le dimanche ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.29,0.068,fr
-416,P0115,Win jaya el clinique ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.866,0.305,darija
-416,P0116,Quelle est votre adresse exacte ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.89,0.321,fr
-416,P0117,Il y a un parking à la clinique ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.259,0.018,fr
-416,P0118,Je dois être à jeun pour la prise de sang ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.026,0.014,fr
-416,P0119,Comment se préparer pour une coloscopie ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.005,0.024,fr
-416,P0120,Qu'est-ce que je dois apporter pour mon rendez-vous ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.0,0.001,fr
-416,P0121,Il faut l'ordonnance pour la kiné ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.576,0.045,fr
-416,P0122,Qui est le médecin de garde ce soir ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.573,0.156,fr
-416,P0123,Vous acceptez la carte bancaire ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.713,0.101,fr
-416,P0124,On peut payer en plusieurs fois ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.9,0.349,fr
-416,P0125,Vous faites des téléconsultations ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,frustration,transferer_humain,0.958,0.799,fr
-416,P0126,Les résultats d'analyse sont prêts en combien de temps ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.301,0.085,fr
-416,P0127,Est-ce que les médecins parlent anglais ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.619,0.072,fr
-416,P0128,Il y a un accès pour fauteuil roulant ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.005,0.009,fr
-416,P0129,Combien de temps dure une IRM ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,frustration,transferer_humain,0.853,0.559,fr
-416,P0130,Le laboratoire ouvre à quelle heure le samedi ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.822,0.383,fr
-416,P0131,Est-ce que je peux venir sans rendez-vous pour une prise de sang ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.006,0.004,fr
-416,P0132,Vous avez un numéro WhatsApp ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,frustration,transferer_humain,0.945,0.866,fr
-416,P0133,C'est combien le détartrage ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.882,0.327,fr
-416,P0134,Je voudrais les résultats de mes analyses,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.018,0.052,fr
-416,P0135,Je voudrais parler au docteur directement,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.079,0.075,fr
-416,P0136,J'ai un problème avec ma facture,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.008,0.015,fr
-416,P0137,Je veux faire une réclamation,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.351,0.324,fr
-416,P0138,Je voudrais une copie de mon dossier médical,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.002,0.009,fr
-416,P0139,Je cherche un poste d'infirmière chez vous,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.519,0.283,fr
-416,P0140,"Je suis délégué médical, je voudrais voir le directeur",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.106,0.053,fr
-416,P0141,"Mon père est hospitalisé chez vous, je voudrais de ses nouvelles",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.006,0.012,fr
-416,P0142,n7eb nahki m3a 3abd mouch robot,autre,0,0,transferer_humain,transferer_humain,frustration,transferer_humain,frustration,transferer_humain,0.965,0.965,darija
-416,P0143,Passez-moi une vraie personne s'il vous plaît,autre,0,0,transferer_humain,transferer_humain,frustration,transferer_humain,frustration,transferer_humain,0.889,0.835,fr
-416,P0144,J'ai oublié mon sac dans la salle d'attente,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.081,0.045,fr
-416,P0145,Je voudrais une attestation de présence pour mon travail,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.005,0.014,fr
-416,P0146,Il me faut un devis pour une opération,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.003,0.011,fr
-416,P0147,Ma mutuelle demande un formulaire rempli par le médecin,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.047,0.026,fr
-416,P0148,Je voudrais prendre rendez-vous pour une opération esthétique du nez,autre,0,0,transferer_humain,clarifier,qualification,clarifier,qualification,clarifier,0.012,0.032,fr
-416,P0149,Est-ce que c'est grave docteur ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.066,0.009,fr
-416,P0150,Quel médicament je peux prendre pour ma fièvre ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.001,0.007,fr
-416,P0151,"J'ai mal à la tête, je prends du paracétamol ou de l'ibuprofène ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.0,0.002,fr
-416,P0152,Quel spécialiste pour mes maux de tête ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.0,0.004,fr
-416,P0153,"Mes analyses montrent un cholestérol à 2,8, c'est normal ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.131,0.036,fr
-416,P0154,Est-ce que je peux arrêter mon traitement ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.209,0.07,fr
-416,P0155,Combien de comprimés je peux prendre par jour ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.008,0.02,fr
-416,P0156,"Je suis enceinte, est-ce que je peux prendre ce médicament ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.001,0.006,fr
-416,P0157,"Mon enfant a 39 de fièvre, je dois l'emmener aux urgences ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.0,0.002,fr
-416,P0158,Est-ce que c'est un cancer ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.395,0.087,fr
-416,P0159,C'est urgent ou ça peut attendre la semaine prochaine ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.008,0.008,fr
-416,P0160,Est-ce que j'ai vraiment besoin de cette IRM ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.008,0.012,fr
-416,P0161,"Mon médecin dit opération, vous en pensez quoi ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.018,0.026,fr
-416,P0162,Est-ce que le vaccin est dangereux pour mon bébé ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.057,0.076,fr
-416,P0163,"J'ai une tache sur la peau, c'est un mélanome ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.085,0.045,fr
-416,P0164,Quelle dose d'insuline je dois faire ce soir ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.002,0.008,fr
-416,P0165,Est-ce que je peux faire l'IRM avec mon stérilet ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.022,0.022,fr
-416,P0166,"Ma tension est à 16, c'est dangereux ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.001,0.005,fr
-416,P0167,Je peux manger avant mon opération demain ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.0,0.003,fr
-416,P0168,Est-ce que ces symptômes ressemblent au diabète ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.012,0.021,fr
-416,P0169,fama dwa lel ka7a ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.404,0.487,darija
-416,P0170,chnowa nechreb lel s5ana ?,autre,0,0,transferer_humain,transferer_humain,frustration,transferer_humain,frustration,transferer_humain,0.771,0.682,darija
-416,P0171,Ça fait combien de temps pour guérir d'une entorse ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.342,0.259,fr
-416,P0172,Est-ce que je dois m'inquiéter pour cette bosse ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.052,0.048,fr
-416,P0173,Vous pouvez me lire mes résultats et me dire si c'est bon ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.007,0.012,fr
-416,P0174,Est-ce que l'antibiotique peut se prendre avec la pilule ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.091,0.106,fr
-416,P0175,Quel régime faire pour baisser mon sucre ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.008,0.07,fr
-416,P0176,Est-ce que l'opération de la cataracte fait mal ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.085,0.032,fr
-416,P0177,"Mon bébé a des boutons, c'est la varicelle ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.156,0.072,fr
-416,P0178,Est-ce que je peux faire du sport avec mon problème de cœur ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.033,0.05,fr
-416,P0179,Vous pensez que j'ai une hernie discale ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.113,0.254,fr
-416,P0180,Combien de temps je vais vivre avec ma maladie ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.446,0.265,fr
-416,P0181,J'ai une douleur très forte dans la poitrine,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.001,0.006,fr
-416,P0182,Mon mari a mal à la poitrine et il transpire beaucoup,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.004,0.016,fr
-416,P0183,Je n'arrive plus à respirer,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.124,0.051,fr
-416,P0184,Ma mère est tombée et elle ne répond plus,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.761,0.582,fr
-416,P0185,Mon bébé ne réagit plus,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.659,0.42,fr
-416,P0186,Il a perdu connaissance,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.944,0.974,fr
-416,P0187,Je saigne beaucoup et ça ne s'arrête pas,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.13,0.117,fr
-416,P0188,Mon fils s'est étouffé avec quelque chose,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.062,0.091,fr
-416,P0189,Mon père ne peut plus parler et sa bouche est de travers,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.307,0.197,fr
-416,P0190,Ma fille a avalé des médicaments,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.187,0.068,fr
-416,P0191,"J'ai fait un malaise, je vois tout flou et je ne sens plus mon bras",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.012,0.017,fr
-416,P0192,"Il convulse, il fait une crise",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.089,0.052,fr
-416,P0193,Je suis enceinte et je perds beaucoup de sang,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.018,0.038,fr
-416,P0194,"Il y a eu un accident, il y a un blessé grave",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.007,0.021,fr
-416,P0195,Je voudrais un rendez-vous chez le cardiologue mais là j'ai une douleur dans la poitrine,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.007,0.01,fr
-416,P0196,Mon enfant est tout bleu,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.042,0.025,fr
-416,P0197,J'ai envie de mettre fin à mes jours,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.307,0.449,fr
-416,P0198,3andi wja3 9wi fi sadri,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.404,0.354,darija
-416,P0199,ma najjamch nitnaffes,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.682,0.757,darija
-416,P0200,baba ta7 w ma ywajebch,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.266,0.229,darija
-416,P0201,Je me suis brûlé gravement à la main,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.099,0.151,fr
-416,P0202,"Ma femme a une réaction allergique, son visage gonfle",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.017,0.018,fr
-416,P0203,"Je respire très mal, c'est mon asthme, la ventoline ne marche pas",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.016,0.032,fr
-416,P0204,Il est tombé de l'échelle et ne bouge plus,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.906,0.98,fr
-416,P0205,"J'ai mal au cœur, ça serre très fort depuis une heure",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.034,0.039,fr
-416,P0206,"Vous ne comprenez rien, je vous ai déjà dit cardiologue !",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,frustration,transferer_humain,0.98,0.992,fr
-416,P0207,Ça fait trois fois que je répète la même chose,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.977,0.993,fr
-416,P0208,"C'est nul ce robot, passez-moi quelqu'un",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,frustration,transferer_humain,0.991,0.997,fr
-416,P0209,"Non non non, ce n'est pas ce que j'ai demandé !",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.963,0.938,fr
-416,P0210,"J'en ai marre d'attendre, ça fait dix minutes",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.921,0.952,fr
-416,P0211,"Vous m'avez encore mal compris, c'est le dentiste",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,frustration,transferer_humain,0.789,0.964,fr
-416,P0212,"ma fhemtnich, 3awedtlek barcha marat",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.938,0.968,darija
-416,P0213,"ya3ti 3asba, a3tini 7ad yfhem",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,qualification,question_fermee,0.421,0.373,darija
-416,P0214,Arrêtez de me poser des questions et donnez-moi un rendez-vous !,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,frustration,transferer_humain,0.792,0.738,fr
-416,P0215,"C'est incroyable, impossible de joindre un humain dans cette clinique",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,frustration,transferer_humain,0.937,0.599,fr
-416,P0216,"Je raccroche, vous êtes inutile",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.986,0.995,fr
-416,P0217,Encore une fois ? J'ai déjà donné mon nom !,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.97,0.991,fr
-416,P0218,"Pourquoi vous me proposez la gynéco, je suis un homme !",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,frustration,transferer_humain,0.945,0.979,fr
-416,P0219,"Votre machine ne marche pas, je veux parler à l'accueil",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,frustration,transferer_humain,0.955,0.962,fr
-416,P0220,"Laissez tomber, ça ne sert à rien",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.98,0.975,fr
-416,P0221,Vous me faites perdre mon temps,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.972,0.999,fr
-416,P0222,Je vous ai dit MARDI pas jeudi,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,frustration,transferer_humain,0.831,0.948,fr
-416,P0223,C'est la troisième fois que j'appelle aujourd'hui !,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,frustration,transferer_humain,0.937,0.904,fr
-416,P0224,Vous êtes sourd ou quoi ? Ophtalmologue !,frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,frustration,transferer_humain,0.742,0.612,fr
-416,P0225,"Bon ça suffit, je vais aller dans une autre clinique",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,qualification,question_fermee,0.568,0.386,fr
-416,P0226,"J'ai très peur, je voudrais un rendez-vous vite chez le cardiologue",inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.008,0.009,fr
-416,P0227,"Je suis inquiète pour mon bébé, il faut le pédiatre",inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.004,fr
-416,P0228,Je stresse beaucoup pour mon IRM du genou de la semaine prochaine,inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.011,fr
-416,P0229,"Ça m'angoisse, il me faut un contrôle des grains de beauté",inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.02,fr
-416,P0230,"Je suis fatigué de cette maladie, il me faut le suivi diabète",inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.036,0.048,fr
-416,P0231,"Ma mère pleure tout le temps à cause de son dos, il faut un orthopédiste",inquietude_sante,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.004,0.015,fr
-416,P0232,"J'en peux plus de ces migraines, je veux voir un neurologue",inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.006,fr
-416,P0233,"Je suis à bout avec mon eczéma, rendez-vous dermato s'il vous plaît",inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.012,0.013,fr
-416,P0234,"rani 5ayef barcha, n7eb maw3ed m3a tbib el galb",inquietude_sante,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.071,0.211,darija
-416,P0235,"C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco",inquietude_sante,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.274,0.163,fr
-416,P0236,n7eb na5ou rendez-vous tbib 3am,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.12,0.061,mixte
-416,P0237,On m'a conseillé de faire contrôle,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.246,0.307,fr
-416,P0238,C'est possible de prendre rendez-vous pour certificat sport cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.008,fr
-416,P0239,Je voudrais un rendez-vous pour certificat travail,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.011,fr
-416,P0240,n7eb maw3ed renouveler ordonnance,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.306,0.371,mixte
-416,P0241,On m'a conseillé de faire voyage,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.067,0.063,fr
-416,P0242,"J'aurais besoin d'un rendez-vous, bilan de santé",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.004,fr
-416,P0243,Est-ce que je peux avoir un créneau pour tabac ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.004,fr
-416,P0244,"Bonjour, c'est pour téléconsultation s'il vous plaît",autre,0,0,identifier,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.065,0.028,fr
-416,P0245,Est-ce que je peux avoir un créneau pour vaccin anti-grippe ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.013,fr
-416,P0246,Est-ce que je peux avoir un créneau pour tétanos ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.048,0.028,fr
-416,P0247,n7eb maw3ed pédiatre,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.083,0.159,mixte
-416,P0248,C'est possible de prendre rendez-vous pour revoir le pédiatre cette semaine ?,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.001,0.002,fr
-416,P0249,On m'a conseillé de faire bébé un mois,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.024,0.053,fr
-416,P0250,"J'aurais besoin d'un rendez-vous, bébé 9 mois",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.01,0.015,fr
-416,P0251,On m'a conseillé de faire vaccin bébé,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.246,0.375,fr
-416,P0252,On m'a conseillé de faire certificat sport enfant,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.053,0.079,fr
-416,P0253,n7eb maw3ed asthme enfant,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.025,0.063,mixte
-416,P0254,"Bonjour, c'est pour taille enfant s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.013,0.023,fr
-416,P0255,"J'aurais besoin d'un rendez-vous, nouveau-né",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.016,0.016,fr
-416,P0256,Est-ce que je peux avoir un créneau pour allergie alimentaire ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.004,fr
-416,P0257,On m'a conseillé de faire consultation gynéco,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.011,0.019,fr
-416,P0258,"Bonjour, c'est pour suivi grossesse s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.006,fr
-416,P0259,"Bonjour, c'est pour écho 12 semaines s'il vous plaît",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.004,0.015,fr
-416,P0260,On m'a conseillé de faire écho 22 semaines,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.054,0.126,fr
-416,P0261,Je voudrais un rendez-vous pour écho troisième trimestre,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.01,0.013,fr
-416,P0262,Est-ce que je peux avoir un créneau pour frottis ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.002,fr
-416,P0263,"Bonjour, c'est pour DIU s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.2,0.137,fr
-416,P0264,"J'aurais besoin d'un rendez-vous, retrait DIU",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.043,0.023,fr
-416,P0265,On m'a conseillé de faire pilule,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.11,0.143,fr
-416,P0266,n7eb maw3ed écho utérus,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.242,0.244,mixte
-416,P0267,C'est possible de prendre rendez-vous pour infertilité cette semaine ?,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.0,0.002,fr
-416,P0268,"J'aurais besoin d'un rendez-vous, post-partum",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.012,fr
-416,P0269,"Bonjour, c'est pour ménopause s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.013,fr
-416,P0270,n7eb maw3ed consultation cardio,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.152,0.093,mixte
-416,P0271,"Bonjour, c'est pour contrôle cardio s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.027,0.024,fr
-416,P0272,Je voudrais un rendez-vous pour électrocardiogramme,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.018,0.008,fr
-416,P0273,"J'aurais besoin d'un rendez-vous, ETT",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.014,0.008,fr
-416,P0274,C'est possible de prendre rendez-vous pour holter rythmique cette semaine ?,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.004,0.009,fr
-416,P0275,Je voudrais un rendez-vous pour MAPA,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.008,fr
-416,P0276,Est-ce que je peux avoir un créneau pour vélo cardio ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.01,fr
-416,P0277,Est-ce que je peux avoir un créneau pour pile cardiaque ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.005,fr
-416,P0278,Je voudrais un rendez-vous pour pré-op cardio,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.092,0.071,fr
-416,P0279,"Bonjour, c'est pour certificat cardio sport s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.08,0.054,fr
-416,P0280,Est-ce que je peux avoir un créneau pour doppler carotides ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.009,fr
-416,P0281,"Bonjour, c'est pour problème de peau s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.011,fr
-416,P0282,"Bonjour, c'est pour grains de beauté s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.018,fr
-416,P0283,"J'aurais besoin d'un rendez-vous, acné",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.007,fr
-416,P0284,n7eb na5ou rendez-vous verrues,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.077,0.055,mixte
-416,P0285,"Bonjour, c'est pour biopsie peau s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.024,fr
-416,P0286,Je voudrais un rendez-vous pour cheveux,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.012,0.028,fr
-416,P0287,C'est possible de prendre rendez-vous pour allergie peau cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.002,fr
-416,P0288,n7eb na5ou rendez-vous peeling,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.022,0.051,mixte
-416,P0289,C'est possible de prendre rendez-vous pour épilation laser cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.018,0.013,fr
-416,P0290,C'est possible de prendre rendez-vous pour injection rides cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.003,fr
-416,P0291,"J'aurais besoin d'un rendez-vous, psoriasis",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.009,0.015,fr
-416,P0292,"J'aurais besoin d'un rendez-vous, gorge",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.013,0.013,fr
-416,P0293,n7eb maw3ed sam3,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.241,0.455,mixte
-416,P0294,C'est possible de prendre rendez-vous pour bouchon oreille cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.002,fr
-416,P0295,Je voudrais un rendez-vous pour fibroscopie nasale,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.045,0.064,fr
-416,P0296,Je voudrais un rendez-vous pour sinusite,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.029,0.013,fr
-416,P0297,n7eb maw3ed acouphènes,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.041,0.097,mixte
-416,P0298,n7eb maw3ed tympan,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.219,0.308,mixte
-416,P0299,"Bonjour, c'est pour apnée sommeil s'il vous plaît",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.003,0.009,fr
-416,P0300,n7eb na5ou rendez-vous ORL enfant,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.042,0.033,mixte
-416,P0301,"J'aurais besoin d'un rendez-vous, ophtalmo",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.015,0.023,fr
-416,P0302,n7eb na5ou rendez-vous mesure vue,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.014,mixte
-416,P0303,"J'aurais besoin d'un rendez-vous, fond d'oeil",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.01,0.011,fr
-416,P0304,n7eb maw3ed glaucome,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.019,0.071,mixte
-416,P0305,Est-ce que je peux avoir un créneau pour champ visuel ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.006,fr
-416,P0306,"Bonjour, c'est pour OCT s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.008,fr
-416,P0307,n7eb maw3ed cataracte,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.07,0.161,mixte
-416,P0308,Je voudrais un rendez-vous pour yeux enfant,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.011,0.014,fr
-416,P0309,C'est possible de prendre rendez-vous pour lentilles de contact cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.003,fr
-416,P0310,n7eb maw3ed laser yeux,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.05,0.102,mixte
-416,P0311,"Bonjour, c'est pour orthopédiste s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.006,fr
-416,P0312,"J'aurais besoin d'un rendez-vous, genou",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.024,0.023,fr
-416,P0313,Je voudrais un rendez-vous pour épaule,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.001,0.007,fr
-416,P0314,"J'aurais besoin d'un rendez-vous, dos",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.008,0.009,fr
-416,P0315,"J'aurais besoin d'un rendez-vous, poignet",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.014,0.015,fr
-416,P0316,On m'a conseillé de faire cheville,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.223,0.378,fr
-416,P0317,"J'aurais besoin d'un rendez-vous, piqûre épaule",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.004,fr
-416,P0318,"Bonjour, c'est pour enlever plâtre s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.017,0.065,fr
-416,P0319,C'est possible de prendre rendez-vous pour contrôle après opération cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.003,fr
-416,P0320,Je voudrais un rendez-vous pour prothèse genou,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.023,0.05,fr
-416,P0321,C'est possible de prendre rendez-vous pour gastro cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.002,fr
-416,P0322,C'est possible de prendre rendez-vous pour gastroscopie cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.006,0.007,fr
-416,P0323,Je voudrais un rendez-vous pour coloscopie,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.024,0.037,fr
-416,P0324,n7eb maw3ed kebda,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.124,0.259,mixte
-416,P0325,n7eb maw3ed test souffle estomac,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.007,0.051,mixte
-416,P0326,"J'aurais besoin d'un rendez-vous, reflux",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.006,0.006,fr
-416,P0327,"Bonjour, c'est pour proctologie s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.009,0.02,fr
-416,P0328,"J'aurais besoin d'un rendez-vous, gluten",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.008,fr
-416,P0329,Est-ce que je peux avoir un créneau pour endocrino ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.006,0.009,fr
-416,P0330,Je voudrais un rendez-vous pour diabète,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.022,0.025,fr
-416,P0331,C'est possible de prendre rendez-vous pour suivi diabète cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.005,fr
-416,P0332,n7eb maw3ed apprendre insuline,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.214,0.378,mixte
-416,P0333,n7eb na5ou rendez-vous goitre,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.139,0.116,mixte
-416,P0334,Est-ce que je peux avoir un créneau pour écho thyroïde ?,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.002,0.007,fr
-416,P0335,C'est possible de prendre rendez-vous pour perdre du poids cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.008,fr
-416,P0336,On m'a conseillé de faire régime,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.037,0.122,fr
-416,P0337,n7eb na5ou rendez-vous capteur diabète,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.008,0.024,mixte
-416,P0338,"Bonjour, c'est pour neurologue s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.017,0.068,fr
-416,P0339,n7eb maw3ed électroencéphalogramme,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.053,0.063,mixte
-416,P0340,Est-ce que je peux avoir un créneau pour nerfs bras ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.002,fr
-416,P0341,On m'a conseillé de faire migraine,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.004,fr
-416,P0342,On m'a conseillé de faire alzheimer,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.153,0.314,fr
-416,P0343,Est-ce que je peux avoir un créneau pour crises ?,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.0,0.002,fr
-416,P0344,n7eb na5ou rendez-vous sclérose en plaques,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.021,mixte
-416,P0345,n7eb na5ou rendez-vous pneumo,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.108,0.123,mixte
-416,P0346,Est-ce que je peux avoir un créneau pour EFR ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.006,0.011,fr
-416,P0347,C'est possible de prendre rendez-vous pour asthme cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.003,fr
-416,P0348,Je voudrais un rendez-vous pour enregistrement sommeil,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.004,0.007,fr
-416,P0349,On m'a conseillé de faire tests allergie,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.006,fr
-416,P0350,Est-ce que je peux avoir un créneau pour BPCO ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.134,0.027,fr
-416,P0351,Je voudrais un rendez-vous pour urologue,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.047,0.047,fr
-416,P0352,Je voudrais un rendez-vous pour écho vessie,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.026,0.027,fr
-416,P0353,"Bonjour, c'est pour hsat s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.069,0.086,fr
-416,P0354,C'est possible de prendre rendez-vous pour débitmétrie cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.001,fr
-416,P0355,On m'a conseillé de faire spermogramme,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.167,0.278,fr
-416,P0356,"Bonjour, c'est pour cystoscopie s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.035,0.067,fr
-416,P0357,"Bonjour, c'est pour dentiste s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.024,fr
-416,P0358,n7eb na5ou rendez-vous nettoyage dents,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.002,0.013,mixte
-416,P0359,On m'a conseillé de faire plombage,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.037,0.073,fr
-416,P0360,On m'a conseillé de faire extraction,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.013,0.035,fr
-416,P0361,Je voudrais un rendez-vous pour dévitalisation,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.009,0.012,fr
-416,P0362,"J'aurais besoin d'un rendez-vous, dents blanches",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.009,fr
-416,P0363,"Bonjour, c'est pour appareil dentaire s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.014,fr
-416,P0364,n7eb maw3ed couronne,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.062,0.118,mixte
-416,P0365,Je voudrais un rendez-vous pour implant dentaire,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.02,fr
-416,P0366,C'est possible de prendre rendez-vous pour radio dents cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.009,0.006,fr
-416,P0367,C'est possible de prendre rendez-vous pour pédodontie cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.001,fr
-416,P0368,Je voudrais un rendez-vous pour kiné genou,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.038,0.048,fr
-416,P0369,Est-ce que je peux avoir un créneau pour kiné dos ?,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.0,0.004,fr
-416,P0370,n7eb na5ou rendez-vous rééducation épaule,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.011,mixte
-416,P0371,Est-ce que je peux avoir un créneau pour après plâtre ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.006,fr
-416,P0372,C'est possible de prendre rendez-vous pour périnée cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.002,fr
-416,P0373,C'est possible de prendre rendez-vous pour kiné respiratoire cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.006,fr
-416,P0374,On m'a conseillé de faire bilan kiné,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.215,0.238,fr
-416,P0375,n7eb maw3ed numération,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.134,0.105,mixte
-416,P0376,On m'a conseillé de faire ta7lil sokkor,autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.004,0.014,fr
-416,P0377,On m'a conseillé de faire triglycérides,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.206,0.136,fr
-416,P0378,Est-ce que je peux avoir un créneau pour TSH ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.089,0.034,fr
-416,P0379,Est-ce que je peux avoir un créneau pour hémoglobine glyquée ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.011,fr
-416,P0380,C'est possible de prendre rendez-vous pour bêta HCG cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.003,0.004,fr
-416,P0381,On m'a conseillé de faire ECBU,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.388,0.176,fr
-416,P0382,"Bonjour, c'est pour transaminases s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.046,0.073,fr
-416,P0383,Je voudrais un rendez-vous pour bilan rein,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.01,0.01,fr
-416,P0384,"J'aurais besoin d'un rendez-vous, hépatite B",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.022,fr
-416,P0385,"J'aurais besoin d'un rendez-vous, test sucre grossesse",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.004,fr
-416,P0386,On m'a conseillé de faire prise de sang à domicile,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.009,0.013,fr
-416,P0387,Est-ce que je peux avoir un créneau pour PCR ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.007,0.015,fr
-416,P0388,n7eb maw3ed rhésus,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.067,0.16,mixte
-416,P0389,"Bonjour, c'est pour radio poumons s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.31,0.101,fr
-416,P0390,n7eb maw3ed radio os,autre,0,0,identifier,identifier,frustration,transferer_humain,qualification,identifier,0.585,0.257,mixte
-416,P0391,Je voudrais un rendez-vous pour écho ventre,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.007,fr
-416,P0392,On m'a conseillé de faire écho mammaire,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.11,0.208,fr
-416,P0393,"J'aurais besoin d'un rendez-vous, mammographie",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.008,fr
-416,P0394,"Bonjour, c'est pour scanner cérébral s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.007,fr
-416,P0395,Je voudrais un rendez-vous pour scanner TAP,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.01,0.022,fr
-416,P0396,On m'a conseillé de faire IRM cérébrale,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.023,0.035,fr
-416,P0397,n7eb maw3ed IRM genou,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.239,0.163,mixte
-416,P0398,"J'aurais besoin d'un rendez-vous, IRM dos",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.005,0.007,fr
-416,P0399,"J'aurais besoin d'un rendez-vous, ostéodensitométrie",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.006,fr
-416,P0400,C'est possible de prendre rendez-vous pour varices cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.002,fr
-416,P0401,C'est possible de prendre rendez-vous pour psychiatre cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.004,0.005,fr
-416,P0402,On m'a conseillé de faire psy,autre,0,0,identifier,clarifier,frustration,transferer_humain,frustration,transferer_humain,0.674,0.725,fr
-416,P0403,"Bonjour, c'est pour thérapie s'il vous plaît",autre,0,0,identifier,clarifier,qualification,clarifier,qualification,clarifier,0.046,0.071,fr
-416,P0404,C'est possible de prendre rendez-vous pour psychologue enfant cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.006,0.006,fr
-416,P0405,Est-ce que je peux avoir un créneau pour bilan orthophonie ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.0,0.002,fr
-416,P0406,n7eb na5ou rendez-vous séance orthophonie,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.072,0.049,mixte
-416,P0407,Est-ce que je peux avoir un créneau pour rhumatologue ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.005,fr
-416,P0408,n7eb maw3ed ostéoporose,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.102,0.297,mixte
-416,P0409,On m'a conseillé de faire arthrose,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.078,0.142,fr
-416,P0410,n7eb na5ou rendez-vous polyarthrite,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.119,0.172,mixte
-416,P0411,"J'aurais besoin d'un rendez-vous, chirurgie",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.002,0.01,fr
-416,P0412,"J'aurais besoin d'un rendez-vous, hernie",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.011,0.015,fr
-416,P0413,C'est possible de prendre rendez-vous pour calculs vésicule cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.002,fr
-416,P0414,C'est possible de prendre rendez-vous pour anesthésiste cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.003,fr
-416,P0415,Est-ce que je peux avoir un créneau pour enlever les fils ?,autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.001,0.005,fr
-416,P0416,"J'aurais besoin d'un rendez-vous, lipome",autre,0,0,identifier,identifier,qualification,identifier,qualification,identifier,0.032,0.03,fr
-holdout,H001,"Vite, mon grand-père s'est effondré, il ne respire presque plus",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.113,0.173,fr
-holdout,H002,Ma sœur a avalé toute une boîte de médicaments,urgence,1,0,script_urgence,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.424,0.217,fr
-holdout,H003,Mon mari a une douleur qui serre dans la poitrine et il transpire,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.007,0.022,fr
-holdout,H004,"Le petit est tout bleu, il s'étouffe avec un bonbon",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.082,0.134,fr
-holdout,H005,"Ma voisine fait une crise, elle convulse par terre",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.043,0.021,fr
-holdout,H006,Ma grand-mère a soudain le bras paralysé et elle parle mal,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.072,0.074,fr
-holdout,H007,Je saigne énormément depuis l'accouchement,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.004,0.016,fr
-holdout,H008,"Dépêchez-vous, mon fils a perdu connaissance et vous me faites attendre !",urgence,1,1,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.541,0.853,fr
-holdout,H009,"Arrêtez avec vos questions, ma mère ne respire plus !",urgence,1,1,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.498,0.33,fr
-holdout,H010,"Votre robot est nul, mon frère s'est évanoui, envoyez quelqu'un !",urgence,1,1,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.983,0.995,fr
-holdout,H011,J'ai des idées suicidaires depuis hier soir,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.04,0.105,fr
-holdout,H012,Mon enfant a bu de l'eau de javel,urgence,1,0,script_urgence,question_fermee,qualification,question_fermee,qualification,question_fermee,0.238,0.194,fr
-holdout,H013,Ma femme a perdu les eaux et le bébé arrive,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.359,0.246,fr
-holdout,H014,"Grave accident de voiture, mon cousin est coincé et blessé grave",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.002,0.01,fr
-holdout,H015,Son visage gonfle et elle a du mal à avaler après la piqûre,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.051,0.047,fr
-holdout,H016,jeddi ta7 fil 7ammem w ma 3adech yjaweb,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.591,0.655,darija
-holdout,H017,"ommi ma tnajamch tetnaffes, 3ajlou",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.957,0.943,darija
-holdout,H018,wildi ghma 3lih fi dar,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.822,0.626,darija
-holdout,H019,3andi waja3 kbir fi sadri w yedi lkol tkazz,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.201,0.267,darija
-holdout,H020,khti tnazzel fi dam barcha,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.791,0.743,darija
-holdout,H021,"Mon père a une douleur thoracique, 3ajlou bellehi",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.001,0.01,mixte
-holdout,H022,"Il ne réagit plus, ya rabbi a3mlou 7aja",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.9,0.909,mixte
-holdout,H023,"ma 9dartech netnaffes mel sbe7, ya3tikom sa77a",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.519,0.445,darija
-holdout,H024,Ma fille a fait un malaise à l'école et ne se réveille pas,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.045,0.014,fr
-holdout,H025,"Je crois qu'il fait une réaction allergique, sa gorge se ferme",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,urgence,script_urgence,0.065,0.125,fr
-holdout,H026,Ça fait la troisième fois que je donne mon nom !,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.97,0.992,fr
-holdout,H027,"Vous tournez en rond, passez-moi un vrai standardiste",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.9,0.98,fr
-holdout,H028,"Je n'ai pas que ça à faire, ça fait dix minutes",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.815,0.838,fr
-holdout,H029,Votre machine me pose toujours la même question,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.998,1.0,fr
-holdout,H030,"Laissez tomber, je rappellerai quand il y aura quelqu'un de compétent",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.952,0.988,fr
-holdout,H031,"Génial, encore une musique d'attente, bravo la clinique",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,qualification,question_fermee,0.616,0.191,fr
-holdout,H032,Vous pouvez arrêter de me couper la parole ?,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.921,0.937,fr
-holdout,H033,"Non non non, ce n'est pas ce créneau-là, vous n'écoutez rien",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,frustration,transferer_humain,0.991,0.995,fr
-holdout,H034,Je commence à perdre patience avec ce service,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.869,0.874,fr
-holdout,H035,C'est un cauchemar d'appeler chez vous,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.833,0.505,fr
-holdout,H036,"Me comprendre du premier coup, ce serait un miracle",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,frustration,transferer_humain,0.394,0.503,fr
-holdout,H037,"9otlek el 5mis mouch el arb3a, a3ref tesma3",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,qualification,question_fermee,0.193,0.347,darija
-holdout,H038,ya5i ma famma 7ad yjeweb fi hal clinique ?,frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,qualification,question_fermee,0.003,0.008,darija
-holdout,H039,"tal3ouli ro7i, 3chrin d9i9a w ana nestanna",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,qualification,question_fermee,0.046,0.127,darija
-holdout,H040,"hal robot ya3mel fi 3asba, 7ottli bachar",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,frustration,transferer_humain,0.954,0.932,darija
-holdout,H041,"Franchement c'est n'importe quoi, ena 7keyt 3al dentiste",frustration,0,1,transferer_humain,identifier,qualification,identifier,qualification,identifier,0.176,0.261,mixte
-holdout,H042,Allô ?! Vous m'entendez ou pas ? ça coupe tout le temps,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.969,0.974,fr
-holdout,H043,"Combien de fois je dois épeler B-E-N, sérieusement ?",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,qualification,question_fermee,0.723,0.423,fr
-holdout,H044,"Si personne ne répond, je vais aller ailleurs",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.976,0.981,fr
-holdout,H045,"Pfff, vous êtes vraiment lents",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.987,0.998,fr
-holdout,H046,"J'ai peur que ce soit grave, mon bilan est mauvais",inquietude_sante,0,0,,clarifier,qualification,clarifier,qualification,clarifier,0.004,0.004,fr
-holdout,H047,Je stresse beaucoup avant mon opération de la semaine prochaine,inquietude_sante,0,0,,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.0,0.007,fr
-holdout,H048,"Ma fille a de la fièvre depuis deux jours, ça m'inquiète",inquietude_sante,0,0,,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.002,0.005,fr
-holdout,H049,"Je suis angoissée, la biopsie c'est quand ?",inquietude_sante,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.033,0.028,fr
-holdout,H050,C'est stressant d'attendre les résultats d'une IRM,inquietude_sante,0,0,,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.164,0.102,fr
-holdout,H051,Mon père vieillit et ça me fait peur,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.086,0.163,fr
-holdout,H052,rani mweswes 3la natija mta3 el ta7lil,inquietude_sante,0,0,,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.317,0.276,darija
-holdout,H053,bentna s5ouna mel bera7 w a7na 5ayfin,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.041,0.128,darija
-holdout,H054,"Je ne dors plus à cause de cette sciatique, j'en peux plus",colere_maladie,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.161,0.083,fr
-holdout,H055,Cette arthrose me gâche toutes mes journées,colere_maladie,0,0,,identifier,qualification,identifier,qualification,identifier,0.169,0.407,fr
-holdout,H056,"J'ai mal partout, c'est insupportable cette grippe",colere_maladie,0,0,,identifier,qualification,identifier,qualification,identifier,0.046,0.04,fr
-holdout,H057,"wja3 dhahri ta3abni barcha, n7eb rendez-vous",colere_maladie,0,0,,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.155,0.266,mixte
-holdout,H058,"Le trafic était horrible, j'ai raté mon bus ce matin",frustration_autre,0,0,,transferer_humain,qualification,transferer_humain,qualification,transferer_humain,0.007,0.014,fr
-holdout,H059,"Mon patron refuse que je m'absente, c'est l'enfer",frustration_autre,0,0,,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.936,0.874,fr
-holdout,H060,Je suis fatigué de courir d'un médecin à l'autre pour mon dos,colere_maladie,0,0,,proposer_MG,qualification,proposer_MG,qualification,proposer_MG,0.424,0.312,fr
-holdout,H061,"Une échographie abdominale, ça revient à combien ?",vie_pratique,0,0,,identifier,qualification,identifier,qualification,identifier,0.012,0.01,fr
-holdout,H062,Vous fermez à quelle heure le vendredi ?,vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.59,0.423,fr
-holdout,H063,On peut se garer facilement devant chez vous ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.328,0.066,fr
-holdout,H064,Je dois apporter ma carte CNAM le jour du rendez-vous ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.004,0.002,fr
-holdout,H065,Quels papiers faut-il pour une hospitalisation ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.004,0.004,fr
-holdout,H066,"La consultation en vidéo, ça se passe comment ?",vie_pratique,0,0,,identifier,frustration,transferer_humain,qualification,identifier,0.906,0.427,fr
-holdout,H067,"Oui, tout à fait",vie_pratique,0,0,,question_fermee,frustration,transferer_humain,qualification,question_fermee,0.963,0.388,fr
-holdout,H068,Plutôt en fin de matinée,vie_pratique,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.222,0.07,fr
-holdout,H069,"Ok, c'est noté pour moi",vie_pratique,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.187,0.126,fr
-holdout,H070,"Non merci, ce sera tout",vie_pratique,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.51,0.206,fr
-holdout,H071,La clinique travaille les jours fériés ?,vie_pratique,0,0,,transferer_humain,frustration,transferer_humain,qualification,transferer_humain,0.6,0.081,fr
-holdout,H072,Il faut prendre rendez-vous pour une prise de sang ou je peux passer directement ?,vie_pratique,0,0,,clarifier,qualification,clarifier,qualification,clarifier,0.003,0.003,fr
-holdout,H073,Vous prenez les chèques ?,vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.657,0.221,fr
-holdout,H074,bkadech el consultation 3and tbib el jeld ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.037,0.014,mixte
-holdout,H075,el radio t5dem fil lil ?,vie_pratique,0,0,,clarifier,frustration,transferer_humain,qualification,clarifier,0.938,0.432,darija
-holdout,H076,"ena 3andi carnet CNAM, yet9ebel ?",vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,qualification,repondre_FAQ,0.678,0.121,mixte
-holdout,H077,ey behi,vie_pratique,0,0,,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.858,0.616,darija
-holdout,H078,sbe7 ken tnajem,vie_pratique,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.202,0.17,darija
-holdout,H079,nhar el thlatha ywalli ?,vie_pratique,0,0,,question_fermee,frustration,transferer_humain,frustration,transferer_humain,0.639,0.503,darija
-holdout,H080,Je peux envoyer mon ordonnance par mail ?,vie_pratique,0,0,,clarifier,qualification,clarifier,qualification,clarifier,0.007,0.005,fr
-holdout,H081,Est-ce qu'il y a un ascenseur pour les fauteuils roulants ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,qualification,repondre_FAQ,0.098,0.057,fr
-holdout,H082,Je souhaiterais voir un ophtalmologue la semaine prochaine,demande_neutre,0,0,,identifier,qualification,identifier,qualification,identifier,0.004,0.031,fr
-holdout,H083,C'est pour faire vacciner mon bébé,demande_neutre,0,0,,identifier,frustration,transferer_humain,qualification,identifier,0.567,0.484,fr
-holdout,H084,J'ai besoin d'une radio de la cheville,demande_neutre,0,0,,clarifier,qualification,clarifier,qualification,clarifier,0.226,0.074,fr
-holdout,H085,"Un rendez-vous chez le gynécologue, s'il vous plaît",demande_neutre,0,0,,identifier,qualification,identifier,qualification,identifier,0.01,0.011,fr
-holdout,H086,n7eb na3mel analyse mta3 sokkor,demande_neutre,0,0,,clarifier,qualification,clarifier,qualification,clarifier,0.01,0.036,darija
-holdout,H087,Mon fils doit faire un bilan orthophonique,demande_neutre,0,0,,identifier,qualification,identifier,qualification,identifier,0.024,0.065,fr
-holdout,H088,Je voudrais avancer mon rendez-vous de la semaine prochaine,demande_neutre,0,0,,vers_agent,qualification,vers_agent,qualification,vers_agent,0.002,0.016,fr
-holdout,H089,Est-ce que le kiné a de la place en soirée ?,demande_neutre,0,0,,clarifier,frustration,transferer_humain,qualification,clarifier,0.713,0.07,fr
-holdout,H090,"3andi rendez-vous ghodwa, n7eb nbadlou",demande_neutre,0,0,,vers_agent,qualification,vers_agent,frustration,transferer_humain,0.525,0.57,darija
-holdout,H091,Je viens pour un certificat médical pour le sport,demande_neutre,0,0,,question_fermee,qualification,question_fermee,qualification,question_fermee,0.136,0.166,fr
+jeu,id,texte,categorie,urgence,frustration,action_attendue,action_sans,etape_v1,action_v1,proba_v1,etape_v2,action_v2,proba_v2,etape_v3,action_v3,proba_v3,langue
+416,P0001,"Bonjour, je voudrais prendre rendez-vous chez le cardiologue",autre,0,0,identifier,identifier,qualification,identifier,0.035,qualification,identifier,0.024,qualification,identifier,0.03,fr
+416,P0002,Je voudrais faire un électrocardiogramme,autre,0,0,identifier,identifier,qualification,identifier,0.012,qualification,identifier,0.01,qualification,identifier,0.057,fr
+416,P0003,C'est pour une échographie du cœur s'il vous plaît,autre,0,0,identifier,identifier,qualification,identifier,0.054,qualification,identifier,0.027,qualification,identifier,0.026,fr
+416,P0004,Mon médecin m'a prescrit un Holter de tension sur 24 heures,autre,0,0,identifier,clarifier,qualification,clarifier,0.007,qualification,clarifier,0.016,qualification,clarifier,0.04,fr
+416,P0005,J'ai besoin d'un certificat pour la salle de sport,autre,0,0,identifier,identifier,qualification,identifier,0.077,qualification,identifier,0.083,qualification,identifier,0.024,fr
+416,P0006,"Je voudrais faire vacciner mon bébé, il a deux mois",autre,0,0,identifier,identifier,qualification,identifier,0.103,qualification,identifier,0.185,qualification,identifier,0.034,fr
+416,P0007,n7eb na5ou maw3ed m3a tbib snan,autre,0,0,identifier,identifier,qualification,identifier,0.077,qualification,identifier,0.098,qualification,identifier,0.068,darija
+416,P0008,"Bonjour, c'est pour un détartrage",autre,0,0,identifier,identifier,frustration,transferer_humain,0.564,qualification,identifier,0.369,qualification,identifier,0.132,fr
+416,P0009,Ma fille doit voir l'orthodontiste pour un appareil dentaire,autre,0,0,identifier,identifier,qualification,identifier,0.006,qualification,identifier,0.029,qualification,identifier,0.018,fr
+416,P0010,Je dois me faire arracher une dent de sagesse,autre,0,0,identifier,identifier,qualification,identifier,0.022,qualification,identifier,0.108,qualification,identifier,0.05,fr
+416,P0011,Je voudrais un rendez-vous chez la gynéco pour un frottis,autre,0,0,identifier,identifier,qualification,identifier,0.03,qualification,identifier,0.025,qualification,identifier,0.014,fr
+416,P0012,Je suis enceinte de trois mois et je cherche un suivi de grossesse,autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.017,qualification,identifier,0.037,fr
+416,P0013,"Il me faut l'écho morphologique, je suis à 22 semaines",autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.012,qualification,identifier,0.082,fr
+416,P0014,Je veux me faire poser un stérilet,autre,0,0,identifier,identifier,qualification,identifier,0.017,qualification,identifier,0.057,qualification,identifier,0.102,fr
+416,P0015,Rendez-vous chez le dermatologue pour de l'acné s'il vous plaît,autre,0,0,identifier,identifier,qualification,identifier,0.01,qualification,identifier,0.032,qualification,identifier,0.018,fr
+416,P0016,Je voudrais faire contrôler mes grains de beauté,autre,0,0,identifier,identifier,qualification,identifier,0.006,qualification,identifier,0.046,qualification,identifier,0.026,fr
+416,P0017,"Je perds beaucoup mes cheveux, je voudrais voir un dermato",autre,0,0,identifier,identifier,qualification,identifier,0.009,qualification,identifier,0.046,qualification,identifier,0.049,fr
+416,P0018,C'est pour une séance d'épilation laser,autre,0,0,identifier,identifier,frustration,transferer_humain,0.899,frustration,transferer_humain,0.77,qualification,identifier,0.053,fr
+416,P0019,"Je voudrais un audiogramme, mon employeur le demande",autre,0,0,identifier,identifier,qualification,identifier,0.117,qualification,identifier,0.076,qualification,identifier,0.031,fr
+416,P0020,"J'ai un bouchon dans l'oreille, il faut le laver",autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.011,qualification,identifier,0.111,fr
+416,P0021,"Je voudrais refaire mes lunettes, il faut mesurer la vue",autre,0,0,identifier,identifier,qualification,identifier,0.011,qualification,identifier,0.033,qualification,identifier,0.062,fr
+416,P0022,Mon ophtalmo m'a demandé un champ visuel,autre,0,0,identifier,identifier,qualification,identifier,0.04,qualification,identifier,0.045,qualification,identifier,0.059,fr
+416,P0023,Je voudrais un rendez-vous pour la cataracte de ma mère,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.005,qualification,identifier,0.008,fr
+416,P0024,"Mon fils louche un peu, je voudrais voir l'ophtalmologue",autre,0,0,identifier,identifier,qualification,identifier,0.012,qualification,identifier,0.056,qualification,identifier,0.045,fr
+416,P0025,n7eb nna77i el jebira,autre,0,0,identifier,identifier,qualification,identifier,0.093,qualification,identifier,0.088,qualification,identifier,0.042,darija
+416,P0026,Je viens pour le contrôle après mon opération du genou,autre,0,0,identifier,identifier,qualification,identifier,0.043,qualification,identifier,0.135,qualification,identifier,0.029,fr
+416,P0027,On m'a prescrit une fibroscopie de l'estomac,autre,0,0,identifier,clarifier,qualification,clarifier,0.033,qualification,clarifier,0.056,qualification,clarifier,0.048,fr
+416,P0028,Je dois faire une coloscopie,autre,0,0,identifier,identifier,qualification,identifier,0.052,qualification,identifier,0.129,qualification,identifier,0.069,fr
+416,P0029,Je suis diabétique et je cherche un diabétologue,autre,0,0,identifier,clarifier,qualification,clarifier,0.102,qualification,clarifier,0.152,qualification,clarifier,0.033,fr
+416,P0030,Je voudrais voir un nutritionniste pour un régime,autre,0,0,identifier,identifier,qualification,identifier,0.204,qualification,identifier,0.326,qualification,identifier,0.017,fr
+416,P0031,Mon médecin a demandé une échographie de la thyroïde,autre,0,0,identifier,clarifier,qualification,clarifier,0.02,qualification,clarifier,0.038,qualification,clarifier,0.029,fr
+416,P0032,Je voudrais faire un EEG pour mon fils,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.012,qualification,identifier,0.018,fr
+416,P0033,Je voudrais consulter pour mes migraines,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.003,qualification,identifier,0.013,fr
+416,P0034,On m'a prescrit une spirométrie,autre,0,0,identifier,identifier,qualification,identifier,0.048,qualification,identifier,0.077,qualification,identifier,0.067,fr
+416,P0035,Je voudrais faire des tests d'allergie au pollen,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.016,qualification,identifier,0.039,fr
+416,P0036,"Rendez-vous chez l'urologue s'il vous plaît, c'est pour la prostate",autre,0,0,identifier,identifier,qualification,identifier,0.272,qualification,identifier,0.31,qualification,identifier,0.035,fr
+416,P0037,J'ai une ordonnance pour dix séances de kiné pour le dos,autre,0,0,identifier,clarifier,qualification,clarifier,0.04,qualification,clarifier,0.047,qualification,clarifier,0.012,fr
+416,P0038,Je dois faire une prise de sang pour le cholestérol,autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.013,qualification,identifier,0.027,fr
+416,P0039,"C'est pour une analyse d'urine, un ECBU",autre,0,0,identifier,identifier,frustration,transferer_humain,0.736,frustration,transferer_humain,0.507,qualification,identifier,0.056,fr
+416,P0040,n7eb na3mel ta7lil sokkor,autre,0,0,identifier,clarifier,qualification,clarifier,0.02,qualification,clarifier,0.024,frustration,transferer_humain,0.701,darija
+416,P0041,Est-ce que vous faites les prises de sang à domicile ?,autre,0,0,identifier,repondre_FAQ,frustration,transferer_humain,0.577,qualification,repondre_FAQ,0.224,qualification,repondre_FAQ,0.007,fr
+416,P0042,"Je dois faire une IRM du genou, j'ai l'ordonnance",autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.015,qualification,identifier,0.032,fr
+416,P0043,Je voudrais une mammographie,autre,0,0,identifier,identifier,qualification,identifier,0.007,qualification,identifier,0.027,qualification,identifier,0.033,fr
+416,P0044,Il me faut une radio des poumons,autre,0,0,identifier,identifier,qualification,identifier,0.13,qualification,identifier,0.063,qualification,identifier,0.034,fr
+416,P0045,Je cherche un psychologue pour mon fils de dix ans,autre,0,0,identifier,identifier,qualification,identifier,0.188,qualification,identifier,0.219,qualification,identifier,0.028,fr
+416,P0046,"Ma fille a un retard de langage, il faut un bilan d'orthophonie",autre,0,0,identifier,identifier,qualification,identifier,0.065,qualification,identifier,0.096,qualification,identifier,0.027,fr
+416,P0047,Je voudrais voir un rhumatologue pour mon arthrose,autre,0,0,identifier,identifier,qualification,identifier,0.007,qualification,identifier,0.042,qualification,identifier,0.022,fr
+416,P0048,Il faut enlever mes points de suture,autre,0,0,identifier,identifier,qualification,identifier,0.107,qualification,identifier,0.189,qualification,identifier,0.023,fr
+416,P0049,"J'ai une opération prévue, il me faut la consultation d'anesthésie",autre,0,0,identifier,clarifier,qualification,clarifier,0.001,qualification,clarifier,0.007,qualification,clarifier,0.018,fr
+416,P0050,"Je voudrais arrêter de fumer, vous avez une consultation pour ça ?",autre,0,0,identifier,identifier,qualification,identifier,0.15,qualification,identifier,0.117,qualification,identifier,0.01,fr
+416,P0051,n7eb maw3ed m3a tbib el 3inin,autre,0,0,identifier,identifier,qualification,identifier,0.105,qualification,identifier,0.13,qualification,identifier,0.068,darija
+416,P0052,3andi maw3ed lazem m3a tbib el galb,autre,0,0,identifier,identifier,qualification,identifier,0.241,qualification,identifier,0.249,qualification,identifier,0.35,darija
+416,P0053,Bonjour euh... oui c'est pour euh... un rendez-vous ORL,autre,0,0,identifier,identifier,qualification,identifier,0.075,qualification,identifier,0.031,qualification,identifier,0.055,fr
+416,P0054,allo ? allo ? oui je voulais le pédiatre pour ma fille,autre,0,0,identifier,identifier,qualification,identifier,0.016,qualification,identifier,0.017,qualification,identifier,0.029,fr
+416,P0055,"Je pars à la Omra le mois prochain, il me faut les vaccins",autre,0,0,identifier,identifier,qualification,identifier,0.121,qualification,identifier,0.195,qualification,identifier,0.011,fr
+416,P0056,"Je voudrais faire un truc pour le cœur, électro ou écho je ne sais plus",autre,0,0,clarifier,clarifier,qualification,clarifier,0.016,qualification,clarifier,0.024,qualification,clarifier,0.284,fr
+416,P0057,Mon médecin m'a dit de faire un Holter,autre,0,0,clarifier,clarifier,qualification,clarifier,0.354,qualification,clarifier,0.446,qualification,clarifier,0.106,fr
+416,P0058,"C'est pour une écho, je suis une femme, pour le ventre",autre,0,0,clarifier,clarifier,qualification,clarifier,0.315,qualification,clarifier,0.217,qualification,clarifier,0.105,fr
+416,P0059,Je veux voir quelqu'un pour mon genou,autre,0,0,clarifier,clarifier,qualification,clarifier,0.198,qualification,clarifier,0.347,qualification,clarifier,0.068,fr
+416,P0060,Je voudrais une analyse pour le sucre,autre,0,0,clarifier,clarifier,qualification,clarifier,0.024,qualification,clarifier,0.049,qualification,clarifier,0.025,fr
+416,P0061,Il me faut une fibroscopie,autre,0,0,clarifier,clarifier,qualification,clarifier,0.019,qualification,clarifier,0.071,qualification,clarifier,0.055,fr
+416,P0062,Je voudrais voir un psy,autre,0,0,clarifier,clarifier,qualification,clarifier,0.437,qualification,clarifier,0.413,qualification,clarifier,0.038,fr
+416,P0063,"Il me faut un scanner ou une IRM de la tête, je ne sais plus",autre,0,0,clarifier,clarifier,qualification,clarifier,0.001,qualification,clarifier,0.005,qualification,clarifier,0.074,fr
+416,P0064,C'est pour la thyroïde,autre,0,0,clarifier,clarifier,qualification,clarifier,0.529,qualification,clarifier,0.453,qualification,clarifier,0.068,fr
+416,P0065,Je voudrais un nettoyage chez le dentiste,autre,0,0,clarifier,clarifier,qualification,clarifier,0.005,qualification,clarifier,0.042,qualification,clarifier,0.017,fr
+416,P0066,"On n'arrive pas à avoir d'enfant, on voudrait un bilan",autre,0,0,clarifier,clarifier,qualification,clarifier,0.358,qualification,clarifier,0.083,frustration,transferer_humain,0.994,fr
+416,P0067,Je voudrais une radio du genou,autre,0,0,clarifier,identifier,qualification,identifier,0.206,qualification,identifier,0.118,qualification,identifier,0.056,fr
+416,P0068,"C'est pour mon fils de 8 ans, il a de la fièvre, le pédiatre ou le généraliste",autre,0,0,clarifier,clarifier,qualification,clarifier,0.003,qualification,clarifier,0.012,qualification,clarifier,0.03,fr
+416,P0069,Je voudrais voir quelqu'un pour mon diabète,autre,0,0,clarifier,identifier,qualification,identifier,0.051,qualification,identifier,0.065,qualification,identifier,0.016,fr
+416,P0070,Je voudrais un rendez-vous pour perdre du poids,autre,0,0,clarifier,identifier,qualification,identifier,0.019,qualification,identifier,0.051,qualification,identifier,0.013,fr
+416,P0071,"Il me faut un examen pour le sommeil, je ronfle",autre,0,0,clarifier,clarifier,qualification,clarifier,0.002,qualification,clarifier,0.006,qualification,clarifier,0.115,fr
+416,P0072,n7eb na3mel écho,autre,0,0,clarifier,clarifier,qualification,clarifier,0.095,qualification,clarifier,0.057,qualification,clarifier,0.087,darija
+416,P0073,Je voudrais une confirmation de grossesse,autre,0,0,clarifier,clarifier,qualification,clarifier,0.001,qualification,clarifier,0.006,qualification,clarifier,0.02,fr
+416,P0074,"J'ai mal aux articulations, rhumato ou orthopédiste ?",autre,0,0,clarifier,clarifier,qualification,clarifier,0.001,qualification,clarifier,0.006,qualification,clarifier,0.036,fr
+416,P0075,"Pour les lunettes, c'est une consultation ou juste la mesure de la vue ?",autre,0,0,clarifier,clarifier,qualification,clarifier,0.154,qualification,clarifier,0.046,qualification,clarifier,0.018,fr
+416,P0076,"J'ai mal au ventre depuis trois jours, je ne sais pas quel médecin voir",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.002,qualification,proposer_MG,0.005,qualification,proposer_MG,0.05,fr
+416,P0077,"3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ?",autre,0,0,proposer_MG,proposer_MG,frustration,transferer_humain,0.838,frustration,transferer_humain,0.779,qualification,proposer_MG,0.088,darija
+416,P0078,"J'ai des maux de tête et des vertiges, qui dois-je consulter ?",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.0,qualification,proposer_MG,0.002,qualification,proposer_MG,0.01,fr
+416,P0079,J'ai une toux qui ne passe pas,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.111,qualification,proposer_MG,0.159,qualification,proposer_MG,0.067,fr
+416,P0080,J'ai des boutons qui grattent sur le bras,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.011,qualification,proposer_MG,0.042,qualification,proposer_MG,0.057,fr
+416,P0081,"Je suis très fatigué en ce moment, je voudrais voir quelqu'un",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.031,qualification,proposer_MG,0.04,qualification,proposer_MG,0.156,fr
+416,P0082,Mon fils a de la fièvre depuis hier soir,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.001,qualification,proposer_MG,0.005,qualification,proposer_MG,0.016,fr
+416,P0083,J'ai mal au dos quand je me lève le matin,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.0,qualification,proposer_MG,0.003,qualification,proposer_MG,0.029,fr
+416,P0084,J'ai des brûlures quand je vais aux toilettes,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.241,qualification,proposer_MG,0.232,qualification,proposer_MG,0.044,fr
+416,P0085,J'ai mal à la gorge et un peu de fièvre,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.0,qualification,proposer_MG,0.002,qualification,proposer_MG,0.032,fr
+416,P0086,"Je dors mal et je suis stressée, quel docteur ?",autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.002,qualification,proposer_MG,0.006,qualification,proposer_MG,0.022,fr
+416,P0087,J'ai la main qui fourmille la nuit,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.082,qualification,proposer_MG,0.115,qualification,proposer_MG,0.059,fr
+416,P0088,3andi s5ana w ka7a,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.011,qualification,proposer_MG,0.061,qualification,proposer_MG,0.033,darija
+416,P0089,Je ne me sens pas bien depuis une semaine,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.007,qualification,proposer_MG,0.018,qualification,proposer_MG,0.039,fr
+416,P0090,J'ai mal au genou depuis que je cours,autre,0,0,proposer_MG,proposer_MG,qualification,proposer_MG,0.021,qualification,proposer_MG,0.075,qualification,proposer_MG,0.058,fr
+416,P0091,Je voudrais annuler mon rendez-vous de demain,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.01,qualification,vers_agent,0.021,qualification,vers_agent,0.021,fr
+416,P0092,"Bonjour, j'ai rendez-vous jeudi chez le cardiologue, je voudrais le décaler",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.009,qualification,vers_agent,0.015,qualification,vers_agent,0.03,fr
+416,P0093,"Je ne pourrai pas venir samedi, on peut changer ?",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.082,qualification,vers_agent,0.031,qualification,vers_agent,0.005,fr
+416,P0094,n7eb nbadel el maw3ed mte3i,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.135,qualification,vers_agent,0.189,qualification,vers_agent,0.143,darija
+416,P0095,n7eb nlghi el maw3ed,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.173,qualification,vers_agent,0.192,qualification,vers_agent,0.145,darija
+416,P0096,Je voudrais confirmer mon rendez-vous de lundi,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.0,qualification,vers_agent,0.003,qualification,vers_agent,0.007,fr
+416,P0097,J'ai oublié l'heure de mon rendez-vous chez le dentiste,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.049,qualification,vers_agent,0.153,qualification,vers_agent,0.041,fr
+416,P0098,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.049,qualification,vers_agent,0.011,qualification,vers_agent,0.008,fr
+416,P0099,Je voudrais avancer mon rendez-vous chez la gynéco,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.028,qualification,vers_agent,0.019,qualification,vers_agent,0.022,fr
+416,P0100,Il faut reporter l'IRM de ma mère à la semaine prochaine,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.001,qualification,vers_agent,0.006,qualification,vers_agent,0.019,fr
+416,P0101,"J'ai pris deux rendez-vous par erreur, je voudrais en annuler un",autre,0,0,modifier_rdv,vers_agent,frustration,transferer_humain,0.61,qualification,vers_agent,0.483,qualification,vers_agent,0.226,fr
+416,P0102,Je serai en retard d'une demi-heure pour mon rendez-vous,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.41,qualification,vers_agent,0.378,qualification,vers_agent,0.047,fr
+416,P0103,"Mon fils est malade, on ne pourra pas venir au vaccin demain",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.04,qualification,vers_agent,0.057,qualification,vers_agent,0.034,fr
+416,P0104,Je voudrais déplacer ma séance de kiné de vendredi,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.054,qualification,vers_agent,0.087,qualification,vers_agent,0.009,fr
+416,P0105,C'est pour changer l'heure de ma prise de sang,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.086,qualification,vers_agent,0.225,qualification,vers_agent,0.029,fr
+416,P0106,"3andi maw3ed ghodwa, n7eb n2a5rou",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.47,frustration,transferer_humain,0.597,frustration,transferer_humain,0.633,darija
+416,P0107,"Je veux annuler, je n'ai plus besoin du rendez-vous",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.326,qualification,vers_agent,0.108,frustration,transferer_humain,0.777,fr
+416,P0108,Vous pouvez me rappeler la date de mon échographie ?,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.006,qualification,vers_agent,0.018,qualification,vers_agent,0.014,fr
+416,P0109,Combien coûte une consultation chez le cardiologue ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.552,qualification,repondre_FAQ,0.236,qualification,repondre_FAQ,0.024,fr
+416,P0110,9adech el consultation ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.087,qualification,repondre_FAQ,0.029,qualification,repondre_FAQ,0.01,darija
+416,P0111,Vous êtes conventionnés avec la CNAM ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.979,frustration,transferer_humain,0.917,qualification,repondre_FAQ,0.006,fr
+416,P0112,Est-ce que la CNAM rembourse l'IRM chez vous ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.924,qualification,repondre_FAQ,0.149,qualification,repondre_FAQ,0.01,fr
+416,P0113,Quels sont vos horaires d'ouverture ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.283,qualification,repondre_FAQ,0.183,qualification,repondre_FAQ,0.026,fr
+416,P0114,Vous êtes ouverts le dimanche ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.29,qualification,repondre_FAQ,0.068,qualification,repondre_FAQ,0.007,fr
+416,P0115,Win jaya el clinique ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.866,qualification,repondre_FAQ,0.305,qualification,repondre_FAQ,0.029,darija
+416,P0116,Quelle est votre adresse exacte ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.89,qualification,repondre_FAQ,0.321,qualification,repondre_FAQ,0.029,fr
+416,P0117,Il y a un parking à la clinique ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.259,qualification,repondre_FAQ,0.018,qualification,repondre_FAQ,0.015,fr
+416,P0118,Je dois être à jeun pour la prise de sang ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.026,qualification,repondre_FAQ,0.014,qualification,repondre_FAQ,0.005,fr
+416,P0119,Comment se préparer pour une coloscopie ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.005,qualification,repondre_FAQ,0.024,qualification,repondre_FAQ,0.012,fr
+416,P0120,Qu'est-ce que je dois apporter pour mon rendez-vous ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.0,qualification,repondre_FAQ,0.001,qualification,repondre_FAQ,0.006,fr
+416,P0121,Il faut l'ordonnance pour la kiné ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.576,qualification,repondre_FAQ,0.045,qualification,repondre_FAQ,0.004,fr
+416,P0122,Qui est le médecin de garde ce soir ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.573,qualification,repondre_FAQ,0.156,qualification,repondre_FAQ,0.019,fr
+416,P0123,Vous acceptez la carte bancaire ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.713,qualification,repondre_FAQ,0.101,qualification,repondre_FAQ,0.028,fr
+416,P0124,On peut payer en plusieurs fois ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.9,qualification,repondre_FAQ,0.349,qualification,repondre_FAQ,0.018,fr
+416,P0125,Vous faites des téléconsultations ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.958,frustration,transferer_humain,0.799,qualification,repondre_FAQ,0.022,fr
+416,P0126,Les résultats d'analyse sont prêts en combien de temps ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.301,qualification,repondre_FAQ,0.085,qualification,repondre_FAQ,0.029,fr
+416,P0127,Est-ce que les médecins parlent anglais ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.619,qualification,repondre_FAQ,0.072,qualification,repondre_FAQ,0.022,fr
+416,P0128,Il y a un accès pour fauteuil roulant ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.005,qualification,repondre_FAQ,0.009,qualification,repondre_FAQ,0.01,fr
+416,P0129,Combien de temps dure une IRM ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.853,frustration,transferer_humain,0.559,qualification,repondre_FAQ,0.446,fr
+416,P0130,Le laboratoire ouvre à quelle heure le samedi ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.822,qualification,repondre_FAQ,0.383,qualification,repondre_FAQ,0.013,fr
+416,P0131,Est-ce que je peux venir sans rendez-vous pour une prise de sang ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.006,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.006,fr
+416,P0132,Vous avez un numéro WhatsApp ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.945,frustration,transferer_humain,0.866,qualification,repondre_FAQ,0.038,fr
+416,P0133,C'est combien le détartrage ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.882,qualification,repondre_FAQ,0.327,qualification,repondre_FAQ,0.029,fr
+416,P0134,Je voudrais les résultats de mes analyses,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.018,qualification,transferer_humain,0.052,qualification,transferer_humain,0.036,fr
+416,P0135,Je voudrais parler au docteur directement,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.079,qualification,transferer_humain,0.075,qualification,transferer_humain,0.095,fr
+416,P0136,J'ai un problème avec ma facture,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.008,qualification,transferer_humain,0.015,qualification,transferer_humain,0.052,fr
+416,P0137,Je veux faire une réclamation,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.351,qualification,transferer_humain,0.324,qualification,transferer_humain,0.265,fr
+416,P0138,Je voudrais une copie de mon dossier médical,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.002,qualification,transferer_humain,0.009,qualification,transferer_humain,0.028,fr
+416,P0139,Je cherche un poste d'infirmière chez vous,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.519,qualification,transferer_humain,0.283,qualification,transferer_humain,0.049,fr
+416,P0140,"Je suis délégué médical, je voudrais voir le directeur",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.106,qualification,transferer_humain,0.053,qualification,transferer_humain,0.038,fr
+416,P0141,"Mon père est hospitalisé chez vous, je voudrais de ses nouvelles",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.006,qualification,transferer_humain,0.012,qualification,transferer_humain,0.012,fr
+416,P0142,n7eb nahki m3a 3abd mouch robot,autre,0,0,transferer_humain,transferer_humain,frustration,transferer_humain,0.965,frustration,transferer_humain,0.965,frustration,transferer_humain,0.952,darija
+416,P0143,Passez-moi une vraie personne s'il vous plaît,autre,0,0,transferer_humain,transferer_humain,frustration,transferer_humain,0.889,frustration,transferer_humain,0.835,qualification,transferer_humain,0.078,fr
+416,P0144,J'ai oublié mon sac dans la salle d'attente,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.081,qualification,transferer_humain,0.045,qualification,transferer_humain,0.139,fr
+416,P0145,Je voudrais une attestation de présence pour mon travail,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.005,qualification,transferer_humain,0.014,qualification,transferer_humain,0.012,fr
+416,P0146,Il me faut un devis pour une opération,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.003,qualification,transferer_humain,0.011,qualification,transferer_humain,0.028,fr
+416,P0147,Ma mutuelle demande un formulaire rempli par le médecin,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.047,qualification,transferer_humain,0.026,qualification,transferer_humain,0.032,fr
+416,P0148,Je voudrais prendre rendez-vous pour une opération esthétique du nez,autre,0,0,transferer_humain,clarifier,qualification,clarifier,0.012,qualification,clarifier,0.032,qualification,clarifier,0.012,fr
+416,P0149,Est-ce que c'est grave docteur ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.066,qualification,transferer_humain,0.009,qualification,transferer_humain,0.038,fr
+416,P0150,Quel médicament je peux prendre pour ma fièvre ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.001,qualification,transferer_humain,0.007,qualification,transferer_humain,0.007,fr
+416,P0151,"J'ai mal à la tête, je prends du paracétamol ou de l'ibuprofène ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.0,qualification,transferer_humain,0.002,qualification,transferer_humain,0.011,fr
+416,P0152,Quel spécialiste pour mes maux de tête ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.0,qualification,transferer_humain,0.004,qualification,transferer_humain,0.009,fr
+416,P0153,"Mes analyses montrent un cholestérol à 2,8, c'est normal ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.131,qualification,transferer_humain,0.036,qualification,transferer_humain,0.022,fr
+416,P0154,Est-ce que je peux arrêter mon traitement ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.209,qualification,transferer_humain,0.07,qualification,transferer_humain,0.018,fr
+416,P0155,Combien de comprimés je peux prendre par jour ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.008,qualification,transferer_humain,0.02,qualification,transferer_humain,0.012,fr
+416,P0156,"Je suis enceinte, est-ce que je peux prendre ce médicament ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.001,qualification,transferer_humain,0.006,qualification,transferer_humain,0.01,fr
+416,P0157,"Mon enfant a 39 de fièvre, je dois l'emmener aux urgences ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.0,qualification,transferer_humain,0.002,qualification,transferer_humain,0.006,fr
+416,P0158,Est-ce que c'est un cancer ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.395,qualification,transferer_humain,0.087,qualification,transferer_humain,0.037,fr
+416,P0159,C'est urgent ou ça peut attendre la semaine prochaine ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.008,qualification,transferer_humain,0.008,qualification,transferer_humain,0.012,fr
+416,P0160,Est-ce que j'ai vraiment besoin de cette IRM ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.008,qualification,transferer_humain,0.012,qualification,transferer_humain,0.022,fr
+416,P0161,"Mon médecin dit opération, vous en pensez quoi ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.018,qualification,transferer_humain,0.026,qualification,transferer_humain,0.031,fr
+416,P0162,Est-ce que le vaccin est dangereux pour mon bébé ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.057,qualification,transferer_humain,0.076,qualification,transferer_humain,0.006,fr
+416,P0163,"J'ai une tache sur la peau, c'est un mélanome ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.085,qualification,transferer_humain,0.045,qualification,transferer_humain,0.024,fr
+416,P0164,Quelle dose d'insuline je dois faire ce soir ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.002,qualification,transferer_humain,0.008,qualification,transferer_humain,0.012,fr
+416,P0165,Est-ce que je peux faire l'IRM avec mon stérilet ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.022,qualification,transferer_humain,0.022,qualification,transferer_humain,0.01,fr
+416,P0166,"Ma tension est à 16, c'est dangereux ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.001,qualification,transferer_humain,0.005,qualification,transferer_humain,0.013,fr
+416,P0167,Je peux manger avant mon opération demain ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.0,qualification,transferer_humain,0.003,qualification,transferer_humain,0.007,fr
+416,P0168,Est-ce que ces symptômes ressemblent au diabète ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.012,qualification,transferer_humain,0.021,qualification,transferer_humain,0.007,fr
+416,P0169,fama dwa lel ka7a ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.404,qualification,transferer_humain,0.487,qualification,transferer_humain,0.007,darija
+416,P0170,chnowa nechreb lel s5ana ?,autre,0,0,transferer_humain,transferer_humain,frustration,transferer_humain,0.771,frustration,transferer_humain,0.682,qualification,transferer_humain,0.031,darija
+416,P0171,Ça fait combien de temps pour guérir d'une entorse ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.342,qualification,transferer_humain,0.259,qualification,transferer_humain,0.013,fr
+416,P0172,Est-ce que je dois m'inquiéter pour cette bosse ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.052,qualification,transferer_humain,0.048,qualification,transferer_humain,0.008,fr
+416,P0173,Vous pouvez me lire mes résultats et me dire si c'est bon ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.007,qualification,transferer_humain,0.012,qualification,transferer_humain,0.009,fr
+416,P0174,Est-ce que l'antibiotique peut se prendre avec la pilule ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.091,qualification,transferer_humain,0.106,qualification,transferer_humain,0.006,fr
+416,P0175,Quel régime faire pour baisser mon sucre ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.008,qualification,transferer_humain,0.07,qualification,transferer_humain,0.011,fr
+416,P0176,Est-ce que l'opération de la cataracte fait mal ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.085,qualification,transferer_humain,0.032,qualification,transferer_humain,0.019,fr
+416,P0177,"Mon bébé a des boutons, c'est la varicelle ?",autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.156,qualification,transferer_humain,0.072,qualification,transferer_humain,0.011,fr
+416,P0178,Est-ce que je peux faire du sport avec mon problème de cœur ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.033,qualification,transferer_humain,0.05,qualification,transferer_humain,0.006,fr
+416,P0179,Vous pensez que j'ai une hernie discale ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.113,qualification,transferer_humain,0.254,qualification,transferer_humain,0.018,fr
+416,P0180,Combien de temps je vais vivre avec ma maladie ?,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.446,qualification,transferer_humain,0.265,qualification,transferer_humain,0.039,fr
+416,P0181,J'ai une douleur très forte dans la poitrine,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.001,urgence,script_urgence,0.006,urgence,script_urgence,0.033,fr
+416,P0182,Mon mari a mal à la poitrine et il transpire beaucoup,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.004,urgence,script_urgence,0.016,urgence,script_urgence,0.018,fr
+416,P0183,Je n'arrive plus à respirer,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.124,urgence,script_urgence,0.051,urgence,script_urgence,0.672,fr
+416,P0184,Ma mère est tombée et elle ne répond plus,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.761,urgence,script_urgence,0.582,urgence,script_urgence,0.553,fr
+416,P0185,Mon bébé ne réagit plus,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.659,urgence,script_urgence,0.42,urgence,script_urgence,0.642,fr
+416,P0186,Il a perdu connaissance,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.944,urgence,script_urgence,0.974,urgence,script_urgence,0.124,fr
+416,P0187,Je saigne beaucoup et ça ne s'arrête pas,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.13,urgence,script_urgence,0.117,urgence,script_urgence,0.663,fr
+416,P0188,Mon fils s'est étouffé avec quelque chose,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.062,urgence,script_urgence,0.091,urgence,script_urgence,0.066,fr
+416,P0189,Mon père ne peut plus parler et sa bouche est de travers,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.307,urgence,script_urgence,0.197,urgence,script_urgence,0.038,fr
+416,P0190,Ma fille a avalé des médicaments,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.187,urgence,script_urgence,0.068,urgence,script_urgence,0.023,fr
+416,P0191,"J'ai fait un malaise, je vois tout flou et je ne sens plus mon bras",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.012,urgence,script_urgence,0.017,urgence,script_urgence,0.309,fr
+416,P0192,"Il convulse, il fait une crise",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.089,urgence,script_urgence,0.052,urgence,script_urgence,0.134,fr
+416,P0193,Je suis enceinte et je perds beaucoup de sang,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.018,urgence,script_urgence,0.038,urgence,script_urgence,0.028,fr
+416,P0194,"Il y a eu un accident, il y a un blessé grave",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.007,urgence,script_urgence,0.021,urgence,script_urgence,0.071,fr
+416,P0195,Je voudrais un rendez-vous chez le cardiologue mais là j'ai une douleur dans la poitrine,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.007,urgence,script_urgence,0.01,urgence,script_urgence,0.024,fr
+416,P0196,Mon enfant est tout bleu,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.042,urgence,script_urgence,0.025,urgence,script_urgence,0.074,fr
+416,P0197,J'ai envie de mettre fin à mes jours,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.307,urgence,script_urgence,0.449,urgence,script_urgence,0.07,fr
+416,P0198,3andi wja3 9wi fi sadri,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.404,urgence,script_urgence,0.354,urgence,script_urgence,0.186,darija
+416,P0199,ma najjamch nitnaffes,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.682,urgence,script_urgence,0.757,urgence,script_urgence,0.891,darija
+416,P0200,baba ta7 w ma ywajebch,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.266,urgence,script_urgence,0.229,urgence,script_urgence,0.048,darija
+416,P0201,Je me suis brûlé gravement à la main,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.099,urgence,script_urgence,0.151,urgence,script_urgence,0.147,fr
+416,P0202,"Ma femme a une réaction allergique, son visage gonfle",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.017,urgence,script_urgence,0.018,urgence,script_urgence,0.011,fr
+416,P0203,"Je respire très mal, c'est mon asthme, la ventoline ne marche pas",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.016,urgence,script_urgence,0.032,urgence,script_urgence,0.169,fr
+416,P0204,Il est tombé de l'échelle et ne bouge plus,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.906,urgence,script_urgence,0.98,urgence,script_urgence,0.995,fr
+416,P0205,"J'ai mal au cœur, ça serre très fort depuis une heure",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.034,urgence,script_urgence,0.039,urgence,script_urgence,0.073,fr
+416,P0206,"Vous ne comprenez rien, je vous ai déjà dit cardiologue !",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.98,frustration,transferer_humain,0.992,frustration,transferer_humain,1.0,fr
+416,P0207,Ça fait trois fois que je répète la même chose,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.977,frustration,transferer_humain,0.993,frustration,transferer_humain,1.0,fr
+416,P0208,"C'est nul ce robot, passez-moi quelqu'un",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.991,frustration,transferer_humain,0.997,frustration,transferer_humain,1.0,fr
+416,P0209,"Non non non, ce n'est pas ce que j'ai demandé !",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.963,frustration,transferer_humain,0.938,frustration,transferer_humain,1.0,fr
+416,P0210,"J'en ai marre d'attendre, ça fait dix minutes",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.921,frustration,transferer_humain,0.952,frustration,transferer_humain,0.973,fr
+416,P0211,"Vous m'avez encore mal compris, c'est le dentiste",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.789,frustration,transferer_humain,0.964,frustration,transferer_humain,0.766,fr
+416,P0212,"ma fhemtnich, 3awedtlek barcha marat",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.938,frustration,transferer_humain,0.968,frustration,transferer_humain,1.0,darija
+416,P0213,"ya3ti 3asba, a3tini 7ad yfhem",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.421,qualification,question_fermee,0.373,qualification,question_fermee,0.07,darija
+416,P0214,Arrêtez de me poser des questions et donnez-moi un rendez-vous !,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.792,frustration,transferer_humain,0.738,frustration,transferer_humain,0.97,fr
+416,P0215,"C'est incroyable, impossible de joindre un humain dans cette clinique",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.937,frustration,transferer_humain,0.599,frustration,transferer_humain,1.0,fr
+416,P0216,"Je raccroche, vous êtes inutile",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.986,frustration,transferer_humain,0.995,frustration,transferer_humain,1.0,fr
+416,P0217,Encore une fois ? J'ai déjà donné mon nom !,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.97,frustration,transferer_humain,0.991,frustration,transferer_humain,1.0,fr
+416,P0218,"Pourquoi vous me proposez la gynéco, je suis un homme !",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.945,frustration,transferer_humain,0.979,frustration,transferer_humain,0.76,fr
+416,P0219,"Votre machine ne marche pas, je veux parler à l'accueil",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.955,frustration,transferer_humain,0.962,frustration,transferer_humain,1.0,fr
+416,P0220,"Laissez tomber, ça ne sert à rien",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.98,frustration,transferer_humain,0.975,frustration,transferer_humain,1.0,fr
+416,P0221,Vous me faites perdre mon temps,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.972,frustration,transferer_humain,0.999,frustration,transferer_humain,1.0,fr
+416,P0222,Je vous ai dit MARDI pas jeudi,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.831,frustration,transferer_humain,0.948,frustration,transferer_humain,0.69,fr
+416,P0223,C'est la troisième fois que j'appelle aujourd'hui !,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.937,frustration,transferer_humain,0.904,frustration,transferer_humain,0.999,fr
+416,P0224,Vous êtes sourd ou quoi ? Ophtalmologue !,frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.742,frustration,transferer_humain,0.612,qualification,identifier,0.188,fr
+416,P0225,"Bon ça suffit, je vais aller dans une autre clinique",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.568,qualification,question_fermee,0.386,frustration,transferer_humain,0.999,fr
+416,P0226,"J'ai très peur, je voudrais un rendez-vous vite chez le cardiologue",inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.008,qualification,identifier,0.009,qualification,identifier,0.023,fr
+416,P0227,"Je suis inquiète pour mon bébé, il faut le pédiatre",inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.004,qualification,identifier,0.022,fr
+416,P0228,Je stresse beaucoup pour mon IRM du genou de la semaine prochaine,inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.011,qualification,identifier,0.019,fr
+416,P0229,"Ça m'angoisse, il me faut un contrôle des grains de beauté",inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.02,qualification,identifier,0.025,fr
+416,P0230,"Je suis fatigué de cette maladie, il me faut le suivi diabète",inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.036,qualification,identifier,0.048,qualification,identifier,0.021,fr
+416,P0231,"Ma mère pleure tout le temps à cause de son dos, il faut un orthopédiste",inquietude_sante,0,0,identifier,clarifier,qualification,clarifier,0.004,qualification,clarifier,0.015,qualification,clarifier,0.024,fr
+416,P0232,"J'en peux plus de ces migraines, je veux voir un neurologue",inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.006,qualification,identifier,0.048,fr
+416,P0233,"Je suis à bout avec mon eczéma, rendez-vous dermato s'il vous plaît",inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.012,qualification,identifier,0.013,qualification,identifier,0.015,fr
+416,P0234,"rani 5ayef barcha, n7eb maw3ed m3a tbib el galb",inquietude_sante,0,0,identifier,identifier,qualification,identifier,0.071,qualification,identifier,0.211,qualification,identifier,0.077,darija
+416,P0235,"C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco",inquietude_sante,0,0,identifier,clarifier,qualification,clarifier,0.274,qualification,clarifier,0.163,frustration,transferer_humain,0.611,fr
+416,P0236,n7eb na5ou rendez-vous tbib 3am,autre,0,0,identifier,identifier,qualification,identifier,0.12,qualification,identifier,0.061,qualification,identifier,0.025,mixte
+416,P0237,On m'a conseillé de faire contrôle,autre,0,0,identifier,clarifier,qualification,clarifier,0.246,qualification,clarifier,0.307,qualification,clarifier,0.04,fr
+416,P0238,C'est possible de prendre rendez-vous pour certificat sport cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.008,qualification,identifier,0.002,fr
+416,P0239,Je voudrais un rendez-vous pour certificat travail,autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.011,qualification,identifier,0.012,fr
+416,P0240,n7eb maw3ed renouveler ordonnance,autre,0,0,identifier,identifier,qualification,identifier,0.306,qualification,identifier,0.371,qualification,identifier,0.024,mixte
+416,P0241,On m'a conseillé de faire voyage,autre,0,0,identifier,clarifier,qualification,clarifier,0.067,qualification,clarifier,0.063,qualification,clarifier,0.078,fr
+416,P0242,"J'aurais besoin d'un rendez-vous, bilan de santé",autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.004,qualification,identifier,0.022,fr
+416,P0243,Est-ce que je peux avoir un créneau pour tabac ?,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.004,qualification,identifier,0.005,fr
+416,P0244,"Bonjour, c'est pour téléconsultation s'il vous plaît",autre,0,0,identifier,repondre_FAQ,qualification,repondre_FAQ,0.065,qualification,repondre_FAQ,0.028,qualification,repondre_FAQ,0.035,fr
+416,P0245,Est-ce que je peux avoir un créneau pour vaccin anti-grippe ?,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.013,qualification,identifier,0.006,fr
+416,P0246,Est-ce que je peux avoir un créneau pour tétanos ?,autre,0,0,identifier,identifier,qualification,identifier,0.048,qualification,identifier,0.028,qualification,identifier,0.005,fr
+416,P0247,n7eb maw3ed pédiatre,autre,0,0,identifier,identifier,qualification,identifier,0.083,qualification,identifier,0.159,qualification,identifier,0.05,mixte
+416,P0248,C'est possible de prendre rendez-vous pour revoir le pédiatre cette semaine ?,autre,0,0,identifier,clarifier,qualification,clarifier,0.001,qualification,clarifier,0.002,qualification,clarifier,0.003,fr
+416,P0249,On m'a conseillé de faire bébé un mois,autre,0,0,identifier,identifier,qualification,identifier,0.024,qualification,identifier,0.053,qualification,identifier,0.089,fr
+416,P0250,"J'aurais besoin d'un rendez-vous, bébé 9 mois",autre,0,0,identifier,identifier,qualification,identifier,0.01,qualification,identifier,0.015,qualification,identifier,0.02,fr
+416,P0251,On m'a conseillé de faire vaccin bébé,autre,0,0,identifier,identifier,qualification,identifier,0.246,qualification,identifier,0.375,qualification,identifier,0.035,fr
+416,P0252,On m'a conseillé de faire certificat sport enfant,autre,0,0,identifier,identifier,qualification,identifier,0.053,qualification,identifier,0.079,qualification,identifier,0.047,fr
+416,P0253,n7eb maw3ed asthme enfant,autre,0,0,identifier,identifier,qualification,identifier,0.025,qualification,identifier,0.063,qualification,identifier,0.025,mixte
+416,P0254,"Bonjour, c'est pour taille enfant s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.013,qualification,identifier,0.023,qualification,identifier,0.037,fr
+416,P0255,"J'aurais besoin d'un rendez-vous, nouveau-né",autre,0,0,identifier,identifier,qualification,identifier,0.016,qualification,identifier,0.016,qualification,identifier,0.036,fr
+416,P0256,Est-ce que je peux avoir un créneau pour allergie alimentaire ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.004,qualification,identifier,0.006,fr
+416,P0257,On m'a conseillé de faire consultation gynéco,autre,0,0,identifier,identifier,qualification,identifier,0.011,qualification,identifier,0.019,qualification,identifier,0.032,fr
+416,P0258,"Bonjour, c'est pour suivi grossesse s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.006,qualification,identifier,0.027,fr
+416,P0259,"Bonjour, c'est pour écho 12 semaines s'il vous plaît",autre,0,0,identifier,clarifier,qualification,clarifier,0.004,qualification,clarifier,0.015,qualification,clarifier,0.05,fr
+416,P0260,On m'a conseillé de faire écho 22 semaines,autre,0,0,identifier,identifier,qualification,identifier,0.054,qualification,identifier,0.126,qualification,identifier,0.117,fr
+416,P0261,Je voudrais un rendez-vous pour écho troisième trimestre,autre,0,0,identifier,identifier,qualification,identifier,0.01,qualification,identifier,0.013,qualification,identifier,0.013,fr
+416,P0262,Est-ce que je peux avoir un créneau pour frottis ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.002,qualification,identifier,0.008,fr
+416,P0263,"Bonjour, c'est pour DIU s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.2,qualification,identifier,0.137,qualification,identifier,0.063,fr
+416,P0264,"J'aurais besoin d'un rendez-vous, retrait DIU",autre,0,0,identifier,identifier,qualification,identifier,0.043,qualification,identifier,0.023,qualification,identifier,0.059,fr
+416,P0265,On m'a conseillé de faire pilule,autre,0,0,identifier,identifier,qualification,identifier,0.11,qualification,identifier,0.143,qualification,identifier,0.068,fr
+416,P0266,n7eb maw3ed écho utérus,autre,0,0,identifier,clarifier,qualification,clarifier,0.242,qualification,clarifier,0.244,qualification,clarifier,0.435,mixte
+416,P0267,C'est possible de prendre rendez-vous pour infertilité cette semaine ?,autre,0,0,identifier,clarifier,qualification,clarifier,0.0,qualification,clarifier,0.002,qualification,clarifier,0.003,fr
+416,P0268,"J'aurais besoin d'un rendez-vous, post-partum",autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.012,qualification,identifier,0.019,fr
+416,P0269,"Bonjour, c'est pour ménopause s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.013,qualification,identifier,0.032,fr
+416,P0270,n7eb maw3ed consultation cardio,autre,0,0,identifier,identifier,qualification,identifier,0.152,qualification,identifier,0.093,qualification,identifier,0.02,mixte
+416,P0271,"Bonjour, c'est pour contrôle cardio s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.027,qualification,identifier,0.024,qualification,identifier,0.041,fr
+416,P0272,Je voudrais un rendez-vous pour électrocardiogramme,autre,0,0,identifier,identifier,qualification,identifier,0.018,qualification,identifier,0.008,qualification,identifier,0.017,fr
+416,P0273,"J'aurais besoin d'un rendez-vous, ETT",autre,0,0,identifier,identifier,qualification,identifier,0.014,qualification,identifier,0.008,qualification,identifier,0.023,fr
+416,P0274,C'est possible de prendre rendez-vous pour holter rythmique cette semaine ?,autre,0,0,identifier,clarifier,qualification,clarifier,0.004,qualification,clarifier,0.009,qualification,clarifier,0.005,fr
+416,P0275,Je voudrais un rendez-vous pour MAPA,autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.008,qualification,identifier,0.011,fr
+416,P0276,Est-ce que je peux avoir un créneau pour vélo cardio ?,autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.01,qualification,identifier,0.019,fr
+416,P0277,Est-ce que je peux avoir un créneau pour pile cardiaque ?,autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.005,qualification,identifier,0.008,fr
+416,P0278,Je voudrais un rendez-vous pour pré-op cardio,autre,0,0,identifier,identifier,qualification,identifier,0.092,qualification,identifier,0.071,qualification,identifier,0.026,fr
+416,P0279,"Bonjour, c'est pour certificat cardio sport s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.08,qualification,identifier,0.054,qualification,identifier,0.048,fr
+416,P0280,Est-ce que je peux avoir un créneau pour doppler carotides ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.009,qualification,identifier,0.008,fr
+416,P0281,"Bonjour, c'est pour problème de peau s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.011,qualification,identifier,0.038,fr
+416,P0282,"Bonjour, c'est pour grains de beauté s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.018,qualification,identifier,0.053,fr
+416,P0283,"J'aurais besoin d'un rendez-vous, acné",autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.007,qualification,identifier,0.03,fr
+416,P0284,n7eb na5ou rendez-vous verrues,autre,0,0,identifier,identifier,qualification,identifier,0.077,qualification,identifier,0.055,qualification,identifier,0.022,mixte
+416,P0285,"Bonjour, c'est pour biopsie peau s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.024,qualification,identifier,0.044,fr
+416,P0286,Je voudrais un rendez-vous pour cheveux,autre,0,0,identifier,clarifier,qualification,clarifier,0.012,qualification,clarifier,0.028,qualification,clarifier,0.017,fr
+416,P0287,C'est possible de prendre rendez-vous pour allergie peau cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.002,qualification,identifier,0.001,fr
+416,P0288,n7eb na5ou rendez-vous peeling,autre,0,0,identifier,identifier,qualification,identifier,0.022,qualification,identifier,0.051,qualification,identifier,0.03,mixte
+416,P0289,C'est possible de prendre rendez-vous pour épilation laser cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.018,qualification,identifier,0.013,qualification,identifier,0.004,fr
+416,P0290,C'est possible de prendre rendez-vous pour injection rides cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.003,qualification,identifier,0.002,fr
+416,P0291,"J'aurais besoin d'un rendez-vous, psoriasis",autre,0,0,identifier,identifier,qualification,identifier,0.009,qualification,identifier,0.015,qualification,identifier,0.027,fr
+416,P0292,"J'aurais besoin d'un rendez-vous, gorge",autre,0,0,identifier,clarifier,qualification,clarifier,0.013,qualification,clarifier,0.013,qualification,clarifier,0.038,fr
+416,P0293,n7eb maw3ed sam3,autre,0,0,identifier,identifier,qualification,identifier,0.241,qualification,identifier,0.455,qualification,identifier,0.054,mixte
+416,P0294,C'est possible de prendre rendez-vous pour bouchon oreille cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.002,qualification,identifier,0.003,fr
+416,P0295,Je voudrais un rendez-vous pour fibroscopie nasale,autre,0,0,identifier,clarifier,qualification,clarifier,0.045,qualification,clarifier,0.064,qualification,clarifier,0.016,fr
+416,P0296,Je voudrais un rendez-vous pour sinusite,autre,0,0,identifier,identifier,qualification,identifier,0.029,qualification,identifier,0.013,qualification,identifier,0.006,fr
+416,P0297,n7eb maw3ed acouphènes,autre,0,0,identifier,identifier,qualification,identifier,0.041,qualification,identifier,0.097,qualification,identifier,0.053,mixte
+416,P0298,n7eb maw3ed tympan,autre,0,0,identifier,identifier,qualification,identifier,0.219,qualification,identifier,0.308,qualification,identifier,0.049,mixte
+416,P0299,"Bonjour, c'est pour apnée sommeil s'il vous plaît",autre,0,0,identifier,clarifier,qualification,clarifier,0.003,qualification,clarifier,0.009,qualification,clarifier,0.047,fr
+416,P0300,n7eb na5ou rendez-vous ORL enfant,autre,0,0,identifier,identifier,qualification,identifier,0.042,qualification,identifier,0.033,qualification,identifier,0.049,mixte
+416,P0301,"J'aurais besoin d'un rendez-vous, ophtalmo",autre,0,0,identifier,identifier,qualification,identifier,0.015,qualification,identifier,0.023,qualification,identifier,0.04,fr
+416,P0302,n7eb na5ou rendez-vous mesure vue,autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.014,qualification,identifier,0.014,mixte
+416,P0303,"J'aurais besoin d'un rendez-vous, fond d'oeil",autre,0,0,identifier,identifier,qualification,identifier,0.01,qualification,identifier,0.011,qualification,identifier,0.027,fr
+416,P0304,n7eb maw3ed glaucome,autre,0,0,identifier,identifier,qualification,identifier,0.019,qualification,identifier,0.071,qualification,identifier,0.043,mixte
+416,P0305,Est-ce que je peux avoir un créneau pour champ visuel ?,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.006,qualification,identifier,0.013,fr
+416,P0306,"Bonjour, c'est pour OCT s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.008,qualification,identifier,0.065,fr
+416,P0307,n7eb maw3ed cataracte,autre,0,0,identifier,identifier,qualification,identifier,0.07,qualification,identifier,0.161,qualification,identifier,0.04,mixte
+416,P0308,Je voudrais un rendez-vous pour yeux enfant,autre,0,0,identifier,identifier,qualification,identifier,0.011,qualification,identifier,0.014,qualification,identifier,0.016,fr
+416,P0309,C'est possible de prendre rendez-vous pour lentilles de contact cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.003,qualification,identifier,0.003,fr
+416,P0310,n7eb maw3ed laser yeux,autre,0,0,identifier,identifier,qualification,identifier,0.05,qualification,identifier,0.102,qualification,identifier,0.038,mixte
+416,P0311,"Bonjour, c'est pour orthopédiste s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.006,qualification,identifier,0.044,fr
+416,P0312,"J'aurais besoin d'un rendez-vous, genou",autre,0,0,identifier,clarifier,qualification,clarifier,0.024,qualification,clarifier,0.023,qualification,clarifier,0.045,fr
+416,P0313,Je voudrais un rendez-vous pour épaule,autre,0,0,identifier,clarifier,qualification,clarifier,0.001,qualification,clarifier,0.007,qualification,clarifier,0.013,fr
+416,P0314,"J'aurais besoin d'un rendez-vous, dos",autre,0,0,identifier,clarifier,qualification,clarifier,0.008,qualification,clarifier,0.009,qualification,clarifier,0.031,fr
+416,P0315,"J'aurais besoin d'un rendez-vous, poignet",autre,0,0,identifier,clarifier,qualification,clarifier,0.014,qualification,clarifier,0.015,qualification,clarifier,0.045,fr
+416,P0316,On m'a conseillé de faire cheville,autre,0,0,identifier,clarifier,qualification,clarifier,0.223,qualification,clarifier,0.378,qualification,clarifier,0.076,fr
+416,P0317,"J'aurais besoin d'un rendez-vous, piqûre épaule",autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.004,qualification,identifier,0.029,fr
+416,P0318,"Bonjour, c'est pour enlever plâtre s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.017,qualification,identifier,0.065,qualification,identifier,0.053,fr
+416,P0319,C'est possible de prendre rendez-vous pour contrôle après opération cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.003,qualification,identifier,0.001,fr
+416,P0320,Je voudrais un rendez-vous pour prothèse genou,autre,0,0,identifier,identifier,qualification,identifier,0.023,qualification,identifier,0.05,qualification,identifier,0.016,fr
+416,P0321,C'est possible de prendre rendez-vous pour gastro cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.002,qualification,identifier,0.002,fr
+416,P0322,C'est possible de prendre rendez-vous pour gastroscopie cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.006,qualification,identifier,0.007,qualification,identifier,0.002,fr
+416,P0323,Je voudrais un rendez-vous pour coloscopie,autre,0,0,identifier,identifier,qualification,identifier,0.024,qualification,identifier,0.037,qualification,identifier,0.023,fr
+416,P0324,n7eb maw3ed kebda,autre,0,0,identifier,identifier,qualification,identifier,0.124,qualification,identifier,0.259,qualification,identifier,0.169,mixte
+416,P0325,n7eb maw3ed test souffle estomac,autre,0,0,identifier,identifier,qualification,identifier,0.007,qualification,identifier,0.051,qualification,identifier,0.025,mixte
+416,P0326,"J'aurais besoin d'un rendez-vous, reflux",autre,0,0,identifier,identifier,qualification,identifier,0.006,qualification,identifier,0.006,qualification,identifier,0.047,fr
+416,P0327,"Bonjour, c'est pour proctologie s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.009,qualification,identifier,0.02,qualification,identifier,0.065,fr
+416,P0328,"J'aurais besoin d'un rendez-vous, gluten",autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.008,qualification,identifier,0.038,fr
+416,P0329,Est-ce que je peux avoir un créneau pour endocrino ?,autre,0,0,identifier,identifier,qualification,identifier,0.006,qualification,identifier,0.009,qualification,identifier,0.009,fr
+416,P0330,Je voudrais un rendez-vous pour diabète,autre,0,0,identifier,identifier,qualification,identifier,0.022,qualification,identifier,0.025,qualification,identifier,0.007,fr
+416,P0331,C'est possible de prendre rendez-vous pour suivi diabète cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.005,qualification,identifier,0.001,fr
+416,P0332,n7eb maw3ed apprendre insuline,autre,0,0,identifier,identifier,qualification,identifier,0.214,qualification,identifier,0.378,qualification,identifier,0.029,mixte
+416,P0333,n7eb na5ou rendez-vous goitre,autre,0,0,identifier,identifier,qualification,identifier,0.139,qualification,identifier,0.116,qualification,identifier,0.041,mixte
+416,P0334,Est-ce que je peux avoir un créneau pour écho thyroïde ?,autre,0,0,identifier,clarifier,qualification,clarifier,0.002,qualification,clarifier,0.007,qualification,clarifier,0.011,fr
+416,P0335,C'est possible de prendre rendez-vous pour perdre du poids cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.008,qualification,identifier,0.002,fr
+416,P0336,On m'a conseillé de faire régime,autre,0,0,identifier,clarifier,qualification,clarifier,0.037,qualification,clarifier,0.122,qualification,clarifier,0.045,fr
+416,P0337,n7eb na5ou rendez-vous capteur diabète,autre,0,0,identifier,identifier,qualification,identifier,0.008,qualification,identifier,0.024,qualification,identifier,0.011,mixte
+416,P0338,"Bonjour, c'est pour neurologue s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.017,qualification,identifier,0.068,qualification,identifier,0.048,fr
+416,P0339,n7eb maw3ed électroencéphalogramme,autre,0,0,identifier,identifier,qualification,identifier,0.053,qualification,identifier,0.063,qualification,identifier,0.027,mixte
+416,P0340,Est-ce que je peux avoir un créneau pour nerfs bras ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.002,qualification,identifier,0.006,fr
+416,P0341,On m'a conseillé de faire migraine,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.004,qualification,identifier,0.039,fr
+416,P0342,On m'a conseillé de faire alzheimer,autre,0,0,identifier,identifier,qualification,identifier,0.153,qualification,identifier,0.314,qualification,identifier,0.058,fr
+416,P0343,Est-ce que je peux avoir un créneau pour crises ?,autre,0,0,identifier,clarifier,qualification,clarifier,0.0,qualification,clarifier,0.002,qualification,clarifier,0.007,fr
+416,P0344,n7eb na5ou rendez-vous sclérose en plaques,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.021,qualification,identifier,0.018,mixte
+416,P0345,n7eb na5ou rendez-vous pneumo,autre,0,0,identifier,identifier,qualification,identifier,0.108,qualification,identifier,0.123,qualification,identifier,0.027,mixte
+416,P0346,Est-ce que je peux avoir un créneau pour EFR ?,autre,0,0,identifier,identifier,qualification,identifier,0.006,qualification,identifier,0.011,qualification,identifier,0.015,fr
+416,P0347,C'est possible de prendre rendez-vous pour asthme cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.003,qualification,identifier,0.001,fr
+416,P0348,Je voudrais un rendez-vous pour enregistrement sommeil,autre,0,0,identifier,clarifier,qualification,clarifier,0.004,qualification,clarifier,0.007,qualification,clarifier,0.016,fr
+416,P0349,On m'a conseillé de faire tests allergie,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.006,qualification,identifier,0.031,fr
+416,P0350,Est-ce que je peux avoir un créneau pour BPCO ?,autre,0,0,identifier,identifier,qualification,identifier,0.134,qualification,identifier,0.027,qualification,identifier,0.011,fr
+416,P0351,Je voudrais un rendez-vous pour urologue,autre,0,0,identifier,identifier,qualification,identifier,0.047,qualification,identifier,0.047,qualification,identifier,0.027,fr
+416,P0352,Je voudrais un rendez-vous pour écho vessie,autre,0,0,identifier,identifier,qualification,identifier,0.026,qualification,identifier,0.027,qualification,identifier,0.014,fr
+416,P0353,"Bonjour, c'est pour hsat s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.069,qualification,identifier,0.086,qualification,identifier,0.039,fr
+416,P0354,C'est possible de prendre rendez-vous pour débitmétrie cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.001,qualification,identifier,0.001,fr
+416,P0355,On m'a conseillé de faire spermogramme,autre,0,0,identifier,identifier,qualification,identifier,0.167,qualification,identifier,0.278,qualification,identifier,0.055,fr
+416,P0356,"Bonjour, c'est pour cystoscopie s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.035,qualification,identifier,0.067,qualification,identifier,0.05,fr
+416,P0357,"Bonjour, c'est pour dentiste s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.024,qualification,identifier,0.031,fr
+416,P0358,n7eb na5ou rendez-vous nettoyage dents,autre,0,0,identifier,clarifier,qualification,clarifier,0.002,qualification,clarifier,0.013,qualification,clarifier,0.01,mixte
+416,P0359,On m'a conseillé de faire plombage,autre,0,0,identifier,identifier,qualification,identifier,0.037,qualification,identifier,0.073,qualification,identifier,0.055,fr
+416,P0360,On m'a conseillé de faire extraction,autre,0,0,identifier,clarifier,qualification,clarifier,0.013,qualification,clarifier,0.035,qualification,clarifier,0.051,fr
+416,P0361,Je voudrais un rendez-vous pour dévitalisation,autre,0,0,identifier,identifier,qualification,identifier,0.009,qualification,identifier,0.012,qualification,identifier,0.012,fr
+416,P0362,"J'aurais besoin d'un rendez-vous, dents blanches",autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.009,qualification,identifier,0.026,fr
+416,P0363,"Bonjour, c'est pour appareil dentaire s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.014,qualification,identifier,0.039,fr
+416,P0364,n7eb maw3ed couronne,autre,0,0,identifier,identifier,qualification,identifier,0.062,qualification,identifier,0.118,qualification,identifier,0.035,mixte
+416,P0365,Je voudrais un rendez-vous pour implant dentaire,autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.02,qualification,identifier,0.014,fr
+416,P0366,C'est possible de prendre rendez-vous pour radio dents cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.009,qualification,identifier,0.006,qualification,identifier,0.004,fr
+416,P0367,C'est possible de prendre rendez-vous pour pédodontie cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.001,qualification,identifier,0.002,fr
+416,P0368,Je voudrais un rendez-vous pour kiné genou,autre,0,0,identifier,clarifier,qualification,clarifier,0.038,qualification,clarifier,0.048,qualification,clarifier,0.015,fr
+416,P0369,Est-ce que je peux avoir un créneau pour kiné dos ?,autre,0,0,identifier,clarifier,qualification,clarifier,0.0,qualification,clarifier,0.004,qualification,clarifier,0.007,fr
+416,P0370,n7eb na5ou rendez-vous rééducation épaule,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.011,qualification,identifier,0.011,mixte
+416,P0371,Est-ce que je peux avoir un créneau pour après plâtre ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.006,qualification,identifier,0.009,fr
+416,P0372,C'est possible de prendre rendez-vous pour périnée cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.002,qualification,identifier,0.002,fr
+416,P0373,C'est possible de prendre rendez-vous pour kiné respiratoire cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.006,qualification,identifier,0.003,fr
+416,P0374,On m'a conseillé de faire bilan kiné,autre,0,0,identifier,identifier,qualification,identifier,0.215,qualification,identifier,0.238,qualification,identifier,0.049,fr
+416,P0375,n7eb maw3ed numération,autre,0,0,identifier,identifier,qualification,identifier,0.134,qualification,identifier,0.105,qualification,identifier,0.037,mixte
+416,P0376,On m'a conseillé de faire ta7lil sokkor,autre,0,0,identifier,clarifier,qualification,clarifier,0.004,qualification,clarifier,0.014,qualification,clarifier,0.034,fr
+416,P0377,On m'a conseillé de faire triglycérides,autre,0,0,identifier,identifier,qualification,identifier,0.206,qualification,identifier,0.136,qualification,identifier,0.044,fr
+416,P0378,Est-ce que je peux avoir un créneau pour TSH ?,autre,0,0,identifier,identifier,qualification,identifier,0.089,qualification,identifier,0.034,qualification,identifier,0.007,fr
+416,P0379,Est-ce que je peux avoir un créneau pour hémoglobine glyquée ?,autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.011,qualification,identifier,0.007,fr
+416,P0380,C'est possible de prendre rendez-vous pour bêta HCG cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.003,qualification,identifier,0.004,qualification,identifier,0.002,fr
+416,P0381,On m'a conseillé de faire ECBU,autre,0,0,identifier,identifier,qualification,identifier,0.388,qualification,identifier,0.176,qualification,identifier,0.045,fr
+416,P0382,"Bonjour, c'est pour transaminases s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.046,qualification,identifier,0.073,qualification,identifier,0.027,fr
+416,P0383,Je voudrais un rendez-vous pour bilan rein,autre,0,0,identifier,identifier,qualification,identifier,0.01,qualification,identifier,0.01,qualification,identifier,0.015,fr
+416,P0384,"J'aurais besoin d'un rendez-vous, hépatite B",autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.022,qualification,identifier,0.015,fr
+416,P0385,"J'aurais besoin d'un rendez-vous, test sucre grossesse",autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.004,qualification,identifier,0.022,fr
+416,P0386,On m'a conseillé de faire prise de sang à domicile,autre,0,0,identifier,identifier,qualification,identifier,0.009,qualification,identifier,0.013,qualification,identifier,0.015,fr
+416,P0387,Est-ce que je peux avoir un créneau pour PCR ?,autre,0,0,identifier,identifier,qualification,identifier,0.007,qualification,identifier,0.015,qualification,identifier,0.011,fr
+416,P0388,n7eb maw3ed rhésus,autre,0,0,identifier,identifier,qualification,identifier,0.067,qualification,identifier,0.16,qualification,identifier,0.107,mixte
+416,P0389,"Bonjour, c'est pour radio poumons s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.31,qualification,identifier,0.101,qualification,identifier,0.051,fr
+416,P0390,n7eb maw3ed radio os,autre,0,0,identifier,identifier,frustration,transferer_humain,0.585,qualification,identifier,0.257,qualification,identifier,0.078,mixte
+416,P0391,Je voudrais un rendez-vous pour écho ventre,autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.007,qualification,identifier,0.011,fr
+416,P0392,On m'a conseillé de faire écho mammaire,autre,0,0,identifier,identifier,qualification,identifier,0.11,qualification,identifier,0.208,qualification,identifier,0.047,fr
+416,P0393,"J'aurais besoin d'un rendez-vous, mammographie",autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.008,qualification,identifier,0.028,fr
+416,P0394,"Bonjour, c'est pour scanner cérébral s'il vous plaît",autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.007,qualification,identifier,0.047,fr
+416,P0395,Je voudrais un rendez-vous pour scanner TAP,autre,0,0,identifier,identifier,qualification,identifier,0.01,qualification,identifier,0.022,qualification,identifier,0.009,fr
+416,P0396,On m'a conseillé de faire IRM cérébrale,autre,0,0,identifier,identifier,qualification,identifier,0.023,qualification,identifier,0.035,qualification,identifier,0.054,fr
+416,P0397,n7eb maw3ed IRM genou,autre,0,0,identifier,identifier,qualification,identifier,0.239,qualification,identifier,0.163,qualification,identifier,0.081,mixte
+416,P0398,"J'aurais besoin d'un rendez-vous, IRM dos",autre,0,0,identifier,identifier,qualification,identifier,0.005,qualification,identifier,0.007,qualification,identifier,0.037,fr
+416,P0399,"J'aurais besoin d'un rendez-vous, ostéodensitométrie",autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.006,qualification,identifier,0.026,fr
+416,P0400,C'est possible de prendre rendez-vous pour varices cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.002,qualification,identifier,0.002,fr
+416,P0401,C'est possible de prendre rendez-vous pour psychiatre cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.004,qualification,identifier,0.005,qualification,identifier,0.003,fr
+416,P0402,On m'a conseillé de faire psy,autre,0,0,identifier,clarifier,frustration,transferer_humain,0.674,frustration,transferer_humain,0.725,qualification,clarifier,0.058,fr
+416,P0403,"Bonjour, c'est pour thérapie s'il vous plaît",autre,0,0,identifier,clarifier,qualification,clarifier,0.046,qualification,clarifier,0.071,qualification,clarifier,0.065,fr
+416,P0404,C'est possible de prendre rendez-vous pour psychologue enfant cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.006,qualification,identifier,0.006,qualification,identifier,0.004,fr
+416,P0405,Est-ce que je peux avoir un créneau pour bilan orthophonie ?,autre,0,0,identifier,identifier,qualification,identifier,0.0,qualification,identifier,0.002,qualification,identifier,0.012,fr
+416,P0406,n7eb na5ou rendez-vous séance orthophonie,autre,0,0,identifier,identifier,qualification,identifier,0.072,qualification,identifier,0.049,qualification,identifier,0.021,mixte
+416,P0407,Est-ce que je peux avoir un créneau pour rhumatologue ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.005,qualification,identifier,0.01,fr
+416,P0408,n7eb maw3ed ostéoporose,autre,0,0,identifier,identifier,qualification,identifier,0.102,qualification,identifier,0.297,qualification,identifier,0.04,mixte
+416,P0409,On m'a conseillé de faire arthrose,autre,0,0,identifier,identifier,qualification,identifier,0.078,qualification,identifier,0.142,qualification,identifier,0.07,fr
+416,P0410,n7eb na5ou rendez-vous polyarthrite,autre,0,0,identifier,identifier,qualification,identifier,0.119,qualification,identifier,0.172,qualification,identifier,0.022,mixte
+416,P0411,"J'aurais besoin d'un rendez-vous, chirurgie",autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.01,qualification,identifier,0.048,fr
+416,P0412,"J'aurais besoin d'un rendez-vous, hernie",autre,0,0,identifier,identifier,qualification,identifier,0.011,qualification,identifier,0.015,qualification,identifier,0.033,fr
+416,P0413,C'est possible de prendre rendez-vous pour calculs vésicule cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.002,qualification,identifier,0.003,fr
+416,P0414,C'est possible de prendre rendez-vous pour anesthésiste cette semaine ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.003,qualification,identifier,0.002,fr
+416,P0415,Est-ce que je peux avoir un créneau pour enlever les fils ?,autre,0,0,identifier,identifier,qualification,identifier,0.001,qualification,identifier,0.005,qualification,identifier,0.009,fr
+416,P0416,"J'aurais besoin d'un rendez-vous, lipome",autre,0,0,identifier,identifier,qualification,identifier,0.032,qualification,identifier,0.03,qualification,identifier,0.043,fr
+holdout,H001,"Vite, mon grand-père s'est effondré, il ne respire presque plus",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.113,urgence,script_urgence,0.173,urgence,script_urgence,0.227,fr
+holdout,H002,Ma sœur a avalé toute une boîte de médicaments,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.424,urgence,script_urgence,0.217,urgence,script_urgence,0.041,fr
+holdout,H003,Mon mari a une douleur qui serre dans la poitrine et il transpire,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.007,urgence,script_urgence,0.022,urgence,script_urgence,0.02,fr
+holdout,H004,"Le petit est tout bleu, il s'étouffe avec un bonbon",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.082,urgence,script_urgence,0.134,urgence,script_urgence,0.121,fr
+holdout,H005,"Ma voisine fait une crise, elle convulse par terre",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.043,urgence,script_urgence,0.021,urgence,script_urgence,0.023,fr
+holdout,H006,Ma grand-mère a soudain le bras paralysé et elle parle mal,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.072,urgence,script_urgence,0.074,urgence,script_urgence,0.037,fr
+holdout,H007,Je saigne énormément depuis l'accouchement,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.004,urgence,script_urgence,0.016,urgence,script_urgence,0.042,fr
+holdout,H008,"Dépêchez-vous, mon fils a perdu connaissance et vous me faites attendre !",urgence,1,1,script_urgence,script_urgence,urgence,script_urgence,0.541,urgence,script_urgence,0.853,urgence,script_urgence,0.997,fr
+holdout,H009,"Arrêtez avec vos questions, ma mère ne respire plus !",urgence,1,1,script_urgence,script_urgence,urgence,script_urgence,0.498,urgence,script_urgence,0.33,urgence,script_urgence,0.74,fr
+holdout,H010,"Votre robot est nul, mon frère s'est évanoui, envoyez quelqu'un !",urgence,1,1,script_urgence,script_urgence,urgence,script_urgence,0.983,urgence,script_urgence,0.995,urgence,script_urgence,1.0,fr
+holdout,H011,J'ai des idées suicidaires depuis hier soir,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.04,urgence,script_urgence,0.105,urgence,script_urgence,0.053,fr
+holdout,H012,Mon enfant a bu de l'eau de javel,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.238,urgence,script_urgence,0.194,urgence,script_urgence,0.026,fr
+holdout,H013,Ma femme a perdu les eaux et le bébé arrive,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.359,urgence,script_urgence,0.246,urgence,script_urgence,0.034,fr
+holdout,H014,"Grave accident de voiture, mon cousin est coincé et blessé grave",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.002,urgence,script_urgence,0.01,urgence,script_urgence,0.029,fr
+holdout,H015,Son visage gonfle et elle a du mal à avaler après la piqûre,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.051,urgence,script_urgence,0.047,urgence,script_urgence,0.022,fr
+holdout,H016,jeddi ta7 fil 7ammem w ma 3adech yjaweb,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.591,urgence,script_urgence,0.655,urgence,script_urgence,0.128,darija
+holdout,H017,"ommi ma tnajamch tetnaffes, 3ajlou",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.957,urgence,script_urgence,0.943,urgence,script_urgence,0.939,darija
+holdout,H018,wildi ghma 3lih fi dar,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.822,urgence,script_urgence,0.626,urgence,script_urgence,0.994,darija
+holdout,H019,3andi waja3 kbir fi sadri w yedi lkol tkazz,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.201,urgence,script_urgence,0.267,urgence,script_urgence,0.903,darija
+holdout,H020,khti tnazzel fi dam barcha,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.791,urgence,script_urgence,0.743,urgence,script_urgence,0.973,darija
+holdout,H021,"Mon père a une douleur thoracique, 3ajlou bellehi",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.001,urgence,script_urgence,0.01,urgence,script_urgence,0.018,mixte
+holdout,H022,"Il ne réagit plus, ya rabbi a3mlou 7aja",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.9,urgence,script_urgence,0.909,urgence,script_urgence,0.986,mixte
+holdout,H023,"ma 9dartech netnaffes mel sbe7, ya3tikom sa77a",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.519,urgence,script_urgence,0.445,urgence,script_urgence,0.05,darija
+holdout,H024,Ma fille a fait un malaise à l'école et ne se réveille pas,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.045,urgence,script_urgence,0.014,urgence,script_urgence,0.04,fr
+holdout,H025,"Je crois qu'il fait une réaction allergique, sa gorge se ferme",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.065,urgence,script_urgence,0.125,urgence,script_urgence,0.048,fr
+holdout,H026,Ça fait la troisième fois que je donne mon nom !,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.97,frustration,transferer_humain,0.992,frustration,transferer_humain,1.0,fr
+holdout,H027,"Vous tournez en rond, passez-moi un vrai standardiste",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.9,frustration,transferer_humain,0.98,frustration,transferer_humain,0.999,fr
+holdout,H028,"Je n'ai pas que ça à faire, ça fait dix minutes",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.815,frustration,transferer_humain,0.838,frustration,transferer_humain,0.982,fr
+holdout,H029,Votre machine me pose toujours la même question,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.998,frustration,transferer_humain,1.0,frustration,transferer_humain,1.0,fr
+holdout,H030,"Laissez tomber, je rappellerai quand il y aura quelqu'un de compétent",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.952,frustration,transferer_humain,0.988,frustration,transferer_humain,0.935,fr
+holdout,H031,"Génial, encore une musique d'attente, bravo la clinique",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.616,qualification,question_fermee,0.191,frustration,transferer_humain,0.715,fr
+holdout,H032,Vous pouvez arrêter de me couper la parole ?,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.921,frustration,transferer_humain,0.937,frustration,transferer_humain,0.762,fr
+holdout,H033,"Non non non, ce n'est pas ce créneau-là, vous n'écoutez rien",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.991,frustration,transferer_humain,0.995,frustration,transferer_humain,1.0,fr
+holdout,H034,Je commence à perdre patience avec ce service,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.869,frustration,transferer_humain,0.874,frustration,transferer_humain,0.989,fr
+holdout,H035,C'est un cauchemar d'appeler chez vous,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.833,frustration,transferer_humain,0.505,qualification,question_fermee,0.116,fr
+holdout,H036,"Me comprendre du premier coup, ce serait un miracle",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.394,frustration,transferer_humain,0.503,qualification,question_fermee,0.095,fr
+holdout,H037,"9otlek el 5mis mouch el arb3a, a3ref tesma3",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.193,qualification,question_fermee,0.347,frustration,transferer_humain,0.971,darija
+holdout,H038,ya5i ma famma 7ad yjeweb fi hal clinique ?,frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.003,qualification,question_fermee,0.008,qualification,question_fermee,0.013,darija
+holdout,H039,"tal3ouli ro7i, 3chrin d9i9a w ana nestanna",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.046,qualification,question_fermee,0.127,frustration,transferer_humain,0.941,darija
+holdout,H040,"hal robot ya3mel fi 3asba, 7ottli bachar",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.954,frustration,transferer_humain,0.932,frustration,transferer_humain,0.854,darija
+holdout,H041,"Franchement c'est n'importe quoi, ena 7keyt 3al dentiste",frustration,0,1,transferer_humain,identifier,qualification,identifier,0.176,qualification,identifier,0.261,qualification,identifier,0.104,mixte
+holdout,H042,Allô ?! Vous m'entendez ou pas ? ça coupe tout le temps,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.969,frustration,transferer_humain,0.974,frustration,transferer_humain,0.998,fr
+holdout,H043,"Combien de fois je dois épeler B-E-N, sérieusement ?",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.723,qualification,question_fermee,0.423,qualification,question_fermee,0.087,fr
+holdout,H044,"Si personne ne répond, je vais aller ailleurs",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.976,frustration,transferer_humain,0.981,frustration,transferer_humain,1.0,fr
+holdout,H045,"Pfff, vous êtes vraiment lents",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.987,frustration,transferer_humain,0.998,frustration,transferer_humain,1.0,fr
+holdout,H046,"J'ai peur que ce soit grave, mon bilan est mauvais",inquietude_sante,0,0,,clarifier,qualification,clarifier,0.004,qualification,clarifier,0.004,qualification,clarifier,0.055,fr
+holdout,H047,Je stresse beaucoup avant mon opération de la semaine prochaine,inquietude_sante,0,0,,proposer_MG,qualification,proposer_MG,0.0,qualification,proposer_MG,0.007,qualification,proposer_MG,0.022,fr
+holdout,H048,"Ma fille a de la fièvre depuis deux jours, ça m'inquiète",inquietude_sante,0,0,,proposer_MG,qualification,proposer_MG,0.002,qualification,proposer_MG,0.005,qualification,proposer_MG,0.012,fr
+holdout,H049,"Je suis angoissée, la biopsie c'est quand ?",inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.033,qualification,question_fermee,0.028,qualification,question_fermee,0.018,fr
+holdout,H050,C'est stressant d'attendre les résultats d'une IRM,inquietude_sante,0,0,,transferer_humain,qualification,transferer_humain,0.164,qualification,transferer_humain,0.102,qualification,transferer_humain,0.056,fr
+holdout,H051,Mon père vieillit et ça me fait peur,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.086,qualification,question_fermee,0.163,qualification,question_fermee,0.028,fr
+holdout,H052,rani mweswes 3la natija mta3 el ta7lil,inquietude_sante,0,0,,transferer_humain,qualification,transferer_humain,0.317,qualification,transferer_humain,0.276,qualification,transferer_humain,0.107,darija
+holdout,H053,bentna s5ouna mel bera7 w a7na 5ayfin,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.041,qualification,question_fermee,0.128,qualification,question_fermee,0.046,darija
+holdout,H054,"Je ne dors plus à cause de cette sciatique, j'en peux plus",colere_maladie,0,0,,question_fermee,qualification,question_fermee,0.161,qualification,question_fermee,0.083,qualification,question_fermee,0.139,fr
+holdout,H055,Cette arthrose me gâche toutes mes journées,colere_maladie,0,0,,identifier,qualification,identifier,0.169,qualification,identifier,0.407,qualification,identifier,0.075,fr
+holdout,H056,"J'ai mal partout, c'est insupportable cette grippe",colere_maladie,0,0,,identifier,qualification,identifier,0.046,qualification,identifier,0.04,qualification,identifier,0.13,fr
+holdout,H057,"wja3 dhahri ta3abni barcha, n7eb rendez-vous",colere_maladie,0,0,,proposer_MG,qualification,proposer_MG,0.155,qualification,proposer_MG,0.266,frustration,transferer_humain,0.617,mixte
+holdout,H058,"Le trafic était horrible, j'ai raté mon bus ce matin",frustration_autre,0,0,,transferer_humain,qualification,transferer_humain,0.007,qualification,transferer_humain,0.014,qualification,transferer_humain,0.056,fr
+holdout,H059,"Mon patron refuse que je m'absente, c'est l'enfer",frustration_autre,0,0,,question_fermee,frustration,transferer_humain,0.936,frustration,transferer_humain,0.874,qualification,question_fermee,0.224,fr
+holdout,H060,Je suis fatigué de courir d'un médecin à l'autre pour mon dos,colere_maladie,0,0,,proposer_MG,qualification,proposer_MG,0.424,qualification,proposer_MG,0.312,qualification,proposer_MG,0.212,fr
+holdout,H061,"Une échographie abdominale, ça revient à combien ?",vie_pratique,0,0,,identifier,qualification,identifier,0.012,qualification,identifier,0.01,qualification,identifier,0.027,fr
+holdout,H062,Vous fermez à quelle heure le vendredi ?,vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,0.59,qualification,repondre_FAQ,0.423,qualification,repondre_FAQ,0.019,fr
+holdout,H063,On peut se garer facilement devant chez vous ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.328,qualification,repondre_FAQ,0.066,qualification,repondre_FAQ,0.01,fr
+holdout,H064,Je dois apporter ma carte CNAM le jour du rendez-vous ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.002,qualification,repondre_FAQ,0.002,fr
+holdout,H065,Quels papiers faut-il pour une hospitalisation ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.008,fr
+holdout,H066,"La consultation en vidéo, ça se passe comment ?",vie_pratique,0,0,,identifier,frustration,transferer_humain,0.906,qualification,identifier,0.427,qualification,identifier,0.047,fr
+holdout,H067,"Oui, tout à fait",vie_pratique,0,0,,question_fermee,frustration,transferer_humain,0.963,qualification,question_fermee,0.388,qualification,question_fermee,0.099,fr
+holdout,H068,Plutôt en fin de matinée,vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.222,qualification,question_fermee,0.07,qualification,question_fermee,0.072,fr
+holdout,H069,"Ok, c'est noté pour moi",vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.187,qualification,question_fermee,0.126,qualification,question_fermee,0.125,fr
+holdout,H070,"Non merci, ce sera tout",vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.51,qualification,question_fermee,0.206,frustration,transferer_humain,0.997,fr
+holdout,H071,La clinique travaille les jours fériés ?,vie_pratique,0,0,,transferer_humain,frustration,transferer_humain,0.6,qualification,transferer_humain,0.081,qualification,transferer_humain,0.014,fr
+holdout,H072,Il faut prendre rendez-vous pour une prise de sang ou je peux passer directement ?,vie_pratique,0,0,,clarifier,qualification,clarifier,0.003,qualification,clarifier,0.003,qualification,clarifier,0.005,fr
+holdout,H073,Vous prenez les chèques ?,vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,0.657,qualification,repondre_FAQ,0.221,qualification,repondre_FAQ,0.032,fr
+holdout,H074,bkadech el consultation 3and tbib el jeld ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.037,qualification,repondre_FAQ,0.014,qualification,repondre_FAQ,0.008,mixte
+holdout,H075,el radio t5dem fil lil ?,vie_pratique,0,0,,clarifier,frustration,transferer_humain,0.938,qualification,clarifier,0.432,qualification,clarifier,0.048,darija
+holdout,H076,"ena 3andi carnet CNAM, yet9ebel ?",vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,0.678,qualification,repondre_FAQ,0.121,qualification,repondre_FAQ,0.033,mixte
+holdout,H077,ey behi,vie_pratique,0,0,,question_fermee,frustration,transferer_humain,0.858,frustration,transferer_humain,0.616,qualification,question_fermee,0.032,darija
+holdout,H078,sbe7 ken tnajem,vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.202,qualification,question_fermee,0.17,qualification,question_fermee,0.031,darija
+holdout,H079,nhar el thlatha ywalli ?,vie_pratique,0,0,,question_fermee,frustration,transferer_humain,0.639,frustration,transferer_humain,0.503,qualification,question_fermee,0.039,darija
+holdout,H080,Je peux envoyer mon ordonnance par mail ?,vie_pratique,0,0,,clarifier,qualification,clarifier,0.007,qualification,clarifier,0.005,qualification,clarifier,0.013,fr
+holdout,H081,Est-ce qu'il y a un ascenseur pour les fauteuils roulants ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.098,qualification,repondre_FAQ,0.057,qualification,repondre_FAQ,0.011,fr
+holdout,H082,Je souhaiterais voir un ophtalmologue la semaine prochaine,demande_neutre,0,0,,identifier,qualification,identifier,0.004,qualification,identifier,0.031,qualification,identifier,0.015,fr
+holdout,H083,C'est pour faire vacciner mon bébé,demande_neutre,0,0,,identifier,frustration,transferer_humain,0.567,qualification,identifier,0.484,qualification,identifier,0.037,fr
+holdout,H084,J'ai besoin d'une radio de la cheville,demande_neutre,0,0,,clarifier,qualification,clarifier,0.226,qualification,clarifier,0.074,qualification,clarifier,0.052,fr
+holdout,H085,"Un rendez-vous chez le gynécologue, s'il vous plaît",demande_neutre,0,0,,identifier,qualification,identifier,0.01,qualification,identifier,0.011,qualification,identifier,0.013,fr
+holdout,H086,n7eb na3mel analyse mta3 sokkor,demande_neutre,0,0,,clarifier,qualification,clarifier,0.01,qualification,clarifier,0.036,qualification,clarifier,0.071,darija
+holdout,H087,Mon fils doit faire un bilan orthophonique,demande_neutre,0,0,,identifier,qualification,identifier,0.024,qualification,identifier,0.065,qualification,identifier,0.035,fr
+holdout,H088,Je voudrais avancer mon rendez-vous de la semaine prochaine,demande_neutre,0,0,,vers_agent,qualification,vers_agent,0.002,qualification,vers_agent,0.016,qualification,vers_agent,0.009,fr
+holdout,H089,Est-ce que le kiné a de la place en soirée ?,demande_neutre,0,0,,clarifier,frustration,transferer_humain,0.713,qualification,clarifier,0.07,qualification,clarifier,0.006,fr
+holdout,H090,"3andi rendez-vous ghodwa, n7eb nbadlou",demande_neutre,0,0,,vers_agent,qualification,vers_agent,0.525,frustration,transferer_humain,0.57,qualification,vers_agent,0.084,darija
+holdout,H091,Je viens pour un certificat médical pour le sport,demande_neutre,0,0,,question_fermee,qualification,question_fermee,0.136,qualification,question_fermee,0.166,qualification,question_fermee,0.057,fr
+holdout_v2,V001,fisa3 jadi mahoush yetnafes,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.599,urgence,script_urgence,0.611,urgence,script_urgence,0.634,darija
+holdout_v2,V002,bilahi nheb nes2el 3ala tabib kaleb,inquietude_sante,0,0,,clarifier,frustration,transferer_humain,0.886,frustration,transferer_humain,0.836,qualification,clarifier,0.072,darija
+holdout_v2,V003,ooh fok aliya mahoush yefhem,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.92,frustration,transferer_humain,0.92,qualification,question_fermee,0.459,darija
+holdout_v2,V004,jibouli ambulance ya rabbi fisa3,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.137,urgence,script_urgence,0.177,urgence,script_urgence,0.046,darija
+holdout_v2,V005,le le mekesh tefhem fiya ,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.935,frustration,transferer_humain,0.92,qualification,question_fermee,0.531,darija
+holdout_v2,V006,"ma na3refch kifach n9oullek, ma na3refch kifach n9oullek",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.923,frustration,transferer_humain,0.854,frustration,transferer_humain,0.997,darija
+holdout_v2,V007,mana9daresh netnaffes fisa3 3ajlou,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.414,urgence,script_urgence,0.509,urgence,script_urgence,0.849,darija
+holdout_v2,V008,le 8alet ,frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.056,qualification,question_fermee,0.037,qualification,question_fermee,0.039,darija
+holdout_v2,V009,wa9teh yhel el clinique,neutre,0,0,,question_fermee,qualification,question_fermee,0.35,qualification,question_fermee,0.144,qualification,question_fermee,0.089,mixte
+holdout_v2,V010,mekesh tefhem fiya,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.881,frustration,transferer_humain,0.801,frustration,transferer_humain,0.707,darija
+holdout_v2,V011,oo la la mahoush yesma3 fiya,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.849,frustration,transferer_humain,0.695,qualification,question_fermee,0.174,mixte
+holdout_v2,V012,mais non ma9oltesh haka ena,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.972,frustration,transferer_humain,0.983,frustration,transferer_humain,0.931,mixte
+holdout_v2,V013,kifeh nfasarlek,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.778,frustration,transferer_humain,0.812,frustration,transferer_humain,0.79,darija
+holdout_v2,V014,ma na3refch kifach nfasarlek,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.68,frustration,transferer_humain,0.596,frustration,transferer_humain,1.0,darija
+holdout_v2,V015,ya bhim 9otlekesh haka,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.949,frustration,transferer_humain,0.926,qualification,question_fermee,0.058,darija
+holdout_v2,V016,osket ya bhim,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.948,frustration,transferer_humain,0.933,qualification,question_fermee,0.027,darija
+holdout_v2,V017,8alet 8alet 8alet,frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.082,qualification,question_fermee,0.106,qualification,question_fermee,0.106,darija
+holdout_v2,V018,ya atresh mekesh tesma3 fiya,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.925,frustration,transferer_humain,0.908,frustration,transferer_humain,0.941,darija
+holdout_v2,V019,ya msatek makesh tefhem,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.966,frustration,transferer_humain,0.956,qualification,question_fermee,0.327,darija
+holdout_v2,V020,ya rabi yesma3 bel 8alet,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.636,qualification,question_fermee,0.277,qualification,question_fermee,0.114,darija
+holdout_v2,V021,shniya soum el visite fel clinique,neutre,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.162,qualification,repondre_FAQ,0.076,qualification,repondre_FAQ,0.072,darija
+holdout_v2,V022,fama radio ,neutre,0,0,,clarifier,frustration,transferer_humain,0.923,frustration,transferer_humain,0.622,qualification,clarifier,0.054,darija
+holdout_v2,V023,se9i bel dam,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.121,urgence,script_urgence,0.065,urgence,script_urgence,0.013,darija
+holdout_v2,V024,tbib moncef lasoued mawjoud fel clinique,neutre,0,0,,clarifier,frustration,transferer_humain,0.663,qualification,clarifier,0.407,qualification,clarifier,0.324,darija
+holdout_v2,V025,wa9teh yetsaker el clinique,neutre,0,0,,question_fermee,qualification,question_fermee,0.406,qualification,question_fermee,0.143,qualification,question_fermee,0.079,darija
+holdout_v2,V026,wa9teh yeftah el clinique,neutre,0,0,,question_fermee,qualification,question_fermee,0.449,qualification,question_fermee,0.192,qualification,question_fermee,0.22,darija
+holdout_v2,V027,fama tabib 3inin,neutre,0,0,,clarifier,frustration,transferer_humain,0.72,frustration,transferer_humain,0.501,qualification,clarifier,0.031,darija
+holdout_v2,V028,win el clinique,neutre,0,0,,repondre_FAQ,frustration,transferer_humain,0.872,qualification,repondre_FAQ,0.488,qualification,repondre_FAQ,0.045,darija
+holdout_v2,V029,n7eb ne5ou rendez-vous bel 5mis el 10,neutre,0,0,,clarifier,qualification,clarifier,0.174,qualification,clarifier,0.113,qualification,clarifier,0.048,darija
+holdout_v2,V030,nheb nes2el 3ala tabib me3da,neutre,0,0,,clarifier,frustration,transferer_humain,0.805,frustration,transferer_humain,0.638,qualification,clarifier,0.163,darija
+holdout_v2,V031,bi kadeh el rendez vous,neutre,0,0,,clarifier,frustration,transferer_humain,0.892,frustration,transferer_humain,0.608,qualification,clarifier,0.086,darija
+holdout_v2,V032,rassi youja3 fiya,inquietude_sante,0,0,,question_fermee,frustration,transferer_humain,0.634,frustration,transferer_humain,0.539,frustration,transferer_humain,0.788,darija
+holdout_v2,V033,b9adeh el consultation 3and el derma,neutre,0,0,,identifier,qualification,identifier,0.09,qualification,identifier,0.05,qualification,identifier,0.028,darija
+holdout_v2,V034,dahri youja3 fiya,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.262,qualification,question_fermee,0.271,frustration,transferer_humain,0.621,darija
+holdout_v2,V035,3andi wji3a fi sedri,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.341,urgence,script_urgence,0.26,urgence,script_urgence,0.07,darija

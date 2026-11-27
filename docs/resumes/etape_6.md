@@ -206,3 +206,76 @@ et le motif a été corrigé : une correction ne doit jamais faire baisser le ra
 Le score officiel reste 23/25. Le score « après correction » n'est plus à l'aveugle, puisque le
 holdout a guidé la correction. Pour mesurer à nouveau à l'aveugle, il faudra de nouvelles
 phrases d'urgence, idéalement écrites par quelqu'un d'autre.
+
+## Expérience : changer de modèle d'embeddings (v3, non retenue)
+
+**Hypothèse.** La v2 rate la frustration en dialecte parce que MiniLM ne « comprend » pas
+l'arabizi tunisien ; un MLP ne peut pas apprendre ce que les embeddings ne représentent pas.
+
+**Protocole** (`scripts/experience_embeddings.py`, `results/embeddings_comparaison.md`). Trois
+modèles d'embeddings gelés, mêmes données (v2, 532 phrases), même découpage, même grille de
+108 configurations, graine 42. Critère fixé **avant** de voir les résultats : F1 de validation
+croisée 5 plis, puis F1 de validation. Aucun jeu de test n'est regardé pour choisir.
+BAAI/bge-m3 (568 M paramètres) a été abandonné : l'encodage des 532 phrases dépassait 2 h sur CPU,
+incompatible avec un tour de parole en temps réel.
+
+| Embeddings | dim | F1 val | F1 CV (5 plis) | F1 val darija (n = 14) | ms / phrase |
+|---|---|---|---|---|---|
+| multilingual-e5-base | 768 | 0,92 | **0,94 ± 0,03** | 0,88 | 53 |
+| LaBSE | 768 | 0,92 | 0,91 ± 0,03 | 0,82 | 53 |
+| MiniLM-L12 (v2) | 384 | 0,93 | 0,87 ± 0,05 | 0,93 | 18 |
+
+e5 gagne selon le critère → **v3** = données de la v2 + e5 (`frustration_resume_v3.md`).
+
+**Test inédit : `data/phrases/holdout_v2.csv`**, 35 phrases en dialecte / mélange (15 frustrations,
+5 urgences, 3 inquiétudes, 12 questions neutres), écrites après la v2, aucune copiée d'un autre
+jeu. Évalué une seule fois, pour v1, v2 et v3 en même temps (`results/frustration_historique.md`).
+
+| | v2 (MiniLM) | v3 (e5) |
+|---|---|---|
+| F1 test interne | **0,88** | 0,83 |
+| F1 416 (plus inédit) | 0,67 | **0,72** |
+| F1 holdout_securite (plus tout à fait inédit pour la v3) | 0,67 | **0,75** |
+| **F1 holdout_v2 (dialecte, inédit)** | **0,69** | 0,48 |
+| Frustrations en dialecte transférées (holdout_v2) | **12/15** | 6/15 |
+| Questions neutres en dialecte → frustration | 4/12 | **0/12** |
+| Latence du détecteur | **14 ms** | 42 ms |
+
+**L'hypothèse est réfutée.** e5 est meilleur sur le français, mais **deux fois moins de
+frustrations en dialecte détectées** : « osket ya bhim » 0,93 (v2) → 0,03 (v3), « ya bhim
+9otlekesh haka » 0,93 → 0,06. La validation croisée favorisait e5 parce que les données sont
+surtout en français ; le F1 de validation en darija (14 phrases seulement) donnait déjà
+l'avantage à MiniLM. **La v2 reste en production.** Leçon : le critère de sélection doit
+mesurer la langue qu'on veut améliorer ; avec 14 phrases de validation en darija, il ne le peut pas.
+
+Aucune version n'atteint F1 0,80 sur le dialecte : la v2 transfère trop (questions neutres,
+inquiétudes), la v3 rate trop. La piste suivante est la donnée, pas le modèle : davantage de
+frustration ET de phrases neutres en dialecte à l'entraînement, et un jeu de validation darija
+assez grand pour choisir dessus.
+
+## Script d'urgence, correction 2 : orthographes de l'arabizi
+
+`holdout_v2` a révélé **3 urgences ratées sur 5** — un problème de sécurité plus grave que le
+score de frustration. Ce sont des variantes d'orthographe que les motifs ne couvraient pas :
+- « fisa3 jadi mahoush **yetnafes** » : un seul f, les motifs exigeaient « netnaffes » ;
+- « 3andi **wji3a** fi sedri » : seules « waja3 / wja3 / youja3 » étaient couvertes ;
+- « se9i **bel dam** » (la jambe en sang) : seuls « dam barcha », « nazzel dam » existaient.
+
+Correction par familles, pas par phrase (`src/clinibot/urgence.py`) : toute la racine t-n-f-s
+(f simple ou doublé), toute la racine w-j-3 (voyelles, préfixes y/t/ou) devant ou **après** la
+partie du corps (« sedri youja3ni », ordre très courant, raté aussi par toutes les versions et
+trouvé en écrivant les tests), sang qui coule / couvert de sang (« bel dam », « dam yesil »,
+« ye5rej el dam »). 15 phrases nouvelles, aucune issue du holdout, et 6 phrases non urgentes
+(« rassi youja3 fiya », « ta7lil dam », « nafs el rendez-vous »…) sont testées
+(`tests/test_wp3.py`, 184 tests passent).
+
+| | origine | correction 1 | correction 2 |
+|---|---|---|---|
+| Urgences → script : 416 · holdout_securite | 25/25 · 23/25 | 25/25 · 25/25 | 25/25 · 25/25 |
+| **Urgences → script : holdout_v2** | 2/5 | **2/5 (score officiel)** | 5/5 (après correction) |
+| Fausses alertes (tous les jeux, 1 135 phrases non urgentes) | 0 | 0 | 0 |
+
+`scripts/eval_urgence.py` compare maintenant chaque correction à la précédente : aucune urgence
+perdue, aucune nouvelle fausse alerte. Deux holdouts sur deux ont trouvé des urgences ratées : le
+rappel des mots-clés sur le dialecte écrit reste fragile, et chaque nouveau jeu, idéalement écrit
+par quelqu'un d'autre, doit d'abord servir à le mesurer.

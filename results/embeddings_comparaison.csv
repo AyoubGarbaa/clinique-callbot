@@ -1,0 +1,4 @@
+clé,modèle,dim,config,seuil,F1 val,F1 CV moyen,F1 CV écart-type,F1 val fr,F1 val mixte,F1 val darija,n val fr,n val mixte,n val darija,ms / phrase,durée (s)
+e5,intfloat/multilingual-e5-base,768,lr=0.01 b=16 h=[128-64] d=0.5 wd=0.0001,0.55,0.9157,0.942,0.025,0.951,0.667,0.875,66,6,14,53.2,134
+labse,sentence-transformers/LaBSE,768,lr=0.0001 b=16 h=[128] d=0.5 wd=0,0.35,0.9213,0.909,0.028,0.939,1.0,0.824,66,6,14,53.3,104
+minilm,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2,384,lr=0.01 b=32 h=[64] d=0.3 wd=0,0.5,0.9286,0.866,0.049,0.921,1.0,0.933,66,6,14,18.1,93

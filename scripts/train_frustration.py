@@ -24,10 +24,11 @@ Sorties (results/) :
     frustration_resume.md         tableau des résultats
 Modèle : models/frustration_mlp.pt (non versionné).
 
-Usage : python scripts/train_frustration.py
+Usage : python scripts/train_frustration.py [--embeddings NOM_HF] [--version v3]
 """
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import sys
 import time
@@ -172,6 +173,15 @@ def figure_pr(courbes: list[tuple[str, np.ndarray, np.ndarray, str]], points, ch
 
 # ---------------------------------------------------------------------------
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--embeddings", default=MODELE_EMB, help="modèle d'embeddings gelé (nom Hugging Face)")
+    ap.add_argument("--version", default="v2", help="v2 = production ; toute autre version écrit "
+                    "ses fichiers avec le suffixe _<version> (n'écrase jamais le modèle en production)")
+    args = ap.parse_args()
+    emb = args.embeddings
+    suf = "" if args.version == "v2" else f"_{args.version}"
+    sortie = lambda nom: RES / nom.replace(".", f"{suf}.")  # noqa: E731
+    fichier_modele = FICHIER_MODELE.with_name(f"frustration_mlp{suf}.pt")
     t0 = time.time()
     df, ext = charger()
     tr, va, te = (df.jeu == "train").to_numpy(), (df.jeu == "val").to_numpy(), (df.jeu == "test").to_numpy()
@@ -183,9 +193,9 @@ def main() -> int:
             f"{c} {repart.loc[c, nom]}" for c in CATS_DIFFICILES))
     pd.DataFrame({"id": df.id, "jeu": df.jeu}).to_csv(RES / "frustration_decoupage.csv", index=False)
 
-    print(f"Embeddings ({MODELE_EMB}, gelés)…")
-    X = encoder(df.texte.tolist())
-    Xext = encoder(ext.texte.tolist())
+    print(f"Embeddings ({emb}, gelés)…")
+    X = encoder(df.texte.tolist(), modele=emb)
+    Xext = encoder(ext.texte.tolist(), modele=emb)
     y, yext = df.frustration.to_numpy(), ext.frustration.to_numpy()
 
     # --- 1. Grille -----------------------------------------------------------------------
@@ -193,7 +203,7 @@ def main() -> int:
     essais = recherche_grille(X[tr], y[tr], X[va], y[va], graine=GRAINE)
     grille = pd.DataFrame(essais)
     grille.insert(0, "rang", range(1, len(grille) + 1))
-    grille.to_csv(RES / "grid_frustration.csv", index=False)
+    grille.to_csv(sortie("grid_frustration.csv"), index=False)
     meilleur = essais[0]
     cfg = config_depuis(meilleur)
     print(f"Meilleure : {cfg.nom()} → F1 val {meilleur['f1_val']:.3f} au seuil {meilleur['seuil']}")
@@ -203,7 +213,7 @@ def main() -> int:
     seuil, f1_val = choisir_seuil(y[va], predire_proba(modele, X[va]))
     cfg_sans = Config(**{**cfg.__dict__, "patience": cfg.max_epoques})
     _, hist_sans = entrainer(X[tr], y[tr], X[va], y[va], cfg_sans, GRAINE)
-    figure_courbes(hist, hist_sans, cfg.nom(), RES / "frustration_courbes.png")
+    figure_courbes(hist, hist_sans, cfg.nom(), sortie("frustration_courbes.png"))
 
     # --- 3. Références (réglées sur la validation, comme le MLP) ---------------------------
     meilleur_lr = None
@@ -260,7 +270,7 @@ def main() -> int:
 
     figure_confusions([(f"Test interne ({te.sum()} phrases)", confusion_matrix(y[te], pred_mlp_te)),
                        (f"Test externe — étape 2 ({len(ext)} phrases)",
-                        confusion_matrix(yext, pred_mlp_ext))], RES / "frustration_confusion.png")
+                        confusion_matrix(yext, pred_mlp_ext))], sortie("frustration_confusion.png"))
     pr_mlp = precision_recall_curve(y[te], p_te)
     pr_lr = precision_recall_curve(y[te], logreg.predict_proba(X[te])[:, 1])
     s_reg = scores(y[te], preds["Règles / lexique"][0])
@@ -268,25 +278,29 @@ def main() -> int:
               [(f"MLP au seuil {seuil}", (scores(y[te], pred_mlp_te)["rappel"],
                                           scores(y[te], pred_mlp_te)["precision"]), BLEU, "o"),
                ("Règles / lexique", (s_reg["rappel"], s_reg["precision"]), ENCRE2, "s")],
-              RES / "frustration_pr.png")
+              sortie("frustration_pr.png"))
 
     err = pd.concat([
         dte.assign(jeu="test", proba=p_te, pred=pred_mlp_te)[["jeu", "texte", "frustration", "categorie", "langue", "source", "proba", "pred"]],
         ext.assign(jeu="externe", proba=p_ext, pred=pred_mlp_ext, source=ext.source)[["jeu", "texte", "frustration", "categorie", "langue", "source", "proba", "pred"]],
     ])
     err = err[err.frustration != err.pred].sort_values(["jeu", "frustration", "proba"])
-    err.round({"proba": 3}).to_csv(RES / "frustration_erreurs.csv", index=False)
+    err.round({"proba": 3}).to_csv(sortie("frustration_erreurs.csv"), index=False)
 
-    FICHIER_MODELE.parent.mkdir(exist_ok=True)
+    fichier_modele.parent.mkdir(exist_ok=True)
     torch.save({"etat": modele.state_dict(), "dim": X.shape[1], "couches": list(cfg.couches),
-                "dropout": cfg.dropout, "seuil": seuil, "embeddings": MODELE_EMB}, FICHIER_MODELE)
+                "dropout": cfg.dropout, "seuil": seuil, "embeddings": emb}, fichier_modele)
 
     # --- 6. Résumé -------------------------------------------------------------------------
     pct = lambda v: f"{v:.2f}"  # noqa: E731
     md = [
-        "# Détecteur de frustration — résultats v2 (étape 6 / WP5, modèle 1)", "",
-        "v2 = v1 + 50 questions pratiques et réponses courtes neutres (catégorie `vie_pratique`). "
-        "Résultats de la v1 : `frustration_resume_v1.md` ; comparaison v1 / v2 : `frustration_historique.md`.", "",
+        f"# Détecteur de frustration — résultats {args.version} (étape 6 / WP5, modèle 1)", "",
+        ("v2 = v1 + 50 questions pratiques et réponses courtes neutres (catégorie `vie_pratique`). "
+         if args.version == "v2" else
+         f"{args.version} = mêmes données que la v2 (532 phrases), modèle d'embeddings `{emb}` "
+         "choisi par `scripts/experience_embeddings.py` (validation croisée uniquement). ") +
+        "Résultats des versions précédentes : `frustration_resume_v1.md`, `frustration_resume_v2.md` ; "
+        "comparaison : `frustration_historique.md`.", "",
         f"Généré par `scripts/train_frustration.py` (graine {GRAINE}, {time.time() - t0:.0f} s).", "",
         "## Données", "",
         f"- `data/phrases/frustration.csv` : {len(df)} phrases ({int(y.sum())} frustrées), "
@@ -295,7 +309,7 @@ def main() -> int:
         "mais PLUS inédites depuis la v2 : leurs erreurs ont guidé l'ajout des questions pratiques ; "
         "le vrai test inédit est `holdout_securite.csv`, voir `routage_resume.md` ; {int(yext.sum())} frustrées, "
         f"{(ext.categorie == 'inquietude_sante').sum()} inquiétudes, {(ext.categorie == 'urgence').sum()} urgences).",
-        f"- Embeddings gelés : `{MODELE_EMB}` (384 dim.).", "",
+        f"- Embeddings gelés : `{emb}` ({X.shape[1]} dim.).", "",
         "Répartition par catégorie (stratifiée, par groupe) :", "",
         repart.to_markdown(), "",
         "## Recherche en grille (108 configurations, sélection sur la validation)", "",
@@ -329,12 +343,12 @@ def main() -> int:
             f"{s} F1 {v['f1']:.2f}" for s, v in par_source.items()),
         "", "MLP par langue (test interne) : " + " · ".join(
             f"{l} F1 {v['f1']:.2f} (n={n})" for l, (v, n) in par_langue.items()), "",
-        "Figures : `frustration_courbes.png`, `frustration_confusion.png`, `frustration_pr.png`. "
-        "Erreurs : `frustration_erreurs.csv`.",
+        f"Figures : `frustration_courbes{suf}.png`, `frustration_confusion{suf}.png`, `frustration_pr{suf}.png`. "
+        f"Erreurs : `frustration_erreurs{suf}.csv`.",
     ]
-    (RES / "frustration_resume.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    sortie("frustration_resume.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(tab.to_string(index=False, float_format=pct))
-    print(f"→ results/frustration_resume.md ({time.time() - t0:.0f} s)")
+    print(f"→ {sortie('frustration_resume.md').name} ({time.time() - t0:.0f} s)")
     return 0
 
 
