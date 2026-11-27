@@ -53,6 +53,7 @@ from .bot import PRESTATION_MG, Bot
 from .escalade import FicheTransfert, fiche
 from .garde import MSG_HORS_PERIMETRE, contient_avis_medical
 from .journal import Journal
+from .langue import MSG_FRANCAIS, MSG_TRANSFERT_LANGUE, est_dialecte
 from .llm import _MOTS_COURANTS, LLMRegles, ResultatLLM, creer_llm
 from .qualification import qualifier
 from .frustration import regle_frustration
@@ -170,7 +171,12 @@ class Conversation:
         texte = (texte or "").strip()
         if self.e.termine:
             return Tour(MSG_FIN, "fin", fin=True)
-        if self.e.phase == "accueil":
+        if (est_dialecte(texte) and not detecter_urgence(texte).urgence
+                and qualifier(texte).branche != "autre"):
+            # FRANÇAIS SEULEMENT (décision du projet). Restent reconnues dans toutes les langues, et
+            # traitées avant : l'URGENCE (190) et la QUESTION MÉDICALE (transfert immédiat).
+            t = self._hors_langue()
+        elif self.e.phase == "accueil":
             t = self._accueil(texte)
         else:
             t = self._dialogue(texte)
@@ -188,6 +194,14 @@ class Conversation:
         if self.e.termine:
             self.terminer()
         return t
+
+    def _hors_langue(self) -> Tour:
+        """Dialecte ou arabe : on demande de reformuler en français ; la 2e fois, un humain prend le relais."""
+        n = self.e.essais.get("langue", 0) + 1
+        self.e.essais["langue"] = n
+        if n >= 2:
+            return Tour(MSG_TRANSFERT_LANGUE, "transferer_humain", True, True, {"raison": "langue"})
+        return Tour(MSG_FRANCAIS, "question", details={"raison_relance": "langue"})
 
     def transferer(self, raison: str, message: str, details: dict | None = None) -> Tour:
         """Transfert décidé HORS de l'agent (ex. audio inexploitable, appel.py)."""

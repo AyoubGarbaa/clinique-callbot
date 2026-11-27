@@ -24,6 +24,7 @@ CATEGORIES = {
     "securite_acte": ("Réponse « oui » à une question de sécurité avant un acte", "haute"),
     "faisabilite": ("Rendez-vous impossible tel quel (âge, agenda complet)", "normale"),
     "rdv_introuvable": ("Rendez-vous existant introuvable", "normale"),
+    "langue": ("Le patient ne parle pas français (dialecte ou arabe)", "normale"),
     "autre": ("Transfert", "normale"),
 }
 
@@ -37,6 +38,7 @@ _RAISONS = {
     "audio": "audio_inexploitable",
     "age": "faisabilite", "agenda_plein": "faisabilite",
     "rdv_introuvable": "rdv_introuvable",
+    "langue": "langue",
 }
 
 

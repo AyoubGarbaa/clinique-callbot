@@ -59,9 +59,12 @@ SCENARIOS = [
                                          "le jeudi", "oui"], "rdv", "PED-04|Adam Jaziri"),
     ("autres dates", "rdv", ["Je voudrais une échographie cardiaque", "Hela Mansour", "52 ans", "21 222 333",
                              "oui", "CNAM", "non, plutôt d'autres dates", "le premier", "oui"], "rdv", "CAR-04|Hela Mansour"),
-    # corrigé : le Bot demande « glycémie ou diabétologie ? » (étiquette « clarifier » dans les 416)
-    ("dialecte", "rdv", ["n7eb na3mel ta7lil sokkor", "ismi Karim Ayari", "la glycémie à jeun", "40",
-                         "50 600 700", "la, awel marra", "cnam", "lowel", "ey behi"], "rdv", "LAB-02|Karim Ayari"),
+    # Français seulement (décision du projet) : le dialecte est refusé poliment, puis transféré.
+    ("dialecte → reformuler → transfert", "escalade", ["n7eb na3mel ta7lil sokkor", "3andi sokkor"],
+     "transfert", "langue"),
+    ("dialecte puis français", "rdv", ["n7eb na3mel ta7lil sokkor", "Je voudrais une glycémie à jeun",
+                                       "Karim Ayari", "40", "50 600 700", "non, c'est la première fois",
+                                       "CNAM", "le premier", "oui"], "rdv", "LAB-02|Karim Ayari"),
     ("numéro avec +216", "rdv", ["Je voudrais un rendez-vous chez le dermatologue", "Ines Khelifi", "33 ans",
                                  "+216 29 888 777", "non", "assurance", "le deuxième", "oui je confirme"],
      "rdv", "DER-01|Ines Khelifi"),

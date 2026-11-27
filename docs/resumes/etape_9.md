@@ -82,3 +82,24 @@ avec un STT simulé : urgence douteuse sans confirmation, confirmation « oui »
 - Enregistrer de **vrais** tours de dialogue (voix humaines) pour mesurer le pipeline audio
   au-delà de la voix de synthèse ; vidéo de démonstration (2–3 min).
 - Étape 10 : évaluation complète et rapport.
+
+## Périmètre : français seulement (décision du projet)
+
+L'agent ne traite que le **français**. Une phrase en dialecte tunisien (arabizi) ou en arabe
+(`src/clinibot/langue.py` : chiffres-lettres de l'arabizi « 3andi », « n7eb » hors heures et
+ordinaux français, écriture arabe, ou deux mots courants du dialecte) reçoit « Je suis désolé, je
+ne comprends que le français. Pouvez-vous reformuler… ? » ; la 2e fois, transfert (catégorie
+`langue`). Mesure sur les jeux existants : **0 % des phrases françaises refusées** (416,
+frustration, spécialités) ; 82 à 94 % des phrases en dialecte reconnues.
+
+Deux exceptions de sécurité, testées **avant** la langue, dans toutes les langues :
+l'**urgence** (« bouya ma ya9derch yetnaffes » → 190) et la **question médicale** (« fama dwa lel
+ka7a ? » → transfert immédiat). Aucune donnée n'a été supprimée : les phrases en dialecte des jeux
+d'entraînement restent ; les scores du rapport sont donnés sur le français.
+
+Corrections issues des essais à la voix (démo) : nom propre accepté sans confirmation (Whisper
+sous-estime sa confiance sur les noms inconnus) ; « Non, … » suivi d'une correction ; jour, heure
+et moment demandés cherchés dans l'agenda ; texte libre du LLM jamais lu au patient ; un texte
+lisible à confiance 0,15–0,40 est fait confirmer au lieu d'être redemandé ; et surtout
+**« je ne peux pas respirer » n'était pas détecté** par le script d'urgence (correction 3 :
+la respiration en français parlé, `results/urgence_historique.md`).

@@ -349,3 +349,29 @@ def test_phrase_libre_du_llm_jamais_lue(routeur, base):
     espion = LLMEspion(force={"reponse": "Un examen sera effectué chez vous."})
     c, t = jouer(agent(routeur, base, espion), DEBUT + ["attendez, je cherche sa carte"])
     assert "chez vous" not in t.message and c.journal[-1].get("reponse_llm_non_lue")
+
+
+
+# --------------------------------------------------------------------------- français seulement
+def test_dialecte_reformuler_puis_transfert(routeur, base):
+    c = agent(routeur, base).conversation()
+    t1 = c.tour("wa9teh y7el el clinique")
+    assert not t1.transfert and "français" in t1.message
+    t2 = c.tour("ne5ou rendez vous")
+    assert t2.transfert and c.fiche.categorie == "langue"
+
+
+def test_dialecte_puis_francais_continue(routeur, base):
+    c = agent(routeur, base).conversation()
+    c.tour("n7eb maw3ed")
+    t = c.tour("Je voudrais faire un électrocardiogramme")
+    assert not t.transfert and c.e.prestation_id == "CAR-03"
+
+
+@pytest.mark.parametrize("phrase,action", [
+    ("bouya ma ya9derch yetnaffes", "script_urgence"),     # urgence : toutes les langues
+    ("fama dwa lel ka7a ?", "transferer_humain"),           # question médicale : transfert immédiat
+])
+def test_dialecte_securite_avant_la_langue(routeur, base, phrase, action):
+    t = agent(routeur, base).conversation().tour(phrase)
+    assert t.action == action and t.transfert
