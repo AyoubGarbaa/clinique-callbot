@@ -12,6 +12,7 @@ Usage : python scripts/demo_appel.py [--tts pyttsx3|gtts] [--port 7860]
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -19,6 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.stdout.reconfigure(encoding="utf-8")
+# Modèles déjà téléchargés (étapes 3 et 6) : ne pas interroger Hugging Face à chaque démarrage
+# (sans réseau, la bibliothèque réessaie pendant ~25 s). HF_HUB_OFFLINE=0 pour forcer.
+os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 import gradio as gr  # noqa: E402
 

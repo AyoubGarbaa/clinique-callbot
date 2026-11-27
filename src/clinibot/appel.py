@@ -15,6 +15,7 @@ Le démonstrateur (scripts/demo_appel.py) et le banc de latence utilisent cette 
 """
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -24,9 +25,13 @@ import numpy as np
 from .agent import Agent, Conversation, Tour
 from .audio_quality import assess, load_audio, preprocess
 from .llm import LLMRegles
-from .speech_gate import Action, SpeechGate
+from .speech_gate import CONF_MIN, MSG_CONFIRM, Action, SpeechGate
 from .tts import synthesize
 from .urgence import detecter_urgence
+
+
+_NEGATION_INITIALE = re.compile(r"^\s*(?:(?:ce n'est pas ça|ce n'est pas ca|c'est pas ça|c'est pas ca|"
+                                r"pas du tout|pas ça|pas ca|merci beaucoup|merci|non|nan)[\s,.;!]*)+", re.IGNORECASE)
 
 
 @dataclass
@@ -79,6 +84,9 @@ class Appel:
                 return self._agent(texte, det, lat)
             if self.en_attente is not None:
                 return self._reponse_confirmation(texte, q, tr, det, lat)
+            if self._nom_acceptable(texte, tr):
+                self.gate.accept_confirmation()
+                return self._agent(texte, det | {"nom_sans_confirmation": True}, lat)
             decision = self.gate.after_stt(q, tr)
         elif self.en_attente is not None:              # rien d'audible en réponse à « est-ce bien cela ? »
             self.en_attente = None
@@ -98,6 +106,16 @@ class Appel:
     def _reponse_confirmation(self, texte: str, q, tr, det: dict, lat: dict) -> TourAudio:
         rep = LLMRegles().extraire({"texte": texte, "champ_attendu": None}).donnees["entites"]["oui_non"]
         attendu, self.en_attente = self.en_attente, None
+        if rep == "non":
+            # « Non, non. Ahmed Meliti. » : le « non » est suivi d'une CORRECTION ; on garde la correction
+            reste = _NEGATION_INITIALE.sub("", texte).strip(" ,.;!")
+            if re.search(r"[A-Za-zÀ-ÿ]{2,}", reste):
+                if self._nom_acceptable(reste, tr) or self.gate.after_stt(q, tr).action == Action.CONTINUE:
+                    self.gate.accept_confirmation()
+                    return self._agent(reste, det | {"correction": True}, lat)
+                self.en_attente = reste
+                return self._voix(TourAudio(None, MSG_CONFIRM.format(text=reste), None, "confirmer_audio",
+                                            details=det, latences=lat))
         if rep is None and texte:
             # ni oui ni non : le patient a REFORMULÉ. Bien transcrite, la nouvelle phrase remplace l'ancienne.
             d = self.gate.after_stt(q, tr)
@@ -111,6 +129,14 @@ class Appel:
             t = self.conv.transferer("audio", d.message, det)
             return self._voix(TourAudio(None, t.message, None, t.action, True, True, t.details, lat))
         return self._voix(TourAudio(None, d.message, None, "redemander", details=det, latences=lat))
+
+    def _nom_acceptable(self, texte: str, tr) -> bool:
+        """Réponse à « quel est le nom ? » : Whisper donne TOUJOURS une confiance basse aux noms
+        propres qu'il ne connaît pas (« Meliti »), même bien écrits. Au-dessus du seuil « rien
+        compris » (0,40), on l'accepte sans « J'ai compris : … ? » : le nom est relu au patient
+        dans le récapitulatif avant la réservation."""
+        return (self.conv.e.champ_attendu == "nom" and bool(texte)
+                and tr is not None and tr.confidence >= CONF_MIN)
 
     def _agent(self, texte: str, det: dict, lat: dict) -> TourAudio:
         t0 = time.perf_counter()

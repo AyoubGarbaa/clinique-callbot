@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -125,6 +126,7 @@ class Etat:
     rdv: object = None
     essais: dict = field(default_factory=dict)
     clarifications: int = 0
+    option_unique: str | None = None   # « S'agit-il bien de : X ? » → X
     alertes_mlp: int = 0           # tours CONSÉCUTIFS sans réponse signalés par le MLP
     termine: bool = False
 
@@ -243,6 +245,7 @@ class Conversation:
             return Tour(b.message, "question", details=det)
         # clarifier : le Bot hésite → on garde ses candidats pour le LLM
         self.e.phase, self.e.candidats = "prestation", b.top[:3]
+        self.e.option_unique = b.top[0] if b.message.startswith("S'agit-il") and b.top else None
         self.e.clarifications += 1
         return Tour(b.message, "question", details=det | {"candidats": self.e.candidats})
 
@@ -282,8 +285,11 @@ class Conversation:
         det["erreurs_validation"] = self._fusionner(ent)
         accuse = self._accuse(d.get("reponse", ""), det)
         t = getattr(self, f"_phase_{self.e.phase}")(texte, ent, d, det)
-        if accuse and not t.transfert and t.action == "question":
-            t.message = f"{accuse} {t.message}"
+        # La phrase libre du LLM n'est JAMAIS lue au patient : un petit modèle local a dit « un
+        # examen sera effectué chez vous » (faux) sans avis médical, donc sans être arrêté par la garde.
+        # Elle reste produite (sortie JSON demandée) et journalisée ; seuls les gabarits sont lus.
+        if accuse:
+            det["reponse_llm_non_lue"] = accuse
         return t
 
     def _comprendre(self, texte: str) -> ResultatLLM:
@@ -318,9 +324,13 @@ class Conversation:
         """Les règles ont-elles trouvé ce que la phase attend ?"""
         ent, ph = d["entites"], self.e.phase
         if ph == "prestation":
+            if self.e.option_unique and ent["oui_non"] == "oui":
+                return True
             return bool(d["prestation_id"]) or self.a.bot.identifier(texte).action == "identifier"
         if ph in ("confirmer_mg", "securite", "confirmation", "annulation"):
             return ent["oui_non"] is not None
+        if ph in ("creneau", "confirmation") and preference_creneau(texte):
+            return True
         if ph == "creneau":
             return ent["choix_creneau"] is not None or ent["oui_non"] == "non" or ent["action_rdv"] == "reporter"
         if ph == "rdv_action":
@@ -386,6 +396,9 @@ class Conversation:
 
     # ------------------------------------------------------------------ phases
     def _phase_prestation(self, texte, ent, d, det) -> Tour:
+        # « S'agit-il bien de : X ? » (une seule proposition) → « oui » choisit X
+        if self.e.option_unique and ent.get("oui_non") == "oui":
+            return self._prestation_choisie(self.e.option_unique, det=det | {"source": "confirmation"})
         b = self.a.bot.identifier(texte)
         if b.action == "identifier":                      # le gazetteer est sûr : il gagne
             return self._prestation_choisie(b.prestation_id, det=det | {"source": "gazetteer"})
@@ -397,6 +410,7 @@ class Conversation:
             det["llm_prestation_refusee"] = p
         if b.candidats:
             self.e.candidats = b.top[:3]
+            self.e.option_unique = b.top[0] if b.message.startswith("S'agit-il") else None
         self.e.clarifications += 1
         if self.e.clarifications > MAX_ESSAIS:
             return Tour(MSG_ECHEC, "transferer_humain", True, True, det | {"raison": "ambiguite"})
@@ -509,6 +523,11 @@ class Conversation:
                     details=det | {"creneaux": [c.debut for c in cr]})
 
     def _phase_creneau(self, texte, ent, d, det) -> Tour:
+        pref = preference_creneau(texte)
+        jours_proposes = {datetime.strptime(c.debut, "%Y-%m-%d %H:%M").weekday() for c in self.e.creneaux}
+        if pref and (pref.get("heure") is not None or pref.get("moment") or pref.get("date")
+                     or pref["jour"] not in jours_proposes):
+            return self._creneaux_preferes(pref, det)
         k = ent.get("choix_creneau")
         if isinstance(k, int) and 1 <= k <= len(self.e.creneaux):
             self.e.creneau = self.e.creneaux[k - 1]
@@ -523,6 +542,40 @@ class Conversation:
         return self._reposer("creneau", "Lequel préférez-vous : le premier, le deuxième ou le troisième ? "
                              "Vous pouvez aussi demander d'autres dates.", det)
 
+    def _creneaux_preferes(self, pref: dict, det: dict) -> Tour:
+        """Le patient demande un jour, une heure ou un moment : on cherche ces créneaux-là."""
+        n = self.e.essais.get("preference", 0) + 1
+        self.e.essais["preference"] = n
+        if n > MAX_ESSAIS + 1:
+            return Tour(MSG_ECHEC, "transferer_humain", True, True, det | {"raison": "creneau"})
+        duree = int(self.a.catalogue.loc[self.e.prestation_id, "duree_min"])
+        cherche = lambda date_voulue: self.a.agenda.creneaux_preference(  # noqa: E731
+            self._specialite(), duree, 3, jour=pref.get("jour"), date_voulue=date_voulue,
+            heure=pref.get("heure"), moment=pref.get("moment"))
+        cr = []
+        # sans jour ni date, « je ne peux pas à 8 h 30, plutôt 10 h » parle du jour EN DISCUSSION
+        if pref.get("jour") is None and not pref.get("date") and self.e.creneau is not None:
+            cr = cherche(self.e.creneau.debut[:10])
+            if pref.get("heure") is not None and cr and cr[0].debut[11:] != _hhmm(pref["heure"]):
+                cr = []                              # pas cette heure-là ce jour-là : on cherche ailleurs
+        cr = cr or cherche(pref.get("date"))
+        det = det | {"preference": pref}
+        if not cr:
+            return self._proposer_creneaux("Je n'ai pas de créneau qui correspond dans les trois prochaines "
+                                           "semaines.", det)
+        h = pref.get("heure")
+        exact = h is not None and cr[0].debut[11:] == _hhmm(h)
+        debut = ("Ce créneau est libre." if exact else
+                 "Je n'ai pas exactement cette heure." if h is not None else "D'accord.")
+        self.e.phase, self.e.creneaux = "creneau", cr
+        if exact:                                    # l'heure demandée est libre : on la récapitule
+            self.e.creneau = cr[0]
+            self.e.phase = "confirmation"
+            return Tour(f"{debut} {self._recapitulatif()}", "confirmer", details=det)
+        liste = " ; ".join(f"{i}, {c.lisible()}" for i, c in enumerate(cr, 1))
+        return Tour(f"{debut} Je vous propose : {liste}. Lequel vous convient ?", "question",
+                    details=det | {"creneaux": [c.debut for c in cr]})
+
     def _recapitulatif(self) -> str:
         p = self.a.catalogue.loc[self.e.prestation_id, "prestation"]
         nom = self.e.patient.get("nom") or (self.e.rdv_existant.nom if self.e.rdv_existant else "")
@@ -531,6 +584,9 @@ class Conversation:
 
     def _phase_confirmation(self, texte, ent, d, det) -> Tour:
         rep = ent.get("oui_non")
+        pref = preference_creneau(texte)
+        if pref and rep != "oui":                    # « je ne peux pas, plutôt à 10 h »
+            return self._creneaux_preferes(pref, det)
         if rep == "non":
             return self._proposer_creneaux("D'accord, je vous propose d'autres dates.", det,
                                            apres=self.e.creneaux[-1].debut)
@@ -609,6 +665,47 @@ class Conversation:
         if n > MAX_ESSAIS:
             return Tour(MSG_ECHEC, "transferer_humain", True, True, det | {"raison": f"incompris_{cle}"})
         return Tour(question, "question", details=det)
+
+
+_JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+_RX_HEURE_H = re.compile(r"\b(\d{1,2}) ?h(?:eures?)?(?: ?(\d{2}))?\b()()")   # 10h, 10 h 30
+_RX_HEURE = re.compile(
+    r"\b(\d{1,2}) ?h(?:eures?)?(?: ?(\d{2}))?\b"                     # 10h, 10 h 30, 10 heures
+    r"|\b(?:a|vers|pour|avant|apres) (\d{1,2})(?! ?(?:ans?|mois|jours?|decembre|janvier|novembre|fevrier))\b"
+    r"|\b(\d{1,2}) (?:du |de |le )?(?:matin|apres midi|soir)\b")     # 10 du matin, 10 matin
+
+
+def _hhmm(minutes: int) -> str:
+    return f"{minutes // 60:02d}:{minutes % 60:02d}"
+
+
+def preference_creneau(texte: str) -> dict | None:
+    """Jour, date, heure, moment demandés : « je veux le 10 matin le mardi » → mardi, 10:00, matin."""
+    t = normaliser(texte)
+    pref: dict = {"jour": None}
+    for i, j in enumerate(_JOURS_FR):
+        if re.search(rf"\b{j}\b", t):
+            pref["jour"] = i
+            break
+    if re.search(r"\bapres demain\b", t):
+        pref["date"] = (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d")
+    elif re.search(r"\bdemain\b", t):
+        pref["date"] = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
+    m = _RX_HEURE_H.search(t) or _RX_HEURE.search(t)    # « 10 h 30 » avant « à 10 »
+    if m:
+        h = int(next(g for g in (m.group(1), m.group(3), m.group(4)) if g))
+        mn = int(m.group(2)) if m.group(2) else 0
+        if h < 12 and re.search(rf"\b{h} (?:h )?(?:de l |l )?apres midi\b|\b{h} (?:h )?(?:du )?soir\b", t):
+            h += 12                                  # « 3 de l'après-midi » → 15 h
+        elif 1 <= h <= 6 and not re.search(r"\bmatin\b", t):
+            h += 12                                  # « à 3 » au téléphone = 15 h (clinique fermée la nuit)
+        if 7 <= h <= 19 and mn < 60:
+            pref["heure"] = h * 60 + mn
+    if re.search(r"\bmatin(?:ee)?\b", t):
+        pref["moment"] = "matin"
+    elif re.search(r"\bapres midi\b|\baprem\b", t):
+        pref["moment"] = "apres_midi"
+    return pref if any(v is not None for v in pref.values()) else None
 
 
 def agent_hors_ligne(**kw) -> Agent:

@@ -168,3 +168,24 @@ def test_telephone_avec_virgules_de_whisper():
     from clinibot.llm import _telephone
     assert _telephone("Mon numéro est le 22,111,333.") == "22111333"
     assert masquer("Mon numéro est le 22,111,333.") == "Mon numéro est le [TEL]."
+
+
+def test_nom_peu_sur_accepte_sans_confirmation(appel_factice):
+    """Whisper donne une confiance basse aux noms propres inconnus, même bien écrits."""
+    a = appel_factice([("Je voudrais un détartrage", 0.95), ("Ahmed Meliti", 0.55)])
+    a.tour_audio(SILENCE)
+    r = a.tour_audio(SILENCE)
+    assert r.action == "question" and a.conv.e.patient["nom"] == "Ahmed Meliti"
+
+
+def test_non_suivi_d_une_correction(appel_factice):
+    a = appel_factice([("Je voudrais un détartage", 0.6), ("Non, non. Je voudrais un détartrage.", 0.9)])
+    assert a.tour_audio(SILENCE).action == "confirmer_audio"
+    r = a.tour_audio(SILENCE)
+    assert r.details.get("correction") and a.conv.e.prestation_id == "DEN-02"
+
+
+def test_non_merci_n_est_pas_une_correction(appel_factice):
+    a = appel_factice([("Je voudrais un détartage", 0.6), ("non merci beaucoup", 0.9)])
+    a.tour_audio(SILENCE)
+    assert a.tour_audio(SILENCE).action == "redemander"

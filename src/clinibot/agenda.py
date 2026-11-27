@@ -147,6 +147,43 @@ class Agenda:
                 break
         return choisis
 
+    def creneaux_preference(self, specialite: str, duree_min: int = DUREE_CRENEAU, n: int = 3,
+                            jour: int | None = None, date_voulue: str | None = None,
+                            heure: int | None = None, moment: str | None = None,
+                            apres: str | None = None) -> list[Creneau]:
+        """Créneaux qui respectent la demande du patient (« mardi à 10 h », « demain matin »).
+
+        jour : 0 = lundi … 6 ; date_voulue : « AAAA-MM-JJ » ; heure : minutes depuis minuit ;
+        moment : « matin » (avant 13 h) ou « apres_midi » (après 13 h). Avec une heure : d'abord les créneaux
+        EXACTEMENT à cette heure (au plus tôt), sinon les plus proches de l'heure, le jour le plus tôt.
+        """
+        tous = self.creneaux_disponibles(specialite, duree_min, n=100000, apres=apres, un_par_jour=False)
+
+        def ok(c: Creneau) -> bool:
+            d = datetime.strptime(c.debut, "%Y-%m-%d %H:%M")
+            return ((jour is None or d.weekday() == jour)
+                    and (date_voulue is None or c.debut[:10] == date_voulue)
+                    # matin : créneaux de 08:30 à 12:00 ; après-midi : à partir de 14:00 (pause entre les deux)
+                    and (moment != "matin" or d.hour < 13) and (moment != "apres_midi" or d.hour >= 13))
+        cands = [c for c in tous if ok(c)]
+        if heure is None:
+            choisis, jours_vus = [], set()
+            for c in cands:                          # un par jour, au plus tôt
+                if c.debut[:10] not in jours_vus:
+                    choisis.append(c)
+                    jours_vus.add(c.debut[:10])
+            return choisis[:n]
+
+        def ecart(c: Creneau) -> int:
+            d = datetime.strptime(c.debut, "%Y-%m-%d %H:%M")
+            return abs(d.hour * 60 + d.minute - heure)
+        exacts = [c for c in cands if ecart(c) == 0]
+        if exacts:
+            return exacts[:n]
+        premier_jour = cands[0].debut[:10] if cands else None
+        proches = sorted((c for c in cands if c.debut[:10] == premier_jour), key=lambda c: (ecart(c), c.debut))
+        return proches[:n]
+
     def reserver(self, creneau: Creneau, prestation_id: str, patient: dict) -> RendezVous:
         """Réserve les créneaux (transaction : tous libres ou rien). Lève ValueError si pris entre-temps."""
         debuts = _suite(creneau.debut, creneau.nb_creneaux)

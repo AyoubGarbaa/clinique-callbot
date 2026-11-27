@@ -3,6 +3,7 @@
 Lancer : python -m pytest tests -q        Phrases et patients FICTIFS.
 """
 import json
+from datetime import datetime
 import sys
 from datetime import date
 from pathlib import Path
@@ -299,3 +300,52 @@ def test_ollama_arrete_bascule_sur_les_regles(monkeypatch):
 def test_attente_polie_et_impatience(routeur, base, phrase, transfere):
     _, t = jouer(agent(routeur, base), DEBUT + [phrase])
     assert t.transfert == transfere, phrase
+
+
+# --------------------------------------------------------------------------- préférences de créneau (test vocal)
+from clinibot.agent import preference_creneau  # noqa: E402
+
+
+@pytest.mark.parametrize("phrase,attendu", [
+    ("je veux le 10 matin le mardi", {"jour": 1, "heure": 600, "moment": "matin"}),
+    ("je ne peux pas le 10h matin?", {"jour": None, "heure": 600, "moment": "matin"}),
+    ("à 10 h 30", {"jour": None, "heure": 630}),
+    ("plutôt à 3", {"jour": None, "heure": 900}),          # au téléphone, « à 3 » = 15 h
+    ("plutôt jeudi après-midi", {"jour": 3, "moment": "apres_midi"}),
+    ("le premier", None), ("oui", None), ("j'ai 45 ans", None), ("le 10 décembre", None),
+])
+def test_preference_creneau(phrase, attendu):
+    assert preference_creneau(phrase) == attendu
+
+
+DEBUT_MG = ["je veux faire une consultation", "oui", "Abed Elra", "21", "27001122", "non", "sans"]
+
+
+def test_s_agit_il_oui_choisit_la_seule_option(routeur, base):
+    c, t = jouer(agent(routeur, base), DEBUT_MG[:2])
+    assert c.e.prestation_id == "MG-01" and "nom" in t.message
+
+
+def test_heure_demandee_le_mardi(routeur, base):
+    c, t = jouer(agent(routeur, base), DEBUT_MG + ["je veux le 10 matin le mardi"])
+    assert t.action == "confirmer" and c.e.creneau.debut[11:] == "10:00"
+    assert datetime.strptime(c.e.creneau.debut[:10], "%Y-%m-%d").weekday() == 1
+
+
+def test_heure_demandee_garde_le_jour_en_discussion(routeur, base):
+    c, _ = jouer(agent(routeur, base), DEBUT_MG + ["le troisième"])
+    jour = c.e.creneau.debut[:10]
+    t = c.tour("je ne peux pas à cette heure-là, plutôt 10h")
+    if t.action == "confirmer":                        # 10:00 libre ce jour-là → même jour
+        assert c.e.creneau.debut == f"{jour} 10:00"
+
+
+def test_apres_midi_commence_a_14h(routeur, base):
+    c, _ = jouer(agent(routeur, base), DEBUT_MG + ["plutôt jeudi après-midi"])
+    assert all(int(x.debut[11:13]) >= 14 for x in c.e.creneaux)
+
+
+def test_phrase_libre_du_llm_jamais_lue(routeur, base):
+    espion = LLMEspion(force={"reponse": "Un examen sera effectué chez vous."})
+    c, t = jouer(agent(routeur, base, espion), DEBUT + ["attendez, je cherche sa carte"])
+    assert "chez vous" not in t.message and c.journal[-1].get("reponse_llm_non_lue")
