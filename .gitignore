@@ -9,3 +9,4 @@ data/audio/output/
 *.db
 models/
 data/externe/
+data/cache_llm/

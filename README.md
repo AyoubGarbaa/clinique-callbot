@@ -48,6 +48,13 @@ python scripts/bench_latence.py      # latence sur machine libre (+ pip install 
 python scripts/eval_qualification.py --etiquette mon_essai   # -> results/qualification_resume.md
 # Étape 5 — Bot niveau 1 (détails : docs/etape5_wp4_bot.md)
 python scripts/eval_bot.py --etiquette mon_essai             # -> results/bot_resume.md
+# Étapes 6–7 — modèles (détails : docs/resumes/etape_6.md, etape_7.md)
+python scripts/build_frustration.py && python scripts/train_frustration.py
+python scripts/build_specialites.py && python scripts/train_specialites.py
+# Étape 8 — agent virtuel + agenda (détails : docs/resumes/etape_8.md)
+python scripts/build_agenda.py                               # data/agenda/agenda.sqlite (fictif)
+python scripts/eval_agent.py                                 # sans clé : moteur par règles
+python scripts/eval_agent.py --moteur claude                 # avec LLM_API_KEY : vrai LLM
 python -m pytest tests -q
 ```
 Réglages : copier `.env.example` en `.env` (jamais commité) et remplir :
@@ -56,7 +63,8 @@ Réglages : copier `.env.example` en `.env` (jamais commité) et remplir :
 |---|---|---|
 | `NUMERO_URGENCE` | numéro lu dans le script d'urgence (« raccrochez et appelez le … ») | 190 (SAMU) |
 | `NUMERO_TRANSFERT` | numéro vers lequel l'agent transfère l'appel | « un membre de l'équipe », sans numéro |
-| `LLM_API_KEY` | clé d'API du LLM (étape 8) | — |
+| `LLM_API_KEY` | clé d'API Anthropic (étape 8) | agent hors ligne : moteur par règles, 0 appel LLM |
+| `LLM_MODELE` · `LLM_EFFORT` · `LLM_MOTEUR` | modèle, effort, moteur (`claude` · `regles`) | `claude-opus-5-5` · `low` · selon la clé |
 
 Message d'urgence : « Si c'est une urgence vitale, raccrochez et appelez le {NUMERO_URGENCE}.
 Je vous transfère au {NUMERO_TRANSFERT}. » Un numéro n'accepte que des chiffres, des espaces et
@@ -160,7 +168,7 @@ Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, i
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [x] Étape 6 — modèle 1 : détecteur de frustration (WP5) — voir `docs/resumes/etape_6.md`
 - [x] Étape 7 — modèle 2 : classifieur de spécialité (extension), sous garde — voir `docs/resumes/etape_7.md`
-- [ ] Étape 8 — agent virtuel + agenda SQLite (WP6)
+- [x] Étape 8 — agent virtuel + agenda SQLite (WP6) — voir `docs/resumes/etape_8.md` (vrai LLM : à évaluer avec une clé)
 - [ ] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7)
 - [ ] Étape 10 — évaluation complète et rapport
 
