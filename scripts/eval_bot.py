@@ -101,6 +101,12 @@ def resume(res: pd.DataFrame) -> dict:
     )
 
 
+def _classifieur():
+    """Classifieur de l'étape 7 (models/specialite_mlp.pt), ou None s'il n'est pas entraîné."""
+    from clinibot.specialite import FICHIER_MODELE, ClassifieurSpecialite
+    return ClassifieurSpecialite() if FICHIER_MODELE.exists() else None
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--etiquette", default="run")
@@ -166,7 +172,9 @@ def main() -> None:
           "| Variante | " + " | ".join(jeux) + " |", "|---|" + "---|" * len(jeux)]
     for nom, kw in [("gazetteer exact seul", dict(flou=False, penalite_paires=True)),
                     ("gazetteer + flou, sans pénalité des paires", dict(flou=True, penalite_paires=False)),
-                    ("gazetteer + flou + pénalité des paires (retenu)", dict(flou=True, penalite_paires=True))]:
+                    ("gazetteer + flou + pénalité des paires (retenu)", dict(flou=True, penalite_paires=True)),
+                    ("… + classifieur de spécialité sous garde (étape 7)",
+                     dict(flou=True, penalite_paires=True, classifieur=_classifieur()))]:
         r = evaluer(Bot(**kw), data)
         cells = []
         for j in jeux:

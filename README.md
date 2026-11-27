@@ -19,7 +19,7 @@ Détecteur de frustration (MLP) en parallèle à chaque tour ; escalade humaine 
 ## Arborescence
 ```
 data/catalogue/   catalogue.csv (182 prestations), specialites.csv, medecins.csv, confusions.csv
-data/phrases/     phrases_patient.csv (416 phrases annotées)
+data/phrases/     phrases_patient.csv (416 phrases annotées) · frustration.csv · specialites.csv (777) · holdouts
 data/faq/         faq.csv (33 fiches fictives) · faq_test.csv (questions reformulées, dev / test)
 data/audio/       input/ (audios de test) · output/ (réponses générées, non versionné)
 src/clinibot/     code du pipeline (stt, tts, qualification, bot, frustration, agent, agenda, escalade)
@@ -126,7 +126,8 @@ Graine aléatoire fixée (reproductibilité). Tous les essais sont enregistrés 
 - Code d'entraînement partagé avec le modèle 1 : `src/clinibot/training.py`.
 
 ### Place dans le pipeline
-gazetteer + recherche floue → si confiance faible : MLP → si probabilité < seuil : LLM avec candidats seulement → sinon question de clarification.
+gazetteer + recherche floue → si **rien** n'est reconnu : MLP, **sous garde** → s'il dit MG avec une probabilité ≥ seuil : proposition de médecine générale → sinon question de clarification (LLM avec candidats seulement : étape 8).
+Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, il choisit un spécialiste à partir de symptômes (« mal au ventre depuis trois jours » → gastro à 0,87). Voir `docs/resumes/etape_7.md`.
 
 ### Évaluation
 - Top-1 et top-3 accuracy, F1 macro, matrice de confusion (confusions attendues : orthopédie / rhumatologie / kiné).
@@ -158,7 +159,7 @@ gazetteer + recherche floue → si confiance faible : MLP → si probabilité < 
 - [x] Étape 4 — qualification 4 branches + FAQ (WP3)
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [x] Étape 6 — modèle 1 : détecteur de frustration (WP5) — voir `docs/resumes/etape_6.md`
-- [ ] Étape 7 — modèle 2 : classifieur de spécialité (extension)
+- [x] Étape 7 — modèle 2 : classifieur de spécialité (extension), sous garde — voir `docs/resumes/etape_7.md`
 - [ ] Étape 8 — agent virtuel + agenda SQLite (WP6)
 - [ ] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7)
 - [ ] Étape 10 — évaluation complète et rapport

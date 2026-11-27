@@ -1,0 +1,778 @@
+id,texte,specialite,strate,langue,source,groupe,gazetteer
+S0001,"Bonjour, c'est pour un certificat pour inscrire mon fils au club de foot",MG,MG,fr,gabarit,G0001,0
+S0002,Je voudrais un rendez-vous pour un certificat pour inscrire mon fils au club de foot,MG,MG,fr,gabarit,G0001,0
+S0003,"J'appelle pour renouveler le traitement que je prends tous les mois, s'il vous plaît",MG,MG,fr,gabarit,G0002,0
+S0004,"Bonjour, c'est pour rneouveler le traitement que je prends tous les mois",MG,MG,fr,gabarit+fautes,G0002,0
+S0005,"Bonjour, je souhaite prendre rendez-vous pour un bilan de santé général, je n'en ai pas fait depuis des années",MG,MG,fr,gabarit,G0003,1
+S0006,"Je voudrais un rendez-vous pour un iblan de santé général, je n'en ai pas fait depuis des années",MG,MG,fr,gabarit+fautes,G0003,1
+S0007,Je voudrais un rendez-vous pour le vaccin contre la grippe avant l'hiver,MG,MG,fr,gabarit,G0004,1
+S0008,Je cherche un créneau pour le vaccin contre la grippe avnat l'hiver,MG,MG,fr,gabarit+fautes,G0004,1
+S0009,"Bonjour, je souhaite prendre rendez-vous pour un certificat d'aptitude demandé par mon nouvel employeur",MG,MG,fr,gabarit,G0005,0
+S0010,"Bonjour, c'est pour un certificat d'aptitude demandé par mon nuvel employeur",MG,MG,fr,gabarit+fautes,G0005,0
+S0011,"Bonjour, je souhaite prendre rendez-vous pour les vaccins avant de partir faire la omra",MG,MG,fr,gabarit,G0006,1
+S0012,Est-ce que je peux venir pour les vacins avant de partir faire la omra ?,MG,MG,fr,gabarit+fautes,G0006,1
+S0013,"Bonjour, c'est pour de l'aide pour arrêter la cigarette",MG,MG,fr,gabarit,G0007,1
+S0014,"J'appelle pour de l'aide pour arrêter la cigarette, s'il vous plaîît",MG,MG,fr,gabarit+fautes,G0007,1
+S0015,"Je voudrais un rendez-vous pour voir un médecin de famille, je viens de déménager",MG,MG,fr,gabarit,G0008,1
+S0016,"Il me faudait un rendez-vous pour voir un médecin de famille, je viens de déménager",MG,MG,fr,gabarit+fautes,G0008,1
+S0017,Je cherche un créneau pour un rappel du vaccin contre le tétanos,MG,MG,fr,gabarit,G0009,1
+S0018,"Bonjour, je souhaite prendre rendez-vous pour un rappel du vaccin contre le tétanos",MG,MG,fr,gabarit,G0009,1
+S0019,"Il me faudrait un rendez-vous pour une consultation en vidéo, je ne peux pas me déplacer",MG,MG,fr,gabarit,G0010,1
+S0020,"Je hcerche un créneau pour une consultation en vidéo, je ne peux pas me déplacer",MG,MG,fr,gabarit+fautes,G0010,1
+S0021,"J'appelle pour un médecin qui me suive de façon régulière, s'il vous plaît",MG,MG,fr,gabarit,G0011,1
+S0022,"Bonjour, je sohaite prendre rendez-vous pour un médecin qui me suive de façon régulière",MG,MG,fr,gabarit+fautes,G0011,1
+S0023,"Bonjour, je souhaite prendre rendez-vous pour faire le point sur ma santé avec un médecin",MG,MG,fr,gabarit,G0012,1
+S0024,Est-ce que je peux venir pour faire le pooint sur ma santé avec un médecin ?,MG,MG,fr,gabarit+fautes,G0012,1
+S0025,"Je voudrais voir le généraliste, rien de spécial, juste un contrôle",MG,MG,fr,manuel,M0013,1
+S0026,"Mon médecin traitant est parti à la retraite, je cherche quelqu'un",MG,MG,fr,manuel,M0014,1
+S0027,Il me faut un papier du médecin pour la salle de sport,MG,MG,fr,manuel,M0015,0
+S0028,"Je n'ai plus de comprimés, il me faut une nouvelle prescription",MG,MG,fr,manuel,M0016,0
+S0029,"n7eb nchouf tbib 3am, 3andi barcha ma 3maltech check-up",MG,MG,darija,manuel,M0017,1
+S0030,nheb certificat lel 5edma jdida,MG,MG,darija,manuel,M0018,0
+S0031,"lazemni wasfa jdida, kmelt eddwe",MG,MG,mixte,manuel,M0019,1
+S0032,"n7eb nwa9ef edokhan, fama chkoun y3awenni ?",MG,MG,darija,manuel,M0020,1
+S0033,"bech nemchi lel 7aj, lazemni vaccins",MG,MG,mixte,manuel,M0021,1
+S0034,n7eb maw3ed m3a tbib el 3ayla,MG,MG,darija,manuel,M0022,1
+S0035,n7eb na3mel vaccin grippe 9bal echte,MG,MG,mixte,manuel,M0023,1
+S0036,certificat medical lel club mta3 weldi,MG,MG,mixte,manuel,M0024,0
+S0037,Il me faudrait un rendez-vous pour la visite du premier mois de mon bébé,PED,PED,fr,gabarit,G0025,1
+S0038,"Bonjour, c'est pour la visite du premier mois de mon bébé",PED,PED,fr,gabarit,G0025,1
+S0039,"Bonjour, c'est pour les vaccins de ma fille de deux mois",PED,PED,fr,gabarit,G0026,1
+S0040,Je cherche un créneau pour les vaccins de ma fille de deux mois,PED,PED,fr,gabarit,G0026,1
+S0041,"J'appelle pour un médecin pour enfants, mon fils a cinq ans, s'il vous plaît",PED,PED,fr,gabarit,G0027,0
+S0042,"Bonjour, c'est pour un médecn pour enfants, mon fils a cinq ans",PED,PED,fr,gabarit+fautes,G0027,0
+S0043,"Il me faudrait un rendez-vous pour faire suivre la croissance de mon garçon, il est petit pour son âge",PED,PED,fr,gabarit,G0028,1
+S0044,"Bonjour, je souhaite prendre rendez-vous pour faire suivre la croissance de mon garçon, il est petit pour son âge",PED,PED,fr,gabarit,G0028,1
+S0045,Je voudrais un rendez-vous pour le contrôle des neuf mois du petit,PED,PED,fr,gabarit,G0029,1
+S0046,"Bonjour, c'est pour le contrôle des neuf mois du petit",PED,PED,fr,gabarit,G0029,1
+S0047,Il me faudrait un rendez-vous pour un certificat pour l'école de mon fils,PED,PED,fr,gabarit,G0030,1
+S0048,"J'appelle pour un certifcat pour l'école de mon fils, s'il vous plaît",PED,PED,fr,gabarit+fautes,G0030,1
+S0049,C'est possible cette semaine pour le suivi de mon nouveau-né qui sort de la maternité ?,PED,PED,fr,gabarit,G0031,1
+S0050,"J'appelle pour le suivi de mon nouveau-né qui sort de la maternité, s'il vous plaît",PED,PED,fr,gabarit,G0031,1
+S0051,"C'est possible cette semaine pour un médecin spécialisé dans les enfants, pour ma fille de trois ans ?",PED,PED,fr,gabarit,G0032,0
+S0052,"Bonjour, c'est pour un médecin spécailisé dans les enfants, pour ma fille de trois ans",PED,PED,fr,gabarit+fautes,G0032,0
+S0053,"Bonjour, je souhaite prendre rendez-vous pour vérifier si mon fils est allergique à certains aliments",PED,PED,fr,gabarit,G0033,0
+S0054,Je cherche un cérneau pour vérifier si mon fils est allergique à certains aliments,PED,PED,fr,gabarit+fautes,G0033,0
+S0055,C'est possible cette semaine pour le suivi de l'asthme de ma petite ?,PED,PED,fr,gabarit,G0034,0
+S0056,Je voudrais un rendez-vous pour le suivi de l'asthme de ma petite,PED,PED,fr,gabarit,G0034,0
+S0057,"Bonjour, c'est pour peser et mesurer mon bébé comme chaque mois",PED,PED,fr,gabarit,G0035,1
+S0058,C'est possible cette semaine pour peser et mesurer mon bébé comme chaque mois ?,PED,PED,fr,gabarit,G0035,1
+S0059,"Bonjour, je souhaite prendre rendez-vous pour le rappel de vaccin de mon enfant de six ans",PED,PED,fr,gabarit,G0036,0
+S0060,Je cherche un créneau pour le rappel de vacicn de mon enfant de six ans,PED,PED,fr,gabarit+fautes,G0036,0
+S0061,Je cherche un médecin pour mon bébé de quatre mois,PED,PED,fr,manuel,M0037,1
+S0062,"Ma fille a ses vaccins à faire, c'est avec qui ?",PED,PED,fr,manuel,M0038,0
+S0063,Mon fils doit avoir sa visite de contrôle d'enfant,PED,PED,fr,manuel,M0039,1
+S0064,Le carnet de santé dit qu'il faut la visite du neuvième mois,PED,PED,fr,manuel,M0040,1
+S0065,"n7eb maw3ed l binti esghira, 3andha 3am",PED,PED,darija,manuel,M0041,0
+S0066,weldi lazmou tal9i7 mta3 4 chhour,PED,PED,darija,manuel,M0042,1
+S0067,n7eb tbib s8ar l weldi,PED,PED,darija,manuel,M0043,0
+S0068,binti lazmha certificat lel 9raya,PED,PED,mixte,manuel,M0044,1
+S0069,nheb nchouf tbib atfal l bébé,PED,PED,mixte,manuel,M0045,0
+S0070,el bébé lazmou contrôle mta3 chhar,PED,PED,mixte,manuel,M0046,0
+S0071,"weldi s8ir 3la 3omrou, n7eb nchouf el croissance mte3ou",PED,PED,mixte,manuel,M0047,1
+S0072,"n7eb maw3ed lel s8ir mta3i, 3andou 9 chhour",PED,PED,darija,manuel,M0048,0
+S0073,"Je cherche un créneau pour le suivi de ma grossesse, je suis à deux mois",GYN,GYN,fr,gabarit,G0049,1
+S0074,"C'est possible cette semaine pour le suivi de ma grossesse, je suis à deux mois ?",GYN,GYN,fr,gabarit,G0049,1
+S0075,Je voudrais un rendez-vous pour le frottis de contrôle que je fais tous les trois ans,GYN,GYN,fr,gabarit,G0050,1
+S0076,Il me faudrait un rendez-vous pour le frottis de contrôle que je fais tous les trois ans,GYN,GYN,fr,gabarit,G0050,1
+S0077,Je cherche un créneau pour me faire poser un stérilet,GYN,GYN,fr,gabarit,G0051,1
+S0078,"Bonjour, je souhaite prendre rendez-vous pour me faire poser un stérilet",GYN,GYN,fr,gabarit,G0051,1
+S0079,"Bonjour, c'est pour enlever mon stérilet",GYN,GYN,fr,gabarit,G0052,1
+S0080,Est-ce que je peux venir pour nelever mon stérilet ?,GYN,GYN,fr,gabarit+fautes,G0052,1
+S0081,Je cherche un créneau pour parler de contraception avec une spécialiste,GYN,GYN,fr,gabarit,G0053,1
+S0082,C'est possible cette semaine pour parler de contraception avec une spécialiste ?,GYN,GYN,fr,gabarit,G0053,1
+S0083,"Bonjour, c'est pour l'échographie des douze semaines",GYN,GYN,fr,gabarit,G0054,0
+S0084,"Bonjour, je souhaite prendre rendez-vous pour l'échographie des douze semaines",GYN,GYN,fr,gabarit,G0054,0
+S0085,"J'appelle pour l'écho morphologique du deuxième trimestre, s'il vous plaît",GYN,GYN,fr,gabarit,G0055,1
+S0086,"Bonjour, c'est pour l'écho morpholoigque du deuxième trimestre",GYN,GYN,fr,gabarit+fautes,G0055,1
+S0087,Je voudrais un rendez-vous pour la visite après mon accouchement,GYN,GYN,fr,gabarit,G0056,1
+S0088,Je chherche un créneau pour la visite après mon accouchement,GYN,GYN,fr,gabarit+fautes,G0056,1
+S0089,Je cherche un créneau pour un bilan parce qu'on n'arrive pas à avoir un bébé,GYN,GYN,fr,gabarit,G0057,0
+S0090,"Bonjour, c'est pour un bilan parce qu'on n'arrive pas à aoir un bébé",GYN,GYN,fr,gabarit+fautes,G0057,0
+S0091,C'est possible cette semaine pour parler de la ménopause avec un médecin ?,GYN,GYN,fr,gabarit,G0058,1
+S0092,"Bonjour, je souhaite prendre rendez-vous pour parler de la ménopause avec un méecin",GYN,GYN,fr,gabarit+fautes,G0058,1
+S0093,C'est possible cette semaine pour la dernière échographie avant l'accouchement ?,GYN,GYN,fr,gabarit,G0059,0
+S0094,Je cherche un créneau pour la dernière échographie avannt l'accouchement,GYN,GYN,fr,gabarit+fautes,G0059,0
+S0095,"J'appelle pour un médecin pour femmes, c'est mon contrôle annuel, s'il vous plaît",GYN,GYN,fr,gabarit,G0060,0
+S0096,"Je cherche un créneau pour un médecin pour femmes, c'est mon contrôle annuel",GYN,GYN,fr,gabarit,G0060,0
+S0097,"Je suis enceinte, je voudrais être suivie chez vous",GYN,GYN,fr,manuel,M0061,1
+S0098,"J'ai accouché il y a six semaines, je dois faire ma visite",GYN,GYN,fr,manuel,M0062,0
+S0099,Je voudrais changer de moyen de contraception,GYN,GYN,fr,manuel,M0063,1
+S0100,Il faut que je fasse mon frottis cette année,GYN,GYN,fr,manuel,M0064,1
+S0101,"ena 7amel fi chhar el theleth, n7eb na3mel suivi",GYN,GYN,mixte,manuel,M0065,1
+S0102,n7eb nna77i el stérilet,GYN,GYN,mixte,manuel,M0066,1
+S0103,nheb maw3ed 3and tbiba nsa,GYN,GYN,darija,manuel,M0067,0
+S0104,n7eb na3mel écho mta3 el 7mal,GYN,GYN,mixte,manuel,M0068,0
+S0105,"ba3d ma weldt, lazemni contrôle",GYN,GYN,mixte,manuel,M0069,0
+S0106,n7eb n7ot stérilet,GYN,GYN,mixte,manuel,M0070,1
+S0107,"mrti 7amel, n7ebou nchoufou tbib",GYN,GYN,darija,manuel,M0071,1
+S0108,n7eb na3mel frottis,GYN,GYN,mixte,manuel,M0072,1
+S0109,"J'appelle pour un électrocardiogramme demandé par mon médecin, s'il vous plaît",CAR,CAR,fr,gabarit,G0073,1
+S0110,Il me faudrait un rendez-vous pour un électrocardiogramme demnadé par mon médecin,CAR,CAR,fr,gabarit+fautes,G0073,1
+S0111,C'est possible cette semaine pour une échographie du cœur ?,CAR,CAR,fr,gabarit,G0074,1
+S0112,Je vourais un rendez-vous pour une échographie du cœur,CAR,CAR,fr,gabarit+fautes,G0074,1
+S0113,"J'appelle pour porter l'appareil qui enregistre le rythme du cœur pendant 24 heures, s'il vous plaît",CAR,CAR,fr,gabarit,G0075,1
+S0114,Je cerche un créneau pour porter l'appareil qui enregistre le rythme du cœur pendant 24 heures,CAR,CAR,fr,gabarit+fautes,G0075,1
+S0115,"Bonjour, c'est pour mesurer ma tension pendant une journée entière avec un boîtier",CAR,CAR,fr,gabarit,G0076,0
+S0116,Je voudrais un rendez-vous pour mesurer ma tension pendant une journée entière avec un boîtier,CAR,CAR,fr,gabarit,G0076,0
+S0117,"Bonjour, c'est pour un test d'effort sur vélo",CAR,CAR,fr,gabarit,G0077,1
+S0118,Je cherche un cérneau pour un test d'effort sur vélo,CAR,CAR,fr,gabarit+fautes,G0077,1
+S0119,Est-ce que je peux venir pour faire vérifier mon pacemaker ?,CAR,CAR,fr,gabarit,G0078,1
+S0120,Il me faudrait un rendez-vous pour faire vérifier mon pacemaker,CAR,CAR,fr,gabarit,G0078,1
+S0121,C'est possible cette semaine pour le bilan du cœur avant mon opération ?,CAR,CAR,fr,gabarit,G0079,0
+S0122,"Bonjour, c'est pour le bilan du cœur avant mon opération",CAR,CAR,fr,gabarit,G0079,0
+S0123,"Bonjour, je souhaite prendre rendez-vous pour un certificat du cœur pour faire du sport en compétition",CAR,CAR,fr,gabarit,G0080,0
+S0124,"Bonjour, c'est pour un certificat du cœur pour faire du sport en compétiition",CAR,CAR,fr,gabarit+fautes,G0080,0
+S0125,"Bonjour, je souhaite prendre rendez-vous pour un doppler des artères du cou",CAR,CAR,fr,gabarit,G0081,0
+S0126,"J'appelle pour un doppler des artères du cou, s'il vous plaît",CAR,CAR,fr,gabarit,G0081,0
+S0127,Je voudrais un rendez-vous pour mon contrôle annuel chez le spécialiste du cœur,CAR,CAR,fr,gabarit,G0082,0
+S0128,Il me faudrait un rendez-vous pour mon contrôle annuel chez le spécialiste du cœur,CAR,CAR,fr,gabarit,G0082,0
+S0129,"Bonjour, c'est pour faire contrôler mon cœur, mon père a eu des problèmes cardiaques",CAR,CAR,fr,gabarit,G0083,0
+S0130,"Je voudrais un rendez-vous pour faire contrôlr mon cœur, mon père a eu des problèmes cardiaques",CAR,CAR,fr,gabarit+fautes,G0083,0
+S0131,"J'appelle pour le suivi de mon cœur après mon infarctus de l'an dernier, s'il vous plaît",CAR,CAR,fr,gabarit,G0084,0
+S0132,"Bonjour, c'est pour le suivi de mon cœur après mon infarctus de l'an derrnier",CAR,CAR,fr,gabarit+fautes,G0084,0
+S0133,Le chirurgien veut un avis du spécialiste du cœur avant l'opération,CAR,CAR,fr,manuel,M0085,0
+S0134,Il faut que je fasse vérifier ma pile cardiaque,CAR,CAR,fr,manuel,M0086,1
+S0135,On m'a demandé un tracé du cœur pour mon dossier,CAR,CAR,fr,manuel,M0087,0
+S0136,Je voudrais un rendez-vous avec le médecin du cœur,CAR,CAR,fr,manuel,M0088,1
+S0137,n7eb na3mel électro mta3 el galb,CAR,CAR,mixte,manuel,M0089,1
+S0138,nheb nchouf tbib el 9alb,CAR,CAR,darija,manuel,M0090,1
+S0139,lazemni écho 3al galb,CAR,CAR,mixte,manuel,M0091,0
+S0140,"bouya 3andou pacemaker, lazmou contrôle",CAR,CAR,mixte,manuel,M0092,1
+S0141,n7eb na3mel test d'effort,CAR,CAR,mixte,manuel,M0093,1
+S0142,nheb maw3ed m3a docteur mta3 el galb,CAR,CAR,darija,manuel,M0094,0
+S0143,ommi lazemha holter,CAR,CAR,mixte,manuel,M0095,1
+S0144,9bal el opération lazemni bilan galb,CAR,CAR,mixte,manuel,M0096,0
+S0145,Est-ce que je peux venir pour faire examiner mes grains de beauté ?,DER,DER,fr,gabarit,G0097,1
+S0146,C'est possible cette semaine pour faire examiner mes grains de beeauté ?,DER,DER,fr,gabarit+fautes,G0097,1
+S0147,"Bonjour, c'est pour un traitement contre l'acné de mon fils",DER,DER,fr,gabarit,G0098,1
+S0148,Je voudrais un rendez-vous pour un traitement contre l'acné de mon fils,DER,DER,fr,gabarit,G0098,1
+S0149,Je voudrais un rendez-vous pour brûler une verrue sous le pied,DER,DER,fr,gabarit,G0099,1
+S0150,C'est possible cette semaine pour brûler une verrue sous le pied ?,DER,DER,fr,gabarit,G0099,1
+S0151,"J'appelle pour une épilation définitive au laser, s'il vous plaît",DER,DER,fr,gabarit,G0100,0
+S0152,"Bonjour, c'est pour une épilation définnitive au laser",DER,DER,fr,gabarit+fautes,G0100,0
+S0153,Je voudrais un rendez-vous pour un peeling du visage,DER,DER,fr,gabarit,G0101,1
+S0154,"Bonjour, c'est pour un peeling du visaage",DER,DER,fr,gabarit+fautes,G0101,1
+S0155,Je cherche un créneau pour une injection pour les rides,DER,DER,fr,gabarit,G0102,1
+S0156,"J'appelle pour une injection pour les rides, s'il vous plaît",DER,DER,fr,gabarit,G0102,1
+S0157,C'est possible cette semaine pour ma chute de cheveux ?,DER,DER,fr,gabarit,G0103,1
+S0158,"Bonjour, c'est pour ma hcute de cheveux",DER,DER,fr,gabarit+fautes,G0103,1
+S0159,Je voudrais un rendez-vous pour mon eczéma qui revient chaque hiver,DER,DER,fr,gabarit,G0104,1
+S0160,Il me faudraait un rendez-vous pour mon eczéma qui revient chaque hiver,DER,DER,fr,gabarit+fautes,G0104,1
+S0161,Est-ce que je peux venir pour le suivi de mon psoriasis ?,DER,DER,fr,gabarit,G0105,1
+S0162,Je voudrais un rendez-vous pour le suivi de mon psoriasis,DER,DER,fr,gabarit,G0105,1
+S0163,"Bonjour, c'est pour un médecin de la peau",DER,DER,fr,gabarit,G0106,0
+S0164,"Bonjour, je souhaite prendre rendez-vous pour un émdecin de la peau",DER,DER,fr,gabarit+fautes,G0106,0
+S0165,"J'appelle pour faire contrôler une tache qui a changé de couleur, s'il vous plaît",DER,DER,fr,gabarit,G0107,0
+S0166,C'est possible cette semaine pour farie contrôler une tache qui a changé de couleur ?,DER,DER,fr,gabarit+fautes,G0107,0
+S0167,Je voudrais un rendez-vous pour un prélèvement de peau demandé par mon médecin,DER,DER,fr,gabarit,G0108,0
+S0168,Je cherche un créneau pour un prélèvement de peau demandé par mon médeicn,DER,DER,fr,gabarit+fautes,G0108,0
+S0169,Je voudrais voir un spécialiste de la peau,DER,DER,fr,manuel,M0109,0
+S0170,"Je perds mes cheveux par poignées, je voudrais consulter",DER,DER,fr,manuel,M0110,1
+S0171,Je voudrais faire enlever mes poils au laser,DER,DER,fr,manuel,M0111,0
+S0172,Mon médecin veut qu'un spécialiste regarde mes grains de beauté,DER,DER,fr,manuel,M0112,1
+S0173,n7eb nchouf tbib jeld,DER,DER,darija,manuel,M0113,1
+S0174,"cha3ri tay7 barcha, n7eb nchouf tbib",DER,DER,darija,manuel,M0114,0
+S0175,n7eb na3mel laser lel chi3r,DER,DER,mixte,manuel,M0115,0
+S0176,"weldi 3andou boutons fi wejhou, n7eb traitement",DER,DER,mixte,manuel,M0116,0
+S0177,nheb nna77i verrue,DER,DER,mixte,manuel,M0117,1
+S0178,n7eb maw3ed lel peeling,DER,DER,mixte,manuel,M0118,1
+S0179,3andi grains de beauté n7eb n9assarhom,DER,DER,mixte,manuel,M0119,1
+S0180,tbib el jeld mawjoud ?,DER,DER,darija,manuel,M0120,1
+S0181,Il me faudrait un rendez-vous pour un test d'audition pour mon grand-père,ORL,ORL,fr,gabarit,G0121,1
+S0182,Est-ce que je peux veenir pour un test d'audition pour mon grand-père ?,ORL,ORL,fr,gabarit+fautes,G0121,1
+S0183,"Bonjour, je souhaite prendre rendez-vous pour enlever un bouchon de cire dans l'oreille",ORL,ORL,fr,gabarit,G0122,0
+S0184,"Bonjour, c'est pour enlever un bouchon de cire dans l'oreille",ORL,ORL,fr,gabarit,G0122,0
+S0185,"Je cherche un créneau pour faire regarder mes amygdales, elles reviennent tout le temps",ORL,ORL,fr,gabarit,G0123,1
+S0186,"J'appelle pour faaire regarder mes amygdales, elles reviennent tout le temps, s'il vous plaît",ORL,ORL,fr,gabarit+fautes,G0123,1
+S0187,"Bonjour, c'est pour les végétations de mon fils",ORL,ORL,fr,gabarit,G0124,1
+S0188,Je voudrais un rendez-vous pour les végétations de mon fils,ORL,ORL,fr,gabarit,G0124,1
+S0189,Je cherche un créneau pour un examen du nez avec une petite caméra,ORL,ORL,fr,gabarit,G0125,0
+S0190,"Bonjour, c'est pour un examen du nez avec une petite caméra",ORL,ORL,fr,gabarit,G0125,0
+S0191,"Bonjour, c'est pour mon ronflement, ma femme ne dort plus",ORL,ORL,fr,gabarit,G0126,1
+S0192,"C'est possible ctete semaine pour mon ronflement, ma femme ne dort plus ?",ORL,ORL,fr,gabarit+fautes,G0126,1
+S0193,"Je cherche un créneau pour un médecin des oreilles, du nez et de la gorge",ORL,ORL,fr,gabarit,G0127,0
+S0194,"C'est possible cette semaine pour un médecin des oreilles, du nez et de la gorge ?",ORL,ORL,fr,gabarit,G0127,0
+S0195,Je voudrais un rendez-vous pour mesurer mon audition pour un appareil auditif,ORL,ORL,fr,gabarit,G0128,0
+S0196,Il me faudrait un rendez-vous pour mesurer mon audition pour un appareil auditif,ORL,ORL,fr,gabarit,G0128,0
+S0197,Je cherche un créneau pour le suivi de ma sinusite chronique,ORL,ORL,fr,gabarit,G0129,1
+S0198,Il me faudrait un rendez-vous pour le suvi de ma sinusite chronique,ORL,ORL,fr,gabarit+fautes,G0129,1
+S0199,"Bonjour, c'est pour un examen du tympan de ma fille",ORL,ORL,fr,gabarit,G0130,1
+S0200,Il me faudrait un rendez-vous pour un examen du tympan de ma fille,ORL,ORL,fr,gabarit,G0130,1
+S0201,Je cherche un créneau pour faire déboucher mes oreilles,ORL,ORL,fr,gabarit,G0131,1
+S0202,Est-ce que je peux venir pour faire déboucher mes oreilles ?,ORL,ORL,fr,gabarit,G0131,1
+S0203,Il me faudrait un rendez-vous pour un bilan des sifflements que j'entends en permanence,ORL,ORL,fr,gabarit,G0132,0
+S0204,"Bonjour, c'est pour un bilan des sifflements que j'entends en permanence",ORL,ORL,fr,gabarit,G0132,0
+S0205,Je voudrais faire tester mon audition,ORL,ORL,fr,manuel,M0133,1
+S0206,Mon médecin m'envoie chez le spécialiste des oreilles,ORL,ORL,fr,manuel,M0134,0
+S0207,"Il faudrait opérer les amygdales de mon fils, je voudrais un avis",ORL,ORL,fr,manuel,M0135,1
+S0208,Je voudrais un lavage d'oreilles,ORL,ORL,fr,manuel,M0136,1
+S0209,n7eb na3mel test lel sam3,ORL,ORL,mixte,manuel,M0137,1
+S0210,nheb nchouf tbib wdhen,ORL,ORL,darija,manuel,M0138,1
+S0211,"jeddi mayesma3ch mli7, n7eb test",ORL,ORL,mixte,manuel,M0139,0
+S0212,weldi lazmou na77i el amygdales,ORL,ORL,mixte,manuel,M0140,1
+S0213,n7eb nna77i bouchon mel wdhen,ORL,ORL,mixte,manuel,M0141,1
+S0214,"nchakhar barcha fi elil, n7eb nchouf tbib",ORL,ORL,darija,manuel,M0142,0
+S0215,tbib el wdhnin w el 7a9 mawjoud ?,ORL,ORL,darija,manuel,M0143,0
+S0216,n7eb maw3ed ORL lel sinus,ORL,ORL,mixte,manuel,M0144,1
+S0217,Je cherche un créneau pour vérifier si j'ai besoin de nouveaux verres,OPH,OPH,fr,gabarit,G0145,0
+S0218,C'est possible cette semaine pour vérifier si j'ai besoin de nouveaux vrres ?,OPH,OPH,fr,gabarit+fautes,G0145,0
+S0219,"Bonjour, je souhaite prendre rendez-vous pour un fond d'œil, je suis diabétique",OPH,OPH,fr,gabarit,G0146,1
+S0220,"C'est posible cette semaine pour un fond d'œil, je suis diabétique ?",OPH,OPH,fr,gabarit+fautes,G0146,1
+S0221,Je cherche un créneau pour mesurer la pression dans mes yeux,OPH,OPH,fr,gabarit,G0147,0
+S0222,"Bonjour, c'est pour mesurer la pression dans mes yeux",OPH,OPH,fr,gabarit,G0147,0
+S0223,"Bonjour, je souhaite prendre rendez-vous pour le champ visuel demandé par mon médecin",OPH,OPH,fr,gabarit,G0148,1
+S0224,Je cehrche un créneau pour le champ visuel demandé par mon médecin,OPH,OPH,fr,gabarit+fautes,G0148,1
+S0225,Je voudrais un rendez-vous pour un examen de la rétine,OPH,OPH,fr,gabarit,G0149,1
+S0226,"Bonjour, je souhaite prenre rendez-vous pour un examen de la rétine",OPH,OPH,fr,gabarit+fautes,G0149,1
+S0227,"Je voudrais un rendez-vous pour ma cataracte, je voudrais un avis pour l'opération",OPH,OPH,fr,gabarit,G0150,1
+S0228,"Est-ce que je peux veir pour ma cataracte, je voudrais un avis pour l'opération ?",OPH,OPH,fr,gabarit+fautes,G0150,1
+S0229,"J'appelle pour mon fils qui louche un peu, s'il vous plaît",OPH,OPH,fr,gabarit,G0151,1
+S0230,Il me faudrait un rendez-vous pour mon fils qui loche un peu,OPH,OPH,fr,gabarit+fautes,G0151,0
+S0231,Est-ce que je peux venir pour des lentilles de contact ?,OPH,OPH,fr,gabarit,G0152,1
+S0232,"Bonjour, je souhaite prendre rendez-vous pour des lentilles de contact",OPH,OPH,fr,gabarit,G0152,1
+S0233,"Bonjour, je souhaite prendre rendez-vous pour une opération des yeux au laser pour ne plus porter de lunettes",OPH,OPH,fr,gabarit,G0153,1
+S0234,Je voudrais un rendez-vous pour une opération des yeux au lsaer pour ne plus porter de lunettes,OPH,OPH,fr,gabarit+fautes,G0153,1
+S0235,"J'appelle pour un médecin des yeux, s'il vous plaît",OPH,OPH,fr,gabarit,G0154,1
+S0236,Est-ce que je peux veir pour un médecin des yeux ?,OPH,OPH,fr,gabarit+fautes,G0154,0
+S0237,C'est possible cette semaine pour contrôler la vue de ma fille avant la rentrée ?,OPH,OPH,fr,gabarit,G0155,0
+S0238,"Bonjour, c'est pour contrôler la vue de ma fille avant la renttrée",OPH,OPH,fr,gabarit+fautes,G0155,0
+S0239,"J'appelle pour le suivi de mon glaucome, s'il vous plaît",OPH,OPH,fr,gabarit,G0156,1
+S0240,"Bonjour, c'est pour le suiivi de mon glaucome",OPH,OPH,fr,gabarit+fautes,G0156,1
+S0241,"Mes lunettes ne sont plus adaptées, je voudrais refaire ma correction",OPH,OPH,fr,manuel,M0157,1
+S0242,Je voudrais un rendez-vous chez le spécialiste des yeux,OPH,OPH,fr,manuel,M0158,0
+S0243,Ma mère doit faire contrôler sa cataracte,OPH,OPH,fr,manuel,M0159,1
+S0244,Je voudrais passer aux lentilles,OPH,OPH,fr,manuel,M0160,1
+S0245,n7eb nchouf tbib 3inin,OPH,OPH,darija,manuel,M0161,1
+S0246,"lazemni nbadel les lunettes, n7eb n9is na9ri",OPH,OPH,mixte,manuel,M0162,1
+S0247,"ommi 3andha cataracte, n7eb maw3ed",OPH,OPH,mixte,manuel,M0163,1
+S0248,binti lazemha contrôle 3inin 9bal el 9raya,OPH,OPH,darija,manuel,M0164,0
+S0249,n7eb na3mel fond d'oeil,OPH,OPH,mixte,manuel,M0165,1
+S0250,n7eb na3mel lentilles,OPH,OPH,mixte,manuel,M0166,1
+S0251,"weldi y5azer m3awej, n7eb tbib 3inin",OPH,OPH,darija,manuel,M0167,1
+S0252,n7eb na3mel laser lel 3inin bech nna77i el nadharat,OPH,OPH,darija,manuel,M0168,1
+S0253,Je cherche un créneau pour enlever le plâtre de mon fils,ORT,ORT,fr,gabarit,G0169,1
+S0254,"Bonjour, je souhaite prendre rendez-vous pour enelver le plâtre de mon fils",ORT,ORT,fr,gabarit+fautes,G0169,1
+S0255,"Bonjour, je souhaite prendre rendez-vous pour un avis sur une prothèse de hanche",ORT,ORT,fr,gabarit,G0170,1
+S0256,Il me faudrait un rendez-vous pour un avis sur une prothèse de hanche,ORT,ORT,fr,gabarit,G0170,1
+S0257,Il me faudrait un rendez-vous pour une infiltration dans l'épaule,ORT,ORT,fr,gabarit,G0171,1
+S0258,Je voudrais un rendez-vous pour une inifltration dans l'épaule,ORT,ORT,fr,gabarit+fautes,G0171,1
+S0259,Je cherche un créneau pour le contrôle après mon opération du genou,ORT,ORT,fr,gabarit,G0172,1
+S0260,Je voudrais un rendez-vous pour le contrôle après mon opréation du genou,ORT,ORT,fr,gabarit+fautes,G0172,1
+S0261,Il me faudrait un rendez-vous pour le suivi de ma fracture du poignet,ORT,ORT,fr,gabarit,G0173,0
+S0262,"J'appelle pour le suivi de ma fracture du poignet, s'il vous plaît",ORT,ORT,fr,gabarit,G0173,0
+S0263,"Bonjour, c'est pour un spécialiste des os et des articulations",ORT,ORT,fr,gabarit,G0174,0
+S0264,"J'appelle pour un spécialiste des os et des articulations, s'il vous plaît",ORT,ORT,fr,gabarit,G0174,0
+S0265,"J'appelle pour un avis chirurgical pour ma hernie discale, s'il vous plaît",ORT,ORT,fr,gabarit,G0175,1
+S0266,Est-ce que je peux venir pour un avis chirurgical pour ma hernie idscale ?,ORT,ORT,fr,gabarit+fautes,G0175,0
+S0267,"J'appelle pour mon canal carpien, on m'a parlé d'opération, s'il vous plaît",ORT,ORT,fr,gabarit,G0176,1
+S0268,"Est-ce que je peux venir pour mon canal carpien, on m'a pralé d'opération ?",ORT,ORT,fr,gabarit+fautes,G0176,1
+S0269,Il me faudrait un rendez-vous pour ma cheville après l'entorse du mois dernier,ORT,ORT,fr,gabarit,G0177,1
+S0270,C'est possible cette semaine pour ma cheville après l'entorse du mois dernier ?,ORT,ORT,fr,gabarit,G0177,1
+S0271,Je cherche un créneau pour mon ménisque déchiré,ORT,ORT,fr,gabarit,G0178,1
+S0272,C'est possible cette semaine pour mon méniisque déchiré ?,ORT,ORT,fr,gabarit+fautes,G0178,1
+S0273,Je cherche un créneau pour une prothèse du genou pour ma mère,ORT,ORT,fr,gabarit,G0179,1
+S0274,C'est possible cette semaine pour une prothèsse du genou pour ma mère ?,ORT,ORT,fr,gabarit+fautes,G0179,1
+S0275,Est-ce que je peux venir pour la consultation de contrôle de ma fracture ?,ORT,ORT,fr,gabarit,G0180,0
+S0276,Je cherche un créneau pour la consultation de contrôle de ma fracture,ORT,ORT,fr,gabarit,G0180,0
+S0277,On doit m'enlever le plâtre la semaine prochaine,ORT,ORT,fr,manuel,M0181,1
+S0278,Le généraliste m'envoie chez l'orthopédiste pour mon ménisque,ORT,ORT,fr,manuel,M0182,1
+S0279,Je voudrais un rendez-vous chez le chirurgien des os,ORT,ORT,fr,manuel,M0183,0
+S0280,Je dois revoir le chirurgien après ma prothèse,ORT,ORT,fr,manuel,M0184,0
+S0281,"weldi tkasret yeddou, n7eb contrôle",ORT,ORT,mixte,manuel,M0186,0
+S0282,ommi lazemha prothèse fi rokbetha,ORT,ORT,mixte,manuel,M0187,1
+S0283,n7eb nchouf tbib el 3dham,ORT,ORT,darija,manuel,M0188,1
+S0284,"ba3d el opération mta3 rokbti, lazemni contrôle",ORT,ORT,mixte,manuel,M0189,0
+S0285,n7eb infiltration fi ktfi,ORT,ORT,mixte,manuel,M0190,1
+S0286,n7eb maw3ed m3a orthopédiste,ORT,ORT,mixte,manuel,M0191,1
+S0287,"el ménisque mta3i ma9tou3, n7eb ra2y tbib",ORT,ORT,mixte,manuel,M0192,1
+S0288,"Bonjour, je souhaite prendre rendez-vous pour une fibroscopie de l'estomac",GAS,GAS,fr,gabarit,G0193,1
+S0289,Je cherche un créneau pour une fibroscopie de l'estomac,GAS,GAS,fr,gabarit,G0193,1
+S0290,"Je cherche un créneau pour une coloscopie de dépistage, j'ai cinquante ans",GAS,GAS,fr,gabarit,G0194,1
+S0291,"Est-ce que je peux venir pour une coloscopie de dépistage, j'ai cinqaunte ans ?",GAS,GAS,fr,gabarit+fautes,G0194,1
+S0292,Il me faudrait un rendez-vous pour le test du souffle pour la bactérie de l'estomac,GAS,GAS,fr,gabarit,G0195,1
+S0293,"J'appelle pour le test du souffle pour la bactérie de l'estomac, s'il vous lpaît",GAS,GAS,fr,gabarit+fautes,G0195,1
+S0294,C'est possible cette semaine pour le suivi de mon hépatite ?,GAS,GAS,fr,gabarit,G0196,1
+S0295,"Bonjour, je souhaite prendre rendez-vous pour le suivi de mon hépatite",GAS,GAS,fr,gabarit,G0196,1
+S0296,Est-ce que je peux venir pour un spécialiste du foie ?,GAS,GAS,fr,gabarit,G0197,1
+S0297,Il me faudrait un rendez-vous pour un spcialiste du foie,GAS,GAS,fr,gabarit+fautes,G0197,1
+S0298,Je cherche un créneau pour mon reflux qui ne passe pas malgré le traitement,GAS,GAS,fr,gabarit,G0198,1
+S0299,"Bonjour, c'est pour mon reflux qui ne passe pas malgré le traitement",GAS,GAS,fr,gabarit,G0198,1
+S0300,Est-ce que je peux venir pour mes hémorroïdes ?,GAS,GAS,fr,gabarit,G0199,1
+S0301,Je voudrais un rendez-vous pour mes hémmorroïdes,GAS,GAS,fr,gabarit+fautes,G0199,1
+S0302,"Bonjour, je souhaite prendre rendez-vous pour un régime sans gluten, on soupçonne une maladie cœliaque",GAS,GAS,fr,gabarit,G0200,1
+S0303,"Il me faudrait un rendez-vous pour un régime sans gluten, on soupçonne une maladie cœliaque",GAS,GAS,fr,gabarit,G0200,1
+S0304,"Bonjour, je souhaite prendre rendez-vous pour un spécialiste de la digestion",GAS,GAS,fr,gabarit,G0201,0
+S0305,"J'appelle pour un sécialiste de la digestion, s'il vous plaît",GAS,GAS,fr,gabarit+fautes,G0201,0
+S0306,"Bonjour, je souhaite prendre rendez-vous pour le contrôle après l'ablation de mes polypes",GAS,GAS,fr,gabarit,G0202,0
+S0307,"Bonjour, c'est pour le contrôle après l'ablation de mes polypees",GAS,GAS,fr,gabarit+fautes,G0202,0
+S0308,Je voudrais un rendez-vous pour la caméra dans l'estomac prescrite par mon médecin,GAS,GAS,fr,gabarit,G0203,0
+S0309,Je cherhe un créneau pour la caméra dans l'estomac prescrite par mon médecin,GAS,GAS,fr,gabarit+fautes,G0203,0
+S0310,C'est possible cette semaine pour un examen de l'intestin ?,GAS,GAS,fr,gabarit,G0204,0
+S0311,Il me faudrait un rendez-vous pour un examen de l'intestin,GAS,GAS,fr,gabarit,G0204,0
+S0312,"On m'a prescrit une coloscopie, je voudrais une date",GAS,GAS,fr,manuel,M0205,1
+S0313,Je voudrais voir un gastro-entérologue,GAS,GAS,fr,manuel,M0206,1
+S0314,Je dois faire un examen de l'estomac par la bouche,GAS,GAS,fr,manuel,M0207,0
+S0315,Mon médecin m'envoie chez le spécialiste du ventre,GAS,GAS,fr,manuel,M0208,0
+S0316,n7eb na3mel fibroscopie,GAS,GAS,mixte,manuel,M0209,1
+S0317,nheb nchouf tbib el kerch,GAS,GAS,darija,manuel,M0210,1
+S0318,lazemni coloscopie,GAS,GAS,mixte,manuel,M0211,1
+S0319,"3andi hépatite, n7eb suivi m3a tbib kebda",GAS,GAS,mixte,manuel,M0212,1
+S0320,n7eb na3mel test helicobacter,GAS,GAS,mixte,manuel,M0213,1
+S0321,n7eb maw3ed m3a gastro,GAS,GAS,mixte,manuel,M0214,1
+S0322,tbib el ma3da mawjoud ?,GAS,GAS,darija,manuel,M0215,0
+S0323,bouya lazmou fibroscopie mta3 el ma3da,GAS,GAS,mixte,manuel,M0216,1
+S0324,Il me faudrait un rendez-vous pour le suivi de mon diabète,END,END,fr,gabarit,G0217,1
+S0325,"Bonjour, je souhaite prendre rendez-vous pour le suivi de mon diabète",END,END,fr,gabarit,G0217,1
+S0326,"Bonjour, je souhaite prendre rendez-vous pour un spécialiste de la thyroïde",END,END,fr,gabarit,G0218,1
+S0327,C'est possible cette semaine pour un spécialiste de la thyroïde ?,END,END,fr,gabarit,G0218,1
+S0328,C'est possible cette semaine pour une échographie de la thyroïde ?,END,END,fr,gabarit,G0219,1
+S0329,"Bonjour, c'est pour une échographie de la thyroïde",END,END,fr,gabarit,G0219,1
+S0330,C'est possible cette semaine pour apprendre à faire mes injections d'insuline ?,END,END,fr,gabarit,G0220,1
+S0331,"J'appelle pour apprendre à fairre mes injections d'insuline, s'il vous plaît",END,END,fr,gabarit+fautes,G0220,1
+S0332,C'est possible cette semaine pour un capteur pour mesurer mon sucre en continu ?,END,END,fr,gabarit,G0221,1
+S0333,Il me faudrait un rendez-vous pour un capteur pour mesurer mon uscre en continu,END,END,fr,gabarit+fautes,G0221,1
+S0334,Je cherche un créneau pour un programme pour perdre du poids,END,END,fr,gabarit,G0222,1
+S0335,"Bonjour, c'est pour un programme pour prdre du poids",END,END,fr,gabarit+fautes,G0222,1
+S0336,Est-ce que je peux venir pour un régime avec une diététicienne ?,END,END,fr,gabarit,G0223,1
+S0337,"Bonjour, c'est pour un réime avec une diététicienne",END,END,fr,gabarit+fautes,G0223,1
+S0338,"Bonjour, je souhaite prendre rendez-vous pour un médecin des hormones",END,END,fr,gabarit,G0224,0
+S0339,"J'appelle pour un médecin des hormones, s'il vous plît",END,END,fr,gabarit+fautes,G0224,0
+S0340,"J'appelle pour mon goitre, s'il vous plaît",END,END,fr,gabarit,G0225,1
+S0341,"Bonjour, je souhaite prendre rendez-vous pour mon ogitre",END,END,fr,gabarit+fautes,G0225,0
+S0342,"Bonjour, je souhaite prendre rendez-vous pour le contrôle de mon diabète tous les trois mois",END,END,fr,gabarit,G0226,1
+S0343,"J'appelle pour le contrôle de mon diabète tous les troois mois, s'il vous plaît",END,END,fr,gabarit+fautes,G0226,1
+S0344,"Bonjour, je souhaite prendre rendez-vous pour un suivi nutritionnel pour mon fils en surpoids",END,END,fr,gabarit,G0227,1
+S0345,Je cherche un créneau pour un suivi nutritionnel pour mon fils en surpoids,END,END,fr,gabarit,G0227,1
+S0346,"J'appelle pour équilibrer mon sucre, mes chiffres sont trop hauts, s'il vous plaît",END,END,fr,gabarit,G0228,0
+S0347,"C'est possible cette semaine pour équilibrr mon sucre, mes chiffres sont trop hauts ?",END,END,fr,gabarit+fautes,G0228,0
+S0348,"Je suis diabétique, je voudrais un suivi",END,END,fr,manuel,M0229,0
+S0349,Je voudrais voir un endocrinologue,END,END,fr,manuel,M0230,1
+S0350,Mon médecin veut qu'un spécialiste regarde ma thyroïde,END,END,fr,manuel,M0231,0
+S0351,Je voudrais un rendez-vous avec la nutritionniste,END,END,fr,manuel,M0232,1
+S0352,"3andi sokkor, n7eb suivi",END,END,mixte,manuel,M0233,1
+S0353,n7eb nchouf tbib sokkor,END,END,darija,manuel,M0234,1
+S0354,lazemni capteur lel sokkor,END,END,mixte,manuel,M0235,1
+S0355,n7eb ne5ou régime bech nna9es el miz,END,END,mixte,manuel,M0236,1
+S0356,"3andi thyroïde, n7eb maw3ed",END,END,mixte,manuel,M0237,1
+S0357,n7eb nta3allem nedhreb el insuline,END,END,mixte,manuel,M0238,1
+S0358,"ommi 3andha sokkor, lazemha contrôle",END,END,mixte,manuel,M0239,1
+S0359,n7eb maw3ed m3a diététicienne,END,END,mixte,manuel,M0240,1
+S0360,"Bonjour, je souhaite prendre rendez-vous pour un électroencéphalogramme",NEU,NEU,fr,gabarit,G0241,1
+S0361,Est-ce que je peux venir pour un électroencéphalogramme ?,NEU,NEU,fr,gabarit,G0241,1
+S0362,"Bonjour, je souhaite prendre rendez-vous pour un examen des nerfs du bras",NEU,NEU,fr,gabarit,G0242,1
+S0363,Il me faudrait un rendez-vous pour un eaxmen des nerfs du bras,NEU,NEU,fr,gabarit+fautes,G0242,1
+S0364,Je voudrais un rendez-vous pour le suivi de mes migraines,NEU,NEU,fr,gabarit,G0243,1
+S0365,"J'appelle pour le suivi de mes migraines, s'il vous plaît",NEU,NEU,fr,gabarit,G0243,1
+S0366,Je voudrais un rendez-vous pour ma mère qui perd la mémoire,NEU,NEU,fr,gabarit,G0244,1
+S0367,C'est possible cette semaine pour ma mère qui perd la mémoire ?,NEU,NEU,fr,gabarit,G0244,1
+S0368,Est-ce que je peux venir pour le suivi de l'épilepsie de mon fils ?,NEU,NEU,fr,gabarit,G0245,1
+S0369,"Bonjour, je souhhaite prendre rendez-vous pour le suivi de l'épilepsie de mon fils",NEU,NEU,fr,gabarit+fautes,G0245,1
+S0370,Il me faudrait un rendez-vous pour le suivi de ma sclérose en plaques,NEU,NEU,fr,gabarit,G0246,1
+S0371,"Bonjour, c'est pour le suivi de ma sclérrose en plaques",NEU,NEU,fr,gabarit+fautes,G0246,1
+S0372,"Bonjour, je souhaite prendre rendez-vous pour un médecin des nerfs",NEU,NEU,fr,gabarit,G0247,0
+S0373,Est-ce que je peux venir pour un médecin des nerfs ?,NEU,NEU,fr,gabarit,G0247,0
+S0374,"C'est possible cette semaine pour un avis spécialisé, mon père a des troubles de mémoire ?",NEU,NEU,fr,gabarit,G0248,1
+S0375,"Je voudrais un rendez-vous pour un avis spécialisé, mon père a des troubles de mémoire",NEU,NEU,fr,gabarit,G0248,1
+S0376,Je voudrais un rendez-vous pour l'enregistrement de l'activité du cerveau,NEU,NEU,fr,gabarit,G0249,0
+S0377,Est-ce que je peux venr pour l'enregistrement de l'activité du cerveau ?,NEU,NEU,fr,gabarit+fautes,G0249,0
+S0378,Je voudrais un rendez-vous pour un bilan de la mémoire,NEU,NEU,fr,gabarit,G0250,0
+S0379,"Bonjour, c'est pour un biln de la mémoire",NEU,NEU,fr,gabarit+fautes,G0250,1
+S0380,"J'appelle pour un spécialiste du cerveau, s'il vous plaît",NEU,NEU,fr,gabarit,G0251,0
+S0381,"Bonjour, c'est pour un spéciialiste du cerveau",NEU,NEU,fr,gabarit+fautes,G0251,0
+S0382,Je cherche un créneau pour un électromyogramme prescrit par mon médecin,NEU,NEU,fr,gabarit,G0252,1
+S0383,"Bonjour, je souhaite prendre rendez-vous pour un électromyogramme prescrit par mon médeicn",NEU,NEU,fr,gabarit+fautes,G0252,1
+S0384,Je voudrais voir un neurologue,NEU,NEU,fr,manuel,M0253,1
+S0385,Mon fils doit faire un EEG,NEU,NEU,fr,manuel,M0254,1
+S0386,"Mon père oublie tout, on voudrait un bilan",NEU,NEU,fr,manuel,M0255,0
+S0387,"Je suis suivie pour une sclérose en plaques, je viens d'arriver dans la région",NEU,NEU,fr,manuel,M0256,1
+S0388,n7eb nchouf tbib a3sab,NEU,NEU,darija,manuel,M0257,0
+S0389,"weldi 3andou épilepsie, n7eb suivi",NEU,NEU,mixte,manuel,M0258,1
+S0390,"ommi wallet tensa barcha, n7eb bilan mémoire",NEU,NEU,mixte,manuel,M0259,0
+S0391,lazemni EEG,NEU,NEU,mixte,manuel,M0260,1
+S0392,n7eb na3mel EMG lel yed,NEU,NEU,mixte,manuel,M0261,1
+S0393,n7eb maw3ed m3a neurologue,NEU,NEU,mixte,manuel,M0262,1
+S0394,"bouya ynassa barcha, n7ebou nchoufou tbib",NEU,NEU,darija,manuel,M0263,0
+S0395,"3andi migraine, n7eb suivi m3a spécialiste",NEU,NEU,mixte,manuel,M0264,1
+S0396,"Bonjour, c'est pour un test de souffle",PNE,PNE,fr,gabarit,G0265,0
+S0397,"Bonjour, je souhaite prendre rendez-vous pour un test de souffle",PNE,PNE,fr,gabarit,G0265,0
+S0398,Je cherche un créneau pour mon asthme,PNE,PNE,fr,gabarit,G0266,1
+S0399,Je voudrais un rendez-vous pour mon asthme,PNE,PNE,fr,gabarit,G0266,1
+S0400,Je cherche un créneau pour un enregistrement de ma respiration pendant la nuit,PNE,PNE,fr,gabarit,G0267,1
+S0401,C'est possible cette semaine pour un enregistrement de ma respiration pendant la nuit ?,PNE,PNE,fr,gabarit,G0267,1
+S0402,"Bonjour, je souhaite prendre rendez-vous pour des tests d'allergie au pollen",PNE,PNE,fr,gabarit,G0268,1
+S0403,"J'appelle pour des tests d'allergie au pollen, s'il vous plaît",PNE,PNE,fr,gabarit,G0268,1
+S0404,"J'appelle pour ma bronchite chronique de fumeur, s'il vous plaît",PNE,PNE,fr,gabarit,G0269,1
+S0405,Je voudrais un rendez-vous pour ma bronchite chronique de fumeur,PNE,PNE,fr,gabarit,G0269,1
+S0406,"J'appelle pour un spécialiste des poumons, s'il vous plaît",PNE,PNE,fr,gabarit,G0270,0
+S0407,Je voudrais un rendez-vous pour un spécialiste des poumons,PNE,PNE,fr,gabarit,G0270,0
+S0408,Je cherche un créneau pour une spirométrie,PNE,PNE,fr,gabarit,G0271,1
+S0409,"Bonjour, je souhaite prendre rendez-vous pour une spirométrie",PNE,PNE,fr,gabarit,G0271,1
+S0410,"Bonjour, c'est pour le suivi de ma BPCO",PNE,PNE,fr,gabarit,G0272,1
+S0411,"Bonjour, je souhaite prendre rendez-vous pour le suivi de ma BPCO",PNE,PNE,fr,gabarit,G0272,1
+S0412,Je voudrais un rendez-vous pour les tests cutanés pour les allergies respiratoires,PNE,PNE,fr,gabarit,G0273,1
+S0413,Est-ce que je peux venir pour les tests cutanés pour les allergies respiratoires ?,PNE,PNE,fr,gabarit,G0273,1
+S0414,"Il me faudrait un rendez-vous pour un médecin des poumons, j'ai fumé pendant trente ans",PNE,PNE,fr,gabarit,G0274,1
+S0415,"Je voudrais un rendez-vous pour un médecin des poumons, j'ai fumé pendant trente ans",PNE,PNE,fr,gabarit,G0274,1
+S0416,Il me faudrait un rendez-vous pour un contrôle de mes poumons,PNE,PNE,fr,gabarit,G0275,0
+S0417,Je voudrais un rendez-vous pour un contrôle de mes poumons,PNE,PNE,fr,gabarit,G0275,0
+S0418,C'est possible cette semaine pour l'examen du sommeil prescrit par mon médecin ?,PNE,PNE,fr,gabarit,G0276,0
+S0419,Je voudrais un rendez-vous pour l'examen du sommeil prescriit par mon médecin,PNE,PNE,fr,gabarit+fautes,G0276,0
+S0420,Je voudrais voir un pneumologue,PNE,PNE,fr,manuel,M0277,1
+S0421,"Je suis asthmatique, je voudrais un suivi",PNE,PNE,fr,manuel,M0278,0
+S0422,Mon médecin m'a demandé des explorations respiratoires,PNE,PNE,fr,manuel,M0279,1
+S0423,n7eb nchouf tbib ri2a,PNE,PNE,darija,manuel,M0281,0
+S0424,"3andi asthme, n7eb suivi",PNE,PNE,mixte,manuel,M0282,1
+S0425,n7eb na3mel test allergie,PNE,PNE,mixte,manuel,M0283,1
+S0426,lazemni spirométrie,PNE,PNE,mixte,manuel,M0284,1
+S0427,n7eb maw3ed m3a pneumologue,PNE,PNE,mixte,manuel,M0285,1
+S0428,"bouya 3andou BPCO, lazmou contrôle",PNE,PNE,mixte,manuel,M0286,1
+S0429,n7eb na3mel test souffle,PNE,PNE,mixte,manuel,M0287,0
+S0430,tbib el sadr w el ri2a mawjoud ?,PNE,PNE,darija,manuel,M0288,0
+S0431,Est-ce que je peux venir pour une échographie de la prostate ?,URO,URO,fr,gabarit,G0289,1
+S0432,"J'appelle pour une échographie de la prostate, s'il vous plîat",URO,URO,fr,gabarit+fautes,G0289,1
+S0433,C'est possible cette semaine pour mes calculs aux reins ?,URO,URO,fr,gabarit,G0290,1
+S0434,"J'appelle pour mes calculs aux reins, s'il vous plît",URO,URO,fr,gabarit+fautes,G0290,1
+S0435,"Bonjour, c'est pour un spermogramme",URO,URO,fr,gabarit,G0291,1
+S0436,Est-ce que je peux venir pour un spermogramme ?,URO,URO,fr,gabarit,G0291,1
+S0437,"J'appelle pour une débitmétrie, s'il vous plaît",URO,URO,fr,gabarit,G0292,1
+S0438,"Bonjour, je souhaite prendre rendez-vous pour une débitméttrie",URO,URO,fr,gabarit+fautes,G0292,1
+S0439,Je voudrais un rendez-vous pour une cystoscopie,URO,URO,fr,gabarit,G0293,1
+S0440,"J'appelle pour une cystoscopie, s'il vous plaît",URO,URO,fr,gabarit,G0293,1
+S0441,Est-ce que je peux venir pour un spécialiste des voies urinaires ?,URO,URO,fr,gabarit,G0294,0
+S0442,"J'appelle pour un spécialiste des voiies urinaires, s'il vous plaît",URO,URO,fr,gabarit+fautes,G0294,0
+S0443,Je cherche un créneau pour le suivi de ma prostate,URO,URO,fr,gabarit,G0295,0
+S0444,C'est possible ctte semaine pour le suivi de ma prostate ?,URO,URO,fr,gabarit+fautes,G0295,0
+S0445,"Bonjour, je souhaite prendre rendez-vous pour un bilan d'infertilité pour mon mari",URO,URO,fr,gabarit,G0296,0
+S0446,"J'appelle pour un bilan d'infertilité pour mon mari, s'il vous plaît",URO,URO,fr,gabarit,G0296,0
+S0447,"J'appelle pour un examen de la vessie par caméra, s'il vous plaît",URO,URO,fr,gabarit,G0297,0
+S0448,Il me faudrait un rendez-vous pour un examen de la vessie par caméa,URO,URO,fr,gabarit+fautes,G0297,0
+S0449,"Bonjour, c'est pour un médecin pour la prostate de mon père",URO,URO,fr,gabarit,G0298,0
+S0450,Est-ce que je peux venir pour un médecin pour la proostate de mon père ?,URO,URO,fr,gabarit+fautes,G0298,0
+S0451,Il me faudrait un rendez-vous pour le contrôle après mes coliques néphrétiques,URO,URO,fr,gabarit,G0299,0
+S0452,"J'appelle pour le contrôle après mes coliques néphrétiques, s'il vous plaît",URO,URO,fr,gabarit,G0299,0
+S0453,Il me faudrait un rendez-vous pour une échographie de la vessie,URO,URO,fr,gabarit,G0300,1
+S0454,"J'appelle pour une échographie de la vessie, s'il vous plaît",URO,URO,fr,gabarit,G0300,1
+S0455,Je voudrais voir un urologue,URO,URO,fr,manuel,M0301,1
+S0456,Mon mari doit faire un spermogramme,URO,URO,fr,manuel,M0302,1
+S0457,"On m'a trouvé des calculs, je voudrais un suivi",URO,URO,fr,manuel,M0303,0
+S0458,Mon père doit faire contrôler sa prostate,URO,URO,fr,manuel,M0304,0
+S0459,n7eb nchouf urologue,URO,URO,mixte,manuel,M0305,1
+S0460,"3andi hsat fel kelwa, n7eb suivi",URO,URO,darija,manuel,M0306,1
+S0461,bouya lazmou contrôle mta3 el prostate,URO,URO,mixte,manuel,M0307,0
+S0462,rajli lazmou spermogramme,URO,URO,mixte,manuel,M0308,1
+S0463,n7eb na3mel écho prostate,URO,URO,mixte,manuel,M0309,1
+S0464,n7eb maw3ed m3a tbib el kla,URO,URO,darija,manuel,M0310,0
+S0465,lazemni cystoscopie,URO,URO,mixte,manuel,M0311,1
+S0466,tbib el boul mawjoud ?,URO,URO,darija,manuel,M0312,0
+S0467,Il me faudrait un rendez-vous pour un détartrage,DEN,DEN,fr,gabarit,G0313,1
+S0468,Est-ce que je peux venir pour un détartrage ?,DEN,DEN,fr,gabarit,G0313,1
+S0469,Je cherche un créneau pour soigner une carie,DEN,DEN,fr,gabarit,G0314,1
+S0470,Est-ce que je peux venr pour soigner une carie ?,DEN,DEN,fr,gabarit+fautes,G0314,1
+S0471,Il me faudrait un rendez-vous pour arracher une dent de sagesse,DEN,DEN,fr,gabarit,G0315,1
+S0472,Je voudrais un rendez-vous pour arracher une dent de sagesse,DEN,DEN,fr,gabarit,G0315,1
+S0473,Est-ce que je peux venir pour une dévitalisation ?,DEN,DEN,fr,gabarit,G0316,1
+S0474,"Bonjour, c'est pour une déviatlisation",DEN,DEN,fr,gabarit+fautes,G0316,1
+S0475,Je cherche un créneau pour un blanchiment des dents,DEN,DEN,fr,gabarit,G0317,1
+S0476,Je voudrais un rendez-vous pour un blanchiment des dents,DEN,DEN,fr,gabarit,G0317,1
+S0477,Je cherche un créneau pour un appareil dentaire pour ma fille,DEN,DEN,fr,gabarit,G0318,1
+S0478,"Bonjour, c'est pour un appareil edntaire pour ma fille",DEN,DEN,fr,gabarit+fautes,G0318,1
+S0479,Est-ce que je peux venir pour une couronne ?,DEN,DEN,fr,gabarit,G0319,1
+S0480,C'est possibble cette semaine pour une couronne ?,DEN,DEN,fr,gabarit+fautes,G0319,1
+S0481,Est-ce que je peux venir pour un implant ?,DEN,DEN,fr,gabarit,G0320,0
+S0482,Il me faudrait un rendez-vous pour un implant,DEN,DEN,fr,gabarit,G0320,0
+S0483,C'est possible cette semaine pour une radio panoramique des dents ?,DEN,DEN,fr,gabarit,G0321,1
+S0484,Je voudrais un rendez-vous pour une radio panoramique des dents,DEN,DEN,fr,gabarit,G0321,1
+S0485,Je cherche un créneau pour un dentiste pour enfants,DEN,DEN,fr,gabarit,G0322,1
+S0486,"J'appelle pour un dentiste pour enfants, s'il vous paît",DEN,DEN,fr,gabarit+fautes,G0322,1
+S0487,Je cherche un créneau pour changer un plombage qui est tombé,DEN,DEN,fr,gabarit,G0323,1
+S0488,"Bonjour, je souhaaite prendre rendez-vous pour changer un plombage qui est tombé",DEN,DEN,fr,gabarit+fautes,G0323,1
+S0489,"Bonjour, c'est pour un nettoyage des dents",DEN,DEN,fr,gabarit,G0324,1
+S0490,Je cherche un créneau pour un nettoyage des dents,DEN,DEN,fr,gabarit,G0324,1
+S0491,Je voudrais un rendez-vous chez le dentiste,DEN,DEN,fr,manuel,M0325,1
+S0492,"Mon plombage est tombé, il faut le refaire",DEN,DEN,fr,manuel,M0326,1
+S0493,Je voudrais me faire blanchir les dents,DEN,DEN,fr,manuel,M0327,1
+S0494,Ma fille a besoin de bagues,DEN,DEN,fr,manuel,M0328,1
+S0495,n7eb nchouf tbib snan,DEN,DEN,darija,manuel,M0329,1
+S0496,lazemni n9alla3 dhers el 39al,DEN,DEN,darija,manuel,M0330,0
+S0497,n7eb na3mel détartrage,DEN,DEN,mixte,manuel,M0331,1
+S0498,binti lazemha appareil lel snan,DEN,DEN,mixte,manuel,M0332,1
+S0499,n7eb nsalla7 dhers,DEN,DEN,darija,manuel,M0333,0
+S0500,n7eb na3mel blanchiment,DEN,DEN,mixte,manuel,M0334,1
+S0501,n7eb implant,DEN,DEN,mixte,manuel,M0335,0
+S0502,weldi lazmou tbib snan lel s8ar,DEN,DEN,darija,manuel,M0336,1
+S0503,Je voudrais un rendez-vous pour des séances de rééducation du genou,KIN,KIN,fr,gabarit,G0337,1
+S0504,"Bonjour, c'est pour des séances de rééducation du geou",KIN,KIN,fr,gabarit+fautes,G0337,1
+S0505,"J'appelle pour la rééducation de mon dos, s'il vous plaît",KIN,KIN,fr,gabarit,G0338,1
+S0506,Je voudrais un rendez-vous pour la rééducation de mon dos,KIN,KIN,fr,gabarit,G0338,1
+S0507,"Bonjour, je souhaite prendre rendez-vous pour la rééducation de l'épaule après mon opération",KIN,KIN,fr,gabarit,G0339,1
+S0508,Je cherche un créneau pour la rééducation de l'épaule après mon opération,KIN,KIN,fr,gabarit,G0339,1
+S0509,"J'appelle pour la rééducation après mon plâtre, s'il vous plaît",KIN,KIN,fr,gabarit,G0340,1
+S0510,"Bonjour, je souhaite prendre rendez-vous pour la rééducation après mon plâtre",KIN,KIN,fr,gabarit,G0340,1
+S0511,C'est possible cette semaine pour la rééducation du périnée après mon accouchement ?,KIN,KIN,fr,gabarit,G0341,1
+S0512,"J'appelle pour la rééducation du périnée après mon accouchement, s'il vous palît",KIN,KIN,fr,gabarit+fautes,G0341,1
+S0513,Je voudrais un rendez-vous pour la kiné respiratoire de mon bébé,KIN,KIN,fr,gabarit,G0342,1
+S0514,Je cherche un créneau pour la kiné respiratoire de mon bébé,KIN,KIN,fr,gabarit,G0342,1
+S0515,"Bonjour, c'est pour un premier bilan chez le kiné",KIN,KIN,fr,gabarit,G0343,1
+S0516,"Bonjour, je souhaite prnedre rendez-vous pour un premier bilan chez le kiné",KIN,KIN,fr,gabarit+fautes,G0343,1
+S0517,"Bonjour, c'est pour dix séances de kiné prescrites par mon médecin",KIN,KIN,fr,gabarit,G0344,0
+S0518,C'est possible cette semaine pour dix séances de kiné prscrites par mon médecin ?,KIN,KIN,fr,gabarit+fautes,G0344,0
+S0519,Je voudrais un rendez-vous pour retrouver de la mobilité après ma fracture,KIN,KIN,fr,gabarit,G0345,1
+S0520,"J'appelle pour retrouver de la mobilité après ma fracture, s'il vous plît",KIN,KIN,fr,gabarit+fautes,G0345,1
+S0521,"J'appelle pour un kinésithérapeute, s'il vous plaît",KIN,KIN,fr,gabarit,G0346,0
+S0522,Est-ce que je peux venir pour un kinésithérapeute ?,KIN,KIN,fr,gabarit,G0346,0
+S0523,C'est possible cette semaine pour remuscler ma jambe après l'opération ?,KIN,KIN,fr,gabarit,G0347,0
+S0524,Je voudrais un rendez-vous pour remuscler ma jambe après l'opération,KIN,KIN,fr,gabarit,G0347,0
+S0525,Je cherche un créneau pour les séances de rééducation de mon père après sa prothèse,KIN,KIN,fr,gabarit,G0348,1
+S0526,"Bonjour, je souhaite prendre rendez-vous pour les séances de rééducation de mon père après sa prothèse",KIN,KIN,fr,gabarit,G0348,1
+S0527,J'ai une ordonnance pour des séances de kinésithérapie,KIN,KIN,fr,manuel,M0349,1
+S0528,Je voudrais un kiné pour ma rééducation,KIN,KIN,fr,manuel,M0350,0
+S0529,Mon bébé doit faire de la kiné respiratoire,KIN,KIN,fr,manuel,M0351,1
+S0530,Après mon accouchement on m'a prescrit une rééducation périnéale,KIN,KIN,fr,manuel,M0352,1
+S0531,n7eb na3mel séances kiné,KIN,KIN,mixte,manuel,M0353,0
+S0532,lazemni rééducation lel rokba,KIN,KIN,mixte,manuel,M0354,0
+S0533,ba3d el jebira lazemni kiné,KIN,KIN,mixte,manuel,M0355,0
+S0534,el bébé lazmou kiné respiratoire,KIN,KIN,mixte,manuel,M0356,1
+S0535,n7eb maw3ed m3a kiné lel dhar,KIN,KIN,mixte,manuel,M0357,0
+S0536,3andi wasfa mta3 10 séances kiné,KIN,KIN,mixte,manuel,M0358,0
+S0537,bouya lazmou rééducation ba3d el opération,KIN,KIN,mixte,manuel,M0359,0
+S0538,n7eb na3mel rééducation lel ktef,KIN,KIN,mixte,manuel,M0360,0
+S0539,"J'appelle pour une prise de sang, s'il vous plaît",LAB,LAB,fr,gabarit,G0361,1
+S0540,C'est possible cete semaine pour une prise de sang ?,LAB,LAB,fr,gabarit+fautes,G0361,1
+S0541,Je cherche un créneau pour une analyse du cholestérol,LAB,LAB,fr,gabarit,G0362,1
+S0542,"Bonjour, je souuhaite prendre rendez-vous pour une analyse du cholestérol",LAB,LAB,fr,gabarit+fautes,G0362,1
+S0543,Je cherche un créneau pour un dosage de la TSH,LAB,LAB,fr,gabarit,G0363,1
+S0544,"J'appelle pour un dosage de la TSH, s'il vous plaîît",LAB,LAB,fr,gabarit+fautes,G0363,1
+S0545,Je cherche un créneau pour l'hémoglobine glyquée,LAB,LAB,fr,gabarit,G0364,1
+S0546,C'est possible cette semaine pour l'hémoglobine glyquée ?,LAB,LAB,fr,gabarit,G0364,1
+S0547,C'est possible cette semaine pour un test de grossesse par prise de sang ?,LAB,LAB,fr,gabarit,G0365,1
+S0548,Je voudrais un rendez-vous pour un test de grossesse par prise de sang,LAB,LAB,fr,gabarit,G0365,1
+S0549,"Bonjour, je souhaite prendre rendez-vous pour une analyse d'urine",LAB,LAB,fr,gabarit,G0366,1
+S0550,Il me faudrait un rendez-vous pour une aalyse d'urine,LAB,LAB,fr,gabarit+fautes,G0366,1
+S0551,"J'appelle pour un bilan du foie, s'il vous plaît",LAB,LAB,fr,gabarit,G0367,1
+S0552,Il me faudrait un rendez-vous pour un bilan du foie,LAB,LAB,fr,gabarit,G0367,1
+S0553,"Bonjour, je souhaite prendre rendez-vous pour un bilan des reins",LAB,LAB,fr,gabarit,G0368,1
+S0554,Je cherche un créneau pour une sérologie,LAB,LAB,fr,gabarit,G0369,1
+S0555,C'est possible ctete semaine pour une sérologie ?,LAB,LAB,fr,gabarit+fautes,G0369,1
+S0556,C'est possible cette semaine pour une prise de sang à domicile pour ma grand-mère ?,LAB,LAB,fr,gabarit,G0370,1
+S0557,Est-ce que je peux venir pour une prise de sang à domciile pour ma grand-mère ?,LAB,LAB,fr,gabarit+fautes,G0370,1
+S0558,C'est possible cette semaine pour connaître mon groupe sanguin ?,LAB,LAB,fr,gabarit,G0371,1
+S0559,Je voudrais un rendez-vous pour connaître mon groupe sangguin,LAB,LAB,fr,gabarit+fautes,G0371,1
+S0560,"Bonjour, c'est pour un test PCR",LAB,LAB,fr,gabarit,G0372,1
+S0561,"Bonjour, je souhaite prenddre rendez-vous pour un test PCR",LAB,LAB,fr,gabarit+fautes,G0372,1
+S0562,Je voudrais faire des analyses de sang,LAB,LAB,fr,manuel,M0373,1
+S0563,Mon médecin m'a prescrit un bilan sanguin complet,LAB,LAB,fr,manuel,M0374,0
+S0564,Est-ce qu'une infirmière peut venir faire la prise de sang à la maison ?,LAB,LAB,fr,manuel,M0375,1
+S0565,"Je dois faire l'hyperglycémie provoquée, je suis enceinte",LAB,LAB,fr,manuel,M0376,0
+S0566,n7eb na3mel ta7lil dam,LAB,LAB,darija,manuel,M0377,1
+S0567,lazemni ta7lil cholestérol,LAB,LAB,mixte,manuel,M0378,1
+S0568,n7eb na3mel ta7lil boul,LAB,LAB,darija,manuel,M0379,1
+S0569,n7eb na3mel ta7lil grossesse,LAB,LAB,mixte,manuel,M0380,1
+S0570,"jedda mta3i ma tnajemch tji, fama prise de sang fel dar ?",LAB,LAB,mixte,manuel,M0381,1
+S0571,n7eb na3ref groupe sanguin mte3i,LAB,LAB,mixte,manuel,M0382,1
+S0572,lazemni test PCR bech nsafer,LAB,LAB,mixte,manuel,M0383,1
+S0573,"tbib kteb li ta7alil, n7eb na3melhom",LAB,LAB,darija,manuel,M0384,0
+S0574,"Bonjour, je souhaite prendre rendez-vous pour une radio des poumons",IMG,IMG,fr,gabarit,G0385,1
+S0575,C'est possible cette semaine pour une radio des poumons ?,IMG,IMG,fr,gabarit,G0385,1
+S0576,Je voudrais un rendez-vous pour une mammographie de dépistage,IMG,IMG,fr,gabarit,G0386,1
+S0577,"J'appelle pour une mammographie de dépistage, s'il vous plît",IMG,IMG,fr,gabarit+fautes,G0386,1
+S0578,"Bonjour, je souhaite prendre rendez-vous pour une échographie des seins",IMG,IMG,fr,gabarit,G0387,1
+S0579,C'est possible cette semaine pour une échographie des seins ?,IMG,IMG,fr,gabarit,G0387,1
+S0580,Je voudrais un rendez-vous pour un scanner de la tête,IMG,IMG,fr,gabarit,G0388,1
+S0581,Il me faudrait un rendez-vous pour un scanner de la tête,IMG,IMG,fr,gabarit,G0388,1
+S0582,C'est possible cette semaine pour une IRM du genou ?,IMG,IMG,fr,gabarit,G0389,1
+S0583,"J'appelle pour une IRM du genou, s'il vous plaîît",IMG,IMG,fr,gabarit+fautes,G0389,1
+S0584,C'est possible cette semaine pour une IRM du dos ?,IMG,IMG,fr,gabarit,G0390,1
+S0585,"Bonjour, je souhaite prende rendez-vous pour une IRM du dos",IMG,IMG,fr,gabarit+fautes,G0390,1
+S0586,Je cherche un créneau pour une ostéodensitométrie,IMG,IMG,fr,gabarit,G0391,1
+S0587,"J'appelle pour une ostéodensitométrie, s'il vous plaît",IMG,IMG,fr,gabarit,G0391,1
+S0588,C'est possible cette semaine pour un doppler des veines des jambes ?,IMG,IMG,fr,gabarit,G0392,1
+S0589,Je voudrais un rendez-vous pour un dopppler des veines des jambes,IMG,IMG,fr,gabarit+fautes,G0392,0
+S0590,Je voudrais un rendez-vous pour un scanner de l'abdomen,IMG,IMG,fr,gabarit,G0393,1
+S0591,Je chherche un créneau pour un scanner de l'abdomen,IMG,IMG,fr,gabarit+fautes,G0393,1
+S0592,"Bonjour, c'est pour une échographie abdominale",IMG,IMG,fr,gabarit,G0394,1
+S0593,Il me faudrait un rendez-vous pour une échographie abdominale,IMG,IMG,fr,gabarit,G0394,1
+S0594,C'est possible cette semaine pour une radio de la main ?,IMG,IMG,fr,gabarit,G0395,1
+S0595,Il me faudrait un rendez-vous pour une raddio de la main,IMG,IMG,fr,gabarit+fautes,G0395,1
+S0596,C'est possible cette semaine pour une IRM du cerveau ?,IMG,IMG,fr,gabarit,G0396,0
+S0597,"Bonjour, c'est pour une IRM du cervau",IMG,IMG,fr,gabarit+fautes,G0396,0
+S0598,"On m'a prescrit une IRM, je voudrais une date",IMG,IMG,fr,manuel,M0397,0
+S0599,Je dois faire ma mammographie de dépistage,IMG,IMG,fr,manuel,M0398,1
+S0600,Il me faut une radio du thorax pour le travail,IMG,IMG,fr,manuel,M0399,1
+S0601,Mon médecin a demandé un scanner,IMG,IMG,fr,manuel,M0400,1
+S0602,n7eb na3mel radio lel sadr,IMG,IMG,mixte,manuel,M0401,0
+S0603,lazemni IRM fel rokba,IMG,IMG,mixte,manuel,M0402,0
+S0604,n7eb na3mel scanner,IMG,IMG,mixte,manuel,M0403,1
+S0605,ommi lazemha mammographie,IMG,IMG,mixte,manuel,M0404,1
+S0606,n7eb na3mel écho lel kerch,IMG,IMG,mixte,manuel,M0405,1
+S0607,tbib kteb li IRM lel dhar,IMG,IMG,mixte,manuel,M0406,0
+S0608,n7eb na3mel doppler lel sa9in,IMG,IMG,mixte,manuel,M0407,1
+S0609,n7eb na3mel radio lel yed,IMG,IMG,mixte,manuel,M0408,0
+S0610,Est-ce que je peux venir pour voir un psychologue ?,PSY,PSY,fr,gabarit,G0409,1
+S0611,"Bonjour, je souhaite prnedre rendez-vous pour voir un psychologue",PSY,PSY,fr,gabarit+fautes,G0409,1
+S0612,"Je cherche un créneau pour une thérapie, je traverse une période difficile",PSY,PSY,fr,gabarit,G0410,1
+S0613,"Bonjour, je souhaite prendre rendez-vous pour une thérapie, je travrese une période difficile",PSY,PSY,fr,gabarit+fautes,G0410,1
+S0614,C'est possible cette semaine pour un psychiatre pour mon frère ?,PSY,PSY,fr,gabarit,G0411,1
+S0615,"Bonjour, je souhaite prendre rendez-vous pour un psychiatre pour mon frèère",PSY,PSY,fr,gabarit+fautes,G0411,1
+S0616,"Bonjour, je souhaite prendre rendez-vous pour un psychologue pour mon fils de douze ans",PSY,PSY,fr,gabarit,G0412,1
+S0617,"J'appelle pour un psychologue pour mon fils de douze ans, s'il vous plaît",PSY,PSY,fr,gabarit,G0412,1
+S0618,"J'appelle pour un bilan d'orthophonie pour ma fille qui parle peu, s'il vous plaît",PSY,PSY,fr,gabarit,G0413,1
+S0619,Il me faudrait un rendez-vous pour un bilan d'orthophonie pour ma fille qui paarle peu,PSY,PSY,fr,gabarit+fautes,G0413,1
+S0620,Je voudrais un rendez-vous pour des séances d'orthophonie,PSY,PSY,fr,gabarit,G0414,1
+S0621,Est-ce que je peux venir pour des séances d'orthophonie ?,PSY,PSY,fr,gabarit,G0414,1
+S0622,"Bonjour, je souhaite prendre rendez-vous pour parler à quelqu'un, je ne vais pas bien moralement",PSY,PSY,fr,gabarit,G0415,0
+S0623,"J'appelle pour parler à quelqu'un, je ne vais pas bien moralement, s'il vous plaît",PSY,PSY,fr,gabarit,G0415,0
+S0624,Est-ce que je peux venir pour un suivi psychologique après un deuil ?,PSY,PSY,fr,gabarit,G0416,1
+S0625,"J'appelle pour un suivi psychologique après un deuil, s'il vous plaît",PSY,PSY,fr,gabarit,G0416,1
+S0626,Est-ce que je peux venir pour le suivi de mon traitement chez le psychiatre ?,PSY,PSY,fr,gabarit,G0417,1
+S0627,Je cherche un créneau pour le suivi de mon traitement chez le psychiatre,PSY,PSY,fr,gabarit,G0417,1
+S0628,Il me faudrait un rendez-vous pour une psychothérapie,PSY,PSY,fr,gabarit,G0418,1
+S0629,"Bonjour, je souhaite rpendre rendez-vous pour une psychothérapie",PSY,PSY,fr,gabarit+fautes,G0418,1
+S0630,C'est possible cette semaine pour le retard de langage de mon garçon ?,PSY,PSY,fr,gabarit,G0419,1
+S0631,Je voudrais un rendez-vous pour le retard de langage de mon garçon,PSY,PSY,fr,gabarit,G0419,1
+S0632,"Bonjour, je souhaite prendre rendez-vous pour un soutien psychologique pour mon couple",PSY,PSY,fr,gabarit,G0420,1
+S0633,C'est possible cette semaine pour un soutien psychologique pour mon couple ?,PSY,PSY,fr,gabarit,G0420,1
+S0634,Je voudrais consulter un psychologue,PSY,PSY,fr,manuel,M0421,1
+S0635,"Mon fils bégaie, on nous a conseillé une orthophoniste",PSY,PSY,fr,manuel,M0422,1
+S0636,Je voudrais être suivi par un psychiatre,PSY,PSY,fr,manuel,M0423,1
+S0637,"Je cherche quelqu'un à qui parler, un psy",PSY,PSY,fr,manuel,M0424,1
+S0638,n7eb nchouf psychologue,PSY,PSY,mixte,manuel,M0425,1
+S0639,"weldi ma yetkallemch mli7, n7eb orthophoniste",PSY,PSY,mixte,manuel,M0426,1
+S0640,"n7eb na7ki m3a 7ad, 7ali mouch mli7",PSY,PSY,darija,manuel,M0427,0
+S0641,n7eb maw3ed m3a psychiatre,PSY,PSY,mixte,manuel,M0428,1
+S0642,binti lazemha suivi psychologique,PSY,PSY,mixte,manuel,M0429,1
+S0643,n7eb séances thérapie,PSY,PSY,mixte,manuel,M0430,1
+S0644,5ouya lazmou tbib nafsani,PSY,PSY,darija,manuel,M0431,0
+S0645,n7eb nchouf tbib nafsani,PSY,PSY,darija,manuel,M0432,0
+S0646,Est-ce que je peux venir pour mon arthrose ?,RHU,RHU,fr,gabarit,G0433,1
+S0647,Je voudrais un rendez-vous pour mon arhtrose,RHU,RHU,fr,gabarit+fautes,G0433,0
+S0648,"Bonjour, je souhaite prendre rendez-vous pour le suivi de ma polyarthrite",RHU,RHU,fr,gabarit,G0434,1
+S0649,Il me faudrait un rendez-vous pour le suvii de ma polyarthrite,RHU,RHU,fr,gabarit+fautes,G0434,1
+S0650,"Bonjour, je souhaite prendre rendez-vous pour mon ostéoporose",RHU,RHU,fr,gabarit,G0435,1
+S0651,Est-ce que je peux venir pour mon ostéoporose ?,RHU,RHU,fr,gabarit,G0435,1
+S0652,C'est possible cette semaine pour un rhumatologue ?,RHU,RHU,fr,gabarit,G0436,1
+S0653,"Bonjour, je souhaite prendre rendez-vous pour un rhumatologue",RHU,RHU,fr,gabarit,G0436,1
+S0654,"Bonjour, c'est pour un spécialiste des rhumatismes",RHU,RHU,fr,gabarit,G0437,0
+S0655,C'est possible cette semaine pour un spécialiste des rhumatismes ?,RHU,RHU,fr,gabarit,G0437,0
+S0656,Je cherche un créneau pour le suivi du traitement de ma polyarthrite,RHU,RHU,fr,gabarit,G0438,1
+S0657,"Bonjour, c'est pour le suivi du traitement de ma polyarthrite",RHU,RHU,fr,gabarit,G0438,1
+S0658,"Bonjour, je souhaite prendre rendez-vous pour un avis sur mon ostéoporose après la densitométrie",RHU,RHU,fr,gabarit,G0439,0
+S0659,Je voudrais un rendez-vous pour un avis sur mon ostéoporose après la densitométrie,RHU,RHU,fr,gabarit,G0439,0
+S0660,"Bonjour, c'est pour l'arthrose de ma mère",RHU,RHU,fr,gabarit,G0440,1
+S0661,"J'appelle pour l'arthrose de ma mère, s'il vous paît",RHU,RHU,fr,gabarit+fautes,G0440,1
+S0662,Il me faudrait un rendez-vous pour un médecin des rhumatismes,RHU,RHU,fr,gabarit,G0441,0
+S0663,"Bonjour, je souhaite prendre rendez-vous pour un médeecin des rhumatismes",RHU,RHU,fr,gabarit+fautes,G0441,0
+S0664,Est-ce que je peux venir pour le suivi de mes rhumatismes ?,RHU,RHU,fr,gabarit,G0442,0
+S0665,"Bonjour, c'est pour le suivi de mes rhumatismes",RHU,RHU,fr,gabarit,G0442,0
+S0666,Est-ce que je peux venir pour mon traitement contre l'ostéoporose ?,RHU,RHU,fr,gabarit,G0443,1
+S0667,"Bonjour, c'est pour mon traitement conntre l'ostéoporose",RHU,RHU,fr,gabarit+fautes,G0443,1
+S0668,Est-ce que je peux venir pour le contrôle de ma polyarthrite rhumatoïde ?,RHU,RHU,fr,gabarit,G0444,1
+S0669,"Bonjour, c'est pour le contrôle de ma polyarthrrite rhumatoïde",RHU,RHU,fr,gabarit+fautes,G0444,1
+S0670,Je voudrais voir un rhumatologue,RHU,RHU,fr,manuel,M0445,1
+S0671,"Je suis suivie pour une polyarthrite, je voudrais un rendez-vous",RHU,RHU,fr,manuel,M0446,1
+S0672,"Ma densitométrie montre une ostéoporose, je dois voir un spécialiste",RHU,RHU,fr,manuel,M0447,0
+S0673,"Ma mère a de l'arthrose, elle a besoin d'un suivi",RHU,RHU,fr,manuel,M0448,1
+S0674,n7eb nchouf rhumatologue,RHU,RHU,mixte,manuel,M0449,1
+S0675,"ommi 3andha arthrose, n7eb suivi",RHU,RHU,mixte,manuel,M0450,1
+S0676,"3andi polyarthrite, n7eb maw3ed",RHU,RHU,mixte,manuel,M0451,1
+S0677,n7eb tbib rhumatisme,RHU,RHU,mixte,manuel,M0452,1
+S0678,"3andi ostéoporose, n7eb suivi",RHU,RHU,mixte,manuel,M0453,1
+S0679,bouya lazmou rhumato,RHU,RHU,mixte,manuel,M0454,1
+S0680,n7eb maw3ed m3a tbib el rhumatisme,RHU,RHU,mixte,manuel,M0455,1
+S0681,"jedda 3andha ostéoporose, lazemha tbib",RHU,RHU,mixte,manuel,M0456,1
+S0682,Je voudrais un rendez-vous pour ma hernie inguinale,CHI,CHI,fr,gabarit,G0457,1
+S0683,"Bonjour, je souhaite prendre rendez-vous pour ma henie inguinale",CHI,CHI,fr,gabarit+fautes,G0457,1
+S0684,C'est possible cette semaine pour enlever un kyste dans le dos ?,CHI,CHI,fr,gabarit,G0458,1
+S0685,Est-ce que je peux venir pour enlever un kyste dans le dos ?,CHI,CHI,fr,gabarit,G0458,1
+S0686,Je cherche un créneau pour un lipome sur le bras,CHI,CHI,fr,gabarit,G0459,1
+S0687,Il me faudrait un rendez-vous pour un lipome sur le bras,CHI,CHI,fr,gabarit,G0459,1
+S0688,Je cherche un créneau pour la consultation d'anesthésie avant mon opération,CHI,CHI,fr,gabarit,G0460,1
+S0689,"J'appelle pour la consultation d'anesthésie avant mon opération, s'il vous plaît",CHI,CHI,fr,gabarit,G0460,1
+S0690,"J'appelle pour enlever mes points de suture, s'il vous plaît",CHI,CHI,fr,gabarit,G0461,1
+S0691,C'est possible cette semaine pour enlever mes points de suture ?,CHI,CHI,fr,gabarit,G0461,1
+S0692,"Bonjour, c'est pour refaire mon pansement",CHI,CHI,fr,gabarit,G0462,1
+S0693,C'est possible cette semainne pour refaire mon pansement ?,CHI,CHI,fr,gabarit+fautes,G0462,1
+S0694,Je cherche un créneau pour un avis pour l'opération de ma vésicule,CHI,CHI,fr,gabarit,G0463,1
+S0695,Je voudrais un rendez-vous pour un avis pour l'opération de ma vésicule,CHI,CHI,fr,gabarit,G0463,1
+S0696,"Bonjour, je souhaite prendre rendez-vous pour un chirurgien",CHI,CHI,fr,gabarit,G0464,1
+S0697,Est-ce que je peux veinr pour un chirurgien ?,CHI,CHI,fr,gabarit+fautes,G0464,1
+S0698,C'est possible cette semaine pour un avis chirurgical pour ma hernie ?,CHI,CHI,fr,gabarit,G0465,1
+S0699,"Bonjour, je souhaite prendre rendez-vous pour un avis chirurgical pour ma hernie",CHI,CHI,fr,gabarit,G0465,1
+S0700,Je cherche un créneau pour la consultation avec l'anesthésiste,CHI,CHI,fr,gabarit,G0466,1
+S0701,"Bonjour, je souhaite prendre rendez-vous pour la consultation avec l'anesthésiste",CHI,CHI,fr,gabarit,G0466,1
+S0702,Il me faudrait un rendez-vous pour faire enlever une petite boule sous la peau,CHI,CHI,fr,gabarit,G0467,0
+S0703,"Bonjour, c'est pour faire enlever une petite boule sous la peau",CHI,CHI,fr,gabarit,G0467,0
+S0704,Je cherche un créneau pour le contrôle après mon opération de la vésicule,CHI,CHI,fr,gabarit,G0468,0
+S0705,Il me faudrait un rendez-vous pour le contrôle après mon opération de la vésicule,CHI,CHI,fr,gabarit,G0468,0
+S0706,Je dois voir l'anesthésiste avant mon intervention,CHI,CHI,fr,manuel,M0469,1
+S0707,Il faut m'enlever les fils de ma cicatrice,CHI,CHI,fr,manuel,M0470,1
+S0708,Je voudrais un rendez-vous avec un chirurgien pour ma hernie,CHI,CHI,fr,manuel,M0471,1
+S0709,"J'ai des calculs dans la vésicule, on m'a parlé d'opération",CHI,CHI,fr,manuel,M0472,1
+S0710,n7eb nchouf chirurgien,CHI,CHI,mixte,manuel,M0473,1
+S0711,lazemni nna77i el 5ayt mel ja77,CHI,CHI,darija,manuel,M0474,0
+S0712,n7eb na3mel pansement,CHI,CHI,mixte,manuel,M0475,1
+S0713,"3andi hernie, n7eb ra2y chirurgien",CHI,CHI,mixte,manuel,M0476,1
+S0714,9bal el opération lazemni anesthésiste,CHI,CHI,mixte,manuel,M0477,1
+S0715,n7eb nna77i kyste,CHI,CHI,mixte,manuel,M0478,1
+S0716,"3andi 7jar fel vésicule, n7eb maw3ed",CHI,CHI,mixte,manuel,M0479,1
+S0717,n7eb maw3ed m3a tbib el 3amaliyet,CHI,CHI,darija,manuel,M0480,0
+S0718,J'ai très mal au genou depuis une semaine,MG,MG_symptomes,fr,manuel,M0481,1
+S0719,Je vois de plus en plus flou de loin,MG,MG_symptomes,fr,manuel,M0482,0
+S0720,J'ai des douleurs dans la poitrine quand je monte les escaliers,MG,MG_symptomes,fr,manuel,M0483,1
+S0721,J'ai mal aux dents depuis hier,MG,MG_symptomes,fr,manuel,M0484,1
+S0722,Ma peau gratte partout depuis quelques jours,MG,MG_symptomes,fr,manuel,M0485,1
+S0723,J'ai la tête qui tourne quand je me lève,MG,MG_symptomes,fr,manuel,M0486,1
+S0724,J'ai des maux de tête tous les matins,MG,MG_symptomes,fr,manuel,M0487,1
+S0725,Je tousse beaucoup la nuit,MG,MG_symptomes,fr,manuel,M0488,1
+S0726,J'ai des brûlures d'estomac après les repas,MG,MG_symptomes,fr,manuel,M0489,1
+S0727,Je suis essoufflé au moindre effort,MG,MG_symptomes,fr,manuel,M0490,1
+S0728,J'ai une douleur dans le bas du dos,MG,MG_symptomes,fr,manuel,M0491,1
+S0729,J'ai les jambes lourdes le soir,MG,MG_symptomes,fr,manuel,M0492,0
+S0730,Mon fils a mal au ventre tous les matins,MG,MG_symptomes,fr,manuel,M0493,1
+S0731,J'ai mal à l'épaule quand je lève le bras,MG,MG_symptomes,fr,manuel,M0494,1
+S0732,J'entends un sifflement dans l'oreille,MG,MG_symptomes,fr,manuel,M0495,1
+S0733,J'ai le nez bouché depuis un mois,MG,MG_symptomes,fr,manuel,M0496,0
+S0734,Ma fille a des boutons rouges sur le visage,MG,MG_symptomes,fr,manuel,M0497,1
+S0735,J'ai souvent envie d'uriner la nuit,MG,MG_symptomes,fr,manuel,M0498,0
+S0736,Je perds du poids sans raison,MG,MG_symptomes,fr,manuel,M0499,0
+S0737,J'ai mal aux articulations des mains le matin,MG,MG_symptomes,fr,manuel,M0500,1
+S0738,J'ai des fourmillements dans les pieds,MG,MG_symptomes,fr,manuel,M0501,1
+S0739,J'ai les yeux rouges et qui piquent,MG,MG_symptomes,fr,manuel,M0502,0
+S0740,J'ai mal à la gorge quand j'avale,MG,MG_symptomes,fr,manuel,M0503,1
+S0741,Je suis tout le temps fatiguée ces derniers temps,MG,MG_symptomes,fr,manuel,M0504,1
+S0742,J'ai des palpitations le soir,MG,MG_symptomes,fr,manuel,M0505,0
+S0743,Mon père a du mal à uriner,MG,MG_symptomes,fr,manuel,M0506,1
+S0744,J'ai une boule sous l'aisselle,MG,MG_symptomes,fr,manuel,M0507,0
+S0745,J'ai des règles très douloureuses,MG,MG_symptomes,fr,manuel,M0508,0
+S0746,Je n'arrive plus à dormir la nuit,MG,MG_symptomes,fr,manuel,M0509,0
+S0747,Mon bébé pleure beaucoup et ne mange pas bien,MG,MG_symptomes,fr,manuel,M0510,0
+S0748,J'ai mal à la cheville depuis que je suis tombé,MG,MG_symptomes,fr,manuel,M0511,1
+S0749,J'ai des diarrhées depuis trois jours,MG,MG_symptomes,fr,manuel,M0512,0
+S0750,J'ai soif tout le temps et je bois beaucoup,MG,MG_symptomes,fr,manuel,M0513,0
+S0751,Ma mère oublie souvent ce qu'elle a fait la veille,MG,MG_symptomes,fr,manuel,M0514,0
+S0752,J'ai mal au poignet quand j'écris,MG,MG_symptomes,fr,manuel,M0515,1
+S0753,J'ai une tache sur la peau qui gratte,MG,MG_symptomes,fr,manuel,M0516,1
+S0754,3andi wji3a fi rokbti,MG,MG_symptomes,darija,manuel,M0517,0
+S0755,na9ri wallet tetsakker 3liya,MG,MG_symptomes,darija,manuel,M0518,0
+S0756,rasi youja3ni kol sbe7,MG,MG_symptomes,darija,manuel,M0519,0
+S0757,nekko7 barcha fel lil,MG,MG_symptomes,darija,manuel,M0520,0
+S0758,kerchi youja3ni ba3d el makla,MG,MG_symptomes,darija,manuel,M0521,0
+S0759,dhari youja3ni barcha,MG,MG_symptomes,darija,manuel,M0522,0
+S0760,snani youj3ouni,MG,MG_symptomes,darija,manuel,M0523,0
+S0761,jeldi yekelni,MG,MG_symptomes,darija,manuel,M0524,0
+S0762,nod5el fel toilette barcha fel lil,MG,MG_symptomes,darija,manuel,M0525,0
+S0763,3inaya 7amrin w y7ar9ou,MG,MG_symptomes,darija,manuel,M0526,0
+S0764,7al9i youja3ni ki nbla3,MG,MG_symptomes,darija,manuel,M0527,0
+S0765,ra9ba mta3i tou3a w ma nar9odch,MG,MG_symptomes,darija,manuel,M0528,0
+S0766,weldi s5oun w ma yekelch,MG,MG_symptomes,darija,manuel,M0529,0
+S0767,3andi wji3a fi ktfi ki narfa3 yeddi,MG,MG_symptomes,darija,manuel,M0530,0
+S0768,nod5ol nta3ab ki nmchi chwaya,MG,MG_symptomes,darija,manuel,M0531,0
+S0769,rjliya t9al fel 3chiya,MG,MG_symptomes,darija,manuel,M0532,0
+S0770,wdhni tsaffer,MG,MG_symptomes,darija,manuel,M0533,0
+S0771,binti 3andha 7boub fi wejhha,MG,MG_symptomes,darija,manuel,M0534,0
+S0772,"j'ai mal au ventre, kerchi youja3ni barcha",MG,MG_symptomes,mixte,manuel,M0535,1
+S0773,3andi des vertiges ki n9oum,MG,MG_symptomes,mixte,manuel,M0536,1
+S0774,je tousse barcha w 3andi s5ana,MG,MG_symptomes,mixte,manuel,M0537,1
+S0775,3andi douleur fi dhari,MG,MG_symptomes,mixte,manuel,M0538,1
+S0776,nhess b fatigue kbira,MG,MG_symptomes,mixte,manuel,M0539,1
+S0777,3andi des brûlures ki nboul,MG,MG_symptomes,mixte,manuel,M0540,1

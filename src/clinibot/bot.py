@@ -204,7 +204,10 @@ class ResultatBot:
 
 
 class Bot:
-    def __init__(self, flou: bool = True, penalite_paires: bool = True):
+    def __init__(self, flou: bool = True, penalite_paires: bool = True, classifieur=None):
+        """classifieur : ClassifieurSpecialite (étape 7) ou None. Utilisé SOUS GARDE : seulement
+        quand rien n'est reconnu, et seulement pour proposer la médecine générale."""
+        self.classifieur = classifieur
         (self.prestations, self.titres, self.organes,
          self.noms_specialites, self.paires) = charger_catalogue()
         self.flou = flou                      # False = gazetteer exact seul (comparaison)
@@ -302,6 +305,17 @@ class Bot:
                                "Je peux vous proposer une consultation de médecine générale : "
                                "le médecin vous orientera si besoin. Cela vous convient-il ?")
         if not cands:
+            # Étape 7 : rien de reconnu (souvent des symptômes en dialecte, que le motif
+            # SYMPTOMES ne connaît pas). Le classifieur ne peut proposer QUE la médecine générale.
+            if self.classifieur is not None:
+                code, p = self.classifieur(texte)
+                if code == "MG" and p >= self.classifieur.seuil:
+                    return ResultatBot("proposer_MG", PRESTATION_MG,
+                                       [Candidat(PRESTATION_MG, round(100 * p), "classifieur", "acte")],
+                                       round(p, 2), specs, symptomes,
+                                       [f"rien de reconnu ; classifieur de spécialité : MG ({p:.2f})"],
+                                       "Je peux vous proposer une consultation de médecine générale : "
+                                       "le médecin vous orientera si besoin. Cela vous convient-il ?")
             return ResultatBot("clarifier", None, [], 0.0, specs, symptomes,
                                ["aucune prestation reconnue"],
                                "Pouvez-vous me préciser la consultation ou l'examen que vous souhaitez ?")

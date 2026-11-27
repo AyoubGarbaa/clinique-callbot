@@ -1,6 +1,6 @@
 # Résultats du Bot niveau 1 (étape 5 / WP4)
 
-Exécution « correction_etiquetage_gabarits ». Phrases « nouveau RDV » : manuel = 100, gabarit = 181, gabarit+fautes = 181.
+Exécution « classifieur_specialite_garde ». Phrases « nouveau RDV » : manuel = 100, gabarit = 181, gabarit+fautes = 181.
 
 ## 1. Identification de la prestation (phrases à action « identifier »)
 
@@ -30,9 +30,10 @@ Exécution « correction_etiquetage_gabarits ». Phrases « nouveau RDV » : man
 | gazetteer exact seul | 92.3 % / 3.1 % | 100.0 % / 0.0 % | 65.2 % / 1.1 % |
 | gazetteer + flou, sans pénalité des paires | 98.5 % / 0.0 % | 100.0 % / 0.0 % | 96.1 % / 1.1 % |
 | gazetteer + flou + pénalité des paires (retenu) | 98.5 % / 0.0 % | 100.0 % / 0.0 % | 96.1 % / 0.6 % |
+| … + classifieur de spécialité sous garde (étape 7) | 98.5 % / 0.0 % | 100.0 % / 0.0 % | 96.1 % / 0.6 % |
 
 ## 5. Erreurs de top-1 (phrases « identifier », hors fautes simulées)
 
 - [manuel] « C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco » : attendu GYN-11, top-3 = GYN-01|GYN-11 (clarifier, conf. 0.65) ← « GYN » (specialiste, score 90) ; GYN-01 appartient à une paire confondable ; autre candidat proche : GYN-11
 
-Latence moyenne : 2.2 ms par phrase (max 9 ms).
+Latence moyenne : 1.6 ms par phrase (max 3 ms).

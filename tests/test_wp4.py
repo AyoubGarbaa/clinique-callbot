@@ -86,3 +86,39 @@ def test_hesitation_clarifie(bot):
 def test_rien_reconnu_clarifie(bot):
     r = bot.identifier("Je voudrais un rendez-vous s'il vous plaît")
     assert r.action == "clarifier" and r.candidats == []
+
+
+# --- Étape 7 : classifieur de spécialité SOUS GARDE -------------------------------------------
+class FauxClassifieur:
+    """Renvoie toujours la même spécialité avec la même probabilité."""
+    def __init__(self, code, p, seuil=0.6):
+        self.code, self.p, self.seuil = code, p, seuil
+
+    def __call__(self, texte):
+        return self.code, self.p
+
+
+@pytest.mark.parametrize("phrase", ["kerchi youja3ni barcha", "jeldi yekelni", "nheb maw3ed"])
+def test_classifieur_ne_propose_jamais_un_specialiste(phrase):
+    """Même sûr à 99 %, le classifieur n'ajoute pas une spécialité que le patient n'a pas nommée."""
+    r = Bot(classifieur=FauxClassifieur("GAS", 0.99)).identifier(phrase)
+    assert r.action == "clarifier" and r.prestation_id is None and not r.candidats
+
+
+def test_classifieur_mg_sur_devient_proposition_mg():
+    r = Bot(classifieur=FauxClassifieur("MG", 0.80)).identifier("kerchi youja3ni barcha")
+    assert r.action == "proposer_MG" and r.prestation_id == "MG-01"
+
+
+def test_classifieur_mg_peu_sur_ne_change_rien():
+    r = Bot(classifieur=FauxClassifieur("MG", 0.40)).identifier("kerchi youja3ni barcha")
+    assert r.action == "clarifier"
+
+
+@pytest.mark.parametrize("phrase,attendu", [
+    ("Je voudrais faire un électrocardiogramme", "CAR-03"),
+    ("Il me faut une IRM du genou", "IMG-09"),
+])
+def test_classifieur_ne_touche_pas_ce_que_le_gazetteer_reconnait(phrase, attendu):
+    r = Bot(classifieur=FauxClassifieur("MG", 0.99)).identifier(phrase)
+    assert r.prestation_id == attendu

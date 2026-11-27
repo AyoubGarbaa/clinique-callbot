@@ -62,7 +62,15 @@ class Routeur:
         """`frustration` : "auto" charge le MLP de l'étape 6 s'il existe ; None le désactive
         (évaluation de la qualification seule) ; ou tout détecteur texte → (bool, proba)."""
         self.faq = faq or FAQ()
-        self.bot = bot or Bot()
+        if bot is None:                  # étape 7 : classifieur de spécialité, sous garde, s'il existe
+            from .specialite import FICHIER_MODELE as MODELE_SPEC, ClassifieurSpecialite
+            if MODELE_SPEC.exists():
+                bot = Bot(classifieur=ClassifieurSpecialite())
+            else:
+                warnings.warn(f"{MODELE_SPEC} absent (scripts/train_specialites.py) : "
+                              "Bot SANS classifieur de spécialité.", stacklevel=2)
+                bot = Bot()
+        self.bot = bot
         if frustration == AUTO:
             if FICHIER_MODELE.exists():
                 frustration = DetecteurFrustration()
