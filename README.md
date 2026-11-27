@@ -176,7 +176,7 @@ Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, i
 - [x] Étape 7 — modèle 2 : classifieur de spécialité (extension), sous garde — voir `docs/resumes/etape_7.md`
 - [x] Étape 8 — agent virtuel + agenda SQLite (WP6) — voir `docs/resumes/etape_8.md` (LLM local Ollama, agent hybride)
 - [x] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7) — voir `docs/resumes/etape_9.md`
-- [ ] Étape 10 — évaluation complète et rapport
+- [ ] Étape 10 — évaluation complète et rapport (`docs/rapport.md` rédigé ; restent : écoute TTS, vidéo)
 
 ## Données externes (étape 6, entraînement seulement, non versionnées)
 - EmoWOZ (Feng et al., LREC 2022) — licence CC BY-NC 4.0 : usage non commercial, citation obligatoire.
