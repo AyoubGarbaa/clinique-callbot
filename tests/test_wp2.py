@@ -113,3 +113,17 @@ def test_bon_tour_remet_le_compteur_a_zero():
     g.after_stt(_q("ok"), _tr())
     assert g.failures == 0
     assert g.after_stt(_q("degrade"), _tr(conf=0.6)).action == Action.CONFIRM
+
+
+
+def test_confiance_basse_mais_texte_lisible_fait_confirmer():
+    """0,38 sur une phrase juste (essai à la voix) : on fait confirmer, on ne redemande pas tout."""
+    from clinibot.speech_gate import SpeechGate
+    from clinibot.stt import Transcription
+    g = SpeechGate()
+    d = g.after_stt(_q("ok"), Transcription("Je voudrais un détartrage", 0.38, "fr", 1.0, 0.0))
+    assert d.action == Action.CONFIRM and "détartrage" in d.message
+    g = SpeechGate()
+    assert g.after_stt(_q("ok"), Transcription("euh", 0.10, "fr", 1.0, 0.0)).action == Action.REPEAT
+    g = SpeechGate()
+    assert g.after_stt(_q("ok"), Transcription("", 0.0, "fr", 1.0, 0.0)).action == Action.REPEAT

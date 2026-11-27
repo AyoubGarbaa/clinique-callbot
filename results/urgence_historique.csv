@@ -1,7 +1,7 @@
-jeu,rappel — origine (5da5e38),fausses alertes — origine (5da5e38),rappel — correction 1 — intoxication (52ea6c1),fausses alertes — correction 1 — intoxication (52ea6c1),rappel — correction 2 — orthographes du dialecte (actuelle),fausses alertes — correction 2 — orthographes du dialecte (actuelle)
-416 phrases (étape 2),25/25,0/391,25/25,0/391,25/25,0/391
-holdout_securite (91),23/25,0/66,25/25,0/66,25/25,0/66
-"holdout_v2 (35, dialecte)",2/5,0/30,2/5,0/30,5/5,0/30
-"frustration.csv (532, aucune urgence)",—,0/532,—,0/532,—,0/532
-FAQ : questions + reformulations,—,0/94,—,0/94,—,0/94
-audios de test (24),2/2,0/22,2/2,0/22,2/2,0/22
+jeu,rappel — origine (5da5e38),fausses alertes — origine (5da5e38),rappel — correction 1 — intoxication (52ea6c1),fausses alertes — correction 1 — intoxication (52ea6c1),rappel — correction 2 — orthographes du dialecte (d6a4261),fausses alertes — correction 2 — orthographes du dialecte (d6a4261),rappel — correction 3 — français parlé « je peux pas respirer » (actuelle),fausses alertes — correction 3 — français parlé « je peux pas respirer » (actuelle)
+416 phrases (étape 2),25/25,0/391,25/25,0/391,25/25,0/391,25/25,0/391
+holdout_securite (91),23/25,0/66,25/25,0/66,25/25,0/66,25/25,0/66
+"holdout_v2 (35, dialecte)",2/5,0/30,2/5,0/30,5/5,0/30,5/5,0/30
+"frustration.csv (532, aucune urgence)",—,0/532,—,0/532,—,0/532,—,0/532
+FAQ : questions + reformulations,—,0/94,—,0/94,—,0/94,—,0/94
+audios de test (24),2/2,0/22,2/2,0/22,2/2,0/22,2/2,0/22

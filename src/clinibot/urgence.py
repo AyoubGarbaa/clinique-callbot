@@ -93,6 +93,13 @@ MOTIFS: dict[str, list[str]] = {
         rf"(?:n arrive|n arrivent|ne peut|ne peux|n y arrive) {_}(?:plus |pas )?a respirer",
         r"ne respire (?:plus|pas|presque plus)", r"respire (?:tres )?(?:mal|difficilement)",
         r"(?:s )?etouff\w*", r"suffoqu\w*", r"manque d air", r"souffle coupe",
+        # correction 3 (essai à la voix : « je ne peux pas respirer » N'ÉTAIT PAS détecté) : le
+        # français parlé, avec ou sans « ne », avec « pas » ou « plus », avec ou sans « à »
+        r"(?:peux|peut|peuvent|pouvons|pouvez|arrive|arrives|arrivent|arrivons|arrivez|parviens|parvient)"
+        r" (?:plus|pas|presque plus|presque pas|meme pas|plus du tout|pas du tout) (?:a |de )?respirer",
+        r"impossible de respirer", r"(?:peine|difficile|dur|difficulte) (?:a|de) respirer",
+        r"(?:je|tu|il|elle|on|ils|elles|bebe|enfant) (?:ne )?respire(?:nt)? (?:plus|pas|presque plus|presque pas|mal)",
+        r"respire (?:tres )?(?:fort|vite) et",
         # dialecte : « ma najjamch nitnaffes » (je n'arrive pas à respirer),
         # « ma ynajamch yetnaffes », « dhi9 fi nafes », « mkhanek »
         r"nitnaffes\w*", r"netnaffes\w*",

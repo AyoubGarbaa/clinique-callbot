@@ -265,3 +265,22 @@ def test_routage_actions():
     assert r.router("Quels sont vos horaires ?").action == "repondre_FAQ"
     assert r.router("Je veux mes résultats").action == "transferer_humain"
     assert r.router("euh").action == "question_fermee"
+
+
+# Correction 3 (essai à la voix) : « je ne peux pas respirer » n'était PAS détecté.
+@pytest.mark.parametrize("phrase", [
+    "Je suis George Floyd et je ne peux pas respirer.", "je ne peux plus respirer", "je peux pas respirer",
+    "il peut plus respirer", "impossible de respirer", "je respire pas", "j'arrive pas à respirer",
+    "mon bébé respire mal", "j'ai de la peine à respirer", "on arrive même pas à respirer",
+])
+def test_respiration_francais_parle(phrase):
+    r = detecter_urgence(phrase)
+    assert r.urgence and "respiration" in r.groupes, phrase
+
+
+@pytest.mark.parametrize("phrase", [
+    "Est-ce que je peux respirer normalement pendant l'IRM ?", "je voudrais faire une spirométrie",
+    "je respire mieux depuis le traitement", "il faut respirer par le nez ?",
+])
+def test_respiration_sans_urgence(phrase):
+    assert not detecter_urgence(phrase).urgence, phrase

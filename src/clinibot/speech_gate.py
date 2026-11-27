@@ -23,7 +23,12 @@ from clinibot.audio_quality import QualityReport
 from clinibot.stt import Transcription
 
 CONF_OK = 0.75       # au-dessus : on fait confiance à la transcription
-CONF_MIN = 0.40      # en dessous : on considère qu'on n'a rien compris
+CONF_MIN = 0.40      # en dessous : transcription peu fiable
+# Essais à la voix (démo) : Whisper donne 0,38 à une phrase JUSTE (« Je suis … et je ne peux pas
+# respirer »). Redemander toute la phrase coûte plus qu'un « J'ai compris : … ? ». Entre
+# CONF_CONFIRMER et CONF_MIN, un texte non vide est donc FAIT CONFIRMER (1er échec) au lieu d'être
+# redemandé ; en dessous de CONF_CONFIRMER, ou sans texte, on redemande.
+CONF_CONFIRMER = 0.15
 MAX_FAILURES = 3
 
 MSG_CONFIRM = "J'ai compris : « {text} ». Est-ce bien cela ?"
@@ -73,7 +78,8 @@ class SpeechGate:
         reasons = list(quality.reasons)
         if not stt.text or stt.confidence < CONF_MIN:
             reasons.append(f"transcription peu fiable (confiance {stt.confidence:.2f})")
-            return self._fail(reasons, can_confirm=False, text="")
+            lisible = bool(stt.text.strip()) and stt.confidence >= CONF_CONFIRMER
+            return self._fail(reasons, can_confirm=lisible, text=stt.text.strip() if lisible else "")
         if quality.verdict == "degrade" or stt.confidence < CONF_OK:
             if stt.confidence < CONF_OK:
                 reasons.append(f"confiance moyenne ({stt.confidence:.2f})")

@@ -6,6 +6,9 @@ Deux tests inédits ont chacun révélé des urgences ratées :
     2. holdout_v2.csv (35, dialecte) : « mahoush yetnafes » (un seul f), « wji3a fi sedri »,
        « se9i bel dam » → correction 2 : variantes d'orthographe de l'arabizi pour la respiration,
        la douleur thoracique et le saignement (version actuelle).
+    3. essai à la VOIX (démo) : « je ne peux pas respirer » n'était pas détecté, ni « je peux pas
+       respirer », « j'arrive pas à respirer », « impossible de respirer », « je respire pas » →
+       correction 3 : la respiration en français PARLÉ (sans « ne », sans « à »).
 Un test qui a guidé une correction n'est plus à l'aveugle après elle. Scores OFFICIELS :
     - holdout_securite : 23/25 (version d'origine, commit 5da5e38) ;
     - holdout_v2       : celui de la correction 1 (commit 52ea6c1), dernière version écrite
@@ -40,7 +43,8 @@ RES, PH = ROOT / "results", ROOT / "data" / "phrases"
 VERSIONS = {
     "origine (5da5e38)": "5da5e38",
     "correction 1 — intoxication (52ea6c1)": "52ea6c1",
-    "correction 2 — orthographes du dialecte (actuelle)": None,
+    "correction 2 — orthographes du dialecte (d6a4261)": "d6a4261",
+    "correction 3 — français parlé « je peux pas respirer » (actuelle)": None,
 }
 
 
@@ -107,7 +111,10 @@ def main() -> int:
         "- **Correction 2** (actuelle) : variantes d'orthographe de l'arabizi (lettres doublées ou non, "
         "voyelles) pour la respiration (« yetnafes », « tnaffes »), la douleur (« wji3a », « wje3 », "
         "« touja3 ») et le saignement (« bel dam », « dam yesil »), après 3 urgences en dialecte ratées "
-        "sur `holdout_v2`.", "",
+        "sur `holdout_v2`.",
+        "- **Correction 3** (actuelle) : la respiration en français parlé (« je (ne) peux pas / plus "
+        "respirer », « j'arrive pas à respirer », « impossible de respirer », « je respire pas »), "
+        "après un essai à la voix où « je ne peux pas respirer » n'a pas déclenché le script.", "",
         "**Scores officiels (à l'aveugle) : holdout_securite 23/25 (origine) ; holdout_v2 = colonne "
         "« correction 1 ».** Après la correction qu'il a guidée, un holdout n'est plus à l'aveugle.", "",
         "## Rappel (urgences → script)", "",
