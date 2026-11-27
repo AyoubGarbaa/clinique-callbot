@@ -19,7 +19,7 @@ torch>=2.3                  # MLP (CPU suffit)
 sentence-transformers>=3.0  # embeddings multilingues gelés
 matplotlib>=3.8             # courbes d'apprentissage, matrices de confusion
 tabulate>=0.9               # tableaux Markdown des résultats (pandas.to_markdown)
-# Étapes suivantes (décommentées au fur et à mesure)
 # Étape 8 — WP6 agent virtuel
 anthropic>=2.14             # LLM (Claude), 1 appel par tour, sortie JSON
-# gradio                    # démo appel simulé
+# Étape 9 — WP7 démonstrateur
+gradio>=6.0                 # appel simulé : micro, fichier ou texte → réponse vocale

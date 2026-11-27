@@ -54,7 +54,11 @@ python scripts/build_specialites.py && python scripts/train_specialites.py
 # Étape 8 — agent virtuel + agenda (détails : docs/resumes/etape_8.md)
 python scripts/build_agenda.py                               # data/agenda/agenda.sqlite (fictif)
 python scripts/eval_agent.py                                 # sans clé : moteur par règles
-python scripts/eval_agent.py --moteur claude                 # avec LLM_API_KEY : vrai LLM
+python scripts/eval_agent.py --moteur ollama                 # LLM local gratuit (ollama pull qwen2.5:3b)
+python scripts/eval_agent.py --moteur claude                 # avec LLM_API_KEY (API payante)
+# Étape 9 — escalade, journaux, démonstrateur (détails : docs/resumes/etape_9.md)
+python scripts/journaux_exemple.py                           # -> results/journaux_exemple.jsonl
+python scripts/demo_appel.py                                 # appel simulé dans le navigateur
 python -m pytest tests -q
 ```
 Réglages : copier `.env.example` en `.env` (jamais commité) et remplir :
@@ -64,7 +68,9 @@ Réglages : copier `.env.example` en `.env` (jamais commité) et remplir :
 | `NUMERO_URGENCE` | numéro lu dans le script d'urgence (« raccrochez et appelez le … ») | 190 (SAMU) |
 | `NUMERO_TRANSFERT` | numéro vers lequel l'agent transfère l'appel | « un membre de l'équipe », sans numéro |
 | `LLM_API_KEY` | clé d'API Anthropic (étape 8) | agent hors ligne : moteur par règles, 0 appel LLM |
-| `LLM_MODELE` · `LLM_EFFORT` · `LLM_MOTEUR` | modèle, effort, moteur (`claude` · `regles`) | `claude-opus-5-5` · `low` · selon la clé |
+| `LLM_MOTEUR` | `regles` (aucun LLM) · `ollama` (local, gratuit) · `claude` (API) | `claude` si une clé est remplie, sinon `regles` |
+| `OLLAMA_MODELE` · `OLLAMA_URL` | modèle local (conseillé : `qwen2.5:3b`) et adresse du serveur | `llama3` · `http://localhost:11434` |
+| `LLM_MODELE` · `LLM_EFFORT` | modèle et effort pour Claude | `claude-opus-5-5` · `low` |
 
 Message d'urgence : « Si c'est une urgence vitale, raccrochez et appelez le {NUMERO_URGENCE}.
 Je vous transfère au {NUMERO_TRANSFERT}. » Un numéro n'accepte que des chiffres, des espaces et
@@ -168,8 +174,8 @@ Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, i
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [x] Étape 6 — modèle 1 : détecteur de frustration (WP5) — voir `docs/resumes/etape_6.md`
 - [x] Étape 7 — modèle 2 : classifieur de spécialité (extension), sous garde — voir `docs/resumes/etape_7.md`
-- [x] Étape 8 — agent virtuel + agenda SQLite (WP6) — voir `docs/resumes/etape_8.md` (vrai LLM : à évaluer avec une clé)
-- [ ] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7)
+- [x] Étape 8 — agent virtuel + agenda SQLite (WP6) — voir `docs/resumes/etape_8.md` (LLM local Ollama, agent hybride)
+- [x] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7) — voir `docs/resumes/etape_9.md`
 - [ ] Étape 10 — évaluation complète et rapport
 
 ## Données externes (étape 6, entraînement seulement, non versionnées)
