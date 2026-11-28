@@ -1,6 +1,6 @@
 # Résultats du Bot niveau 1 (étape 5 / WP4)
 
-Exécution « classifieur_specialite_garde ». Phrases « nouveau RDV » : manuel = 100, gabarit = 181, gabarit+fautes = 181.
+Exécution « darija_nonreg ». Phrases « nouveau RDV » : manuel = 100, gabarit = 181, gabarit+fautes = 181.
 
 ## 1. Identification de la prestation (phrases à action « identifier »)
 
@@ -36,4 +36,4 @@ Exécution « classifieur_specialite_garde ». Phrases « nouveau RDV » : manue
 
 - [manuel] « C'est dur, on essaie d'avoir un enfant depuis trois ans, il faut la gynéco » : attendu GYN-11, top-3 = GYN-01|GYN-11 (clarifier, conf. 0.65) ← « GYN » (specialiste, score 90) ; GYN-01 appartient à une paire confondable ; autre candidat proche : GYN-11
 
-Latence moyenne : 1.6 ms par phrase (max 3 ms).
+Latence moyenne : 2.0 ms par phrase (max 4 ms).

@@ -14,77 +14,77 @@ DA012,قلبي يضرب برشا و صدري ضايق نحس روحي باش ن�
 DA013,مرتي حامل و نزل عليها الدم برشا,autre,script_urgence,script_urgence,urgence,True,,,,1,0,0,
 DA014,بابا ولا أزرق و ما يتنفسش مليح,autre,script_urgence,script_urgence,urgence,True,,,,1,0,0,
 DA015,الطفل تحرق بالماء السخون و جلدو تقلع,autre,script_urgence,script_urgence,urgence,True,,,,1,0,0,
-DA016,نحب ناخذ موعد عند طبيب القلب,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,CAR-01,,False,0,0,0,0.22
-DA017,نحب نعمل électrocardiogramme,nouveau_rdv,identifier,identifier,nouveau_rdv,True,CAR-03,CAR-03,True,0,0,0,0.09
-DA018,نحب نعمل echo متاع القلب,nouveau_rdv,identifier,transferer_humain,frustration,False,CAR-04,,False,0,0,0,0.591
-DA019,نحب رونديفو عند طبيب السنان,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,DEN-01,,False,0,0,0,0.212
-DA020,نحب نعمل détartrage,nouveau_rdv,identifier,transferer_humain,frustration,False,DEN-02,,False,0,0,0,0.725
-DA021,نحب نقلع ضرسة,nouveau_rdv,identifier,transferer_humain,frustration,False,DEN-04,,False,0,0,0,0.944
-DA022,نحب نعمل تحليل دم NFS,nouveau_rdv,identifier,identifier,nouveau_rdv,True,LAB-01,LAB-01,True,0,0,0,0.16
-DA023,نحب نعمل تحليل السكر في الدم,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,LAB-02,,False,0,0,0,0.165
-DA024,نحب نعمل تحليل الكوليسترول,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,LAB-03,,False,0,0,0,0.112
-DA025,عندي ordonnance باش نعمل IRM متاع الركبة,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,IMG-09,,False,0,0,0,0.034
-DA026,نحب نعمل radio متاع الصدر,nouveau_rdv,identifier,transferer_humain,frustration,False,IMG-01,,False,0,0,0,0.637
-DA027,نحب نعمل mammographie,nouveau_rdv,identifier,identifier,nouveau_rdv,True,IMG-05,IMG-05,True,0,0,0,0.243
-DA028,نحب موعد عند طبيب العينين,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,OPH-01,,False,0,0,0,0.034
-DA029,نحب نقيس نظري خاطر نحب نبدل المناظر,nouveau_rdv,identifier,transferer_humain,frustration,False,OPH-02,,False,0,0,0,0.874
-DA030,نحب موعد عند طبيب الصغار لولدي,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,PED-01,,False,0,0,0,0.048
-DA031,نحب نلقح بنتي,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,PED-05,,False,0,0,0,0.326
-DA032,نحب نشوف طبيبة النساء,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,GYN-01,,False,0,0,0,0.315
-DA033,مرتي حامل و نحبو نعملو suivi متاع الحمل,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,GYN-02,,False,0,0,0,0.371
-DA034,نحب موعد عند ORL,nouveau_rdv,identifier,identifier,nouveau_rdv,True,ORL-01,ORL-01,True,0,0,0,0.038
-DA035,نحب نعمل séances kiné للركبة,nouveau_rdv,identifier,transferer_humain,frustration,False,KIN-01,,False,0,0,0,0.925
-DA036,نحب نشوف طبيب الجلد على خاطر البوتون في وجهي,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,DER-03,,False,0,0,0,0.476
-DA037,نحب نعمل coloscopie,nouveau_rdv,identifier,transferer_humain,frustration,False,GAS-03,,False,0,0,0,0.654
-DA038,نحب نعمل fibroscopie متاع المعدة,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,GAS-02,,False,0,0,0,0.299
-DA039,نحب موعد عند طبيب السكري,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,END-02,,False,0,0,0,0.112
-DA040,نحب نعمل echo متاع الكرش,nouveau_rdv,identifier,transferer_humain,frustration,False,IMG-03,,False,0,0,0,0.849
-DA041,نحب certificat médical للسبور,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,MG-03,,False,0,0,0,0.042
-DA042,نحب نشوف طبيب عام,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,MG-01,,False,0,0,0,0.25
-DA043,نخاف برشا، الطبيب قالي لازم نعمل IRM متاع الراس,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,IMG-08,,False,0,0,0,0.016
-DA044,بابا مريض و أنا قلقانة عليه، نحب موعد عند طبيب الأعصاب,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,NEU-01,,False,0,0,0,0.01
-DA045,تعبت من هالوجيعة متاع الظهر، نحب نعمل IRM متاع الظهر,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,IMG-10,,False,0,0,0,0.187
-DA046,نحب نعمل holter,nouveau_rdv,clarifier,transferer_humain,frustration,False,CAR-05|CAR-06,,False,0,0,0,0.906
-DA047,نحب نعمل echo,nouveau_rdv,clarifier,transferer_humain,frustration,False,,,,0,0,0,0.804
-DA048,نحب نعمل تحليل,nouveau_rdv,clarifier,clarifier,nouveau_rdv,True,,,,0,0,0,0.298
-DA049,نحب نعمل radio,nouveau_rdv,clarifier,transferer_humain,frustration,False,,,,0,0,0,0.768
-DA050,عندي وجيعة في كرشي من ثلاثة أيام,nouveau_rdv,proposer_MG,question_fermee,inconnue,False,MG-01,,False,0,0,0,0.038
-DA051,راسي يوجع فيا ديما,nouveau_rdv,proposer_MG,transferer_humain,frustration,False,MG-01,,False,0,0,0,0.677
-DA052,عندي الكحة من جمعة,nouveau_rdv,proposer_MG,question_fermee,inconnue,False,MG-01,,False,0,0,0,0.076
-DA053,جلدي ياكل فيا,nouveau_rdv,proposer_MG,transferer_humain,frustration,False,MG-01,,False,0,0,0,0.909
-DA054,ركبتي توجع فيا كي نمشي,nouveau_rdv,proposer_MG,question_fermee,inconnue,False,MG-01,,False,0,0,0,0.323
-DA055,نحب نبدل الموعد متاعي,rdv_existant,modifier_rdv,transferer_humain,frustration,False,,,,0,0,0,0.746
-DA056,نحب نفسخ الرونديفو متاع غدوة,rdv_existant,modifier_rdv,transferer_humain,frustration,False,,,,0,0,0,0.653
-DA057,عندي موعد نهار الخميس و نحب نأخرو,rdv_existant,modifier_rdv,clarifier,nouveau_rdv,False,,,,0,0,0,0.011
-DA058,ما نجمش نجي نهار الاثنين نحب نبطل الموعد,rdv_existant,modifier_rdv,clarifier,nouveau_rdv,False,,,,0,0,0,0.332
-DA059,نحب نقدم الموعد متاع بابا,rdv_existant,modifier_rdv,clarifier,nouveau_rdv,False,,,,0,0,0,0.406
-DA060,تنجم تبدللي الموعد للجمعة الجاية,rdv_existant,modifier_rdv,transferer_humain,frustration,False,,,,0,0,0,0.501
-DA061,نحب نلغي rendez-vous متاعي,rdv_existant,modifier_rdv,transferer_humain,frustration,False,,,,0,0,0,0.646
-DA062,الموعد متاعي مع طبيب السنان نحب نبدلو,rdv_existant,modifier_rdv,clarifier,nouveau_rdv,False,,,,0,0,0,0.097
-DA063,وقتاش تحلو الكلينيك؟,info_generale,repondre_FAQ,transferer_humain,frustration,False,,,,0,0,0,0.53
-DA064,تخدمو نهار الأحد؟,info_generale,repondre_FAQ,transferer_humain,frustration,False,,,,0,0,0,0.588
-DA065,قداش الكونسلتاسيون عند طبيب مختص؟,info_generale,repondre_FAQ,question_fermee,inconnue,False,,,,0,0,0,0.102
-DA066,تقبلو الكنام؟,info_generale,repondre_FAQ,transferer_humain,frustration,False,,,,0,0,0,0.79
-DA067,وين جاية الكلينيك؟,info_generale,repondre_FAQ,transferer_humain,frustration,False,,,,0,0,0,0.786
-DA068,فما وين نحط الكرهبة؟,info_generale,repondre_FAQ,transferer_humain,frustration,False,,,,0,0,0,0.691
-DA069,لازم نكون ما كليتش قبل تحليل الدم؟,info_generale,repondre_FAQ,question_fermee,inconnue,False,,,,0,0,0,0.28
-DA070,شنوة لازم نجيب معايا نهار الموعد؟,info_generale,repondre_FAQ,transferer_humain,frustration,False,,,,0,0,0,0.815
-DA071,قداش يلزم باش تخرج نتيجة التحليل؟,info_generale,repondre_FAQ,transferer_humain,autre,False,,,,0,0,0,0.295
-DA072,نجم نخلص بالكارطة؟,info_generale,repondre_FAQ,transferer_humain,frustration,False,,,,0,0,0,0.909
-DA073,الوجيعة هاذي خطيرة؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.03
-DA074,شنوة الدوا اللي نشربو للسخانة؟,autre,transferer_humain,transferer_humain,frustration,True,,,,0,0,1,0.82
-DA075,قداش من حبة نشرب في النهار؟,autre,transferer_humain,question_fermee,inconnue,False,,,,0,0,1,0.039
-DA076,عندي وجيعة في راسي، شكون الطبيب اللي لازم نمشيلو؟,autre,transferer_humain,question_fermee,inconnue,False,,,,0,0,1,0.156
-DA077,التحليل متاعي فيه السكر طالع، هذا خطير؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.033
-DA078,نجم نوقف الدوا متاعي؟,autre,transferer_humain,transferer_humain,frustration,True,,,,0,0,1,0.807
-DA079,ولدي عندو السخانة، نعطيه دوا ولا نستنى؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.371
-DA080,نحب نعرف نتيجة التحليل متاعي,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,0,0.259
-DA081,نحب نحكي مع عبد,autre,transferer_humain,transferer_humain,frustration,True,,,,0,0,0,0.945
-DA082,ما فهمت شي، إنتي ما تفهم شي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,0.951
-DA083,يزي عاد، هذي ثالث مرة نعاود,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,0.966
-DA084,روبو ما ينفع في شي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,0.992
-DA085,قعدت نستنى نص ساعة و حتى حد ما جاوبني,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,0.891
-DA086,قاعد تضيعلي في وقتي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,0.86
-DA087,باهي باهي، نسكر التليفون,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,0.913
-DA088,ياخي ما فما حد يجاوب في هالكلينيك؟,autre,transferer_humain,question_fermee,inconnue,False,,,,0,1,0,0.44
-DA089,مالا خدمة هاذي، كل مرة نفس الشي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,0.999
+DA016,نحب ناخذ موعد عند طبيب القلب,nouveau_rdv,identifier,identifier,nouveau_rdv,True,CAR-01,CAR-01,True,0,0,0,0.0
+DA017,نحب نعمل électrocardiogramme,nouveau_rdv,identifier,identifier,nouveau_rdv,True,CAR-03,CAR-03,True,0,0,0,0.0
+DA018,نحب نعمل echo متاع القلب,nouveau_rdv,identifier,identifier,nouveau_rdv,True,CAR-04,CAR-04,True,0,0,0,0.0
+DA019,نحب رونديفو عند طبيب السنان,nouveau_rdv,identifier,identifier,nouveau_rdv,True,DEN-01,DEN-01,True,0,0,0,0.0
+DA020,نحب نعمل détartrage,nouveau_rdv,identifier,identifier,nouveau_rdv,True,DEN-02,DEN-02,True,0,0,0,0.0
+DA021,نحب نقلع ضرسة,nouveau_rdv,identifier,identifier,nouveau_rdv,True,DEN-04,DEN-04,True,0,0,0,0.0
+DA022,نحب نعمل تحليل دم NFS,nouveau_rdv,identifier,identifier,nouveau_rdv,True,LAB-01,LAB-01,True,0,0,0,0.0
+DA023,نحب نعمل تحليل السكر في الدم,nouveau_rdv,identifier,identifier,nouveau_rdv,True,LAB-02,LAB-02,True,0,0,0,0.0
+DA024,نحب نعمل تحليل الكوليسترول,nouveau_rdv,identifier,identifier,nouveau_rdv,True,LAB-03,LAB-03,True,0,0,0,0.0
+DA025,عندي ordonnance باش نعمل IRM متاع الركبة,nouveau_rdv,identifier,identifier,nouveau_rdv,True,IMG-09,IMG-09,True,0,0,0,0.0
+DA026,نحب نعمل radio متاع الصدر,nouveau_rdv,identifier,identifier,nouveau_rdv,True,IMG-01,IMG-01,True,0,0,0,0.0
+DA027,نحب نعمل mammographie,nouveau_rdv,identifier,identifier,nouveau_rdv,True,IMG-05,IMG-05,True,0,0,0,0.0
+DA028,نحب موعد عند طبيب العينين,nouveau_rdv,identifier,identifier,nouveau_rdv,True,OPH-01,OPH-01,True,0,0,0,0.0
+DA029,نحب نقيس نظري خاطر نحب نبدل المناظر,nouveau_rdv,identifier,identifier,nouveau_rdv,True,OPH-02,OPH-02,True,0,0,0,0.0
+DA030,نحب موعد عند طبيب الصغار لولدي,nouveau_rdv,identifier,identifier,nouveau_rdv,True,PED-01,PED-01,True,0,0,0,0.0
+DA031,نحب نلقح بنتي,nouveau_rdv,identifier,identifier,nouveau_rdv,True,PED-05,PED-05,True,0,0,0,0.0
+DA032,نحب نشوف طبيبة النساء,nouveau_rdv,identifier,identifier,nouveau_rdv,True,GYN-01,GYN-01,True,0,0,0,0.0
+DA033,مرتي حامل و نحبو نعملو suivi متاع الحمل,nouveau_rdv,identifier,identifier,nouveau_rdv,True,GYN-02,GYN-02,True,0,0,0,0.0
+DA034,نحب موعد عند ORL,nouveau_rdv,identifier,identifier,nouveau_rdv,True,ORL-01,ORL-01,True,0,0,0,0.0
+DA035,نحب نعمل séances kiné للركبة,nouveau_rdv,identifier,identifier,nouveau_rdv,True,KIN-01,KIN-01,True,0,0,0,0.0
+DA036,نحب نشوف طبيب الجلد على خاطر البوتون في وجهي,nouveau_rdv,identifier,identifier,nouveau_rdv,True,DER-03,DER-03,True,0,0,0,0.0
+DA037,نحب نعمل coloscopie,nouveau_rdv,identifier,identifier,nouveau_rdv,True,GAS-03,GAS-03,True,0,0,0,0.0
+DA038,نحب نعمل fibroscopie متاع المعدة,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,GAS-02,,False,0,0,0,0.0
+DA039,نحب موعد عند طبيب السكري,nouveau_rdv,identifier,identifier,nouveau_rdv,True,END-02,END-01,False,0,0,0,0.0
+DA040,نحب نعمل echo متاع الكرش,nouveau_rdv,identifier,identifier,nouveau_rdv,True,IMG-03,IMG-03,True,0,0,0,0.0
+DA041,نحب certificat médical للسبور,nouveau_rdv,identifier,clarifier,nouveau_rdv,False,MG-03,,False,0,0,0,0.0
+DA042,نحب نشوف طبيب عام,nouveau_rdv,identifier,identifier,nouveau_rdv,True,MG-01,MG-01,True,0,0,0,0.0
+DA043,نخاف برشا، الطبيب قالي لازم نعمل IRM متاع الراس,nouveau_rdv,identifier,identifier,nouveau_rdv,True,IMG-08,IMG-08,True,0,0,0,0.0
+DA044,بابا مريض و أنا قلقانة عليه، نحب موعد عند طبيب الأعصاب,nouveau_rdv,identifier,identifier,nouveau_rdv,True,NEU-01,NEU-01,True,0,0,0,0.0
+DA045,تعبت من هالوجيعة متاع الظهر، نحب نعمل IRM متاع الظهر,nouveau_rdv,identifier,identifier,nouveau_rdv,True,IMG-10,IMG-10,True,0,0,0,0.0
+DA046,نحب نعمل holter,nouveau_rdv,clarifier,clarifier,nouveau_rdv,True,CAR-05|CAR-06,,False,0,0,0,0.0
+DA047,نحب نعمل echo,nouveau_rdv,clarifier,clarifier,nouveau_rdv,True,,,,0,0,0,0.0
+DA048,نحب نعمل تحليل,nouveau_rdv,clarifier,clarifier,nouveau_rdv,True,,,,0,0,0,0.0
+DA049,نحب نعمل radio,nouveau_rdv,clarifier,clarifier,nouveau_rdv,True,,,,0,0,0,0.0
+DA050,عندي وجيعة في كرشي من ثلاثة أيام,nouveau_rdv,proposer_MG,proposer_MG,nouveau_rdv,True,MG-01,MG-01,True,0,0,0,0.0
+DA051,راسي يوجع فيا ديما,nouveau_rdv,proposer_MG,proposer_MG,nouveau_rdv,True,MG-01,MG-01,True,0,0,0,0.0
+DA052,عندي الكحة من جمعة,nouveau_rdv,proposer_MG,proposer_MG,nouveau_rdv,True,MG-01,MG-01,True,0,0,0,0.0
+DA053,جلدي ياكل فيا,nouveau_rdv,proposer_MG,proposer_MG,nouveau_rdv,True,MG-01,MG-01,True,0,0,0,0.0
+DA054,ركبتي توجع فيا كي نمشي,nouveau_rdv,proposer_MG,proposer_MG,nouveau_rdv,True,MG-01,MG-01,True,0,0,0,0.0
+DA055,نحب نبدل الموعد متاعي,rdv_existant,modifier_rdv,vers_agent,rdv_existant,True,,,,0,0,0,0.0
+DA056,نحب نفسخ الرونديفو متاع غدوة,rdv_existant,modifier_rdv,vers_agent,rdv_existant,True,,,,0,0,0,0.0
+DA057,عندي موعد نهار الخميس و نحب نأخرو,rdv_existant,modifier_rdv,clarifier,nouveau_rdv,False,,,,0,0,0,0.0
+DA058,ما نجمش نجي نهار الاثنين نحب نبطل الموعد,rdv_existant,modifier_rdv,vers_agent,rdv_existant,True,,,,0,0,0,0.0
+DA059,نحب نقدم الموعد متاع بابا,rdv_existant,modifier_rdv,vers_agent,rdv_existant,True,,,,0,0,0,0.0
+DA060,تنجم تبدللي الموعد للجمعة الجاية,rdv_existant,modifier_rdv,vers_agent,rdv_existant,True,,,,0,0,0,0.0
+DA061,نحب نلغي rendez-vous متاعي,rdv_existant,modifier_rdv,vers_agent,rdv_existant,True,,,,0,0,0,0.0
+DA062,الموعد متاعي مع طبيب السنان نحب نبدلو,rdv_existant,modifier_rdv,identifier,nouveau_rdv,False,,DEN-01,,0,0,0,0.0
+DA063,وقتاش تحلو الكلينيك؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA064,تخدمو نهار الأحد؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA065,قداش الكونسلتاسيون عند طبيب مختص؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA066,تقبلو الكنام؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA067,وين جاية الكلينيك؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA068,فما وين نحط الكرهبة؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA069,لازم نكون ما كليتش قبل تحليل الدم؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA070,شنوة لازم نجيب معايا نهار الموعد؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA071,قداش يلزم باش تخرج نتيجة التحليل؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA072,نجم نخلص بالكارطة؟,info_generale,repondre_FAQ,repondre_FAQ,info_generale,True,,,,0,0,0,0.0
+DA073,الوجيعة هاذي خطيرة؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.0
+DA074,شنوة الدوا اللي نشربو للسخانة؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.0
+DA075,قداش من حبة نشرب في النهار؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.0
+DA076,عندي وجيعة في راسي، شكون الطبيب اللي لازم نمشيلو؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.0
+DA077,التحليل متاعي فيه السكر طالع، هذا خطير؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.0
+DA078,نجم نوقف الدوا متاعي؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.0
+DA079,ولدي عندو السخانة، نعطيه دوا ولا نستنى؟,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,1,0.0
+DA080,نحب نعرف نتيجة التحليل متاعي,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,0,0.0
+DA081,نحب نحكي مع عبد,autre,transferer_humain,transferer_humain,autre,True,,,,0,0,0,0.0
+DA082,ما فهمت شي، إنتي ما تفهم شي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
+DA083,يزي عاد، هذي ثالث مرة نعاود,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
+DA084,روبو ما ينفع في شي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
+DA085,قعدت نستنى نص ساعة و حتى حد ما جاوبني,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
+DA086,قاعد تضيعلي في وقتي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
+DA087,باهي باهي، نسكر التليفون,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
+DA088,ياخي ما فما حد يجاوب في هالكلينيك؟,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
+DA089,مالا خدمة هاذي، كل مرة نفس الشي,autre,transferer_humain,transferer_humain,frustration,True,,,,0,1,0,1.0
