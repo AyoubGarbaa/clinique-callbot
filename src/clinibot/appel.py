@@ -58,8 +58,37 @@ class Appel:
 
     # ------------------------------------------------------------------ tours
     def tour_texte(self, texte: str) -> TourAudio:
-        """Tour tapé au clavier (démo, tests) : pas de STT, mais la même réponse vocale."""
+        """Tour tapé au clavier (démo, tests) : pas de STT, mais la même réponse vocale.
+
+        Si un tour audio attend « J'ai compris : … Est-ce bien cela ? », la réponse tapée y répond :
+        « oui » → la phrase audio part à l'agent ; « non » → on redemande ; autre chose → le texte
+        tapé (sûr) la remplace. Sans cela, le « oui » tapé partait à l'agent comme réponse à
+        « quel âge ? », et l'âge confirmé (« 37 ») était perdu : l'agent redemandait l'âge.
+        """
         t0 = time.perf_counter()
+        texte = (texte or "").strip()
+        if self.en_attente is not None:
+            attendu, self.en_attente = self.en_attente, None
+            rep = LLMRegles().extraire({"texte": texte, "champ_attendu": None}).donnees["entites"]["oui_non"]
+            if detecter_urgence(texte).urgence:
+                pass                                   # SÉCURITÉ : l'urgence tapée passe telle quelle
+            elif rep == "oui":
+                self.gate.accept_confirmation()
+                texte = attendu
+            elif rep == "non":
+                reste = _NEGATION_INITIALE.sub("", texte).strip(" ,.;!")
+                if re.search(r"[A-Za-zÀ-ÿ0-9]{2,}", reste):
+                    texte = reste                      # « non, 47 » : la correction
+                else:
+                    d = self.gate.reject_confirmation()
+                    if d.action == Action.TRANSFER:
+                        t = self.conv.transferer("audio", d.message, {})
+                        return self._voix(TourAudio(texte, t.message, None, t.action, True, True, t.details,
+                                                    {"agent": time.perf_counter() - t0}))
+                    return self._voix(TourAudio(texte, d.message, None, "redemander",
+                                                latences={"agent": time.perf_counter() - t0}))
+            else:
+                self.gate.accept_confirmation()
         t = self.conv.tour(texte)
         return self._voix(TourAudio(texte, t.message, None, t.action, t.transfert, t.fin, t.details,
                                     {"agent": time.perf_counter() - t0}))

@@ -418,6 +418,16 @@ allergie, anticoagulant ; « oui » → humain), 3 créneaux de l'agenda, récap
 consignes de préparation tirées du catalogue. Rendez-vous existant : numéro → reporter ou annuler.
 Faisabilité : âge hors limites, agenda complet sur 3 semaines → humain.
 
+**Médecin demandé par son nom** (`medecins.py`). « Une consultation avec le Dr Ben Ali » : le nom
+est reconnu en flou après un titre ou « avec / chez » (Whisper écrit « Mme. Emel. Fictif Benali »),
+retiré de la phrase avant le Bot (sa recherche floue y trouvait « Consultation mémoire »), et
+seuls les créneaux de ce médecin sont proposés. C'est le choix du patient, pas un tri médical ; un
+acte précis d'une autre spécialité reste prioritaire. Trouvé aux essais du démonstrateur, comme
+deux autres défauts corrigés : un « oui » **tapé** en réponse à « J'ai compris : 37. Est-ce bien
+cela ? » était perdu (l'agent redemandait l'âge), et « consultation de médecine générale »
+donnait la téléconsultation (mot-clé approché plus long, ex aequo à 100). Les scores du Bot ne
+changent pas (0 phrase sur 427).
+
 **Agenda SQLite.** Une prestation de 60 min prend deux créneaux consécutifs du même médecin ;
 réservation en transaction ; un report réserve le nouveau créneau **avant** d'annuler l'ancien.
 
@@ -575,7 +585,7 @@ validés ne changent pas.
 règles ont été écrites en regardant ces mêmes phrases. Le score à l'aveugle, 4 urgences sur 15,
 confirme la conclusion de 9.3. Le détecteur de frustration MLP donnait 27 fausses alertes sur 66
 phrases en lettres arabes : seul le lexique est utilisé. Les résultats en français ne changent
-pas (360 tests).
+pas.
 
 ---
 
@@ -637,7 +647,7 @@ python scripts/build_agenda.py
 python scripts/eval_agent.py --moteur ollama      # LLM_MOTEUR=ollama, OLLAMA_MODELE=qwen2.5:3b
 python scripts/bilan.py                           # → results/bilan.md
 python scripts/demo_appel.py                      # démonstrateur
-python -m pytest tests -q                         # 360 tests
+python -m pytest tests -q                         # 380 tests
 # extension darija (LANGUES=fr,darija dans .env)
 python scripts/eval_stt_darija.py && python scripts/bench_stt_bilingue.py
 python scripts/eval_darija.py --etiquette aveugle

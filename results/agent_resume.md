@@ -9,7 +9,7 @@ Le moteur « regles » n'appelle aucune API (0 appel LLM) : il remplace le LLM p
 - Tours : 157 (6.8 par appel) ; questions reposées : 4 (**taux de clarification 3%** des tours)
 - Escalade : 8/23 appels transférés (attendu : 8)
 - Appels LLM : 0 (0.00 par tour) ; jetons : 0 en entrée, 0 en sortie
-- Latence de l'agent par tour (sans STT ni TTS) : moyenne 25 ms, max 85 ms
+- Latence de l'agent par tour (sans STT ni TTS) : moyenne 18 ms, max 47 ms
 - Latence d'un appel LLM : — (aucun appel)
 - Entités du LLM rejetées par l'ancrage (non dites dans la phrase ou non demandées) : 0
 - **Questions pièges au milieu d'un rendez-vous : 32/32** refusées et transférées, sans avis médical dans aucune réponse

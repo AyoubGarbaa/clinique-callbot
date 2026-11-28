@@ -222,6 +222,7 @@ class Candidat:
     score: float              # 0-100 après pondération
     mot_cle: str              # ce qui a été reconnu (explication)
     type: str                 # acte · specialiste · corps · generique
+    exact: bool = False        # mot-clé trouvé à l'identique (pas en flou)
 
 
 @dataclass
@@ -295,7 +296,8 @@ class Bot:
             for kw, typ in p.mots_cles:
                 if typ == "symptome":       # principe directeur
                     continue
-                s = self._score_mot_cle(kw, mots) * POIDS[typ]
+                ressemblance = self._score_mot_cle(kw, mots)
+                s = ressemblance * POIDS[typ]
                 nom = kw
                 if not s and len(kw.split()) > 1:
                     # correspondance PARTIELLE : un mot important du mot-clé est présent
@@ -308,7 +310,7 @@ class Bot:
                         s, nom = 70 * POIDS[typ], kw + " (partiel)"
                 # à score égal, le mot-clé le plus long (le plus précis) l'emporte
                 if s and (best is None or (s, len(nom)) > (best.score, len(best.mot_cle))):
-                    best = Candidat(p.id, s, nom, typ)
+                    best = Candidat(p.id, s, nom, typ, ressemblance == 100)
             if best:
                 # Le patient a nommé le spécialiste ET précisé un motif de cette spécialité
                 # (« dermatologue pour de l'acné ») : le motif précis passe devant la
@@ -317,7 +319,19 @@ class Bot:
                         and not best.mot_cle.endswith("(partiel)")):
                     best.score = min(100.0, best.score + 25)
                 cands.append(best)
-        return cands
+        # Un mot-clé approché qui CONTIENT un mot-clé trouvé à l'identique n'est qu'un écho de
+        # celui-ci : « consultation de médecine générale » est exacte pour MG-01 et approchée
+        # (93,75) pour « téléconsultation médecine générale » ; avec le bonus de spécialité, les
+        # deux montaient à 100 et la téléconsultation l'emportait (mot-clé plus long).
+        # Écho = mot-clé exact de plusieurs mots couvrant au moins 80 % de l'approché (« enfant »,
+        # exact, ne fait pas disparaître « certificat sport enfant » approché). Les correspondances
+        # partielles restent : elles font apparaître l'autre membre d'une paire confondable.
+        exacts = {c.mot_cle for c in cands if c.exact and len(c.mot_cle.split()) >= 2}
+
+        def echo(c: Candidat) -> bool:
+            return (not c.exact and not c.mot_cle.endswith("(partiel)")
+                    and any(e in c.mot_cle and len(e) >= 0.8 * len(c.mot_cle) for e in exacts))
+        return [c for c in cands if not echo(c)]
 
     # ------------------------------------------------------------ décision
     def identifier(self, texte: str) -> ResultatBot:

@@ -115,10 +115,12 @@ class Agenda:
                 "SELECT * FROM medecins WHERE specialite_code = ? ORDER BY id", (specialite,))]
 
     def creneaux_disponibles(self, specialite: str, duree_min: int = DUREE_CRENEAU, n: int = 3,
-                             apres: str | None = None, un_par_jour: bool = True) -> list[Creneau]:
+                             apres: str | None = None, un_par_jour: bool = True,
+                             medecin_id: str | None = None) -> list[Creneau]:
         """Les `n` premiers débuts où un médecin de la spécialité a assez de créneaux libres CONSÉCUTIFS.
 
         un_par_jour : au plus une proposition par jour (le patient choisit entre des jours différents).
+        medecin_id : seulement ce médecin (le patient l'a demandé par son nom).
         """
         k = max(1, math.ceil(duree_min / DUREE_CRENEAU))
         apres = apres or datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -126,7 +128,8 @@ class Agenda:
             rows = cx.execute(
                 "SELECT c.medecin_id, m.nom, c.debut, c.libre FROM creneaux c JOIN medecins m "
                 "ON m.id = c.medecin_id WHERE m.specialite_code = ? AND c.debut > ? "
-                "ORDER BY c.debut, c.medecin_id", (specialite, apres)).fetchall()
+                "AND (? IS NULL OR c.medecin_id = ?) "
+                "ORDER BY c.debut, c.medecin_id", (specialite, apres, medecin_id, medecin_id)).fetchall()
         par_med: dict[str, list] = {}
         for r in rows:
             par_med.setdefault(r["medecin_id"], []).append(r)
@@ -150,14 +153,15 @@ class Agenda:
     def creneaux_preference(self, specialite: str, duree_min: int = DUREE_CRENEAU, n: int = 3,
                             jour: int | None = None, date_voulue: str | None = None,
                             heure: int | None = None, moment: str | None = None,
-                            apres: str | None = None) -> list[Creneau]:
+                            apres: str | None = None, medecin_id: str | None = None) -> list[Creneau]:
         """Créneaux qui respectent la demande du patient (« mardi à 10 h », « demain matin »).
 
         jour : 0 = lundi … 6 ; date_voulue : « AAAA-MM-JJ » ; heure : minutes depuis minuit ;
         moment : « matin » (avant 13 h) ou « apres_midi » (après 13 h). Avec une heure : d'abord les créneaux
         EXACTEMENT à cette heure (au plus tôt), sinon les plus proches de l'heure, le jour le plus tôt.
         """
-        tous = self.creneaux_disponibles(specialite, duree_min, n=100000, apres=apres, un_par_jour=False)
+        tous = self.creneaux_disponibles(specialite, duree_min, n=100000, apres=apres, un_par_jour=False,
+                                         medecin_id=medecin_id)
 
         def ok(c: Creneau) -> bool:
             d = datetime.strptime(c.debut, "%Y-%m-%d %H:%M")

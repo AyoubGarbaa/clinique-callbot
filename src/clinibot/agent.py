@@ -55,6 +55,7 @@ from .garde import MSG_HORS_PERIMETRE, contient_avis_medical
 from .journal import Journal
 from .langue import MSG_FRANCAIS, MSG_TRANSFERT_LANGUE, hors_langue
 from .llm import _MOTS_COURANTS, LLMRegles, ResultatLLM, creer_llm
+from .medecins import MedecinDemande, sans_medecin, trouver_medecin
 from .qualification import qualifier
 from .frustration import regle_frustration
 from .routage import MSG_FRUSTRATION, Routeur
@@ -128,6 +129,7 @@ class Etat:
     essais: dict = field(default_factory=dict)
     clarifications: int = 0
     option_unique: str | None = None   # « S'agit-il bien de : X ? » → X
+    medecin: MedecinDemande | None = None   # médecin demandé par son nom (choix du patient)
     alertes_mlp: int = 0           # tours CONSÉCUTIFS sans réponse signalés par le MLP
     termine: bool = False
 
@@ -251,6 +253,9 @@ class Conversation:
             return Tour("D'accord. Pour retrouver votre rendez-vous, quel est votre numéro de téléphone ?",
                         "question", details=det)
         self.e.branche = "nouveau_rdv"
+        med = trouver_medecin(texte)
+        if med is not None:
+            return self._accueil_medecin(texte, med, det | {"medecin_demande": med.id})
         b = self.a.bot.identifier(texte)
         if d.action == "identifier":
             return self._prestation_choisie(b.prestation_id, prefixe=b.message, det=det)
@@ -262,6 +267,42 @@ class Conversation:
         self.e.option_unique = b.top[0] if b.message.startswith("S'agit-il") and b.top else None
         self.e.clarifications += 1
         return Tour(b.message, "question", details=det | {"candidats": self.e.candidats})
+
+    def _accueil_medecin(self, texte: str, med: MedecinDemande, det: dict) -> Tour:
+        """« Une consultation avec le Dr Ben Ali » : le nom du médecin est retiré avant le Bot (sa
+        recherche floue y trouvait des prestations : « Mme Emel » → « Consultation mémoire »)."""
+        b = self.a.bot.identifier(sans_medecin(texte, med))
+        spec = lambda pid: self.a.catalogue.loc[pid, "specialite_code"]   # noqa: E731
+        if b.action == "identifier" and spec(b.prestation_id) != med.specialite:
+            # un acte précis d'une autre spécialité : l'acte demandé prime, ce médecin ne le fait pas
+            nom = self.a.catalogue.loc[b.prestation_id, "prestation"]
+            return self._prestation_choisie(
+                b.prestation_id, det=det | {"medecin_ignore": med.id},
+                prefixe=f"{med.nom} ne réalise pas cette prestation. Très bien : {nom}, avec un autre médecin.")
+        self.e.medecin = med
+        pid = b.prestation_id if b.action == "identifier" else self._consultation_de(med)
+        if pid is None:                                  # kinésithérapeute : quelle séance ?
+            self.e.phase, self.e.candidats = "prestation", []
+            self.e.clarifications += 1
+            return Tour(f"Très bien, avec {med.nom}. Pour quel soin ou quel examen ?", "question", details=det)
+        nom = self.a.catalogue.loc[pid, "prestation"]
+        return self._prestation_choisie(pid, prefixe=f"Très bien : {nom}, avec {med.nom}.", det=det)
+
+    def _consultation_de(self, med: MedecinDemande) -> str | None:
+        """La consultation par défaut du médecin : celle de sa profession si elle est précisée
+        (« Mme Emna Exemple-Brahmi (psychologue) » → consultation psychologique, pas psychiatrique)."""
+        metier = re.search(r"\((\w+)", med.nom)
+        if metier:
+            racine = normaliser(metier.group(1))[:8]
+            c = self.a.catalogue
+            for pid, r in c[c.specialite_code == med.specialite].iterrows():
+                if racine in normaliser(r.prestation):
+                    return pid
+        return self.a.bot.defaut.get(med.specialite)
+
+    def _medecin_voulu(self) -> str | None:
+        m = self.e.medecin
+        return m.id if m is not None and m.specialite == self._specialite() else None
 
     # ------------------------------------------------------------------ tours suivants : 1 appel LLM
     def _dialogue(self, texte: str) -> Tour:
@@ -526,7 +567,12 @@ class Conversation:
 
     def _proposer_creneaux(self, debut: str, det: dict, apres: str | None = None) -> Tour:
         duree = int(self.a.catalogue.loc[self.e.prestation_id, "duree_min"])
-        cr = self.a.agenda.creneaux_disponibles(self._specialite(), duree, 3, apres=apres)
+        med = self._medecin_voulu()
+        cr = self.a.agenda.creneaux_disponibles(self._specialite(), duree, 3, apres=apres, medecin_id=med)
+        if med and not cr:
+            debut = f"{self.e.medecin.nom} n'a pas de créneau libre dans les trois prochaines semaines. {debut}"
+            self.e.medecin = None
+            cr = self.a.agenda.creneaux_disponibles(self._specialite(), duree, 3, apres=apres)
         if not cr:
             return Tour("Je ne trouve pas de créneau libre dans les trois prochaines semaines. "
                         "Je vous mets en relation avec un membre de l'équipe.",
@@ -565,7 +611,7 @@ class Conversation:
         duree = int(self.a.catalogue.loc[self.e.prestation_id, "duree_min"])
         cherche = lambda date_voulue: self.a.agenda.creneaux_preference(  # noqa: E731
             self._specialite(), duree, 3, jour=pref.get("jour"), date_voulue=date_voulue,
-            heure=pref.get("heure"), moment=pref.get("moment"))
+            heure=pref.get("heure"), moment=pref.get("moment"), medecin_id=self._medecin_voulu())
         cr = []
         # sans jour ni date, « je ne peux pas à 8 h 30, plutôt 10 h » parle du jour EN DISCUSSION
         if pref.get("jour") is None and not pref.get("date") and self.e.creneau is not None:
