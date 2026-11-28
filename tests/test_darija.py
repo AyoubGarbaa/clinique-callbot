@@ -178,3 +178,51 @@ def test_journal_darija_sans_nom_ni_numero(routeur, base, monkeypatch):
 def test_masquage_noms_arabes(texte, nom):
     m = masquer(texte, [nom] if nom else [])
     assert "ليل" not in m and "فاطم" not in m and "زهر" not in m, m
+
+
+# --------------------------------------------------------------------------- STT bilingue : verrou fr
+class _FauxSTT:
+    def __init__(self, engine, confs):
+        self.engine, self.confs, self.appels = engine, list(confs), 0
+        self.model = self
+
+    def transcribe(self, y, already_preprocessed=False):
+        from clinibot.stt import Transcription
+        self.appels += 1
+        return Transcription(text="x", confidence=self.confs.pop(0), language="?", language_prob=0.0,
+                             no_speech_prob=0.0, low_conf_words=[], words=[], audio_duration_s=1.0,
+                             latency_s=0.0, engine=self.engine)
+
+
+def _bilingue(langues, conf_fr):
+    import numpy as np
+    from clinibot.stt import STTBilingue
+    fr, derja = _FauxSTT("fr", conf_fr), _FauxSTT("derja", [0.9] * 10)
+    stt = STTBilingue(fr=fr, derja=derja)
+    detections = list(langues)
+    stt.langue = lambda y: detections.pop(0)
+    return stt, fr, derja, np.zeros(16000, dtype="float32")
+
+
+def test_verrou_francais_saute_la_detection():
+    stt, fr, derja, y = _bilingue([("fr", 0.99)] * 2, [0.92] * 4)
+    for _ in range(4):
+        tr = stt.transcribe(y, already_preprocessed=True)
+    assert fr.appels == 4 and derja.appels == 0 and "verrou" in tr.engine   # 2 détections seulement
+
+
+def test_verrou_francais_reverifie_si_confiance_basse():
+    # 2 tours fr, puis le patient passe au darija : confiance du modèle fr basse → re-détection
+    stt, fr, derja, y = _bilingue([("fr", 0.99), ("fr", 0.99), ("ar", 0.8)], [0.92, 0.92, 0.40])
+    for _ in range(3):
+        tr = stt.transcribe(y, already_preprocessed=True)
+    assert tr.engine == "derja" and not stt.verrouille_fr
+    stt.nouvel_appel()
+    assert stt.tours_fr == 0
+
+
+def test_verrou_francais_confiance_basse_mais_francais():
+    stt, fr, derja, y = _bilingue([("fr", 0.99), ("fr", 0.99), ("fr", 0.97)], [0.92, 0.92, 0.60])
+    for _ in range(3):
+        tr = stt.transcribe(y, already_preprocessed=True)
+    assert fr.appels == 3 and derja.appels == 0 and tr.confidence == 0.60    # pas transcrit 2 fois

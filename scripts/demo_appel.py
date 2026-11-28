@@ -29,8 +29,9 @@ import gradio as gr  # noqa: E402
 from clinibot.agent import Agent  # noqa: E402
 from clinibot.appel import Appel  # noqa: E402
 from clinibot.journal import DOSSIER  # noqa: E402
+from clinibot.langue import langues_acceptees  # noqa: E402
 from clinibot.llm import creer_llm  # noqa: E402
-from clinibot.stt import WhisperSTT  # noqa: E402
+from clinibot.stt import STTBilingue, WhisperSTT  # noqa: E402
 from clinibot.tts import synthesize  # noqa: E402
 
 ACCUEIL = ("Bonjour, vous êtes bien à la clinique. Je suis l'assistant vocal. "
@@ -42,12 +43,14 @@ def charger(tts: str):
     llm = creer_llm()
     agent = Agent(llm=llm, journaux=DOSSIER)
     agent.prechauffer()
-    stt = WhisperSTT("small")
+    # Extension dialecte (LANGUES=fr,darija) : la langue de chaque tour est identifiée, puis le
+    # darija est transcrit par le Whisper affiné darija (stt.STTBilingue) ; sinon, français seul.
+    stt = STTBilingue() if "darija" in langues_acceptees() else WhisperSTT("small")
     import numpy as np
     stt.transcribe(np.zeros(16000, dtype="float32"), already_preprocessed=True)   # préchauffe Whisper
     synthesize(ACCUEIL, engine=tts)
     print(f"Prêt en {time.perf_counter() - t0:.0f} s — moteur LLM : {llm.nom}"
-          + (f" ({llm.modele})" if hasattr(llm, "modele") else ""))
+          + (f" ({llm.modele})" if hasattr(llm, "modele") else "") + f" — STT : {stt.engine}")
     return agent, stt
 
 
@@ -75,7 +78,8 @@ def construire(agent: Agent, stt, tts: str) -> gr.Blocks:
         etat = [f"Phase : `{appel.conv.e.phase}` · action : `{r.action}`",
                 f"Latences : {lat}"]
         if a:
-            etat.append(f"Audio : {a.get('verdict')} · SNR {a.get('snr_db')} dB · confiance STT {a.get('confiance')}")
+            etat.append(f"Audio : {a.get('verdict')} · SNR {a.get('snr_db')} dB · confiance STT {a.get('confiance')}"
+                        + (f" · langue {a['langue']}" if a.get("langue") else ""))
         if r.details.get("llm"):
             etat.append(f"LLM : {r.details['llm']} · appelé : {bool(r.details.get('appel_api'))} · "
                         f"entités : {sorted((r.details.get('entites') or {}).keys())}")

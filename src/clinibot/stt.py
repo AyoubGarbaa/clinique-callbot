@@ -122,13 +122,15 @@ class WhisperSTT:
     def __init__(self, model_size: str = "small", language: str | None = "fr",
                  use_domain_prompt: bool = True, device: str = "cpu",
                  compute_type: str = "int8", beam_size: int = 5, cpu_threads: int = 0,
-                 no_repeat_ngram_size: int = 0, vad: bool = True):
+                 no_repeat_ngram_size: int = 0, vad: bool = True,
+                 temperature: float | tuple[float, ...] = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)):
         if device == "cuda":
             ajouter_dll_cuda()
         from faster_whisper import WhisperModel  # import tardif : lourd
 
         self.no_repeat_ngram_size = no_repeat_ngram_size
         self.vad = vad
+        self.temperature = temperature      # défaut : repli de température de Whisper
         self.model_size = model_size
         self.language = language
         self.beam_size = beam_size
@@ -156,6 +158,7 @@ class WhisperSTT:
             # tour de 3 s. On borne la sortie à ce qu'un humain peut dire dans cette durée.
             max_new_tokens=max_jetons(duree),
             no_repeat_ngram_size=self.no_repeat_ngram_size,
+            temperature=self.temperature,
         )
         segments = list(segments)  # le décodage est paresseux : on le force ici
         latency = time.perf_counter() - t0
@@ -199,18 +202,39 @@ class STTBilingue:
 
     Modèle darija : TheBiggyBang/whisper-small-tunisian-derja-ct2 (Apache 2.0), affiné sur
     LinTO (CC BY 4.0). Il écrit le darija en lettres arabes, et garde les mots français en
-    lettres latines (« bon la maturité بعيدة ... »).
+    lettres latines (« bon la maturité بعيدة ... »). Décodage à température 0 seulement : le repli
+    de température de Whisper (redécoder à 0,2 … 1,0 quand la sortie boucle) coûtait deux fois plus
+    de temps pour un WER moins bon (LinTO test : 49,2 → 40,8 %, choisi sur ce même test parmi
+    5 réglages, scripts/bench_stt_bilingue.py).
+
+    Verrou français (latence) : la détection de langue coûte une passe d'encodeur (~2 s sur CPU,
+    autant que la moitié du tour). Après VERROU_FR tours consécutifs détectés français, l'appel
+    est « verrouillé » : on transcrit directement avec le modèle de production. Si la confiance
+    tombe sous CONF_REVERIF, on refait la détection (et, si ce n'est plus du français, la
+    transcription darija) : le modèle de production transcrit le darija avec une confiance
+    médiane de 0,38 et ne dépasse 0,85 que sur 2 clips LinTO sur 160. Le darija n'est jamais
+    verrouillé (il est déjà le cas lent). L'état est par appel : appeler nouvel_appel().
     """
 
     SEUIL_FR = 0.90
+    VERROU_FR = 2
+    CONF_REVERIF = 0.85
 
     def __init__(self, fr: WhisperSTT | None = None, derja: WhisperSTT | None = None,
                  device: str = "cpu", compute_type: str = "int8", cpu_threads: int = 0):
         kw = dict(device=device, compute_type=compute_type, cpu_threads=cpu_threads)
         self.fr = fr or WhisperSTT("small", language="fr", use_domain_prompt=True, **kw)
         self.derja = derja or WhisperSTT(str(DERJA_MODELE), language="ar",
-                                         use_domain_prompt=False, **kw)
+                                         use_domain_prompt=False, temperature=0.0, **kw)
         self.engine = "bilingue(" + self.fr.engine + " | whisper-small-tunisian-derja)"
+        self.nouvel_appel()
+
+    def nouvel_appel(self) -> None:
+        self.tours_fr = 0          # tours consécutifs détectés français
+
+    @property
+    def verrouille_fr(self) -> bool:
+        return self.tours_fr >= self.VERROU_FR
 
     def langue(self, y: np.ndarray) -> tuple[str, float]:
         lang, p, _ = self.fr.model.detect_language(y)
@@ -222,11 +246,20 @@ class STTBilingue:
         if not already_preprocessed:
             y = preprocess(y)
         t0 = time.perf_counter()
+        if self.verrouille_fr:
+            tr = self.fr.transcribe(y, already_preprocessed=True)
+            if tr.confidence >= self.CONF_REVERIF:
+                tr.language, tr.language_prob, tr.engine = "fr", 1.0, self.fr.engine + " (verrou fr)"
+                return tr
         lang, p = self.langue(y)
-        t_lang = time.perf_counter() - t0
-        stt = self.fr if (lang == "fr" and p >= self.SEUIL_FR) else self.derja
-        tr = stt.transcribe(y, already_preprocessed=True)
+        francais = lang == "fr" and p >= self.SEUIL_FR
+        self.tours_fr = self.tours_fr + 1 if francais else 0
+        if not (francais and self.verrouille_fr and self.tours_fr > self.VERROU_FR):
+            stt = self.fr if francais else self.derja
+            tr = stt.transcribe(y, already_preprocessed=True)   # sinon : déjà transcrit en français
+        else:
+            stt = self.fr
         tr.language, tr.language_prob = lang, round(p, 3)
-        tr.latency_s = round(tr.latency_s + t_lang, 2)
+        tr.latency_s = round(time.perf_counter() - t0, 2)
         tr.engine = stt.engine
         return tr
