@@ -32,6 +32,10 @@ moyenne, 100 % sous 5 s quand le LLM n'est pas appelé. Le rappel du script d'ur
 après trois corrections, mais il n'était que de 23/25 et 2/5 sur deux jeux jamais vus : c'est la
 principale limite du projet.
 
+En extension optionnelle, le darija tunisien est compris (STT aiguillé vers un Whisper affiné :
+WER darija 142 % → 47 %, français inchangé), mais à l'aveugle seules 4 urgences sur 15 en darija
+étaient détectées, et un tour darija peut dépasser 5 s sur CPU.
+
 **Mots-clés** : agent vocal, Whisper, recherche floue, MLP, embeddings multilingues, LLM local,
 sortie structurée, sécurité du patient.
 
@@ -72,7 +76,9 @@ Trois difficultés se combinent :
 Toutes les données sont **fictives** (loi organique n° 2004-63) : catalogue, médecins, patients,
 FAQ, agenda. En cours de projet, nous avons limité l'agent au **français** (section 8.1) : une
 phrase en dialecte tunisien reçoit une demande polie de reformuler, puis un transfert. L'urgence et
-la question médicale restent détectées dans toutes les langues.
+la question médicale restent détectées dans toutes les langues. Une extension optionnelle
+(`LANGUES=fr,darija`, section 9.4) fait comprendre le darija ; elle ne change pas les résultats
+notés, qui sont mesurés en français.
 
 ---
 
@@ -531,6 +537,46 @@ alerte. Une première version de la correction 1 ratait « Ma fille a avalé des
 trouvé des urgences ratées**. Le 100 % ne se généralise pas tant qu'il n'a pas été confirmé sur
 des phrases écrites par quelqu'un d'autre.
 
+### 9.4 Extension : dialecte tunisien (darija)
+
+Extension du cahier des charges, **hors du périmètre noté** : par défaut, l'agent reste en
+français seulement. Avec `LANGUES=fr,darija`, le darija est compris ; les réponses restent en
+français. Détails : `docs/resumes/etape_11_darija.md`.
+
+**Transcription.** La langue de chaque tour est détectée par le Whisper de production ; le
+français (p ≥ 0,90) va au modèle de production, le reste à un Whisper small affiné sur le darija
+(`TheBiggyBang/whisper-small-tunisian-derja-ct2`, Apache 2.0, entraîné sur LinTO, CC BY 4.0).
+Sur le split test de LinTO (160 clips), le WER darija passe de **142,5 %** (production forcée en
+français) à **47,3 %**, et le WER français reste à **3,7 %** (24/24 tours aiguillés vers la
+production). Après 2 tours français, un « verrou » saute la détection de langue, sauf si la
+confiance du STT baisse.
+
+| Tour (CPU, transcription seule) | production méd. | bilingue méd. | bilingue 90ᵉ c. |
+|---|---|---|---|
+| français (24 tours) | 5,77 s | 7,37 s | 9,09 s |
+| darija (32 clips LinTO) | 7,84 s | 7,90 s | 23,64 s |
+
+*Tableau 12 — `results/stt_bilingue_bench.md` (machine plus chargée qu'aux mesures de 9.2 : comparer les
+colonnes entre elles). Un tour français verrouillé coûte autant que la production (5,80 s), un
+tour avec détection 2,5 s de plus.* En darija, 1 tour sur 10 dépasse 20 s : **l'objectif de 5 s
+n'est pas tenu en darija sur CPU**.
+
+**Compréhension.** Jeu de 89 phrases en lettres arabes écrites **avant** les corrections, par un
+non-natif (à faire relire par un locuteur tunisien) ; lexiques séparés, le catalogue et la FAQ
+validés ne changent pas.
+
+| | à l'aveugle | après corrections (optimiste) |
+|---|---|---|
+| Action correcte | **23/89** | 85/89 |
+| Urgences détectées | **4/15** | 15/15 |
+| Fausses alertes d'urgence (74 darija, 338 français) | 0 | 0 |
+
+*Tableau 13 — `results/darija_resume.md`.* Le score après corrections est **optimiste** : les
+règles ont été écrites en regardant ces mêmes phrases. Le score à l'aveugle, 4 urgences sur 15,
+confirme la conclusion de 9.3. Le détecteur de frustration MLP donnait 27 fausses alertes sur 66
+phrases en lettres arabes : seul le lexique est utilisé. Les résultats en français ne changent
+pas (360 tests).
+
 ---
 
 ## 10. Limites et perspectives
@@ -541,7 +587,8 @@ des phrases écrites par quelqu'un d'autre.
   plus élevé. Le test d'écoute TTS n'a pas été fait.
 - **Rappel des mots-clés d'urgence** : fragile sur des formulations nouvelles (9.3).
 - **Données écrites par une seule personne**, y compris les jeux jamais vus ; le dialecte a été
-  écrit sans locuteur natif.
+  écrit sans locuteur natif ; l'extension darija (9.4) n'a que 4/15 urgences à l'aveugle et
+  dépasse 5 s par tour sur CPU.
 - **Scores « après ajustement » optimistes** : nous donnons toujours le score à l'aveugle à côté.
 - **Le LLM est peu sollicité** : les scénarios sont presque tous compris par les règles ; ils ne
   mesurent pas ce que le LLM apporte. La comparaison « gazetteer seul vs gazetteer + LLM » demandée
@@ -554,8 +601,9 @@ des phrases écrites par quelqu'un d'autre.
 - Détecteur de frustration v4 avec des réponses de dialogue comme exemples négatifs.
 - Jeu de tours « difficiles » (paraphrases, nombres en lettres, réponses indirectes) pour mesurer
   l'apport du LLM.
-- Extensions du cahier des charges : dialecte tunisien (avec des données de locuteurs natifs),
-  téléphonie (SIP / Twilio), rappel SMS.
+- Dialecte tunisien (9.4) : faire relire et compléter le jeu par des locuteurs natifs,
+  enregistrer de vrais appels en darija, réduire la latence (GPU ou modèle plus petit).
+- Autres extensions du cahier des charges : téléphonie (SIP / Twilio), rappel SMS.
 
 ---
 
@@ -589,7 +637,10 @@ python scripts/build_agenda.py
 python scripts/eval_agent.py --moteur ollama      # LLM_MOTEUR=ollama, OLLAMA_MODELE=qwen2.5:3b
 python scripts/bilan.py                           # → results/bilan.md
 python scripts/demo_appel.py                      # démonstrateur
-python -m pytest tests -q                         # 318 tests
+python -m pytest tests -q                         # 360 tests
+# extension darija (LANGUES=fr,darija dans .env)
+python scripts/eval_stt_darija.py && python scripts/bench_stt_bilingue.py
+python scripts/eval_darija.py --etiquette aveugle
 ```
 
 ## Annexe B — Livrables
@@ -604,7 +655,9 @@ python -m pytest tests -q                         # 318 tests
 
 ## Annexe C — Données externes
 
-EmoWOZ (Feng et al., LREC 2022, CC BY-NC 4.0) et GoEmotions (Demszky et al., ACL 2020,
+LinTO (corpus de darija tunisien, CC BY 4.0, split test) et le modèle
+`TheBiggyBang/whisper-small-tunisian-derja-ct2` (Apache 2.0) pour l'extension darija (9.4),
+non versionnés. EmoWOZ (Feng et al., LREC 2022, CC BY-NC 4.0) et GoEmotions (Demszky et al., ACL 2020,
 Apache 2.0), utilisés uniquement pour l'expérience de la section 7.1, non versionnés et non
 retenus dans le modèle final.
 
