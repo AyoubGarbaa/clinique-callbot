@@ -36,6 +36,18 @@ def est_dialecte(texte: str) -> bool:
     return sum(m in _MOTS_DIALECTE for m in mots) >= 2
 
 
+def langues_acceptees() -> set[str]:
+    """LANGUES dans le .env : « fr » (défaut, périmètre noté du projet) ou « fr,darija »
+    (extension dialecte : le darija est COMPRIS ; les réponses restent en français)."""
+    from .config import lire
+    return {x.strip() for x in (lire("LANGUES", "fr") or "fr").lower().split(",") if x.strip()}
+
+
+def hors_langue(texte: str) -> bool:
+    """True si la phrase doit recevoir « je ne comprends que le français »."""
+    return "darija" not in langues_acceptees() and est_dialecte(texte)
+
+
 MSG_FRANCAIS = ("Je suis désolé, je ne comprends que le français. "
                 "Pouvez-vous reformuler votre demande en français, s'il vous plaît ?")
 MSG_TRANSFERT_LANGUE = ("Je vous mets en relation avec un membre de l'équipe qui pourra vous répondre. "

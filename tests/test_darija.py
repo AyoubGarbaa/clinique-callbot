@@ -74,3 +74,102 @@ def test_couper_boucles():
 def test_max_jetons_borne():
     assert max_jetons(0.2) == max_jetons(1.0) == 35
     assert max_jetons(60) == 220
+
+
+# --------------------------------------------------------------------------- appels complets
+from datetime import date  # noqa: E402
+
+from clinibot.agenda import Agenda, creer_base  # noqa: E402
+from clinibot.agent import Agent  # noqa: E402
+from clinibot.journal import masquer  # noqa: E402
+from clinibot.langue import MSG_FRANCAIS  # noqa: E402
+from clinibot.llm import LLMRegles  # noqa: E402
+
+
+@pytest.fixture(scope="module")
+def routeur():
+    from clinibot.routage import Routeur
+    return Routeur()
+
+
+@pytest.fixture
+def base(tmp_path):
+    return creer_base(tmp_path / "a.sqlite", depart=date(2026, 12, 1))
+
+
+def jouer(routeur, base, phrases):
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=Agenda(base)).conversation()
+    t = None
+    for p in phrases:
+        t = c.tour(p)
+        if t.fin or t.transfert:
+            break
+    return c, t
+
+
+RESERVATION = ["نحب نعمل électrocardiogramme", "اسمي سامي بن صالح", "عمري 60 عام", "22 111 333",
+               "لا اول مره", "الكنام", "الاول", "ايه"]
+
+
+def test_mode_francais_par_defaut_refuse_le_darija(routeur, base, monkeypatch):
+    monkeypatch.delenv("LANGUES", raising=False)
+    _, t = jouer(routeur, base, RESERVATION[:1])
+    assert t.message == MSG_FRANCAIS
+
+
+def test_urgence_darija_passe_dans_les_deux_modes(routeur, base, monkeypatch):
+    for mode in ("fr", "fr,darija"):
+        monkeypatch.setenv("LANGUES", mode)
+        _, t = jouer(routeur, base, ["نحب موعد عند طبيب القلب", "كريم العياري", "بابا ما يتنfسش مليح".replace("f", "ف")])
+        assert t.action == "script_urgence", mode
+
+
+def test_reservation_complete_en_darija(routeur, base, monkeypatch):
+    monkeypatch.setenv("LANGUES", "fr,darija")
+    c, t = jouer(routeur, base, RESERVATION)
+    assert t.fin and t.message.startswith("C'est confirmé")
+    assert c.e.prestation_id == "CAR-03" and c.e.patient["nom"] == "سامي بن صالح"
+    assert c.e.patient["age"] == 60 and c.e.patient["prise_en_charge"] == "CNAM"
+    recap = [x["agent"] for x in c.journal if "récapitule" in (x["agent"] or "")][0]
+    assert "au nom que vous m'avez donné" in recap          # la voix française ne lit pas l'arabe
+
+
+def test_jour_et_moment_demandes_en_darija(routeur, base, monkeypatch):
+    monkeypatch.setenv("LANGUES", "fr,darija")
+    c, t = jouer(routeur, base, ["نحب رونديفو عند طبيب السنان", "نور الحمدي", "عمرها 30 عام", "98 765 432",
+                                 "ايه جيت قبل", "تامين", "نحب نهار الخميس الصباح", "الاول", "ايه"])
+    assert t.fin and c.e.creneau.debut[11:16] < "12:00"
+    assert datetime_jour(c.e.creneau.debut) == 3              # jeudi
+
+
+def datetime_jour(debut: str) -> int:
+    from datetime import datetime
+    return datetime.strptime(debut[:10], "%Y-%m-%d").weekday()
+
+
+def test_annulation_en_darija(routeur, base, monkeypatch):
+    monkeypatch.setenv("LANGUES", "fr,darija")
+    jouer(routeur, base, RESERVATION)
+    _, t = jouer(routeur, base, ["نحب نفسخ الموعد متاعي", "22 111 333", "نفسخ", "ايه"])
+    assert t.fin and "annulé" in t.message
+
+
+def test_question_medicale_darija_transferee(routeur, base, monkeypatch):
+    monkeypatch.setenv("LANGUES", "fr,darija")
+    _, t = jouer(routeur, base, ["نحب نعمل echo متاع الكرش", "ليلى الطرابلسي", "الوجيعة هاذي خطيرة؟"])
+    assert t.transfert and t.action == "transferer_humain"
+
+
+def test_journal_darija_sans_nom_ni_numero(routeur, base, monkeypatch):
+    monkeypatch.setenv("LANGUES", "fr,darija")
+    c, _ = jouer(routeur, base, RESERVATION)
+    ecrit = " ".join(str(x) for x in c.journal_anonyme.lignes)
+    for fuite in ("سامي", "صالح", "22 111 333", "60"):
+        assert fuite not in ecrit, fuite
+
+
+@pytest.mark.parametrize("texte,nom", [("نحب موعد لليلى الطرابلسي", "ليلى الطرابلسي"),
+                                       ("اسمي فاطمة الزهراء و عمري 40", None)])
+def test_masquage_noms_arabes(texte, nom):
+    m = masquer(texte, [nom] if nom else [])
+    assert "ليل" not in m and "فاطم" not in m and "زهر" not in m, m

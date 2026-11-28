@@ -27,7 +27,10 @@ DOSSIER = ROOT / "data" / "journaux"
 
 _TEL = re.compile(r"(?:\+|00)?(?:216[ .,-]?)?(?:\d[ .,-]?){7}\d")
 _DATE = re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")
-_AGE = re.compile(r"\b\d{1,3} ?(?:ans|an|mois|sna|3am)\b", re.IGNORECASE)
+_AGE = re.compile(r"\b\d{1,3} ?(?:ans|an|mois|sna|3am|عام|سنه|سنة|سنين|شهر|شهور)\b", re.IGNORECASE)
+# darija en lettres arabes : « اسمي سامي بن صالح » (le nom va jusqu'à la fin ou à « و » / « عمري »)
+_INTRO_AR = re.compile(r"((?:^|\s)(?:اسمي|اسمو|اسمها|إسمي|إسمو|إسمها))\s+((?:[؀-ۿ]+ ?){1,4})")
+_LIAISON_AR = {"و", "عمري", "عمرو", "عمرها", "عندي", "عندو", "نحب", "النومرو"}
 _COURRIEL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.]+\b")
 _INTRO = re.compile(r"(?i)(je m'appelle|je m appelle|mon nom (?:est|c'est)|il s'appelle|elle s'appelle|"
                     r"au nom de|ismi|esmi|ismou|ismha)\s+((?:[A-Za-zÀ-ÿ'-]+ ?){1,4})")
@@ -41,9 +44,14 @@ def _motif_nom(nom: str) -> re.Pattern | None:
         return None
     # on cherche dans le texte d'origine : chaque lettre accepte ses variantes accentuées
     def lettre(c):
-        return {"a": "[aàâä]", "e": "[eéèêë]", "i": "[iîï]", "o": "[oôö]", "u": "[uùûü]", "c": "[cç]"}.get(c, re.escape(c))
+        return {"a": "[aàâä]", "e": "[eéèêë]", "i": "[iîï]", "o": "[oôö]", "u": "[uùûü]", "c": "[cç]",
+                # arabe : la normalisation a fusionné ces variantes, le texte d'origine non
+                # (« ليلى » → « ليلي ») — sans cela, une partie du nom restait lisible
+                "ي": "[يى]", "ه": "[هة]", "ا": "[اأإآ]"}.get(c, re.escape(c))
     alt = "|".join("".join(lettre(c) for c in m) for m in sorted(mots, key=len, reverse=True))
-    return re.compile(rf"(?i)\b(?:{alt})\b")
+    # arabe : le nom peut être collé à une préposition ou à « et » (« لليلى » = pour Leila, « وسامي »)
+    prefixe = r"(?:و|ب|ل|لل|ف|وال|ال)?" if any(re.search(r"[؀-ۿ]", m) for m in mots) else ""
+    return re.compile(rf"(?i)\b{prefixe}(?:{alt})\b")
 
 
 def masquer(texte: str, noms: list[str] | tuple = ()) -> str:
@@ -64,6 +72,16 @@ def masquer(texte: str, noms: list[str] | tuple = ()) -> str:
         reste = m.group(2)[len(" ".join(garde)):] if garde else m.group(2)
         return f"{m.group(1)} [NOM]{reste}" if garde else m.group(0)
     t = _INTRO.sub(intro, t)
+
+    def intro_ar(m):
+        garde = []
+        for w in m.group(2).split():
+            if w in _LIAISON_AR:
+                break
+            garde.append(w)
+        reste = " ".join(m.group(2).split()[len(garde):])
+        return f"{m.group(1)} [NOM]" + (f" {reste}" if reste else "") if garde else m.group(0)
+    t = _INTRO_AR.sub(intro_ar, t)
     for nom in noms:
         if nom and (rx := _motif_nom(nom)):
             t = rx.sub("[NOM]", t)
