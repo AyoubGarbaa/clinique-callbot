@@ -1,6 +1,6 @@
 # Résultats qualification (étape 4 / WP3)
 
-Exécution « correction_donnees_etiquetage » — 416 phrases de `data/phrases/phrases_patient.csv`.
+Exécution « darija_nonreg » — 416 phrases de `data/phrases/phrases_patient.csv`.
 
 ## 1. Script d'urgence (vérifié avant la qualification)
 
@@ -80,7 +80,7 @@ Seuil choisi sur la partie **dev**, score final mesuré une seule fois sur **tes
 | Représentation TF-IDF | seuil (choisi sur dev) | accuracy dev | accuracy test |
 |---|---|---|---|
 | mots | 0.40 | 71.9 % | 82.8 % |
-| caracteres | 0.40 | 78.1 % | 82.8 % |
+| caracteres | 0.40 | 78.1 % | 79.3 % |
 
 Sur les 25 phrases « information » bien qualifiées : fiche du **bon sujet** 100.0 % · transférées à l'accueil 0.0 % · mauvaise fiche 0.0 %.
 
@@ -91,7 +91,7 @@ Bonne branche (urgence comprise) : 100.0 %.
 
 ## 6. Latence
 
-Urgence + qualification + FAQ : 2.30 ms par phrase en moyenne (max 6.0 ms) — négligeable devant le STT.
+Urgence + qualification + FAQ : 20.58 ms par phrase en moyenne (max 7793.9 ms) — négligeable devant le STT.
 
 ## 7. Exemples d'erreurs de branche
 

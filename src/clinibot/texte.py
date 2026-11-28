@@ -27,6 +27,9 @@ def normaliser(texte: str) -> str:
     t = unicodedata.normalize("NFKD", texte or "")
     t = "".join(c for c in t if not unicodedata.combining(c))
     t = t.lower().replace("œ", "oe").replace("æ", "ae")
+    # arabe (extension dialecte) : variantes d'écriture que le STT darija alterne librement.
+    # Les hamzas (أ إ آ → ا) et les voyelles brèves sont déjà retirées par NFKD + combining.
+    t = t.replace("ة", "ه").replace("ى", "ي").replace("ـ", "")
     t = re.sub(r"[’'`\-_/]", " ", t)
     t = _NON_MOT.sub(" ", t)
     return _ESPACES.sub(" ", t).strip()

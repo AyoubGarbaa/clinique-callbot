@@ -50,6 +50,8 @@ class Appel:
     def __init__(self, agent: Agent, stt=None, tts: str = "pyttsx3", voix: bool = True):
         """stt : WhisperSTT déjà chargé (None : seulement des tours texte) ; voix=False : pas de TTS."""
         self.agent, self.stt, self.tts, self.voix = agent, stt, tts, voix
+        if hasattr(stt, "nouvel_appel"):            # STT bilingue : l'état de langue est par appel
+            stt.nouvel_appel()
         self.conv: Conversation = agent.conversation()
         self.gate = SpeechGate()
         self.en_attente: str | None = None       # transcription douteuse que le patient doit confirmer
@@ -77,6 +79,8 @@ class Appel:
             tr = self.stt.transcribe(preprocess(y), already_preprocessed=True)
             lat["stt"] = time.perf_counter() - t1
             det["audio"] |= {"confiance": round(tr.confidence, 2), "texte": tr.text}
+            if getattr(self.stt, "engine", "").startswith("bilingue"):   # extension dialecte
+                det["audio"]["langue"] = f"{tr.language} ({tr.language_prob:.2f}) → {tr.engine}"
             texte = tr.text.strip()
             # SÉCURITÉ : une urgence n'attend pas de confirmation, même si la transcription est douteuse
             if texte and detecter_urgence(texte).urgence:

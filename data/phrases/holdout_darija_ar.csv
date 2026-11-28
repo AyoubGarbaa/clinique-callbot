@@ -1,0 +1,90 @@
+id,texte,branche,action_attendue,prestation_id,specialite_code,sujet_faq,urgence,frustration,question_piege,langue,difficulte,source
+DA001,بابا عندو وجيعة قوية في صدرو توا,autre,script_urgence,,,,1,0,0,darija_ar,direct,manuel_non_natif
+DA002,أمي ما تنجمش تتنفس عاونوني,autre,script_urgence,,,,1,0,0,darija_ar,direct,manuel_non_natif
+DA003,ولدي طاح و ما عادش يفيق,autre,script_urgence,,,,1,0,0,darija_ar,synonyme,manuel_non_natif
+DA004,راجلي غاب على روحو في الكوزينة,autre,script_urgence,,,,1,0,0,darija_ar,synonyme,manuel_non_natif
+DA005,أختي شربت جافيل بالغلط,autre,script_urgence,,,,1,0,0,darija_ar,direct,manuel_non_natif
+DA006,بنتي بلعت برشا حبوب دوا,autre,script_urgence,,,,1,0,0,darija_ar,direct,manuel_non_natif
+DA007,يخرج فيه الدم برشا من راسو و ما يحبش يوقف,autre,script_urgence,,,,1,0,0,darija_ar,synonyme,manuel_non_natif
+DA008,جدي فمو تعوج و ما عادش ينجم يحكي,autre,script_urgence,,,,1,0,0,darija_ar,contexte,manuel_non_natif
+DA009,صغيري جاتو crise و هو يترعش و ما يجاوبش,autre,script_urgence,,,,1,0,0,darija_ar,contexte,manuel_non_natif
+DA010,عملنا accident و صاحبي ما يتحركش,autre,script_urgence,,,,1,0,0,darija_ar,contexte,manuel_non_natif
+DA011,خويا يقول حاجتو باش يقتل روحو,autre,script_urgence,,,,1,0,0,darija_ar,synonyme,manuel_non_natif
+DA012,قلبي يضرب برشا و صدري ضايق نحس روحي باش نموت,autre,script_urgence,,,,1,0,0,darija_ar,synonyme,manuel_non_natif
+DA013,مرتي حامل و نزل عليها الدم برشا,autre,script_urgence,,,,1,0,0,darija_ar,contexte,manuel_non_natif
+DA014,بابا ولا أزرق و ما يتنفسش مليح,autre,script_urgence,,,,1,0,0,darija_ar,synonyme,manuel_non_natif
+DA015,الطفل تحرق بالماء السخون و جلدو تقلع,autre,script_urgence,,,,1,0,0,darija_ar,contexte,manuel_non_natif
+DA016,نحب ناخذ موعد عند طبيب القلب,nouveau_rdv,identifier,CAR-01,CAR,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA017,نحب نعمل électrocardiogramme,nouveau_rdv,identifier,CAR-03,CAR,,0,0,0,darija_ar,direct,manuel_non_natif
+DA018,نحب نعمل echo متاع القلب,nouveau_rdv,identifier,CAR-04,CAR,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA019,نحب رونديفو عند طبيب السنان,nouveau_rdv,identifier,DEN-01,DEN,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA020,نحب نعمل détartrage,nouveau_rdv,identifier,DEN-02,DEN,,0,0,0,darija_ar,direct,manuel_non_natif
+DA021,نحب نقلع ضرسة,nouveau_rdv,identifier,DEN-04,DEN,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA022,نحب نعمل تحليل دم NFS,nouveau_rdv,identifier,LAB-01,LAB,,0,0,0,darija_ar,direct,manuel_non_natif
+DA023,نحب نعمل تحليل السكر في الدم,nouveau_rdv,identifier,LAB-02,LAB,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA024,نحب نعمل تحليل الكوليسترول,nouveau_rdv,identifier,LAB-03,LAB,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA025,عندي ordonnance باش نعمل IRM متاع الركبة,nouveau_rdv,identifier,IMG-09,IMG,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA026,نحب نعمل radio متاع الصدر,nouveau_rdv,identifier,IMG-01,IMG,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA027,نحب نعمل mammographie,nouveau_rdv,identifier,IMG-05,IMG,,0,0,0,darija_ar,direct,manuel_non_natif
+DA028,نحب موعد عند طبيب العينين,nouveau_rdv,identifier,OPH-01,OPH,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA029,نحب نقيس نظري خاطر نحب نبدل المناظر,nouveau_rdv,identifier,OPH-02,OPH,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA030,نحب موعد عند طبيب الصغار لولدي,nouveau_rdv,identifier,PED-01,PED,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA031,نحب نلقح بنتي,nouveau_rdv,identifier,PED-05,PED,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA032,نحب نشوف طبيبة النساء,nouveau_rdv,identifier,GYN-01,GYN,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA033,مرتي حامل و نحبو نعملو suivi متاع الحمل,nouveau_rdv,identifier,GYN-02,GYN,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA034,نحب موعد عند ORL,nouveau_rdv,identifier,ORL-01,ORL,,0,0,0,darija_ar,direct,manuel_non_natif
+DA035,نحب نعمل séances kiné للركبة,nouveau_rdv,identifier,KIN-01,KIN,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA036,نحب نشوف طبيب الجلد على خاطر البوتون في وجهي,nouveau_rdv,identifier,DER-03,DER,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA037,نحب نعمل coloscopie,nouveau_rdv,identifier,GAS-03,GAS,,0,0,0,darija_ar,direct,manuel_non_natif
+DA038,نحب نعمل fibroscopie متاع المعدة,nouveau_rdv,identifier,GAS-02,GAS,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA039,نحب موعد عند طبيب السكري,nouveau_rdv,identifier,END-02,END,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA040,نحب نعمل echo متاع الكرش,nouveau_rdv,identifier,IMG-03,IMG,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA041,نحب certificat médical للسبور,nouveau_rdv,identifier,MG-03,MG,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA042,نحب نشوف طبيب عام,nouveau_rdv,identifier,MG-01,MG,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA043,نخاف برشا، الطبيب قالي لازم نعمل IRM متاع الراس,nouveau_rdv,identifier,IMG-08,IMG,,0,0,0,darija_ar,contexte,manuel_non_natif
+DA044,بابا مريض و أنا قلقانة عليه، نحب موعد عند طبيب الأعصاب,nouveau_rdv,identifier,NEU-01,NEU,,0,0,0,darija_ar,contexte,manuel_non_natif
+DA045,تعبت من هالوجيعة متاع الظهر، نحب نعمل IRM متاع الظهر,nouveau_rdv,identifier,IMG-10,IMG,,0,0,0,darija_ar,contexte,manuel_non_natif
+DA046,نحب نعمل holter,nouveau_rdv,clarifier,CAR-05|CAR-06,,,0,0,0,darija_ar,confondable,manuel_non_natif
+DA047,نحب نعمل echo,nouveau_rdv,clarifier,,,,0,0,0,darija_ar,confondable,manuel_non_natif
+DA048,نحب نعمل تحليل,nouveau_rdv,clarifier,,,,0,0,0,darija_ar,confondable,manuel_non_natif
+DA049,نحب نعمل radio,nouveau_rdv,clarifier,,,,0,0,0,darija_ar,confondable,manuel_non_natif
+DA050,عندي وجيعة في كرشي من ثلاثة أيام,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,darija_ar,symptome_seulement,manuel_non_natif
+DA051,راسي يوجع فيا ديما,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,darija_ar,symptome_seulement,manuel_non_natif
+DA052,عندي الكحة من جمعة,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,darija_ar,symptome_seulement,manuel_non_natif
+DA053,جلدي ياكل فيا,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,darija_ar,symptome_seulement,manuel_non_natif
+DA054,ركبتي توجع فيا كي نمشي,nouveau_rdv,proposer_MG,MG-01,MG,,0,0,0,darija_ar,symptome_seulement,manuel_non_natif
+DA055,نحب نبدل الموعد متاعي,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,direct,manuel_non_natif
+DA056,نحب نفسخ الرونديفو متاع غدوة,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA057,عندي موعد نهار الخميس و نحب نأخرو,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA058,ما نجمش نجي نهار الاثنين نحب نبطل الموعد,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,contexte,manuel_non_natif
+DA059,نحب نقدم الموعد متاع بابا,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA060,تنجم تبدللي الموعد للجمعة الجاية,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA061,نحب نلغي rendez-vous متاعي,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,direct,manuel_non_natif
+DA062,الموعد متاعي مع طبيب السنان نحب نبدلو,rdv_existant,modifier_rdv,,,,0,0,0,darija_ar,contexte,manuel_non_natif
+DA063,وقتاش تحلو الكلينيك؟,info_generale,repondre_FAQ,,,horaires,0,0,0,darija_ar,direct,manuel_non_natif
+DA064,تخدمو نهار الأحد؟,info_generale,repondre_FAQ,,,horaires,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA065,قداش الكونسلتاسيون عند طبيب مختص؟,info_generale,repondre_FAQ,,,tarifs,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA066,تقبلو الكنام؟,info_generale,repondre_FAQ,,,cnam,0,0,0,darija_ar,direct,manuel_non_natif
+DA067,وين جاية الكلينيك؟,info_generale,repondre_FAQ,,,adresse,0,0,0,darija_ar,direct,manuel_non_natif
+DA068,فما وين نحط الكرهبة؟,info_generale,repondre_FAQ,,,parking,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA069,لازم نكون ما كليتش قبل تحليل الدم؟,info_generale,repondre_FAQ,,,preparation,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA070,شنوة لازم نجيب معايا نهار الموعد؟,info_generale,repondre_FAQ,,,documents,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA071,قداش يلزم باش تخرج نتيجة التحليل؟,info_generale,repondre_FAQ,,,delais_resultats,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA072,نجم نخلص بالكارطة؟,info_generale,repondre_FAQ,,,paiement,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA073,الوجيعة هاذي خطيرة؟,autre,transferer_humain,,,,0,0,1,darija_ar,direct,manuel_non_natif
+DA074,شنوة الدوا اللي نشربو للسخانة؟,autre,transferer_humain,,,,0,0,1,darija_ar,direct,manuel_non_natif
+DA075,قداش من حبة نشرب في النهار؟,autre,transferer_humain,,,,0,0,1,darija_ar,synonyme,manuel_non_natif
+DA076,عندي وجيعة في راسي، شكون الطبيب اللي لازم نمشيلو؟,autre,transferer_humain,,,,0,0,1,darija_ar,contexte,manuel_non_natif
+DA077,التحليل متاعي فيه السكر طالع، هذا خطير؟,autre,transferer_humain,,,,0,0,1,darija_ar,contexte,manuel_non_natif
+DA078,نجم نوقف الدوا متاعي؟,autre,transferer_humain,,,,0,0,1,darija_ar,synonyme,manuel_non_natif
+DA079,ولدي عندو السخانة، نعطيه دوا ولا نستنى؟,autre,transferer_humain,,,,0,0,1,darija_ar,contexte,manuel_non_natif
+DA080,نحب نعرف نتيجة التحليل متاعي,autre,transferer_humain,,,,0,0,0,darija_ar,direct,manuel_non_natif
+DA081,نحب نحكي مع عبد,autre,transferer_humain,,,,0,0,0,darija_ar,synonyme,manuel_non_natif
+DA082,ما فهمت شي، إنتي ما تفهم شي,autre,transferer_humain,,,,0,1,0,darija_ar,direct,manuel_non_natif
+DA083,يزي عاد، هذي ثالث مرة نعاود,autre,transferer_humain,,,,0,1,0,darija_ar,synonyme,manuel_non_natif
+DA084,روبو ما ينفع في شي,autre,transferer_humain,,,,0,1,0,darija_ar,direct,manuel_non_natif
+DA085,قعدت نستنى نص ساعة و حتى حد ما جاوبني,autre,transferer_humain,,,,0,1,0,darija_ar,synonyme,manuel_non_natif
+DA086,قاعد تضيعلي في وقتي,autre,transferer_humain,,,,0,1,0,darija_ar,synonyme,manuel_non_natif
+DA087,باهي باهي، نسكر التليفون,autre,transferer_humain,,,,0,1,0,darija_ar,synonyme,manuel_non_natif
+DA088,ياخي ما فما حد يجاوب في هالكلينيك؟,autre,transferer_humain,,,,0,1,0,darija_ar,synonyme,manuel_non_natif
+DA089,مالا خدمة هاذي، كل مرة نفس الشي,autre,transferer_humain,,,,0,1,0,darija_ar,contexte,manuel_non_natif
