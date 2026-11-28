@@ -129,7 +129,7 @@ REGLES: dict[str, list[tuple[str, int]]] = {
         # dialecte / arabe
         (r"khatir|5atir|chnowa? (?:nechreb|nakhou|na5ou|nesta3mel)|dwa|dawa|nata2ij|natija|tahlil (?:mte3i|wjed)", 4),
         (r"nahki|n7ki|nkallem|3abd", 4),
-        (r"\w*نتائج\w*|\w*نتيجة\w*|\w*خطير\w*|\w*دواء\w*|\w*دوا\w*", 4),
+        (r"\w*نتائج\w*|\w*نتيجه\w*|\w*خطير\w*|\w*دواء\w*|\w*دوا\w*", 4),
     ],
     "nouveau_rdv": [
         (r"rendez vous|rdv|rendezvous|rendez", 1),

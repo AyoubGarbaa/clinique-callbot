@@ -50,6 +50,55 @@ def build_domain_prompt(catalogue_dir: Path = CATALOGUE_DIR, max_chars: int = 60
     return prompt[:max_chars]
 
 
+def max_jetons(duree_s: float) -> int:
+    """Borne de jetons pour un audio : 15 jetons / s (≈ 3 fois un débit de parole rapide en
+    arabe, où un mot prend 2 à 3 jetons) + 20, dans la limite de Whisper (448 moins le prompt)."""
+    return int(min(220, 20 + 15 * max(duree_s, 1.0)))
+
+
+def couper_boucles(texte: str, min_rep: int = 3, n_max: int = 6) -> str:
+    """Retire les boucles de décodage : une suite de 1 à n_max mots répétée au moins min_rep fois
+    de suite est ramenée à UNE occurrence (« و تنجم نشوفك و تنجم نشوفك و تنجم نشوفك » →
+    « و تنجم نشوفك »). Une répétition double, fréquente à l'oral (« nbe3ed nbe3ed »), est gardée."""
+    mots = texte.split()
+    i, sortie = 0, []
+    while i < len(mots):
+        coupe = False
+        for n in range(1, n_max + 1):
+            bloc = mots[i:i + n]
+            if len(bloc) < n:
+                break
+            k = 1
+            while mots[i + k * n:i + (k + 1) * n] == bloc:
+                k += 1
+            if k >= min_rep:
+                sortie += bloc
+                i += k * n
+                coupe = True
+                break
+        if not coupe:
+            sortie.append(mots[i])
+            i += 1
+    return " ".join(sortie)
+
+
+def ajouter_dll_cuda() -> bool:
+    """Windows : rend visibles les DLL CUDA installées par pip (nvidia-cublas-cu12,
+    nvidia-cudnn-cu12). Sans elles, CTranslate2 ne peut pas utiliser le GPU."""
+    import os
+    try:
+        import nvidia  # paquet d'espace de noms installé par les roues nvidia-*
+    except ImportError:
+        return False
+    trouve = False
+    for base in nvidia.__path__:
+        for d in Path(base).glob("*/bin"):
+            os.add_dll_directory(str(d))
+            os.environ["PATH"] = str(d) + os.pathsep + os.environ.get("PATH", "")
+            trouve = True
+    return trouve
+
+
 @dataclass
 class Transcription:
     text: str
@@ -72,9 +121,14 @@ class WhisperSTT:
 
     def __init__(self, model_size: str = "small", language: str | None = "fr",
                  use_domain_prompt: bool = True, device: str = "cpu",
-                 compute_type: str = "int8", beam_size: int = 5, cpu_threads: int = 0):
+                 compute_type: str = "int8", beam_size: int = 5, cpu_threads: int = 0,
+                 no_repeat_ngram_size: int = 0, vad: bool = True):
+        if device == "cuda":
+            ajouter_dll_cuda()
         from faster_whisper import WhisperModel  # import tardif : lourd
 
+        self.no_repeat_ngram_size = no_repeat_ngram_size
+        self.vad = vad
         self.model_size = model_size
         self.language = language
         self.beam_size = beam_size
@@ -91,18 +145,24 @@ class WhisperSTT:
         if not already_preprocessed:
             y = preprocess(y)
         t0 = time.perf_counter()
+        duree = y.size / TARGET_SR
         segments, info = self.model.transcribe(
             y, language=self.language, beam_size=self.beam_size,
             initial_prompt=self.prompt, word_timestamps=True,
-            vad_filter=True,               # coupe les silences (moins d'hallucinations)
+            vad_filter=self.vad,              # coupe les silences (moins d'hallucinations)
             condition_on_previous_text=False,
+            # Anti-boucle (extension dialecte) : Whisper se met parfois à répéter la même suite
+            # jusqu'à 448 jetons, puis redécode à plus haute température : 30 à 300 s pour un
+            # tour de 3 s. On borne la sortie à ce qu'un humain peut dire dans cette durée.
+            max_new_tokens=max_jetons(duree),
+            no_repeat_ngram_size=self.no_repeat_ngram_size,
         )
         segments = list(segments)  # le décodage est paresseux : on le force ici
         latency = time.perf_counter() - t0
 
         words = [(w.word.strip(), float(w.probability))
                  for s in segments for w in (s.words or []) if w.word.strip()]
-        text = " ".join(s.text.strip() for s in segments).strip()
+        text = couper_boucles(" ".join(s.text.strip() for s in segments).strip())
         nsp = float(np.mean([s.no_speech_prob for s in segments])) if segments else 1.0
         mean_p = float(np.mean([p for _, p in words])) if words else 0.0
         confidence = mean_p * (1.0 - nsp)
@@ -119,3 +179,54 @@ class WhisperSTT:
             latency_s=round(latency, 2),
             engine=self.engine,
         )
+
+
+DERJA_MODELE = ROOT / "models" / "whisper-small-tunisian-derja-ct2"
+
+
+class STTBilingue:
+    """Extension dialecte : français → Whisper de production ; darija → Whisper affiné darija.
+
+    Un seul modèle ne suffit pas (mesuré par scripts/eval_stt_darija.py) : le Whisper de
+    production forcé en français invente des phrases françaises sur du darija, et le modèle
+    darija est nettement moins bon sur le français. On identifie donc la langue avec le modèle
+    de production (une passe d'encodeur, `detect_language`), puis on transcrit avec le bon modèle.
+    Règle : « fr » avec une probabilité ≥ SEUIL_FR → production ; sinon (ar, mais aussi fa, ur,
+    en… que Whisper donne parfois pour le darija, ou « fr » peu sûr, typique du darija mêlé de
+    français) → modèle darija, langue « ar ». SEUIL_FR = 0,90 : nos 24 audios français sont
+    tous détectés « fr » à ≥ 0,98 ; le seuil laisse une marge. Il a été fixé à partir du
+    français, pas réglé sur le darija.
+
+    Modèle darija : TheBiggyBang/whisper-small-tunisian-derja-ct2 (Apache 2.0), affiné sur
+    LinTO (CC BY 4.0). Il écrit le darija en lettres arabes, et garde les mots français en
+    lettres latines (« bon la maturité بعيدة ... »).
+    """
+
+    SEUIL_FR = 0.90
+
+    def __init__(self, fr: WhisperSTT | None = None, derja: WhisperSTT | None = None,
+                 device: str = "cpu", compute_type: str = "int8", cpu_threads: int = 0):
+        kw = dict(device=device, compute_type=compute_type, cpu_threads=cpu_threads)
+        self.fr = fr or WhisperSTT("small", language="fr", use_domain_prompt=True, **kw)
+        self.derja = derja or WhisperSTT(str(DERJA_MODELE), language="ar",
+                                         use_domain_prompt=False, **kw)
+        self.engine = "bilingue(" + self.fr.engine + " | whisper-small-tunisian-derja)"
+
+    def langue(self, y: np.ndarray) -> tuple[str, float]:
+        lang, p, _ = self.fr.model.detect_language(y)
+        return lang, float(p)
+
+    def transcribe(self, audio: str | Path | np.ndarray, already_preprocessed: bool = False
+                   ) -> Transcription:
+        y = audio if isinstance(audio, np.ndarray) else load_audio(audio)
+        if not already_preprocessed:
+            y = preprocess(y)
+        t0 = time.perf_counter()
+        lang, p = self.langue(y)
+        t_lang = time.perf_counter() - t0
+        stt = self.fr if (lang == "fr" and p >= self.SEUIL_FR) else self.derja
+        tr = stt.transcribe(y, already_preprocessed=True)
+        tr.language, tr.language_prob = lang, round(p, 3)
+        tr.latency_s = round(tr.latency_s + t_lang, 2)
+        tr.engine = stt.engine
+        return tr

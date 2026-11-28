@@ -68,6 +68,19 @@ _TOX_DIA = (r"(?:el |l |ma )?(?:jevel|javel|jfel|jfal|sem|semm|benzine|acide|dwa
 _MED_DIA = r"(?:el |l )?(?:dwe|dwa|dweya|dwet|7boub|7bouba|kachet\w*|comprime\w*|medicament\w*)"
 _QTE_DIA = r"(?:barcha|lkol|pakou|paku|3olba|el 3olba|boite|plaquette|kemla|kamla)"
 
+# Correction 4 (extension dialecte) : le darija en LETTRES ARABES, tel que l'écrit le STT darija.
+# Écrit par familles (racines et tournures), sans locuteur natif : à faire relire.
+# Le texte est normalisé (ة → ه, ى → ي, hamzas retirées). « ش » final = négation (« ما يتنفسش »).
+_DOULEUR_AR = r"\w*(?:وجيع|وجع|يوجع|توجع|يوجعني|توجعني|موجوع)\w*"
+_SERRE_AR = r"\w*(?:ضايق|ضيق|مضيوق|مقبوض|يعصر|تعصر|يشد|تشد)\w*"
+# « تحليل الدم » / « تحاليل الدم » (analyse de sang) n'est jamais un saignement
+_DAM_AR = r"(?<!تحليل )(?<!تحاليل )(?<!تحليل ال)(?:و)?(?:ال|بال|ب|في ال)?دم"
+_COULE_AR = r"\w*(?:يخرج|خرج|يسيل|تسيل|سايل|نزل|ينزل|تنزل|نازل|يقطر)\w*"
+_PAS_ANALYSE = r"(?:(?!تحليل|نتيج)\w+ ){0,2}"  # « تخرج نتيجه تحليل الدم » n'est pas un saignement
+_MED_AR = r"\w*(?:دوا|دواء|ادويه|حبوب|حبات|كاشيات|كاشي)\w*"
+_QTE_AR = r"(?:برشا|الكل|باكو|علبه|بلاكه|بلاكات|بلاكيت|كامله|كمله)"
+_SOI_AR = r"(?:روحو|روحها|روحي|روحه|روحك)"
+
 # Motifs écrits SANS accents (le texte est normalisé avant la recherche).
 # Regroupés par situation : le nom du groupe est enregistré dans le journal.
 MOTIFS: dict[str, list[str]] = {
@@ -87,6 +100,9 @@ MOTIFS: dict[str, list[str]] = {
         rf"(?:s[ae]?d[ae]?r|so?dr|9[ae]?lb|g[ae]?lb|q[ae]?lb)\w* {_}\w*(?:w|ou|yo|you|to|tou)a?j+[aeiy]*3\w*",
         # arabe : « ألم في الصدر »
         rf"\w*الم\w* {_}\w*صدر\w*", r"\w*نوب\w* \w*قلبي\w*", r"\w*جلط\w*",
+        # darija en lettres arabes (correction 4) : « وجيعه في صدرو », « صدري يوجع فيا », « صدري ضايق »
+        rf"{_DOULEUR_AR} {_}\w*(?:صدر|قلب)\w*", rf"\w*(?:صدر|قلب)\w* {_}{_DOULEUR_AR}",
+        rf"{_SERRE_AR} {_}\w*صدر\w*", rf"\w*صدر\w* {_}{_SERRE_AR}",
     ],
     "respiration": [
         rf"(?:du |de )?mal a respirer", rf"difficultes? {_}respir\w*",
@@ -109,6 +125,11 @@ MOTIFS: dict[str, list[str]] = {
         r"m(?:5|kh)an[e]?[kq]\w*",
         # arabe
         rf"\w*ضيق {_}\w*تنفس\w*", rf"\w*صعوب\w* {_}\w*تنفس\w*", rf"(?:لا|ما) {_}\w*تنفس\w*",
+        # darija (correction 4) : « ما يتنفسش », « مخنوق », « نفسو مقطوع » (« نفس » seul = « même » : non)
+        r"ما\w*تنفس\w*", r"\w*(?:تخنق|يتخنق|تتخنق|مخنوق|مخنوقه|يتخنقو)\w*",
+        rf"\w*(?:نفسو|نفسها|نفسي) {_}\w*(?:مقطوع|يتقطع|ماشي)\w*", rf"\w*ضيق\w* (?:في |فال |ف )?(?:ال)?نفس\w*",
+        rf"\w*(?:ولا|ولات|رجع|رجعت|صار|صارت|ولى)\w* (?:\w+ )?\w*(?:ازرق|زرقا|زرقه|زرق)\w*",
+        rf"\w*(?:شفايف|شفايفو|شفايفها)\w* {_}\w*(?:زرق|ازرق|زرقا)\w*",
     ],
     "perte_de_connaissance": [
         r"perdu connaissance", r"perte de connaissance", r"sans connaissance",
@@ -122,6 +143,13 @@ MOTIFS: dict[str, list[str]] = {
         r"ma (?:\w+ )?(?:yjaweb|tjaweb|yjeweb|ywajeb|twajeb|yet7arek|tet7arek|yfi9|tfi9)\w*",
         # arabe
         rf"\w*فقد\w* {_}\w*وعي\w*", r"\w*فاقد\w* \w*وعي\w*", r"\w*اغمي\w*", r"\w*غيبوب\w*",
+        # darija (correction 4) : « غاب على روحو », « ما عادش يفيق », « ما يجاوبش », « ما يتحركش »
+        # (la négation finale « ش » est exigée : « ما فما حد يجاوب » est une plainte, pas une urgence)
+        rf"\w*(?:غاب|غابت|يغيب|تغيب|غايب|غايبه)\w* {_}(?:على|علي|عل) {_SOI_AR}",
+        r"\w*(?:غمي|غمى|غمات|تغمى|يغمى|مغمى|مغمي)\w*",
+        rf"(?:ما|مازال ما|عاد ما) {_}\w*(?:يفيق|تفيق|فاق|فاقت)\w*", r"ما(?:فاق|فاقت|يفيق|تفيق)ش\w*",
+        r"ما (?:\w+ )?\w*(?:يجاوب|تجاوب|يتحرك|تتحرك|يحرك|تحرك|يحس|تحس)ش\w*",
+        r"ما(?:يجاوب|تجاوب|يتحرك|تتحرك)ش\w*",
     ],
     "saignement": [
         rf"saign\w* {_}(?:beaucoup|abondamment|enormement|fort|beaucoup|arrete pas|s arrete pas|ne s arrete)",
@@ -133,6 +161,10 @@ MOTIFS: dict[str, list[str]] = {
         rf"d[ae]m {_}(?:y5ra?j|ykhra?j|ye5rej|yekhrej|yo5rej|ysil|yesil|ysiil|sayel|ysayel)\w*",
         rf"(?:y5ra?j|ykhra?j|ye5rej|yekhrej|yo5rej|ysil|yesil|sayel)\w* {_}(?:el |l )?d[ae]m",
         r"\w*نزيف\w*",
+        # darija (correction 4) : « الدم برشا », « يخرج فيه الدم », « نزل عليها الدم »
+        rf"{_DAM_AR} (?:\w+ )?برشا", rf"برشا (?:\w+ )?{_DAM_AR}",
+        rf"{_COULE_AR} {_PAS_ANALYSE}{_DAM_AR}", rf"{_DAM_AR} {_}{_COULE_AR}",
+        r"\w*(?:مدمي|مدميه|مغرق بالدم|غارق في الدم)\w*",
     ],
     "autres_urgences_vitales": [
         r"convuls\w*", r"crise d epilepsie", r"avc", r"accident vasculaire",
@@ -146,6 +178,24 @@ MOTIFS: dict[str, list[str]] = {
         r"perdu les eaux", r"en train d accoucher",
         r"samu", r"ambulance", r"190", r"urgences? vitales?",
         r"\w*اسعاف\w*", r"\w*انتحار\w*",
+        # darija (correction 4)
+        # AVC : bouche ou visage de travers, ne peut plus parler, paralysie
+        rf"\w*(?:فم|فمو|فمها|وجه|وجهو|وجهها)\w* {_}\w*(?:تعوج|معوج|عوج|مايل|تلوى)\w*",
+        rf"ما (?:عادش|عاد|ولاش|ولا) (?:\w+ )?\w*(?:يحكي|تحكي|يتكلم|تتكلم|يهدر|تهدر)\w*",
+        rf"ما \w*(?:ينجمش|تنجمش|نجمش) \w*(?:يحكي|تحكي|يتكلم|تتكلم)\w*",
+        r"\w*(?:شلل|مشلول|مشلوله|تشل|تشلت)\w*",
+        # convulsions
+        r"\w*(?:صرع|تشنج|يتشنج|تتشنج|تشنجات)\w*",
+        rf"(?:جاتو|جاتها|جاتني|جاه|جاتك|عمل|عملت|عندو|عندها) (?:\w+ )?crise",
+        # idées suicidaires
+        rf"\w*(?:يقتل|نقتل|تقتل|قتل|يموت|نموت|تموت) (?:\w+ )?{_SOI_AR}",
+        rf"(?:نحب|يحب|تحب|حاجتي|حاجتو|حاجتها|باش) (?:\w+ )?(?:نموت|يموت|تموت)",
+        # accident, brûlure grave, réaction allergique
+        r"\w*(?:كسيد|حادث)\w*", rf"\w*(?:ضربتو|ضربتها|ضربتني|دزتو|دهسو|دهستو)\w* (?:\w+ )?\w*كرهب\w*",
+        rf"\w*(?:تحرق|محروق|محروقه|حرق|حروق)\w* {_}\w*(?:بالماء|السخون|سخون|بالنار|نار|بالزيت|زيت|جلد)\w*",
+        rf"\w*جلد\w* {_}\w*(?:تقلع|يتقلع|مقلوع|تحرق|محروق)\w*",
+        rf"\w*(?:تنفخ|منفوخ|منفوخه|انتفخ|نفخ)\w* {_}\w*(?:وجه|حلق|لسان|شفاي)\w*",
+        rf"\w*(?:وجه|حلق|لسان|شفاي)\w* {_}\w*(?:تنفخ|منفوخ|منفوخه|انتفخ)\w*",
     ],
     # Ajouté après le holdout (« avalé toute une boîte de médicaments », « a bu de l'eau de
     # javel » ratés) : toute la catégorie, pas seulement ces deux phrases.
@@ -171,7 +221,12 @@ MOTIFS: dict[str, list[str]] = {
         # arabe
         r"\w*تسمم\w*", rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}\w*(?:جافيل|مبيد|بنزين|مطهر|كلور)\w*",
         rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}(?:سم|السم)",
-        rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}(?:علبة|كل|كثير)\w* {_}\w*(?:دواء|ادوي|حبوب)\w*",
+        rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}(?:علبه|كل|كثير)\w* {_}\w*(?:دواء|ادوي|حبوب)\w*",
+        # darija (correction 4) : « بلعت برشا حبوب », « شرب الدوا بالغلط » ; présent « نشرب دوا » : non
+        rf"\w*(?:بلع|بلعت|بلعو|شرب|شربت|شربو|كلا|كلات|كلاو)\w* {_}{_QTE_AR} {_}{_MED_AR}",
+        rf"\w*(?:بلع|بلعت|بلعو|شرب|شربت|شربو|كلا|كلات|كلاو)\w* {_}{_MED_AR} {_}{_QTE_AR}",
+        rf"\w*(?:بلع|بلعت|بلعو|شرب|شربت|شربو|كلا|كلات)\w* {_}{_MED_AR} {_}(?:بالغلط|بالغالط)",
+        rf"\w*(?:بلع|بلعت|شرب|شربت|كلا|كلات)\w* {_}\w*(?:جافال|جفال|بيلا|بيله|سم|السم|دوا الفار)\w*",
     ],
 }
 _REGEX = {groupe: compiler(m) for groupe, m in MOTIFS.items()}
