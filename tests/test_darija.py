@@ -118,10 +118,15 @@ def test_mode_francais_par_defaut_refuse_le_darija(routeur, base, monkeypatch):
 
 
 def test_urgence_darija_passe_dans_les_deux_modes(routeur, base, monkeypatch):
-    for mode in ("fr", "fr,darija"):
-        monkeypatch.setenv("LANGUES", mode)
-        _, t = jouer(routeur, base, ["نحب موعد عند طبيب القلب", "كريم العياري", "بابا ما يتنfسش مليح".replace("f", "ف")])
-        assert t.action == "script_urgence", mode
+    urgence = "بابا ما يتنفسش مليح"
+    # mode français : le darija est refusé dès le 1er tour, mais l'urgence passe avant ce refus
+    monkeypatch.setenv("LANGUES", "fr")
+    _, t = jouer(routeur, base, [urgence])
+    assert t.action == "script_urgence", "fr"
+    # mode darija : l'urgence est détectée même au milieu d'une réservation
+    monkeypatch.setenv("LANGUES", "fr,darija")
+    _, t = jouer(routeur, base, ["نحب موعد عند طبيب القلب", "كريم العياري", urgence])
+    assert t.action == "script_urgence", "fr,darija"
 
 
 def test_reservation_complete_en_darija(routeur, base, monkeypatch):
@@ -164,7 +169,7 @@ def test_journal_darija_sans_nom_ni_numero(routeur, base, monkeypatch):
     monkeypatch.setenv("LANGUES", "fr,darija")
     c, _ = jouer(routeur, base, RESERVATION)
     ecrit = " ".join(str(x) for x in c.journal_anonyme.lignes)
-    for fuite in ("سامي", "صالح", "22 111 333", "60"):
+    for fuite in ("سامي", "صالح", "22 111 333", "عمري 60"):   # la tranche « 60-69 » est permise
         assert fuite not in ecrit, fuite
 
 
