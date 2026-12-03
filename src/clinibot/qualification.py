@@ -63,11 +63,6 @@ REGLES: dict[str, list[tuple[str, int]]] = {
         # dialecte / arabe : nbadel (changer), nlghi (annuler), n2a5rou (reporter)
         (r"nbadd?el\w*|nbadl\w*|nfasa[kh]\w*|n[ae]?l[a]?ghi\w*|n2?a?(?:5|kh)h?[e]?r\w*|nwa(?:5|kh)[e]?r\w*", 5),
         (r"\w*الغاء\w*|\w*الغي\w*|\w*تاجيل\w*|\w*اجل\w*|\w*تغيير\w* \w*موعد\w*", 5),
-        # darija en lettres arabes (extension dialecte) : changer / annuler / reporter / avancer,
-        # PRÈS de « موعد » (« نبدل المناظر » = changer de lunettes, pas de rendez-vous)
-        (rf"\w*(?:نبدل|تبدل|نفسخ|تفسخ|نبطل|تبطل|نلغي|تلغي|ناخر|تاخر|نوخر|توخر|نقدم|تقدم)\w* {_}(?:ال)?(?:موعد|رونديفو|rendez vous|rdv)\w*", 5),
-        (rf"(?:ال)?(?:موعد|رونديفو|rendez vous|rdv)\w* {_}\w*(?:نبدل|تبدل|نفسخ|تفسخ|نبطل|تبطل|نلغي|تلغي|ناخر|تاخر|نوخر|توخر|نقدم|تقدم)\w*", 5),
-        (r"\w*(?:نفسخ|نبطل|نلغي|تفسخلي|تبطللي|تلغيلي)\w*", 4),
     ],
     "info_generale": [
         (r"combien (?:coute|ca coute|coutent|je (?:dois|vais) payer|ca fait)|c est combien", 3),
@@ -94,11 +89,6 @@ REGLES: dict[str, list[tuple[str, int]]] = {
         # dialecte / arabe
         (r"9add?ech|bkadd?ech|9addech|soum|wa9tech|wakteh|waktech|win (?:jaya|tjiw|el)|mfat?h?ou?\w*|mfatha", 3),
         (r"\w*سعر\w*|\w*بقداش\w*|\w*عنوان\w*|\w*وين\w*|\w*وقت\w*|\w*مواعيد العمل\w*|\w*الكنام\w*|\w*تعويض\w*", 3),
-        # darija en lettres arabes (extension dialecte)
-        (r"\w*(?:قداش|وقتاش|تحلو|تسكرو|تخدمو|تقبلو|كنام|نخلص|تخلص|كارطه|كرهبه)\w*", 3),
-        (rf"(?:لازم|نجيب|نهز)\w* {_}معايا|\w*اوراق\w*|ما كليتش|ما ناكلش|على الريق|صايم|نصوم", 4),
-        # délai des résultats = information (≠ « نتيجه التحليل متاعي » = mes résultats → humain)
-        (r"قداش (?:\w+ )?(?:يلزم|ياخذ|تاخذ|من وقت)|وقتاش (?:\w+ )?تخرج|تخرج (?:ال)?نتيجه", 5),
     ],
     "autre": [
         # résultats d'examens (mais « prêts en combien de temps ? » = délai → info)
@@ -139,12 +129,7 @@ REGLES: dict[str, list[tuple[str, int]]] = {
         # dialecte / arabe
         (r"khatir|5atir|chnowa? (?:nechreb|nakhou|na5ou|nesta3mel)|dwa|dawa|nata2ij|natija|tahlil (?:mte3i|wjed)", 4),
         (r"nahki|n7ki|nkallem|3abd", 4),
-        (r"\w*نتائج\w*|\w*نتيجه\w*|\w*خطير\w*|\w*دواء\w*|\w*دوا\w*", 4),
-        # darija en lettres arabes (extension dialecte) : quel médecin pour mes symptômes,
-        # combien de comprimés, parler à un humain
-        (r"شكون (?:ال)?(?:طبيب|دكتور) (?:\w+ ){0,2}(?:لازم|نمشي|نمشيلو|نشوف)\w*", 4),
-        (r"\w*حب(?:ه|ات) (?:\w+ )?\w*نشرب\w*|\w*نشرب\w* (?:\w+ )?\w*حب(?:ه|ات)", 4),
-        (r"(?:نحكي|نتكلم|نهدر)\w* مع (?:عبد|انسان|بنادم|حد|واحد|شخص)", 4),
+        (r"\w*نتائج\w*|\w*نتيجة\w*|\w*خطير\w*|\w*دواء\w*|\w*دوا\w*", 4),
     ],
     "nouveau_rdv": [
         (r"rendez vous|rdv|rendezvous|rendez", 1),
@@ -162,9 +147,6 @@ REGLES: dict[str, list[tuple[str, int]]] = {
         # dialecte / arabe
         (r"n7?h?eb|nheb|n7eb|nebghi|nest7a9|n7ab|na3mel|n3adi|nchouf|maw3ed|maw3id|randevou|randivou|rondevou", 2),
         (r"\w*موعد\w*|\w*نحب\w*|\w*حجز\w*|\w*اريد\w*", 2),
-        # darija en lettres arabes (extension dialecte) : médecin, examen, symptôme (poids faible)
-        (r"\w*(?:طبيب|طبيبه|دكتور|تحليل|اكو|ايكو|راديو|سكانير|كشف|فحص|رونديفو)\w*", 1),
-        (r"\w*(?:وجيع|وجع|يوجع|توجع|كحه|سخان)\w*|(?:ياكل|تاكل) فيا", 1),
     ],
 }
 _REGEX = {b: [(compiler([m]), p) for m, p in regles] for b, regles in REGLES.items()}

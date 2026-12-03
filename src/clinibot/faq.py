@@ -79,17 +79,7 @@ class ReponseFAQ:
 
 def charger_faq(chemin: Path = FAQ_CSV) -> list[FicheFAQ]:
     with open(chemin, encoding="utf-8") as f:
-        fiches = [FicheFAQ(**r) for r in csv.DictReader(f)]
-    # Extension dialecte : formulations en darija (lettres arabes) ajoutées aux mots-clés.
-    # Les RÉPONSES restent celles de faq.csv (validées, en français).
-    darija = chemin.with_name("faq_darija_ar.csv")
-    if darija.exists():
-        with open(darija, encoding="utf-8") as f:
-            ajouts = {r["id"]: r["mots_cles"] for r in csv.DictReader(f)}
-        for fi in fiches:
-            if fi.id in ajouts:
-                fi.mots_cles = fi.mots_cles + ";" + ajouts[fi.id]
-    return fiches
+        return [FicheFAQ(**r) for r in csv.DictReader(f)]
 
 
 class FAQ:

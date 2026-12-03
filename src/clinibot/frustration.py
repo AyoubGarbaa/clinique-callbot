@@ -16,7 +16,6 @@ Ce module contient aussi :
 from __future__ import annotations
 
 import hashlib
-import re
 import json
 import random
 from pathlib import Path
@@ -82,15 +81,8 @@ LEXIQUE = [
     r"perdre (mon|un) temps", r"ca suffit", r"sourd", r"n importe quoi", r"c est pas possible",
     r"incroyable", r"toujours pas", r"attend(re|s|u|ez)?", r"ridicule", r"agacant", r"enervant",
     r"ma fhemt\w*", r"3awed\w*", r"3asba", r"barcha marat", r"9ole\w* (lek|lik)",
-    # darija en lettres arabes (extension dialecte)
-    r"ما (?:\w+ )?(?:فهمت|تفهم|فهمتش|تفهمش|فهمتني|تفهمني)\w*", r"\w*(?:نعاود|عاودت|نعاودلك|عاودتلك)\w*",
-    r"(?:ثاني|ثالث|رابع|عشره) مره", r"برشا مرات", r"روبو\w*", r"ماكينه", r"يزي\w*",
-    r"\w*(?:تضيع|ضيعت|ضيعتلي)\w* (?:\w+ )?وقت\w*", r"\w*(?:نسكر|سكرت|نقطع) (?:\w+ )?(?:ال)?(?:تليفون|تيليفون|خط)\w*",
-    r"قعدت (?:\w+ )?نستن\w*", r"(?:ما فما|حتى) حد (?:ما )?\w*(?:يجاوب|جاوب|جاوبني)\w*",
-    r"مالا خدمه", r"حشومه", r"كل مره نفس الشي",
 ]
 _LEXIQUE = compiler(LEXIQUE)
-_ARABE = re.compile(r"[؀-ۿ]")
 
 
 def regle_frustration(texte: str) -> int:
@@ -148,11 +140,5 @@ class DetecteurFrustration:
         return float(predire_proba(self.modele, encoder([texte], cache=False, modele=self.embeddings))[0])
 
     def __call__(self, texte: str) -> tuple[bool, float]:
-        # Extension dialecte : sur le darija en LETTRES ARABES, le MLP n'est pas fiable (entraîné
-        # sans aucune phrase en lettres arabes ; mesuré : 27 fausses alertes sur 66 phrases calmes de
-        # holdout_darija_ar, à l'aveugle). On n'y utilise que le lexique, jusqu'à un réentraînement.
-        if _ARABE.search(texte or ""):
-            r = bool(regle_frustration(texte))
-            return r, float(r)
         p = self.proba(texte)
         return p >= self.seuil, p

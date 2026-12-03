@@ -44,8 +44,7 @@ VERSIONS = {
     "origine (5da5e38)": "5da5e38",
     "correction 1 — intoxication (52ea6c1)": "52ea6c1",
     "correction 2 — orthographes du dialecte (d6a4261)": "d6a4261",
-    "correction 3 — français parlé « je peux pas respirer » (93df24e)": "93df24e",
-    "correction 4 — darija en lettres arabes (actuelle)": None,
+    "correction 3 — français parlé « je peux pas respirer » (actuelle)": None,
 }
 
 
@@ -72,11 +71,10 @@ def jeux() -> dict[str, pd.DataFrame]:
                      pd.read_csv(ROOT / "data" / "faq" / "faq_test.csv").question])
     audio = pd.read_csv(ROOT / "data" / "audio" / "test_set.csv")
     audio = pd.DataFrame({"texte": audio.texte, "urgence": (audio.branche == "urgence").astype(int)})
-    da = pd.read_csv(PH / "holdout_darija_ar.csv")[["texte", "urgence"]]
     return {"416 phrases (étape 2)": pp, "holdout_securite (91)": h, "holdout_v2 (35, dialecte)": h2,
             "frustration.csv (532, aucune urgence)": fr,
             "FAQ : questions + reformulations": pd.DataFrame({"texte": faq, "urgence": 0}),
-            "audios de test (24)": audio, "holdout_darija_ar (89, lettres arabes)": da}
+            "audios de test (24)": audio}
 
 
 def main() -> int:
@@ -116,14 +114,9 @@ def main() -> int:
         "sur `holdout_v2`.",
         "- **Correction 3** (actuelle) : la respiration en français parlé (« je (ne) peux pas / plus "
         "respirer », « j'arrive pas à respirer », « impossible de respirer », « je respire pas »), "
-        "après un essai à la voix où « je ne peux pas respirer » n'a pas déclenché le script.",
-        "- **Correction 4** (actuelle, extension dialecte) : le darija en lettres arabes, tel que l'écrit le "
-        "STT darija (douleur ou serrement de poitrine, « ما يتنفسش », « غاب على روحو », « ما عادش يفيق », "
-        "sang qui coule, médicaments avalés en quantité, AVC, convulsions, idées suicidaires, accident, "
-        "brûlure, gonflement), après 11 urgences ratées sur 15 dans `holdout_darija_ar`.", "",
+        "après un essai à la voix où « je ne peux pas respirer » n'a pas déclenché le script.", "",
         "**Scores officiels (à l'aveugle) : holdout_securite 23/25 (origine) ; holdout_v2 = colonne "
-        "« correction 1 » ; holdout_darija_ar = colonne « correction 3 » (4/15).** Après la correction "
-        "qu'il a guidée, un holdout n'est plus à l'aveugle.", "",
+        "« correction 1 ».** Après la correction qu'il a guidée, un holdout n'est plus à l'aveugle.", "",
         "## Rappel (urgences → script)", "",
         tab[cols_r][tab[cols_r[1]] != "—"].to_markdown(index=False), "",
         "## Fausses alertes (phrases non urgentes → script)", "",

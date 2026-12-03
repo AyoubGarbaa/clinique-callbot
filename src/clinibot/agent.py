@@ -53,7 +53,7 @@ from .bot import PRESTATION_MG, Bot
 from .escalade import FicheTransfert, fiche
 from .garde import MSG_HORS_PERIMETRE, contient_avis_medical
 from .journal import Journal
-from .langue import MSG_FRANCAIS, MSG_TRANSFERT_LANGUE, hors_langue
+from .langue import MSG_FRANCAIS, MSG_TRANSFERT_LANGUE, est_dialecte
 from .llm import _MOTS_COURANTS, LLMRegles, ResultatLLM, creer_llm
 from .medecins import MedecinDemande, sans_medecin, trouver_medecin
 from .qualification import qualifier
@@ -173,7 +173,7 @@ class Conversation:
         texte = (texte or "").strip()
         if self.e.termine:
             return Tour(MSG_FIN, "fin", fin=True)
-        if (hors_langue(texte) and not detecter_urgence(texte).urgence
+        if (est_dialecte(texte) and not detecter_urgence(texte).urgence
                 and qualifier(texte).branche != "autre"):
             # FRANÇAIS SEULEMENT (décision du projet). Restent reconnues dans toutes les langues, et
             # traitées avant : l'URGENCE (190) et la QUESTION MÉDICALE (transfert immédiat).
@@ -640,9 +640,7 @@ class Conversation:
         p = self.a.catalogue.loc[self.e.prestation_id, "prestation"]
         nom = self.e.patient.get("nom") or (self.e.rdv_existant.nom if self.e.rdv_existant else "")
         quoi = "Je déplace votre rendez-vous" if self.e.branche == "rdv_existant" else "Je récapitule"
-        # extension dialecte : un nom écrit en lettres arabes ne peut pas être lu par la voix française
-        au_nom = ("au nom que vous m'avez donné" if re.search(r"[؀-ۿ]", nom or "") else f"au nom de {nom}")
-        return f"{quoi} : {p}, {self.e.creneau.lisible()}, {au_nom}. Je confirme ?"
+        return f"{quoi} : {p}, {self.e.creneau.lisible()}, au nom de {nom}. Je confirme ?"
 
     def _phase_confirmation(self, texte, ent, d, det) -> Tour:
         rep = ent.get("oui_non")
@@ -730,11 +728,6 @@ class Conversation:
 
 
 _JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-# extension dialecte : les mêmes jours en darija, lettres arabes, texte normalisé (ة → ه)
-# Pièges : « ثلاثه » = trois (pas mardi) ; « جمعه » seul = une SEMAINE en tunisien (vendredi = « نهار
-# الجمعه ») : vendredi exige « نهار ».
-_JOURS_AR = [r"(?:نهار )?(?:ال)?اثنين", r"(?:نهار )?(?:ال)?(?:ثلاثاء|ثلاثا)", r"(?:نهار )?(?:ال)?(?:اربعاء|اربعا)",
-             r"(?:نهار )?(?:ال)?خميس", r"نهار (?:ال)?جمعه", r"(?:نهار )?(?:ال)?سبت", r"(?:نهار )?(?:ال)?احد"]
 _RX_HEURE_H = re.compile(r"\b(\d{1,2}) ?h(?:eures?)?(?: ?(\d{2}))?\b()()")   # 10h, 10 h 30
 _RX_HEURE = re.compile(
     r"\b(\d{1,2}) ?h(?:eures?)?(?: ?(\d{2}))?\b"                     # 10h, 10 h 30, 10 heures
@@ -751,12 +744,12 @@ def preference_creneau(texte: str) -> dict | None:
     t = normaliser(texte)
     pref: dict = {"jour": None}
     for i, j in enumerate(_JOURS_FR):
-        if re.search(rf"\b{j}\b", t) or re.search(rf"\b{_JOURS_AR[i]}\b", t):
+        if re.search(rf"\b{j}\b", t):
             pref["jour"] = i
             break
-    if re.search(r"\bapres demain\b|\bبعد غدوه\b", t):
+    if re.search(r"\bapres demain\b", t):
         pref["date"] = (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d")
-    elif re.search(r"\bdemain\b|\bغدوه\b", t):
+    elif re.search(r"\bdemain\b", t):
         pref["date"] = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
     m = _RX_HEURE_H.search(t) or _RX_HEURE.search(t)    # « 10 h 30 » avant « à 10 »
     if m:
@@ -768,9 +761,9 @@ def preference_creneau(texte: str) -> dict | None:
             h += 12                                  # « à 3 » au téléphone = 15 h (clinique fermée la nuit)
         if 7 <= h <= 19 and mn < 60:
             pref["heure"] = h * 60 + mn
-    if re.search(r"\bmatin(?:ee)?\b|\b(?:ال)?(?:صباح|صبح)\b", t):
+    if re.search(r"\bmatin(?:ee)?\b", t):
         pref["moment"] = "matin"
-    elif re.search(r"\bapres midi\b|\baprem\b|\b(?:ال)?عشيه\b|\bبعد (?:ال)?(?:ظهر|ضهر|فطور)\b", t):
+    elif re.search(r"\bapres midi\b|\baprem\b", t):
         pref["moment"] = "apres_midi"
     return pref if any(v is not None for v in pref.values()) else None
 

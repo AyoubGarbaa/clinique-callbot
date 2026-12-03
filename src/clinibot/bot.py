@@ -61,26 +61,10 @@ l la le les leur lui m ma me mes moi mon n ne nous on ou par pas pour qu que qui
 ses si son sur t ta te tes ton tu un une vos votre vous y bonjour allo oui svp plait merci
 voudrais veux voulais souhaite aimerais faut faire fait besoin dois doit peux peut pouvez
 avoir rendez vous rdv quelqu quelque chose truc juste plus sais peu
-""".split()) | set("""
-نحب نحبو نحبوا ناخذ نعمل نعملو نعملوا نشوف موعد رونديفو عند متاع متاعي متاعو في على خاطر
-باش عندي يا ممكن برك توا اليوم غدوه نهار مع ل لي اللي الي هذا هاذي و ولا كان شنوه
-""".split())    # extension dialecte : mots-outils du darija en lettres arabes
-
-
-# Darija en lettres arabes : préfixes collés au mot (« القلب », « للركبه », « بالدم », « والدم »).
-# On les retire pour comparer le mot à sa forme du lexique. « و » seul n'est retiré que devant
-# « ال » : « وجيعه » commence par « و ».
-_PREFIXE_AR = re.compile(r"^(?:وال|بال|فال|كال|لل|ال)(?=..)")
-_ARABE = re.compile(r"[؀-ۿ]")
-
-
-def _sans_prefixe_ar(m: str) -> str:
-    return _PREFIXE_AR.sub("", m) if _ARABE.search(m) else m
+""".split())
 # Synonymes ramenés à une seule forme, dans la phrase ET dans les mots-clés
 SYNONYMES = {"echographie": "echo", "echographies": "echo", "radiographie": "radio",
-             "fils": "enfant", "fille": "enfant", "garcon": "enfant", "enfants": "enfant",
-             # darija en lettres arabes : le nom français de l'examen, prononcé à la tunisienne
-             "اكو": "echo", "ايكو": "echo", "راديو": "radio", "سكانير": "scanner", "سكانار": "scanner"}
+             "fils": "enfant", "fille": "enfant", "garcon": "enfant", "enfants": "enfant"}
 # Hésitation du patient entre deux choses → on demande plutôt que de deviner
 HESITATION = re.compile(r"\b(?:je ne sais (?:plus|pas)|je sais pas|ou bien|ou juste|lequel|laquelle)\b")
 PENALITE_HESITATION = 0.30
@@ -94,10 +78,6 @@ SYMPTOMES = re.compile(r"\b(?:" + "|".join([
     r"sifflements?", r"fourmill\w*", r"me sens pas bien", r"malade", r"rhume", r"enrhume\w*",
     r"essouffl\w*", r"dors mal", r"stresse\w*", r"oublis", r"taches?", r"coliques?",
     r"s5ana", r"ka7a", r"wja3", r"waja3", r"mridh\w*",
-    # darija en lettres arabes (extension dialecte)
-    r"\w*(?:وجيع|وجع|يوجع|توجع|يوجعني|توجعني)\w*", r"\w*كحه\w*", r"\w*سخان\w*", r"\w*دوخ\w*",
-    r"(?:ياكل|تاكل|يحك|تحك)\w* (?:فيا|فيه|فيها)", r"\w*(?:نتقيا|يتقيا|تتقيا|تقيا)\w*",
-    r"مريض\w*", r"تعبان\w*",
 ]) + r")\b")
 
 # Parties du corps / organes : indice faible, jamais suffisant pour choisir un spécialiste
@@ -106,7 +86,6 @@ genou genoux epaule epaules dos main mains pied pieds cheville poignet hanche go
 oreille oreilles nez yeux oeil dent dents peau coeur ventre estomac foie rein reins vessie
 prostate sein seins tete cou bras jambe jambes cheveux poumons os articulation
 articulations thyroide uterus ovaires abdomen col visage rachis poils
-ركبه قلب صدر راس ظهر ضهر كرش بطن معده عين عينين سنان سن ضرس جلد وجه يد ساق كتف حلق وذن
 """.split())
 GENERIQUES = {"consultation", "controle", "ordonnance", "souffle", "canal", "crises",
               "calculs", "therapie", "regime", "extraction", "implant", "entendre",
@@ -121,9 +100,6 @@ _TITRE = re.compile(r"(?:logue|logiste|iste|iatre|ien|enne|eute)$|^(?:cardio|der
                     r"orl|radio\w*|imagerie|chirurg\w*|dentaire|laboratoire|reeducation|"
                     r"medecin traitant|medecin de famille|orthopedie)$")
 _MEDECIN_DE = r"(?:tbib|docteur|medecin|toubib)(?: (?:el|mta3|des|du|de|pour))?"
-# darija en lettres arabes : « طبيب القلب », « طبيبه متاع النساء », « دكتور السنان »
-_MEDECIN_DE_AR = r"(?:طبيب|طبيبه|دكتور|دكتوره)(?: (?:متاع|تاع))? (?:ال)?"
-LEXIQUE_DARIJA_AR = CATALOGUE_DIR / "mots_cles_darija_ar.csv"
 
 
 # ---------------------------------------------------------------- données
@@ -138,7 +114,6 @@ class Prestation:
 
 def _sans_outils(t: str) -> list[str]:
     mots = [SYNONYMES.get(m, m) for m in normaliser(t).split()]
-    mots = [SYNONYMES.get(m2, m2) for m2 in (_sans_prefixe_ar(m) for m in mots if m not in MOTS_OUTILS)]
     return [m for m in mots if m not in MOTS_OUTILS]
 
 
@@ -196,23 +171,11 @@ def charger_catalogue(d: Path = CATALOGUE_DIR):
                 if not k:
                     continue
                 (titres if _TITRE.search(k) else organes)[k] = r["code"]
-    organes_ar: dict[str, str] = {}   # extension dialecte : « طبيب القلب » → CAR
-    lexique = d / LEXIQUE_DARIJA_AR.name
-    if lexique.exists():
-        with open(lexique, encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                k = normaliser(r["mot"])
-                if r["genre"] == "organe":
-                    organes_ar[_sans_prefixe_ar(k)] = r["cible"]
-                elif r["cible"] in prestations:
-                    kw = " ".join(_sans_outils(r["mot"]))
-                    if kw:
-                        prestations[r["cible"]].mots_cles.append((kw, type_mot_cle(k, kw)))
     paires: set[frozenset] = set()
     with open(d / "confusions.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             paires.add(frozenset((r["id_a"], r["id_b"])))
-    return prestations, titres, organes, noms_specialites, paires, organes_ar
+    return prestations, titres, organes, noms_specialites, paires
 
 
 # ---------------------------------------------------------------- résultat
@@ -247,7 +210,7 @@ class Bot:
         quand rien n'est reconnu, et seulement pour proposer la médecine générale."""
         self.classifieur = classifieur
         (self.prestations, self.titres, self.organes,
-         self.noms_specialites, self.paires, self.organes_ar) = charger_catalogue()
+         self.noms_specialites, self.paires) = charger_catalogue()
         self.flou = flou                      # False = gazetteer exact seul (comparaison)
         self.penalite_paires = penalite_paires
         # prestation « par défaut » d'une spécialité : sa 1re « première consultation »
@@ -259,16 +222,12 @@ class Bot:
             re.escape(t) for t in sorted(self.titres, key=len, reverse=True)) + r")\b")
         self._rx_organes = re.compile(_MEDECIN_DE + r" (" + "|".join(
             re.escape(o) for o in sorted(self.organes, key=len, reverse=True)) + r")\b")
-        self._rx_organes_ar = re.compile(_MEDECIN_DE_AR + r"(" + "|".join(
-            re.escape(o) for o in sorted(self.organes_ar, key=len, reverse=True)) + r")\b") if self.organes_ar else None
 
     # ------------------------------------------------------------ filtre A
     def filtre_a(self, t_norm: str) -> list[str]:
         """Spécialités NOMMÉES par le patient (titre ou « médecin des yeux »)."""
         trouve = [self.titres[m.group(0)] for m in self._rx_titres.finditer(t_norm)]
         trouve += [self.organes[m.group(1)] for m in self._rx_organes.finditer(t_norm)]
-        if self._rx_organes_ar is not None:
-            trouve += [self.organes_ar[m.group(1)] for m in self._rx_organes_ar.finditer(t_norm)]
         return list(dict.fromkeys(trouve))  # sans doublons, ordre conservé
 
     # ------------------------------------------------------------ filtre B

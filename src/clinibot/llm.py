@@ -120,41 +120,33 @@ class Compteurs:
 # Moteur par règles (sans API)
 # ---------------------------------------------------------------------------------------------
 _TEL = re.compile(r"(?:\+|00)?(?:216[ .,-]?)?((?:\d[ .,-]?){8})(?!\d)")
-_AGE = re.compile(r"\b(\d{1,3}) ?(?:ans?|sna|3am|3ام|عام|سنه|سنين)\b")
-_AGE_AR = re.compile(r"\b(?:عمري|عمرو|عمرها|عمره) (?:\w+ )?(\d{1,3})\b")   # « عمرو 45 »
+_AGE = re.compile(r"\b(\d{1,3}) ?(?:ans?|sna|3am|3ام)\b")
 _NOMBRE = re.compile(r"^\D*(\d{1,3})\D*$")
 _OUI = re.compile(r"\b(?:oui|ouais|ouai|d accord|dac|ok|okay|parfait|exactement|exact|c est ca|c est bon|"
                   r"bien sur|volontiers|tout a fait|confirme|je confirme|ey|eyh|eyy|ih|iyeh|behi|mrigel|"
-                  r"sa7a|n3am|na3am|نعم|ايه|اي|ايوه|باهي|مريقل|صحيح|اكيد|بالطبيعه)\b")
-_NON = re.compile(r"\b(?:non|nan|pas du tout|jamais|aucun|aucune|lala|lele|mouch|mech|لا|لالا|موش|مش|ابدا)\b")
+                  r"sa7a|n3am|na3am|نعم|ايه|اي)\b")
+_NON = re.compile(r"\b(?:non|nan|pas du tout|jamais|aucun|aucune|lala|lele|mouch|mech|لا)\b")
 _NON_COURT = re.compile(r"(?:la|le)(?: (?:la|le|merci|chokran|non))*")   # dialecte « la » = non, seul
 _NOUVEAU = re.compile(r"\b(?:premiere fois|1ere fois|nouveau|nouvelle|jamais venue?|awel marra|"
-                      r"awwel marra|ma jitech|ma jitch|اول مره|عمري ما جيت|ما جيتش|ماجيتش)\b")
+                      r"awwel marra|ma jitech|ma jitch)\b")
 _ANCIEN = re.compile(r"\b(?:deja (?:venue?|suivie?|patiente?|client\w*)|deja|ancien\w*|suivie? chez vous|"
-                     r"dossier|jit 9bal|jit qbal|deja jit|جيت قبل|جيت (?:\w+ )?مره|عندي ملف|ديجا)\b")
-_CNAM = re.compile(r"\b(?:cnam|caisse|carnet de soins|ce ?nam|(?:ال)?كنام|كارني)\b")
-_ASSUR = re.compile(r"\b(?:assurance\w*|mutuelle\w*|assurances?|(?:ال)?تامين|اسيرانس|(?:ال)?اسورانس)\b")
+                     r"dossier|jit 9bal|jit qbal|deja jit)\b")
+_CNAM = re.compile(r"\b(?:cnam|caisse|carnet de soins|ce ?nam)\b")
+_ASSUR = re.compile(r"\b(?:assurance\w*|mutuelle\w*|assurances?)\b")
 _SANS = re.compile(r"\b(?:sans|payant|je paie|je paye|cash|especes|moi meme|nkhales|n5ales|n5alles|"
-                   r"privee?|rien|نخلص|كاش|من جيبي|بلاش)\b")
-_ANNULER = re.compile(r"\b(?:annul\w*|nalghi|nfasakh|n?fasa5|supprim\w*|\w*(?:نفسخ|نبطل|نلغي|فسخ|بطل|الغي)\w*)\b")
+                   r"privee?|rien)\b")
+_ANNULER = re.compile(r"\b(?:annul\w*|nalghi|nfasakh|n?fasa5|supprim\w*)\b")
 _REPORTER = re.compile(r"\b(?:report\w*|decal\w*|deplac\w*|chang\w*|modifi\w*|nbadel|n2akher|n2a5er|"
-                       r"autre (?:date|jour)|\w*(?:نبدل|تبدل|ناخر|نوخر|تاخر|نقدم|تقدم)\w*|نهار اخر)\b")
+                       r"autre (?:date|jour))\b")
 _ORDINAUX = [
-    (1, re.compile(r"\b(?:premier|premiere|1er|1ere|1|loul|lowel|lowla|el loul|le 1|(?:ال)?اول|(?:ال)?اولي|اللول|لول)\b")),
-    (2, re.compile(r"\b(?:deuxieme|second|seconde|2eme|2e|deux|2|theni|thenya|ethani|(?:ال)?ثاني|(?:ال)?ثانيه)\b")),
-    (3, re.compile(r"\b(?:troisieme|3eme|3e|trois|3|theleth|thelth|ethaleth|dernier|derniere"
-                   r"|(?:ال)?ثالث|(?:ال)?ثالثه|(?:ال)?لخر|(?:ال)?اخر)\b")),
+    (1, re.compile(r"\b(?:premier|premiere|1er|1ere|1|loul|lowel|lowla|el loul|le 1)\b")),
+    (2, re.compile(r"\b(?:deuxieme|second|seconde|2eme|2e|deux|2|theni|thenya|ethani)\b")),
+    (3, re.compile(r"\b(?:troisieme|3eme|3e|trois|3|theleth|thelth|ethaleth|dernier|derniere)\b")),
 ]
-_INTRO_NOM_AR = re.compile(r"^(?:(?:اسمي|اسمو|اسمها|انا|نا|بنتي|ولدي|اسم)\s+)+(.+)")
-_ARABE = re.compile(r"[؀-ۿ]")
 _INTRO_NOM = re.compile(r"^(?:(?:bonjour|oui|alors|je m appelle|je suis|mon nom (?:est|c est)|c est|nom|"
                         r"ismi|esmi|ana|madame|monsieur|mme|m)\s+)+(.+)")
 _NOM_SEUL = re.compile(r"[A-ZÀ-Ý][a-zà-ÿ'-]+(?: (?:Ben|ben|Bel|bel|El|el|[A-ZÀ-Ý][a-zà-ÿ'-]+)){1,3}")
 _JOURS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
-# darija (lettres arabes, normalisé) ; vendredi exige « نهار » (« جمعه » seul = une semaine)
-_JOURS_AR = {"lundi": r"(?:نهار )?(?:ال)?اثنين", "mardi": r"(?:نهار )?(?:ال)?(?:ثلاثاء|ثلاثا)",
-             "mercredi": r"(?:نهار )?(?:ال)?(?:اربعاء|اربعا)", "jeudi": r"(?:نهار )?(?:ال)?خميس",
-             "vendredi": r"نهار (?:ال)?جمعه", "samedi": r"(?:نهار )?(?:ال)?سبت", "dimanche": r"(?:نهار )?(?:ال)?احد"}
 
 
 _INTRO_EXPLICITE = re.compile(r"(?i)(?:je m'appelle|je m appelle|mon nom (?:est|c'est)|il s'appelle|"
@@ -169,25 +161,7 @@ _MOTS_COURANTS = set("je j suis c est pour ma mon ma mes fille fils pere mere de
                      "premier deuxieme troisieme annuler reporter".split())
 
 
-def _nom_arabe(brut: str, q: str | None) -> str | None:
-    """Extension dialecte : nom écrit en lettres arabes par le STT darija (« اسمي محمد بن صالح »).
-    Seulement quand le nom est demandé, ou annoncé par « اسمي / اسمو ». Gardé tel quel (pas de
-    translittération) : l'opérateur le lit, et le journal le masque comme un autre nom."""
-    t = re.sub(r"[^\w\s]", " ", brut).strip()
-    m = _INTRO_NOM_AR.match(normaliser(t))
-    if not m and q != "nom":
-        return None
-    mots = (m.group(1) if m else normaliser(t)).split()
-    if not 1 <= len(mots) <= 4 or any(_ARABE.search(w) is None for w in mots):
-        return None
-    if any(w in {"موعد", "نحب", "عندي", "ايه", "لا", "باهي", "كنام", "تامين"} for w in mots):
-        return None
-    return " ".join(mots)
-
-
 def _nom(brut: str, q: str | None) -> str | None:
-    if _ARABE.search(brut):
-        return _nom_arabe(brut, q)
     m = _INTRO_EXPLICITE.search(brut)
     if m:
         cand = m.group(1).strip(" -'")
@@ -246,7 +220,7 @@ class LLMRegles:
         e = dict.fromkeys(SCHEMA["properties"]["entites"]["required"])
         e["telephone"] = _telephone(brut)
         sans_tel = _TEL.sub(" ", brut)
-        m = _AGE.search(normaliser(sans_tel)) or _AGE_AR.search(normaliser(sans_tel))
+        m = _AGE.search(normaliser(sans_tel))
         if m:
             e["age"] = int(m.group(1))
         elif q == "age" and (m := _NOMBRE.match(normaliser(sans_tel))):
@@ -273,8 +247,7 @@ class LLMRegles:
         if entree.get("creneaux_proposes"):
             for i, c in enumerate(entree["creneaux_proposes"], 1):
                 jour = normaliser(c).split()[0]
-                ar = _JOURS_AR.get(jour)
-                if jour in _JOURS and (re.search(rf"\b{jour}\b", t) or (ar and re.search(rf"\b{ar}\b", t))):
+                if jour in _JOURS and re.search(rf"\b{jour}\b", t):
                     e["choix_creneau"] = i
                     break
             else:
