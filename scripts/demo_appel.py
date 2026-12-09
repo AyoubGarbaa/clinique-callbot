@@ -38,6 +38,7 @@ ACCUEIL = ("Bonjour, vous êtes bien à la clinique. Je suis l'assistant vocal. 
 
 
 def charger(tts: str):
+    """Charge et préchauffe l'agent, Whisper et le TTS avant d'ouvrir la page (premier tour rapide)."""
     t0 = time.perf_counter()
     llm = creer_llm()
     agent = Agent(llm=llm, journaux=DOSSIER)
@@ -52,12 +53,15 @@ def charger(tts: str):
 
 
 def construire(agent: Agent, stt, tts: str) -> gr.Blocks:
+    """Construit l'interface Gradio : micro / zone de texte, réponse audio, historique, fiche de transfert."""
     def nouvel_appel():
+        """Démarre un nouvel appel : nouvel objet Appel et message d'accueil synthétisé."""
         appel = Appel(agent, stt, tts=tts)
         accueil = synthesize(ACCUEIL, engine=tts).path
         return appel, str(accueil), f"**Agent** : {ACCUEIL}", "Nouvel appel.", ""
 
     def repondre(appel: Appel, audio, texte, historique):
+        """Traite un tour (audio enregistré ou texte tapé) et met à jour l'audio, l'historique et la fiche."""
         if appel is None:
             appel, *_ = nouvel_appel()
         if appel.conv.e.termine:
@@ -110,6 +114,7 @@ def construire(agent: Agent, stt, tts: str) -> gr.Blocks:
 
 
 def main() -> int:
+    """Lit les options (--tts, --port), charge les modèles et lance le serveur Gradio local."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--tts", default="pyttsx3", choices=["pyttsx3", "gtts"],
                     help="pyttsx3 : hors ligne, rapide (défaut) ; gtts : plus naturel, réseau")

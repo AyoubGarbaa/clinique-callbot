@@ -27,6 +27,7 @@ from clinibot.tts import synthesize  # noqa: E402
 
 
 def main() -> None:
+    """Joue un ou plusieurs fichiers audio comme tours successifs (qualité → Whisper → porte) et affiche les décisions."""
     ap = argparse.ArgumentParser()
     ap.add_argument("audio", nargs="+", help="un ou plusieurs fichiers = tours successifs")
     ap.add_argument("--bruit", type=float, help="ajoute du bruit blanc à ce SNR (dB)")

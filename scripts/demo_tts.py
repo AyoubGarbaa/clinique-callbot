@@ -40,6 +40,7 @@ REPONSES = {
 
 
 def main() -> None:
+    """Synthétise chaque réponse type avec gTTS et pyttsx3 et prépare la grille d'écoute (docs/grille_ecoute_tts.csv)."""
     OUT.mkdir(parents=True, exist_ok=True)
     grille = []
     for engine in ("gtts", "pyttsx3"):

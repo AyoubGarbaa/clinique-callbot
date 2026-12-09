@@ -57,6 +57,7 @@ class OpenAIWhisper:
     """Adaptateur minimal pour l'implémentation d'origine (même interface que WhisperSTT)."""
 
     def __init__(self, taille: str):
+        """Charge Whisper ORIGINAL (openai-whisper, PyTorch) sur CPU, avec le prompt de vocabulaire."""
         import torch
         import whisper
         torch.set_num_threads(FILS)
@@ -65,16 +66,20 @@ class OpenAIWhisper:
         self.prompt = build_domain_prompt()
 
     def texte(self, y: np.ndarray) -> str:
+        """Transcrit un signal 16 kHz avec Whisper original (mêmes réglages que faster-whisper)."""
         r = self.model.transcribe(y, language="fr", beam_size=5, initial_prompt=self.prompt,
                                   fp16=False, condition_on_previous_text=False)
         return r["text"].strip()
 
 
 class FasterWhisper:
+    """Adaptateur : faster-whisper (CTranslate2) avec la même interface `texte(y)` que WhisperOriginal."""
     def __init__(self, taille: str, compute_type: str):
+        """Charge faster-whisper de taille `taille` avec la quantification `compute_type` (int8…)."""
         self.stt = WhisperSTT(taille, compute_type=compute_type, cpu_threads=FILS)
 
     def texte(self, y: np.ndarray) -> str:
+        """Transcrit un signal déjà prétraité et renvoie seulement le texte."""
         return self.stt.transcribe(y, already_preprocessed=True).text
 
 
@@ -103,11 +108,13 @@ def mesurer_tts(messages: list[str]) -> dict[str, list[float]]:
 
 
 def stats(x) -> str:
+    """Résumé « moyenne / 90e centile / maximum » d'une liste de latences (secondes)."""
     x = np.asarray(x)
     return f"{x.mean():.2f} / {np.percentile(x, 90):.2f} / {x.max():.2f}"
 
 
 def main() -> None:
+    """Mesure la latence de chaque étape d'un tour (qualité, STT, agent, TTS) pour chaque moteur et écrit results/latence_*."""
     refs = {r["id"]: r["texte"] for r in csv.DictReader(open(TEST_SET, encoding="utf-8"))}
     ids = sorted(p.stem for p in AUDIO.glob("*.wav") if p.stem in refs)
     propres = {i: load_audio(AUDIO / f"{i}.wav") for i in ids}

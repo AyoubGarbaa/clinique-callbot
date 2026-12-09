@@ -38,6 +38,8 @@ MSG_TRANSFER = ("Je n'arrive pas à bien vous entendre. Je vous mets en relation
                 "avec un membre de l'accueil, merci de patienter.")
 
 
+# Hériter de `str` ET de `Enum` : chaque action se compare à une chaîne
+# (Action.CONTINUE == "continuer") et s'écrit directement en JSON dans les journaux.
 class Action(str, Enum):
     CONTINUE = "continuer"
     CONFIRM = "confirmer"
@@ -47,6 +49,7 @@ class Action(str, Enum):
 
 @dataclass
 class GateDecision:
+    """Décision prise pour un tour : action, message à lire, raisons et nombre d'échecs."""
     action: Action
     message: str | None          # texte à synthétiser (None si on continue)
     reasons: list[str] = field(default_factory=list)
@@ -61,9 +64,11 @@ class SpeechGate:
         self.failures = 0
 
     def _fail(self, reasons: list[str], can_confirm: bool, text: str) -> GateDecision:
+        """Enregistre un échec et choisit la réponse selon l'échelle confirmer → redemander → transférer."""
         self.failures += 1
         if self.failures >= self.max_failures:
             return GateDecision(Action.TRANSFER, MSG_TRANSFER, reasons, self.failures)
+        # Confirmer n'est proposé qu'au 1er échec, et seulement s'il y a un texte lisible à relire.
         if self.failures == 1 and can_confirm:
             return GateDecision(Action.CONFIRM, MSG_CONFIRM.format(text=text), reasons, self.failures)
         return GateDecision(Action.REPEAT, MSG_REPEAT, reasons, self.failures)
@@ -72,20 +77,25 @@ class SpeechGate:
         """Appelé avant Whisper : si l'audio est inexploitable, on n'appelle même pas le STT."""
         if quality.verdict == "inexploitable":
             return self._fail(quality.reasons, can_confirm=False, text="")
-        return None
+        return None   # None = « pas d'objection, on peut transcrire »
 
     def after_stt(self, quality: QualityReport, stt: Transcription) -> GateDecision:
-        reasons = list(quality.reasons)
+        """Appelé après Whisper : combine qualité audio et confiance de la transcription."""
+        reasons = list(quality.reasons)   # copie, pour ne pas modifier la liste du rapport
+        # Cas 1 : rien reconnu, ou confiance très basse.
         if not stt.text or stt.confidence < CONF_MIN:
             reasons.append(f"transcription peu fiable (confiance {stt.confidence:.2f})")
+            # Texte non vide et confiance ≥ 0,15 : on préfère le faire confirmer que le redemander.
             lisible = bool(stt.text.strip()) and stt.confidence >= CONF_CONFIRMER
             return self._fail(reasons, can_confirm=lisible, text=stt.text.strip() if lisible else "")
+        # Cas 2 : audio dégradé ou confiance moyenne (entre 0,40 et 0,75) → faire confirmer.
         if quality.verdict == "degrade" or stt.confidence < CONF_OK:
             if stt.confidence < CONF_OK:
                 reasons.append(f"confiance moyenne ({stt.confidence:.2f})")
             if stt.low_conf_words:
                 reasons.append("mots incertains : " + ", ".join(stt.low_conf_words))
             return self._fail(reasons, can_confirm=True, text=stt.text)
+        # Cas 3 : tout va bien → on remet le compteur à zéro et on continue.
         self.failures = 0
         return GateDecision(Action.CONTINUE, None, reasons, 0)
 

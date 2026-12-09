@@ -35,6 +35,7 @@ def chercher(fichier: str, motif: str, groupe: int = 1) -> str | None:
 
 
 def frustration() -> pd.DataFrame:
+    """Scores du détecteur de frustration (précision, rappel, F1) sur le test interne, les 416 phrases et le holdout."""
     det = DetecteurFrustration()
     fr = pd.read_csv(ROOT / "data" / "phrases" / "frustration.csv")
     test = fr[decouper(fr, 42) == "test"].copy()
@@ -54,6 +55,7 @@ def frustration() -> pd.DataFrame:
 
 
 def bot_francais() -> tuple[float, int]:
+    """Top-1 du Bot niveau 1 sur les phrases FRANÇAISES « identifier » : (accuracy, nombre de phrases)."""
     pp = pd.read_csv(ROOT / "data" / "phrases" / "phrases_patient.csv")
     x = pp[(pp.branche == "nouveau_rdv") & (pp.action_attendue == "identifier") & (pp.langue == "fr")]
     bot = Bot()
@@ -62,6 +64,7 @@ def bot_francais() -> tuple[float, int]:
 
 
 def main() -> int:
+    """Rassemble tous les résultats et écrit results/bilan.md et bilan.csv (objectif atteint ou non)."""
     fru = frustration()
     top1_fr, n_fr = bot_francais()
     f = lambda jeu, per: fru[(fru.jeu.str.startswith(jeu)) & (fru["périmètre"] == per)].iloc[0]  # noqa: E731

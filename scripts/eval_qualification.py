@@ -50,10 +50,12 @@ ALIAS_BRANCHE = {"info": "info_generale", "information": "info_generale"}
 
 
 def pct(x: float) -> str:
+    """Proportion → « 87,5 % »."""
     return f"{100 * x:.1f} %"
 
 
 def evaluer_phrases(routeur: Routeur, df: pd.DataFrame) -> pd.DataFrame:
+    """Route chaque phrase ; renvoie branche / action prédites et latence pour chaque ligne."""
     rows = []
     for _, r in df.iterrows():
         t0 = time.perf_counter()
@@ -68,6 +70,7 @@ def evaluer_phrases(routeur: Routeur, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def tableau(g: pd.DataFrame, par: str) -> list[str]:
+    """Tableau Markdown de l'accuracy de la branche, ventilée selon la colonne `par`."""
     lignes = [f"| {par} | n | accuracy |", "|---|---|---|"]
     for k, s in g.groupby(par):
         lignes.append(f"| {k} | {len(s)} | {pct((s['branche'] == s['predite']).mean())} |")
@@ -75,6 +78,7 @@ def tableau(g: pd.DataFrame, par: str) -> list[str]:
 
 
 def evaluer_faq() -> tuple[list[str], dict]:
+    """Choisit le seuil de la FAQ sur la partie dev (2 représentations TF-IDF) puis mesure une fois sur test."""
     q = pd.read_csv(FAQ_TEST)
     lignes = ["## RAG sur la FAQ (data/faq/faq_test.csv)", "",
               "Seuil choisi sur la partie **dev**, score final mesuré une seule fois sur **test**.", "",
@@ -87,6 +91,7 @@ def evaluer_faq() -> tuple[list[str], dict]:
         Y = {sp: list(g["faq_attendue"]) for sp, g in q.groupby("split")}
 
         def acc(sp, seuil):
+            """Accuracy de la FAQ sur la partie `sp` pour un seuil donné (« aucune » sous le seuil)."""
             pred = [faq.fiches[int(s.argmax())].id if s.max() >= seuil else "aucune" for s in S[sp]]
             return float(np.mean([p == y for p, y in zip(pred, Y[sp])]))
 
@@ -98,6 +103,7 @@ def evaluer_faq() -> tuple[list[str], dict]:
 
 
 def main() -> None:
+    """Évalue urgence, qualification et FAQ ; écrit results/qualification_resume.md et l'historique."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--etiquette", default="run", help="nom de l'exécution (historique)")
     args = ap.parse_args()

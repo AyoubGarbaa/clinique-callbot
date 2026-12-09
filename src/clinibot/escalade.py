@@ -28,6 +28,7 @@ CATEGORIES = {
     "autre": ("Transfert", "normale"),
 }
 
+# Raison technique interne (écrite par les autres modules) → catégorie du cahier des charges.
 _RAISONS = {
     "urgence": "urgence", "script_urgence": "urgence",
     "demande": "demande",
@@ -43,23 +44,29 @@ _RAISONS = {
 
 
 def categorie(raison: str | None) -> str:
+    """Catégorie d'escalade (clé de CATEGORIES) correspondant à une raison interne."""
     if not raison:
         return "autre"
+    # Familles de raisons à préfixe commun : « incompris_nom », « incompris_date »…
     if raison.startswith("incompris_"):
         return "ambiguite"
+    # « securite_IRM_pacemaker », etc. : réponse « oui » à une question de sécurité.
     if raison.startswith("securite_"):
         return "securite_acte"
+    # .get(clé, défaut) : « autre » pour toute raison inconnue (jamais d'erreur).
     return _RAISONS.get(raison, "autre")
 
 
 @dataclass
 class FicheTransfert:
+    """Fiche remise à l'opérateur humain qui reprend l'appel."""
     categorie: str
     raison: str | None
     priorite: str
     libelle: str
     prestation_id: str | None = None
     prestation: str | None = None
+    # field(default_factory=dict) : un NOUVEAU dict par fiche (un `= {}` serait partagé entre toutes).
     patient: dict = field(default_factory=dict)        # EN CLAIR : pour l'opérateur seulement
     derniere_phrase: str = ""
     tours: int = 0
@@ -75,12 +82,15 @@ class FicheTransfert:
         return "\n".join(lignes)
 
     def to_dict(self) -> dict:
+        """La fiche sous forme de dictionnaire (pour l'affichage JSON dans la démo)."""
         return asdict(self)
 
 
 def fiche(raison: str | None, prestation_id: str | None, prestation: str | None, patient: dict,
           derniere_phrase: str, tours: int) -> FicheTransfert:
+    """Construit la fiche de transfert à partir de l'état de l'appel au moment de l'escalade."""
     cat = categorie(raison)
-    libelle, priorite = CATEGORIES[cat]
+    libelle, priorite = CATEGORIES[cat]   # déballage du tuple (libellé, priorité)
+    # La compréhension de dict ne garde que les champs patient connus (valeur non None).
     return FicheTransfert(cat, raison, priorite, libelle, prestation_id, prestation,
                           {k: v for k, v in patient.items() if v is not None}, derniere_phrase, tours)

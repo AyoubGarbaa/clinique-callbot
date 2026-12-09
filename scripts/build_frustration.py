@@ -432,10 +432,12 @@ def _langue(t: str, par_defaut: str) -> str:
 
 
 def main() -> int:
+    """Assemble le jeu du détecteur de frustration (phrases, catégories, groupes) et l'écrit en CSV."""
     rng = random.Random(42)
     rows: list[dict] = []
 
     def add(texte, label, cat, langue, source, groupe):
+        """Ajoute une phrase étiquetée au jeu (texte, étiquette 0/1, catégorie, langue, source, groupe)."""
         rows.append(dict(texte=texte, frustration=label, categorie=cat, langue=langue,
                          source=source, groupe=groupe))
 

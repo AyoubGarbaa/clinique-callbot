@@ -787,6 +787,7 @@ def _faute(texte: str, rng: random.Random) -> str:
 
 
 def _texte_langue(s: str, defaut: str) -> tuple[str, str]:
+    """« texte|langue » → (texte, langue) ; sans « | », la langue par défaut."""
     if "|" in s:
         t, l = s.rsplit("|", 1)
         return t, l
@@ -794,10 +795,12 @@ def _texte_langue(s: str, defaut: str) -> tuple[str, str]:
 
 
 def main() -> int:
+    """Assemble le jeu du classifieur de spécialité (≈ 800 phrases, 20 spécialités) et l'écrit en CSV."""
     rng = random.Random(GRAINE)
     lignes: list[dict] = []
 
     def add(texte, code, strate, langue, source, groupe):
+        """Ajoute une phrase étiquetée (texte, code de spécialité, strate, langue, source, groupe)."""
         lignes.append(dict(texte=texte, specialite=code, strate=strate, langue=langue,
                            source=source, groupe=groupe))
 

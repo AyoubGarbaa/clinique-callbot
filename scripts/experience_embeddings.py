@@ -45,6 +45,7 @@ MODELES = {
 
 
 def main() -> int:
+    """Compare plusieurs modèles d'embeddings gelés pour le détecteur de frustration (même grille, même découpage)."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--modeles", default=",".join(MODELES))
     choix = ap.parse_args().modeles.split(",")

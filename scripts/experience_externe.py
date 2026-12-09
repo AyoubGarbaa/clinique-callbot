@@ -50,6 +50,7 @@ ALERTES = {"inquiétude test": ("test", "inquietude_sante"), "colère maladie te
 
 
 def main() -> int:
+    """Compare les jeux d'entraînement A–E (nos données, EmoWOZ, GoEmotions, mélanges) sur la même validation."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--jeux", default="A,B,C,D,E")
     choix = ap.parse_args().jeux.split(",")
@@ -66,11 +67,13 @@ def main() -> int:
             externes[nom] = (encoder(d.texte.tolist()), d.frustration.to_numpy())
 
     def avec(nom):
+        """Embeddings et étiquettes du jeu externe `nom` ; arrête le script s'il n'a pas été construit."""
         if nom not in externes:
             raise SystemExit(f"{nom} absent : lancer scripts/build_{nom.lower()}.py")
         return externes[nom]
 
     def jeu(cle):
+        """(description, X, y) du jeu d'entraînement `cle` (A = nos données ; B–E = externe seul ou mélangé)."""
         if cle == "A":
             return "nos données seules", X[tr], y[tr]
         nom = "EmoWOZ" if cle in "BC" else "GoEmotions"

@@ -66,6 +66,7 @@ torch.set_num_threads(6)
 # Données
 # ---------------------------------------------------------------------------
 def charger() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Charge le jeu de frustration découpé (train / val / test) et les 416 phrases annotées comme jeu externe."""
     df = pd.read_csv(ROOT / "data" / "phrases" / "frustration.csv")
     df["jeu"] = decouper(df, GRAINE)
 
@@ -83,6 +84,7 @@ def charger() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def taux_fausses_alertes(d: pd.DataFrame, pred: np.ndarray, categorie: str) -> tuple[int, int]:
+    """(fausses alertes, total) pour les phrases d'une catégorie (ex. inquiétude)."""
     m = (d.categorie == categorie).to_numpy()
     return int(pred[m].sum()), int(m.sum())
 
@@ -91,6 +93,7 @@ def taux_fausses_alertes(d: pd.DataFrame, pred: np.ndarray, categorie: str) -> t
 # Figures
 # ---------------------------------------------------------------------------
 def _axes_sobres(ax):
+    """Style sobre des graphiques : sans cadre haut / droit, grille claire."""
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
@@ -101,6 +104,7 @@ def _axes_sobres(ax):
 
 
 def figure_courbes(h_es: dict, h_sans: dict, nom_cfg: str, chemin: Path):
+    """Courbes perte et accuracy (train vs validation), avec et sans early stopping."""
     fig, axs = plt.subplots(2, 2, figsize=(11, 7.5), sharex="col")
     for col, (h, titre) in enumerate([(h_es, "Meilleure configuration (early stopping)"),
                                       (h_sans, "Même configuration, SANS early stopping")]):
@@ -129,6 +133,7 @@ def figure_courbes(h_es: dict, h_sans: dict, nom_cfg: str, chemin: Path):
 
 
 def figure_confusions(mats: list[tuple[str, np.ndarray]], chemin: Path):
+    """Matrices de confusion normalisées par ligne, une par méthode comparée."""
     from matplotlib.colors import LinearSegmentedColormap
     bleus = LinearSegmentedColormap.from_list("bleus", ["#f4f8fe", "#86b6ef", "#2a78d6", "#0d366b"])
     fig, axs = plt.subplots(1, len(mats), figsize=(5.2 * len(mats), 4.4))
@@ -153,6 +158,7 @@ def figure_confusions(mats: list[tuple[str, np.ndarray]], chemin: Path):
 
 
 def figure_pr(courbes: list[tuple[str, np.ndarray, np.ndarray, str]], points, chemin: Path):
+    """Courbes précision-rappel et points de fonctionnement des méthodes comparées."""
     fig, ax = plt.subplots(figsize=(6.2, 5))
     _axes_sobres(ax)
     for nom, p, r, c in courbes:
@@ -173,6 +179,7 @@ def figure_pr(courbes: list[tuple[str, np.ndarray, np.ndarray, str]], points, ch
 
 # ---------------------------------------------------------------------------
 def main() -> int:
+    """Grille d'hyperparamètres, choix du seuil, évaluation unique sur le test, figures, sauvegarde du modèle."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--embeddings", default=MODELE_EMB, help="modèle d'embeddings gelé (nom Hugging Face)")
     ap.add_argument("--version", default="v2", help="v2 = production ; toute autre version écrit "

@@ -78,6 +78,7 @@ def jeux() -> dict[str, pd.DataFrame]:
 
 
 def main() -> int:
+    """Compare chaque version du script d'urgence (anciens commits) : rappel, urgences ratées, nouvelles détections."""
     mods = {v: (actuelle if c is None else version_au_commit(c)) for v, c in VERSIONS.items()}
     noms = list(mods)
     lignes, rates, nouvelles, baisses = [], [], [], []

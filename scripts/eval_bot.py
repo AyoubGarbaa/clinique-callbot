@@ -47,6 +47,7 @@ RESULTS = ROOT / "results"
 
 
 def pct(x: float) -> str:
+    """Proportion → « 87,5 % » (tiret si la valeur manque)."""
     return "—" if pd.isna(x) else f"{100 * x:.1f} %"
 
 
@@ -69,6 +70,7 @@ def ajouter_fautes(texte: str, rng: random.Random, taux: float = 0.5) -> str:
 
 
 def evaluer(bot: Bot, df: pd.DataFrame) -> pd.DataFrame:
+    """Passe chaque phrase au Bot ; renvoie un tableau (action, top-1 / top-3 correct, latence…)."""
     rows = []
     for _, r in df.iterrows():
         t0 = time.perf_counter()
@@ -90,6 +92,7 @@ def evaluer(bot: Bot, df: pd.DataFrame) -> pd.DataFrame:
 
 
 def resume(res: pd.DataFrame) -> dict:
+    """Indicateurs globaux : top-1, top-3, identification directe, erreurs « sûres », clarifications."""
     ident = res[res["action_attendue"] == "identifier"]
     return dict(
         n_identifier=len(ident),
@@ -108,6 +111,7 @@ def _classifieur():
 
 
 def main() -> None:
+    """Évalue le Bot niveau 1 (plusieurs variantes) et écrit results/bot_resume.md et l'historique."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--etiquette", default="run")
     # Nature du changement depuis l'exécution précédente — à distinguer dans le rapport :

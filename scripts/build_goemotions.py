@@ -44,6 +44,7 @@ FRUSTRATION = {"anger", "annoyance"}
 
 
 def main() -> int:
+    """Télécharge GoEmotions (train) puis le convertit en phrases étiquetées frustration 0/1."""
     DOSSIER.mkdir(parents=True, exist_ok=True)
     brut = DOSSIER / "train.parquet"
     if not brut.exists():

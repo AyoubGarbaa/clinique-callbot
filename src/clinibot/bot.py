@@ -71,6 +71,7 @@ PENALITE_HESITATION = 0.30
 
 # Expressions de SYMPTÔMES (texte normalisé). Leur présence, sans acte ni
 # spécialiste nommé, déclenche la proposition de médecine générale.
+# Construction : r"\b(?:" + "motif1|motif2|…" + r")\b" → une seule regex à mots entiers.
 SYMPTOMES = re.compile(r"\b(?:" + "|".join([
     r"mal (?:au|a la|a l|aux|de|a)", r"maux de", r"douleurs?", r"fievre", r"toux", r"tousse\w*",
     r"vertiges?", r"tete qui tourne", r"(?:voir|vois) flou", r"boutons?", r"demangeaisons?",
@@ -95,16 +96,20 @@ GENERIQUES = {"consultation", "controle", "ordonnance", "souffle", "canal", "cri
               "enfant", "bebe", "femme", "homme"}
 
 # Filtre A : mots-clés de spécialité qui sont des NOMS DE SPÉCIALISTES (titres)
-_TITRE = re.compile(r"(?:logue|logiste|iste|iatre|ien|enne|eute)$|^(?:cardio|dermato|gyne|gyneco|"
+# Deux façons d'être un titre : finir par un suffixe de métier (…logue, …iste, …iatre, …ien)
+# OU être exactement une forme courte connue (^…$ : « cardio », « dermato », « orl »…).
+_TITRE =re.compile(r"(?:logue|logiste|iste|iatre|ien|enne|eute)$|^(?:cardio|dermato|gyne|gyneco|"
                     r"ophtalmo|gastro|endocrino|neuro|pneumo|uro|rhumato|traumato|psy|kine|labo|"
                     r"orl|radio\w*|imagerie|chirurg\w*|dentaire|laboratoire|reeducation|"
                     r"medecin traitant|medecin de famille|orthopedie)$")
+# « médecin des … », « tbib el … » (le mot de liaison est facultatif) : suivi d'un organe.
 _MEDECIN_DE = r"(?:tbib|docteur|medecin|toubib)(?: (?:el|mta3|des|du|de|pour))?"
 
 
 # ---------------------------------------------------------------- données
 @dataclass
 class Prestation:
+    """Une prestation du catalogue et ses mots-clés typés."""
     id: str
     specialite: str
     nom: str
@@ -113,7 +118,9 @@ class Prestation:
 
 
 def _sans_outils(t: str) -> list[str]:
-    mots = [SYNONYMES.get(m, m) for m in normaliser(t).split()]
+    """Mots utiles de la phrase : normalisés, synonymes unifiés, mots-outils retirés."""
+    # SYNONYMES.get(m, m) : le synonyme s'il existe, sinon le mot lui-même.
+    mots =[SYNONYMES.get(m, m) for m in normaliser(t).split()]
     return [m for m in mots if m not in MOTS_OUTILS]
 
 
@@ -129,7 +136,7 @@ def type_mot_cle(kw_complet: str, kw: str) -> str:
         return "specialiste"
     if kw in GENERIQUES:
         return "generique"
-    if all(m in CORPS for m in kw.split()):
+    if all(m in CORPS for m in kw.split()):   # tous les mots sont des parties du corps
         return "corps"
     return "acte"
 
@@ -144,15 +151,20 @@ def est_symptome(mot_cle: str) -> bool:
 
 
 def charger_catalogue(d: Path = CATALOGUE_DIR):
+    """Lit les 3 CSV du catalogue.
+
+    Renvoie (prestations, titres de spécialistes, organes, noms de spécialités, paires confondables).
+    """
     prestations: dict[str, Prestation] = {}
     with open(d / "catalogue.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
             textes = r["mots_cles"].split(";")
             # le nom de la prestation est aussi un mot-clé ; « Électrocardiogramme (ECG) »
             # donne deux mots-clés : « electrocardiogramme » et « ecg »
+            # partition("(") coupe en 3 : avant « ( », « ( » lui-même, après « ( ».
             nom, _, paren = r["prestation"].partition("(")
             textes += [nom, paren.rstrip(")")] if paren else [nom]
-            kws = {}
+            kws = {}   # dict : un même mot-clé n'est gardé qu'une fois
             for t in textes:
                 k = " ".join(_sans_outils(t))
                 if k:
@@ -170,7 +182,11 @@ def charger_catalogue(d: Path = CATALOGUE_DIR):
                 k = normaliser(kw)
                 if not k:
                     continue
+                # L'expression entre parenthèses choisit le DICT où écrire : un titre de
+                # spécialiste va dans `titres`, tout autre mot-clé (organe…) dans `organes`.
                 (titres if _TITRE.search(k) else organes)[k] = r["code"]
+    # frozenset : ensemble NON ordonné et non modifiable → {A, B} == {B, A}, et il peut
+    # être mis dans un set. On teste ainsi une paire sans se soucier de l'ordre.
     paires: set[frozenset] = set()
     with open(d / "confusions.csv", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -181,6 +197,7 @@ def charger_catalogue(d: Path = CATALOGUE_DIR):
 # ---------------------------------------------------------------- résultat
 @dataclass
 class Candidat:
+    """Une prestation candidate trouvée dans la phrase, avec son score et ce qui l'a fait trouver."""
     prestation_id: str
     score: float              # 0-100 après pondération
     mot_cle: str              # ce qui a été reconnu (explication)
@@ -190,7 +207,8 @@ class Candidat:
 
 @dataclass
 class ResultatBot:
-    action: str                          # identifier · clarifier · proposer_MG
+    """Décision du Bot niveau 1 pour une phrase (action, prestation, candidats, message)."""
+    action: str                         # identifier · clarifier · proposer_MG
     prestation_id: str | None            # prestation retenue (identifier / proposer_MG)
     candidats: list[Candidat]            # classés, le 1er = top-1
     confiance: float
@@ -201,14 +219,18 @@ class ResultatBot:
 
     @property
     def top(self) -> list[str]:
+        """Identifiants des candidats, du meilleur au moins bon."""
         return [c.prestation_id for c in self.candidats]
 
 
 class Bot:
+    """Bot niveau 1 : identifie la prestation demandée (gazetteer + flou + garde « symptômes → MG »)."""
+
     def __init__(self, flou: bool = True, penalite_paires: bool = True, classifieur=None):
         """classifieur : ClassifieurSpecialite (étape 7) ou None. Utilisé SOUS GARDE : seulement
         quand rien n'est reconnu, et seulement pour proposer la médecine générale."""
         self.classifieur = classifieur
+        # Déballage des 5 valeurs renvoyées par charger_catalogue dans 5 attributs.
         (self.prestations, self.titres, self.organes,
          self.noms_specialites, self.paires) = charger_catalogue()
         self.flou = flou                      # False = gazetteer exact seul (comparaison)
@@ -217,9 +239,14 @@ class Bot:
         self.defaut: dict[str, str] = {}
         for p in self.prestations.values():
             if p.type == "première consultation":
+                # setdefault n'écrit que si la clé n'existe pas encore → on garde la PREMIÈRE.
                 self.defaut.setdefault(p.specialite, p.id)
+        # Regex de tous les titres, les plus LONGS d'abord : « gastro enterologue » doit être
+        # essayé avant « gastro », sinon la regex s'arrêterait au morceau court.
+        # re.escape protège les caractères spéciaux éventuels des titres.
         self._rx_titres = re.compile(r"\b(?:" + "|".join(
             re.escape(t) for t in sorted(self.titres, key=len, reverse=True)) + r")\b")
+        # « médecin des yeux » : _MEDECIN_DE suivi d'un organe ; l'organe est le groupe 1.
         self._rx_organes = re.compile(_MEDECIN_DE + r" (" + "|".join(
             re.escape(o) for o in sorted(self.organes, key=len, reverse=True)) + r")\b")
 
@@ -239,6 +266,8 @@ class Bot:
         (ECG, IRM, dos) ne sont acceptés qu'à l'identique : en flou, « dos » ≈ « des ».
         """
         n = len(kw.split())
+        # Fenêtre glissante : toutes les suites de n mots consécutifs de la phrase.
+        # Ex. mots = [a, b, c], n = 2 → ["a b", "b c"].
         groupes = [" ".join(mots[i:i + n]) for i in range(len(mots) - n + 1)]
         if kw in groupes:
             return 100.0
@@ -248,7 +277,11 @@ class Bot:
         return best if best >= SEUIL_FLOU else 0.0
 
     def filtre_b(self, mots: list[str], specialites: list[str]) -> list[Candidat]:
-        presents = set(mots)
+        """Prestations dont un mot-clé (non symptôme) est trouvé dans la phrase, exactement ou en flou.
+
+        Pour chaque prestation on garde son MEILLEUR mot-clé ; score = ressemblance × poids du type.
+        """
+        presents = set(mots)   # set : test « m in presents » en temps constant
         cands = []
         for p in self.prestations.values():
             best = None
@@ -268,6 +301,7 @@ class Bot:
                            and not _TITRE.search(m)):
                         s, nom = 70 * POIDS[typ], kw + " (partiel)"
                 # à score égal, le mot-clé le plus long (le plus précis) l'emporte
+                # Comparaison de tuples : Python compare d'abord le score, puis la longueur si égalité.
                 if s and (best is None or (s, len(nom)) > (best.score, len(best.mot_cle))):
                     best = Candidat(p.id, s, nom, typ, ressemblance == 100)
             if best:
@@ -288,15 +322,17 @@ class Bot:
         exacts = {c.mot_cle for c in cands if c.exact and len(c.mot_cle.split()) >= 2}
 
         def echo(c: Candidat) -> bool:
+            """Vrai si c est un candidat approché qui ne fait que répéter un mot-clé exact plus long."""
             return (not c.exact and not c.mot_cle.endswith("(partiel)")
                     and any(e in c.mot_cle and len(e) >= 0.8 * len(c.mot_cle) for e in exacts))
         return [c for c in cands if not echo(c)]
 
     # ------------------------------------------------------------ décision
     def identifier(self, texte: str) -> ResultatBot:
+        """Décision complète du Bot : identifier · clarifier · proposer_MG (voir le schéma en tête)."""
         t_norm = normaliser(texte)
         mots = _sans_outils(texte)
-        specs = self.filtre_a(t_norm)
+        specs = self.filtre_a(t_norm)                 # spécialités nommées par le patient
         symptomes = [m.group(0) for m in SYMPTOMES.finditer(t_norm)]
         cands = self.filtre_b(mots, specs)
 
@@ -308,9 +344,11 @@ class Bot:
                 pid = self.defaut[sp]
                 cands = [c for c in cands if c.prestation_id != pid]
                 cands.append(Candidat(pid, 100 * POIDS["specialiste"], sp, "specialiste"))
+        # Tri : score décroissant, puis mot-clé le plus long d'abord (les « - » inversent l'ordre).
         cands.sort(key=lambda c: (-c.score, -len(c.mot_cle)))
 
         # ── symptômes seuls → médecine générale (jamais de tri vers un spécialiste)
+        # « Explicite » = un acte ou un spécialiste vraiment nommé (score ≥ 88 × 0,9 ≈ 79).
         explicite = [c for c in cands if c.type in ("acte", "specialiste") and c.score >= SEUIL_FLOU * 0.9]
         if symptomes and not explicite:
             return ResultatBot("proposer_MG", PRESTATION_MG, [Candidat(PRESTATION_MG, 100, "symptomes", "acte")],
@@ -337,6 +375,7 @@ class Bot:
         # ── confiance
         c1 = cands[0]
         conf, raisons = c1.score / 100, [f"« {c1.mot_cle} » ({c1.type}, score {c1.score:.0f})"]
+        # Autres candidats à moins de 15 points du premier : ils pourront figurer dans la clarification.
         proches = [c for c in cands[1:] if c.score >= c1.score - ECART_CANDIDATS]
         partenaires: list[Candidat] = []
         if self.penalite_paires:
@@ -360,6 +399,8 @@ class Bot:
             p = self.prestations[c1.prestation_id]
             return ResultatBot("identifier", c1.prestation_id, cands, conf, specs, symptomes, raisons,
                                f"Très bien : {p.nom}.")
+        # Options proposées : le 1er, son partenaire de paire, les proches. Le dict indexé par
+        # identifiant supprime les doublons en gardant l'ordre ; [:3] → au plus 3 options lues.
         options = list({c.prestation_id: c for c in [c1] + partenaires[:1] + proches}.values())[:3]
         noms = [self.prestations[c.prestation_id].nom for c in options]
         msg = (f"Voulez-vous dire : {' ; ou '.join(noms)} ?" if len(noms) > 1

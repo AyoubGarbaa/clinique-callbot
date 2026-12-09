@@ -38,6 +38,7 @@ OUT_TRAPS = ROOT / "data" / "audio" / "input" / "pieges"
 
 
 def main() -> None:
+    """Synthétise les phrases de test_set.csv (gTTS → WAV 16 kHz) et crée les deux audios pièges (silence, trop court)."""
     from gtts import gTTS
 
     OUT_TTS.mkdir(parents=True, exist_ok=True)

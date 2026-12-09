@@ -323,6 +323,7 @@ MEDECINS = [
 
 
 def main() -> int:
+    """Construit les 4 CSV du catalogue fictif (prestations, spécialités, médecins, paires confondables)."""
     OUT.mkdir(parents=True, exist_ok=True)
     rows, specs = [], []
     name_to_id: dict[str, str] = {}
@@ -368,6 +369,7 @@ def main() -> int:
                          "jours": jours, "langues": langues})
 
     def write(name, data):
+        """Écrit la liste de dicts `data` dans data/catalogue/<name> (en-tête = clés du 1er dict)."""
         with open(OUT / name, "w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, fieldnames=list(data[0].keys()))
             w.writeheader()

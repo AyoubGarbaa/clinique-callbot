@@ -55,6 +55,7 @@ def hard_words_hit(hard: str, hyp: str) -> tuple[int, int]:
 
 
 def main() -> None:
+    """Transcrit chaque audio de test dans chaque condition de bruit avec chaque variante de Whisper ; mesure WER et latence."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
     args = ap.parse_args()
@@ -96,6 +97,7 @@ def main() -> None:
 
 
 def write_summary(df: pd.DataFrame, conditions: dict) -> None:
+    """Écrit results/stt_resume.md : WER par variante et par bruit, confiance, latence, contrôle qualité."""
     lines = ["# Résultats STT (étape 3 / WP2)", "",
              f"{df['id'].nunique()} audios de test × {df['condition'].nunique()} conditions "
              f"× {df['variante'].nunique()} variantes. WER global = Σ erreurs / Σ mots.", ""]

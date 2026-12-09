@@ -45,6 +45,7 @@ NOMS = {0: "neutre", 1: "peur_tristesse", 2: "insatisfait", 3: "excuse", 4: "abu
 
 
 def telecharger() -> None:
+    """Télécharge les fichiers EmoWOZ depuis Zenodo dans data/externe/ (sauf s'ils sont déjà là)."""
     DOSSIER.mkdir(parents=True, exist_ok=True)
     for nom in FICHIERS:
         dst = DOSSIER / nom
@@ -57,6 +58,7 @@ def telecharger() -> None:
 
 
 def main() -> int:
+    """Convertit les tours utilisateur d'EmoWOZ (partie train) en phrases étiquetées frustration 0/1."""
     telecharger()
     split = json.load(open(DOSSIER / "data-split.json", encoding="utf-8"))
     ids_train = set(split["train"]["multiwoz"]) | set(split["train"]["dialmage"])

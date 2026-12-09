@@ -101,11 +101,13 @@ _ATTENTE_POLIE = re.compile(r"^\s*(?:(?:attendez|attends|attendez moi|un instant
 
 
 def _sans_attente_polie(texte: str) -> str:
+    """La phrase sans son « attendez / un instant » poli du début (voir _ATTENTE_POLIE)."""
     return _ATTENTE_POLIE.sub("", texte or "")              # questions reposées avant de passer la main
 
 
 @dataclass
 class Tour:
+    """Réponse de l'agent pour un tour : message lu, action, transfert / fin, détails pour le journal."""
     message: str
     action: str             # question · confirmer · transferer_humain · script_urgence · fin · repondre_FAQ
     transfert: bool = False
@@ -115,6 +117,7 @@ class Tour:
 
 @dataclass
 class Etat:
+    """Mémoire du dialogue pendant un appel : phase en cours, prestation, dossier patient, créneaux…"""
     phase: str = "accueil"
     branche: str | None = None
     prestation_id: str | None = None
@@ -135,6 +138,8 @@ class Etat:
 
 
 class Agent:
+    """Ressources PARTAGÉES par tous les appels : routeur, Bot, LLM, agenda, catalogue."""
+
     def __init__(self, routeur: Routeur | None = None, llm=None, agenda: Agenda | None = None,
                  journaux: Path | None = None):
         """journaux : dossier des journaux anonymisés (journal.py) ; None = rien sur le disque
@@ -144,9 +149,12 @@ class Agent:
         self.bot: Bot = self.routeur.bot
         self.llm = llm or creer_llm()
         self.agenda = agenda or Agenda()
+        # set_index("id") : on accède ensuite à une prestation par catalogue.loc["MG-01", "colonne"].
         self.catalogue = pd.read_csv(CATALOGUE).set_index("id")
 
+    # Le type entre guillemets ("Conversation") : la classe est définie plus bas dans le fichier.
     def conversation(self) -> "Conversation":
+        """Démarre un nouvel appel (état vide) qui utilise les ressources de cet agent."""
         return Conversation(self)
 
     def prechauffer(self) -> None:
@@ -160,8 +168,10 @@ class Agent:
 
 
 class Conversation:
+    """Un appel en cours : l'état du dialogue et la logique tour par tour."""
+
     def __init__(self, agent: Agent):
-        self.a = agent
+        self.a = agent                                # accès aux ressources partagées
         self.e = Etat()
         self.journal: list[dict] = []                 # mémoire de l'appel (en clair, jamais écrite)
         self.journal_anonyme = Journal(agent.journaux)  # ce qui est écrit sur le disque
@@ -170,6 +180,7 @@ class Conversation:
 
     # ------------------------------------------------------------------ tour
     def tour(self, texte: str) -> Tour:
+        """Traite UNE phrase du patient et renvoie la réponse ; journalise ; prépare la fiche si transfert."""
         texte = (texte or "").strip()
         if self.e.termine:
             return Tour(MSG_FIN, "fin", fin=True)
@@ -184,6 +195,7 @@ class Conversation:
             t = self._dialogue(texte)
         if t.transfert or t.fin:
             self.e.termine = True
+        # **t.details « étale » le dict des détails dans la ligne du journal.
         self.journal.append({"patient": texte, "agent": t.message, "action": t.action,
                              "phase": self.e.phase, **t.details})
         noms = [self.e.patient["nom"]] if self.e.patient.get("nom") else []
@@ -219,6 +231,7 @@ class Conversation:
 
     @property
     def issue(self) -> str:
+        """Comment l'appel s'est terminé : transfert · rdv · reporte · annule · fin · inacheve."""
         if self.fiche:
             return "transfert"
         if self.e.rdv is not None:
@@ -229,6 +242,7 @@ class Conversation:
 
     def terminer(self) -> None:
         """Ligne de fin du journal anonymisé (une seule fois ; aussi si le patient raccroche)."""
+        # getattr(obj, nom, défaut) : False tant que l'attribut n'a jamais été créé.
         if getattr(self, "_fin_ecrite", False):
             return
         self._fin_ecrite = True
@@ -237,6 +251,7 @@ class Conversation:
 
     # ------------------------------------------------------------------ 1er tour : routeur, sans LLM
     def _accueil(self, texte: str) -> Tour:
+        """Premier tour : le Routeur décide (urgence, frustration, FAQ, RDV existant, Bot), sans LLM."""
         d = self.a.routeur.router(texte)
         det = {"etape": d.etape, "routeur": d.action}
         if d.action == "script_urgence":
@@ -264,6 +279,7 @@ class Conversation:
             return Tour(b.message, "question", details=det)
         # clarifier : le Bot hésite → on garde ses candidats pour le LLM
         self.e.phase, self.e.candidats = "prestation", b.top[:3]
+        # Le Bot n'a proposé qu'UNE option (« S'agit-il bien de : X ? ») : un simple « oui » choisira X.
         self.e.option_unique = b.top[0] if b.message.startswith("S'agit-il") and b.top else None
         self.e.clarifications += 1
         return Tour(b.message, "question", details=det | {"candidats": self.e.candidats})
@@ -272,6 +288,7 @@ class Conversation:
         """« Une consultation avec le Dr Ben Ali » : le nom du médecin est retiré avant le Bot (sa
         recherche floue y trouvait des prestations : « Mme Emel » → « Consultation mémoire »)."""
         b = self.a.bot.identifier(sans_medecin(texte, med))
+        # Petite fonction locale : identifiant de prestation → code de sa spécialité.
         spec = lambda pid: self.a.catalogue.loc[pid, "specialite_code"]   # noqa: E731
         if b.action == "identifier" and spec(b.prestation_id) != med.specialite:
             # un acte précis d'une autre spécialité : l'acte demandé prime, ce médecin ne le fait pas
@@ -291,8 +308,10 @@ class Conversation:
     def _consultation_de(self, med: MedecinDemande) -> str | None:
         """La consultation par défaut du médecin : celle de sa profession si elle est précisée
         (« Mme Emna Exemple-Brahmi (psychologue) » → consultation psychologique, pas psychiatrique)."""
+        # Le premier mot entre parenthèses dans le nom du médecin = son métier (« (psychologue) »).
         metier = re.search(r"\((\w+)", med.nom)
         if metier:
+            # 8 premières lettres : « psycholo » se retrouve dans « consultation psychologique ».
             racine = normaliser(metier.group(1))[:8]
             c = self.a.catalogue
             for pid, r in c[c.specialite_code == med.specialite].iterrows():
@@ -301,11 +320,13 @@ class Conversation:
         return self.a.bot.defaut.get(med.specialite)
 
     def _medecin_voulu(self) -> str | None:
+        """Identifiant du médecin demandé par le patient, s'il exerce la spécialité de la prestation."""
         m = self.e.medecin
         return m.id if m is not None and m.specialite == self._specialite() else None
 
     # ------------------------------------------------------------------ tours suivants : 1 appel LLM
     def _dialogue(self, texte: str) -> Tour:
+        """Tours suivants : contrôles de sécurité ①–④, compréhension (règles puis LLM), puis la phase avance."""
         u = detecter_urgence(texte)
         if u.urgence:
             return Tour(u.message, "script_urgence", True, True, {"groupes": u.groupes, "raison": "urgence"})
@@ -316,7 +337,9 @@ class Conversation:
 
         r = self._comprendre(texte)
         d = r.donnees
+        # On ne garde que les entités effectivement trouvées (valeur non None).
         ent = {k: v for k, v in (d.get("entites") or {}).items() if v is not None}
+        # pop : lit ET retire la clé interne "_rejetees" (elle ne doit pas rester dans les données).
         rejetees = d.pop("_rejetees", {})
         det = {"llm": r.moteur, "appel_api": r.appel_api, "cache": r.cache, "entites": ent,
                "entites_rejetees": rejetees, "latence_llm_ms": round(r.latence_ms),
@@ -325,12 +348,14 @@ class Conversation:
         if d.get("hors_perimetre"):
             return Tour(MSG_HORS_PERIMETRE, "transferer_humain", True, True, det | {"raison": "hors_perimetre_llm"})
 
+        # Le patient a-t-il répondu quelque chose d'utile ? (sert à remettre à zéro les alertes du MLP)
         repondu = bool(ent) or bool(d.get("prestation_id"))
         if regle_frustration(_sans_attente_polie(texte)):
             return Tour(MSG_FRUSTRATION, "transferer_humain", True, True, det | {"raison": "frustration_lexique"})
         if self.a.routeur.frustration is not None:
             frustre, p = self.a.routeur.frustration(texte)
             det["proba_frustration"] = round(float(p), 3)
+            # +1 si le MLP alerte ET que le patient n'a rien répondu d'utile ; sinon retour à 0.
             self.e.alertes_mlp = self.e.alertes_mlp + 1 if frustre and not repondu else 0
             if self.e.alertes_mlp >= 2:
                 return Tour(MSG_FRUSTRATION, "transferer_humain", True, True, det | {"raison": "frustration"})
@@ -339,6 +364,8 @@ class Conversation:
         # dit pendant que le Bot demande encore la prestation ne doit pas être redemandé)
         det["erreurs_validation"] = self._fusionner(ent)
         accuse = self._accuse(d.get("reponse", ""), det)
+        # Aiguillage par NOM : phase « infos » → méthode self._phase_infos, « creneau » → _phase_creneau…
+        # getattr(self, "nom") renvoie la méthode, que l'on appelle aussitôt avec (texte, ent, d, det).
         t = getattr(self, f"_phase_{self.e.phase}")(texte, ent, d, det)
         # La phrase libre du LLM n'est JAMAIS lue au patient : un petit modèle local a dit « un
         # examen sera effectué chez vous » (faux) sans avis médical, donc sans être arrêté par la garde.
@@ -361,7 +388,7 @@ class Conversation:
         if self.a.llm.nom == "regles" or self._compris(texte, regles.donnees):
             return regles
         r = self.a.llm.extraire(entree)
-        self.appels_llm += int(r.appel_api)
+        self.appels_llm += int(r.appel_api)          # True → 1 : on ne compte que les vrais appels
         if r.moteur == "regles":                        # le LLM a échoué : repli déjà fait
             return r
         d = r.donnees
@@ -371,6 +398,7 @@ class Conversation:
         for k, v in ent_llm.items():
             ent.setdefault(k, v)                        # les règles passent avant
         d["entites"] = ent
+        # La prestation des règles d'abord ; celle du LLM seulement si les règles n'en ont pas trouvé.
         d["prestation_id"] = regles.donnees["prestation_id"] or d.get("prestation_id")
         d["_rejetees"] = rejetees
         return r
@@ -393,6 +421,7 @@ class Conversation:
         return ent.get(self.e.champ_attendu) is not None   # infos, rdv_tel
 
     def _entree_llm(self, texte: str) -> dict:
+        """Le contexte envoyé au LLM (et aux règles) : phase, question posée, déjà connu, candidats, créneaux."""
         e = self.e
         cat = self.a.catalogue
         entree = {
@@ -410,9 +439,9 @@ class Conversation:
     def _ancrer(self, texte: str, ent: dict) -> tuple[dict, dict]:
         """Garde les entités du LLM ancrées dans la phrase ou attendues ; renvoie (gardées, rejetées)."""
         regles = LLMRegles().extraire(self._entree).donnees["entites"]
-        mots = set(normaliser(texte).split())
-        nombres = re.findall(r"\d+", texte)
-        chiffres = re.sub(r"\D", "", texte)
+        mots = set(normaliser(texte).split())    # mots réellement prononcés
+        nombres = re.findall(r"\d+", texte)       # nombres prononcés (« 45 », « 22 »)
+        chiffres = re.sub(r"\D", "", texte)       # tous les chiffres collés (pour le téléphone)
         champ, phase = self.e.champ_attendu, self.e.phase
         garde, rejet = {}, {}
         for k, v in ent.items():
@@ -423,6 +452,7 @@ class Conversation:
                 bon = str(v) in nombres
             elif k == "telephone":
                 tel = re.sub(r"\D", "", str(v))
+                # Les 8 derniers chiffres (sans indicatif 216) doivent apparaître tels quels dans la phrase.
                 bon = len(tel) >= 8 and tel[-8:] in chiffres
             elif k == "choix_creneau":
                 bon = phase == "creneau"
@@ -433,9 +463,11 @@ class Conversation:
                 bon = phase in ("rdv_action", "creneau")
             else:                                  # nouveau_patient, prise_en_charge
                 bon = champ == k or regles.get(k) == v
+            # L'expression entre parenthèses choisit le dict où ranger l'entité : gardée ou rejetée.
             (garde if bon else rejet)[k] = v
         return garde, rejet
 
+    # @staticmethod : méthode qui n'utilise pas `self` (fonction rangée dans la classe).
     @staticmethod
     def _accuse(reponse: str, det: dict) -> str:
         """Phrase d'accueil du LLM, seulement si courte, sans question, sans chiffre, sans avis médical."""
@@ -451,13 +483,15 @@ class Conversation:
 
     # ------------------------------------------------------------------ phases
     def _phase_prestation(self, texte, ent, d, det) -> Tour:
+        """Le Bot avait hésité : le patient précise ; gazetteer d'abord, LLM limité aux candidats ensuite."""
         # « S'agit-il bien de : X ? » (une seule proposition) → « oui » choisit X
         if self.e.option_unique and ent.get("oui_non") == "oui":
             return self._prestation_choisie(self.e.option_unique, det=det | {"source": "confirmation"})
         b = self.a.bot.identifier(texte)
         if b.action == "identifier":                      # le gazetteer est sûr : il gagne
             return self._prestation_choisie(b.prestation_id, det=det | {"source": "gazetteer"})
-        valides = set(self.e.candidats) | set(b.top[:3])    # revalidation par le gazetteer
+        # | entre deux sets = union : candidats d'avant + candidats trouvés dans cette nouvelle phrase.
+        valides = set(self.e.candidats) | set(b.top[:3])   # revalidation par le gazetteer
         p = d.get("prestation_id")
         if p and p in valides and p in self.a.catalogue.index:
             return self._prestation_choisie(p, det=det | {"source": "llm"})
@@ -472,6 +506,7 @@ class Conversation:
         return Tour(b.message, "question", details=det)
 
     def _phase_confirmer_mg(self, texte, ent, d, det) -> Tour:
+        """Réponse à « Je peux vous proposer une consultation de médecine générale… » (oui / non)."""
         if ent.get("oui_non") == "oui":
             return self._prestation_choisie(PRESTATION_MG, det=det)
         if ent.get("oui_non") == "non":
@@ -482,6 +517,7 @@ class Conversation:
                              "Répondez par oui ou non.", det)
 
     def _prestation_choisie(self, pid: str, prefixe: str = "", det: dict | None = None) -> Tour:
+        """Fixe la prestation, passe en phase « infos » et pose la première question manquante."""
         e = self.e
         e.prestation_id, e.candidats, e.phase = pid, [], "infos"
         nom = self.a.catalogue.loc[pid, "prestation"]
@@ -489,16 +525,19 @@ class Conversation:
         return self._prochaine_question(debut, det or {})
 
     def _phase_infos(self, texte, ent, d, det) -> Tour:
+        """Collecte nom → âge → téléphone → déjà venu → prise en charge, avec contrôle de l'âge."""
         erreurs = det["erreurs_validation"]
         # faisabilité : âge compatible avec la prestation ?
         if "age" in self.e.patient:
             p = self.a.catalogue.loc[self.e.prestation_id]
             a = self.e.patient["age"]
+            # pd.notna : la borne existe (case non vide dans le CSV) ; sinon pas de limite de ce côté.
             if (pd.notna(p.age_min) and a < p.age_min) or (pd.notna(p.age_max) and a > p.age_max):
                 return Tour(f"Cette prestation ({p.prestation}) n'est pas prévue pour un patient de {a} ans. "
                             "Je vous mets en relation avec un membre de l'équipe pour trouver la bonne "
                             "consultation.", "transferer_humain", True, True, det | {"raison": "age"})
         champ = self.e.champ_attendu
+        # Redemander si la valeur donnée est invalide, ou si rien d'utile n'a été dit.
         if champ in erreurs or (champ not in self.e.patient and not ent):
             return self._reposer(champ, REDEMANDES.get(champ, QUESTIONS[champ]), det)
         return self._prochaine_question("", det)
@@ -506,7 +545,7 @@ class Conversation:
     def _fusionner(self, ent: dict) -> list[str]:
         """Ajoute les entités VALIDES au dossier ; renvoie les champs invalides."""
         erreurs = []
-        P = self.e.patient
+        P = self.e.patient                    # alias court : modifier P modifie le dossier
         if "nom" in ent:
             nom = re.sub(r"\s+", " ", str(ent["nom"])).strip()
             if 2 <= len(nom) <= 60 and not re.search(r"\d", nom):
@@ -525,7 +564,7 @@ class Conversation:
         if "telephone" in ent:
             tel = re.sub(r"\D", "", str(ent["telephone"]))
             if tel.startswith("216") and len(tel) == 11:
-                tel = tel[3:]
+                tel = tel[3:]                 # retire l'indicatif de la Tunisie
             if len(tel) == 8:
                 P["telephone"] = tel
             else:
@@ -537,6 +576,8 @@ class Conversation:
         return erreurs
 
     def _prochaine_question(self, debut: str, det: dict) -> Tour:
+        """Pose la question du 1er champ manquant ; sinon questions de sécurité ou créneaux."""
+        # next(…, None) : le premier champ de CHAMPS absent du dossier, ou None s'il ne manque rien.
         manquant = next((c for c in CHAMPS if c not in self.e.patient), None)
         if manquant:
             self.e.champ_attendu = manquant
@@ -548,8 +589,9 @@ class Conversation:
         return self._proposer_creneaux(debut, det)
 
     def _phase_securite(self, texte, ent, d, det) -> Tour:
+        """Les 4 questions fixes avant certains actes : un seul « oui » → transfert à un humain."""
         rep = ent.get("oui_non")
-        cle = QUESTIONS_SECURITE[self.e.securite_idx][0]
+        cle = QUESTIONS_SECURITE[self.e.securite_idx][0]   # [0] = la clé, [1] = la question
         if rep == "oui":
             self.e.patient[f"securite_{cle}"] = True
             return Tour(MSG_SECURITE_OUI, "transferer_humain", True, True, det | {"raison": f"securite_{cle}"})
@@ -563,10 +605,12 @@ class Conversation:
         return self._proposer_creneaux("Merci.", det)
 
     def _specialite(self) -> str:
+        """Code de spécialité de la prestation choisie."""
         return self.a.catalogue.loc[self.e.prestation_id, "specialite_code"]
 
     def _proposer_creneaux(self, debut: str, det: dict, apres: str | None = None) -> Tour:
-        duree = int(self.a.catalogue.loc[self.e.prestation_id, "duree_min"])
+        """Lit 3 créneaux libres dans l'agenda (chez le médecin demandé si possible) ; transfert si agenda plein."""
+        duree =int(self.a.catalogue.loc[self.e.prestation_id, "duree_min"])
         med = self._medecin_voulu()
         cr = self.a.agenda.creneaux_disponibles(self._specialite(), duree, 3, apres=apres, medecin_id=med)
         if med and not cr:
@@ -583,8 +627,12 @@ class Conversation:
                     details=det | {"creneaux": [c.debut for c in cr]})
 
     def _phase_creneau(self, texte, ent, d, det) -> Tour:
+        """Le patient choisit un créneau, en demande d'autres, ou exprime une préférence (jour, heure)."""
         pref = preference_creneau(texte)
-        jours_proposes = {datetime.strptime(c.debut, "%Y-%m-%d %H:%M").weekday() for c in self.e.creneaux}
+        # Compréhension d'ENSEMBLE ({…}) : les jours de la semaine des créneaux déjà proposés.
+        jours_proposes ={datetime.strptime(c.debut, "%Y-%m-%d %H:%M").weekday() for c in self.e.creneaux}
+        # Une préférence est traitée comme une NOUVELLE recherche, sauf un simple jour déjà proposé
+        # (« mardi » quand un mardi est dans la liste = choix d'un créneau, pas une recherche).
         if pref and (pref.get("heure") is not None or pref.get("moment") or pref.get("date")
                      or pref["jour"] not in jours_proposes):
             return self._creneaux_preferes(pref, det)
@@ -609,16 +657,18 @@ class Conversation:
         if n > MAX_ESSAIS + 1:
             return Tour(MSG_ECHEC, "transferer_humain", True, True, det | {"raison": "creneau"})
         duree = int(self.a.catalogue.loc[self.e.prestation_id, "duree_min"])
+        # Fonction locale : recherche selon la préférence, pour une date donnée (ou None = n'importe quel jour).
         cherche = lambda date_voulue: self.a.agenda.creneaux_preference(  # noqa: E731
             self._specialite(), duree, 3, jour=pref.get("jour"), date_voulue=date_voulue,
             heure=pref.get("heure"), moment=pref.get("moment"), medecin_id=self._medecin_voulu())
         cr = []
         # sans jour ni date, « je ne peux pas à 8 h 30, plutôt 10 h » parle du jour EN DISCUSSION
         if pref.get("jour") is None and not pref.get("date") and self.e.creneau is not None:
-            cr = cherche(self.e.creneau.debut[:10])
+            cr = cherche(self.e.creneau.debut[:10])          # [:10] = « AAAA-MM-JJ »
+            # debut[11:] = « HH:MM » (après la date et l'espace).
             if pref.get("heure") is not None and cr and cr[0].debut[11:] != _hhmm(pref["heure"]):
                 cr = []                              # pas cette heure-là ce jour-là : on cherche ailleurs
-        cr = cr or cherche(pref.get("date"))
+        cr = cr or cherche(pref.get("date"))          # liste vide → on cherche sur toutes les dates
         det = det | {"preference": pref}
         if not cr:
             return self._proposer_creneaux("Je n'ai pas de créneau qui correspond dans les trois prochaines "
@@ -637,12 +687,14 @@ class Conversation:
                     details=det | {"creneaux": [c.debut for c in cr]})
 
     def _recapitulatif(self) -> str:
-        p = self.a.catalogue.loc[self.e.prestation_id, "prestation"]
+        """Phrase de récapitulatif lue avant la réservation (prestation, date, médecin, nom)."""
+        p =self.a.catalogue.loc[self.e.prestation_id, "prestation"]
         nom = self.e.patient.get("nom") or (self.e.rdv_existant.nom if self.e.rdv_existant else "")
         quoi = "Je déplace votre rendez-vous" if self.e.branche == "rdv_existant" else "Je récapitule"
         return f"{quoi} : {p}, {self.e.creneau.lisible()}, au nom de {nom}. Je confirme ?"
 
     def _phase_confirmation(self, texte, ent, d, det) -> Tour:
+        """« Je confirme ? » → oui : réservation (ou report) dans SQLite + consignes ; non : autres dates."""
         rep = ent.get("oui_non")
         pref = preference_creneau(texte)
         if pref and rep != "oui":                    # « je ne peux pas, plutôt à 10 h »
@@ -679,11 +731,12 @@ class Conversation:
         if not c:
             return "Merci d'arriver quelques minutes en avance."
         texte = ", ".join(c)
-        return texte[0].upper() + texte[1:] + "."
+        return texte[0].upper() + texte[1:] + "."   # majuscule au début de la phrase, point à la fin
 
     # ------------------------------------------------------------------ rendez-vous existant
     def _phase_rdv_tel(self, texte, ent, d, det) -> Tour:
-        tel = self.e.patient.get("telephone")
+        """Rendez-vous existant : retrouve le prochain rendez-vous à partir du numéro de téléphone."""
+        tel =self.e.patient.get("telephone")
         if not tel:
             return self._reposer("telephone", REDEMANDES["telephone"], det)
         rdvs = self.a.agenda.chercher(tel)
@@ -691,7 +744,7 @@ class Conversation:
             return Tour("Je ne trouve pas de rendez-vous à venir pour ce numéro. Je vous mets en relation "
                         "avec un membre de l'équipe.", "transferer_humain", True, True,
                         det | {"raison": "rdv_introuvable"})
-        r = rdvs[0]
+        r = rdvs[0]                                  # le plus proche dans le temps
         self.e.rdv_existant, self.e.prestation_id = r, r.prestation_id
         self.e.phase, self.e.champ_attendu = "rdv_action", "action_rdv"
         nom_p = self.a.catalogue.loc[r.prestation_id, "prestation"]
@@ -699,7 +752,8 @@ class Conversation:
                     "ou l'annuler ?", "question", details=det)
 
     def _phase_rdv_action(self, texte, ent, d, det) -> Tour:
-        act = ent.get("action_rdv")
+        """Reporter (→ nouveaux créneaux) ou annuler (→ confirmation) le rendez-vous trouvé."""
+        act =ent.get("action_rdv")
         if act == "reporter":
             return self._proposer_creneaux("D'accord.", det)
         if act == "annuler":
@@ -709,7 +763,8 @@ class Conversation:
         return self._reposer("action_rdv", "Souhaitez-vous reporter ou annuler ce rendez-vous ?", det)
 
     def _phase_annulation(self, texte, ent, d, det) -> Tour:
-        rep = ent.get("oui_non")
+        """Confirmation de l'annulation : oui → créneaux libérés ; non → rendez-vous maintenu."""
+        rep =ent.get("oui_non")
         if rep == "oui":
             self.a.agenda.annuler(self.e.rdv_existant.id)
             return Tour(f"Votre rendez-vous est annulé. {MSG_FIN}", "fin", fin=True,
@@ -720,7 +775,8 @@ class Conversation:
 
     # ------------------------------------------------------------------ outils
     def _reposer(self, cle: str, question: str, det: dict) -> Tour:
-        n = self.e.essais.get(cle, 0) + 1
+        """Repose une question ; au-delà de MAX_ESSAIS essais pour la même clé → transfert humain."""
+        n =self.e.essais.get(cle, 0) + 1
         self.e.essais[cle] = n
         if n > MAX_ESSAIS:
             return Tour(MSG_ECHEC, "transferer_humain", True, True, det | {"raison": f"incompris_{cle}"})
@@ -728,7 +784,11 @@ class Conversation:
 
 
 _JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+# Groupe 1 = heure, groupe 2 = minutes (facultatives). Les deux groupes VIDES « ()() » à la fin
+# servent à avoir 4 groupes, comme _RX_HEURE : le code lit ensuite m.group(3) et m.group(4) sans erreur.
 _RX_HEURE_H = re.compile(r"\b(\d{1,2}) ?h(?:eures?)?(?: ?(\d{2}))?\b()()")   # 10h, 10 h 30
+# Trois formes possibles (séparées par « | ») ; l'heure est dans le groupe 1, 3 ou 4 selon la forme.
+# (?! …) après « à 10 » : lookahead négatif, « à 10 ans » ou « à 10 décembre » ne sont PAS des heures.
 _RX_HEURE = re.compile(
     r"\b(\d{1,2}) ?h(?:eures?)?(?: ?(\d{2}))?\b"                     # 10h, 10 h 30, 10 heures
     r"|\b(?:a|vers|pour|avant|apres) (\d{1,2})(?! ?(?:ans?|mois|jours?|decembre|janvier|novembre|fevrier))\b"
@@ -736,6 +796,7 @@ _RX_HEURE = re.compile(
 
 
 def _hhmm(minutes: int) -> str:
+    """Minutes depuis minuit → « HH:MM » (600 → « 10:00 ») ; // division entière, % reste."""
     return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
@@ -753,18 +814,20 @@ def preference_creneau(texte: str) -> dict | None:
         pref["date"] = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
     m = _RX_HEURE_H.search(t) or _RX_HEURE.search(t)    # « 10 h 30 » avant « à 10 »
     if m:
+        # L'heure est dans le premier des groupes 1, 3, 4 qui n'est pas vide (selon la forme reconnue).
         h = int(next(g for g in (m.group(1), m.group(3), m.group(4)) if g))
         mn = int(m.group(2)) if m.group(2) else 0
         if h < 12 and re.search(rf"\b{h} (?:h )?(?:de l |l )?apres midi\b|\b{h} (?:h )?(?:du )?soir\b", t):
             h += 12                                  # « 3 de l'après-midi » → 15 h
         elif 1 <= h <= 6 and not re.search(r"\bmatin\b", t):
             h += 12                                  # « à 3 » au téléphone = 15 h (clinique fermée la nuit)
-        if 7 <= h <= 19 and mn < 60:
-            pref["heure"] = h * 60 + mn
+        if 7 <= h <= 19 and mn < 60:                 # heures d'ouverture plausibles seulement
+            pref["heure"] = h * 60 + mn              # stockée en minutes depuis minuit
     if re.search(r"\bmatin(?:ee)?\b", t):
         pref["moment"] = "matin"
     elif re.search(r"\bapres midi\b|\baprem\b", t):
         pref["moment"] = "apres_midi"
+    # Aucune préférence trouvée (toutes les valeurs à None) → None.
     return pref if any(v is not None for v in pref.values()) else None
 
 

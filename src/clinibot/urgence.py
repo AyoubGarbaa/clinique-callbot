@@ -30,6 +30,7 @@ NUMERO_URGENCE_DEFAUT = "190"   # SAMU en Tunisie : le message d'urgence n'est j
 
 
 def numero_urgence() -> str:
+    """Numéro d'urgence lu au patient (NUMERO_URGENCE du .env, sinon 190)."""
     return numero("NUMERO_URGENCE", NUMERO_URGENCE_DEFAUT)
 
 
@@ -174,11 +175,13 @@ MOTIFS: dict[str, list[str]] = {
         rf"\w*(?:ابتلع|بلع|شرب|اكل)\w* {_}(?:علبة|كل|كثير)\w* {_}\w*(?:دواء|ادوي|حبوب)\w*",
     ],
 }
+# Une regex par groupe (toutes les variantes du groupe réunies par « | »), compilée une seule fois.
 _REGEX = {groupe: compiler(m) for groupe, m in MOTIFS.items()}
 
 
 @dataclass
 class ResultatUrgence:
+    """Résultat du contrôle d'urgence : déclenché ?, groupes et extraits trouvés, message fixe."""
     urgence: bool
     groupes: list[str] = field(default_factory=list)   # ex. ["respiration"]
     extraits: list[str] = field(default_factory=list)  # ex. ["mal a respirer"]
@@ -186,8 +189,10 @@ class ResultatUrgence:
 
 
 def detecter_urgence(texte: str, langue: str = "fr") -> ResultatUrgence:
+    """Cherche une situation d'urgence vitale dans la phrase ; si oui, renvoie le message fixe."""
     t = normaliser(texte)
     groupes, extraits = [], []
+    # On teste TOUS les groupes (pas d'arrêt au premier) : le journal garde toutes les situations vues.
     for groupe, rx in _REGEX.items():
         m = rx.search(t)
         if m:

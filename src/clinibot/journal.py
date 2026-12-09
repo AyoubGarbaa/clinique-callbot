@@ -25,12 +25,20 @@ from .texte import normaliser
 ROOT = Path(__file__).resolve().parents[2]
 DOSSIER = ROOT / "data" / "journaux"
 
+# Téléphone : « + » ou « 00 » facultatif, indicatif 216 facultatif, puis 8 chiffres pouvant être
+# séparés par un espace, un point, une virgule ou un tiret : (?:\d[ .,-]?){7}\d = 7 chiffres
+# suivis chacun d'un séparateur facultatif, puis un 8e chiffre.
 _TEL = re.compile(r"(?:\+|00)?(?:216[ .,-]?)?(?:\d[ .,-]?){7}\d")
+# Date jj/mm/aaaa (ou avec « . » ou « - », année sur 2 à 4 chiffres).
 _DATE = re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")
+# Âge : 1 à 3 chiffres suivis de « ans », « mois »… (« sna » et « 3am » = « an » en dialecte).
 _AGE = re.compile(r"\b\d{1,3} ?(?:ans|an|mois|sna|3am)\b", re.IGNORECASE)
 _COURRIEL = re.compile(r"\b[\w.+-]+@[\w-]+\.[\w.]+\b")
+# Formule d'introduction (groupe 1) suivie de 1 à 4 mots (groupe 2) = le nom probable.
+# (?i) au début : insensible à la casse ; [A-Za-zÀ-ÿ'-] : lettres latines, accentuées, apostrophe, tiret.
 _INTRO = re.compile(r"(?i)(je m'appelle|je m appelle|mon nom (?:est|c'est)|il s'appelle|elle s'appelle|"
                     r"au nom de|ismi|esmi|ismou|ismha)\s+((?:[A-Za-zÀ-ÿ'-]+ ?){1,4})")
+# Mots qui marquent la FIN du nom : « je m'appelle Nour Hamdi ET j'ai… ».
 _MOTS_LIAISON = {"et", "j", "mon", "ma", "il", "elle", "a", "ai", "je", "w"}
 
 
@@ -41,7 +49,10 @@ def _motif_nom(nom: str) -> re.Pattern | None:
         return None
     # on cherche dans le texte d'origine : chaque lettre accepte ses variantes accentuées
     def lettre(c):
+        """Classe regex d'une lettre et de ses variantes accentuées (« e » → « [eéèêë] »)."""
+        # re.escape protège les caractères spéciaux des regex (point, parenthèse…).
         return {"a": "[aàâä]", "e": "[eéèêë]", "i": "[iîï]", "o": "[oôö]", "u": "[uùûü]", "c": "[cç]"}.get(c, re.escape(c))
+    # Les mots les plus longs d'abord dans l'alternative : « benali » est essayé avant « ben ».
     alt = "|".join("".join(lettre(c) for c in m) for m in sorted(mots, key=len, reverse=True))
     return re.compile(rf"(?i)\b(?:{alt})\b")
 
@@ -49,32 +60,40 @@ def _motif_nom(nom: str) -> re.Pattern | None:
 def masquer(texte: str, noms: list[str] | tuple = ()) -> str:
     """Texte sans donnée identifiante. `noms` : noms déjà connus (dossier du patient)."""
     t = texte or ""
+    # L'ordre compte : le courriel et la date d'abord, sinon leurs chiffres seraient pris pour un téléphone.
     t = _COURRIEL.sub("[COURRIEL]", t)
     t = _DATE.sub("[DATE]", t)
     t = _TEL.sub("[TEL]", t)
     t = _AGE.sub("[AGE]", t)
 
     def intro(m):
+        """Remplace le nom qui suit « je m'appelle … » par [NOM], en gardant la suite de la phrase."""
         mots = m.group(2).split()
         garde = []
         for w in mots:                      # « je m'appelle Nour Hamdi, j'ai… » : s'arrêter aux liaisons
             if normaliser(w) in _MOTS_LIAISON:
                 break
             garde.append(w)
+        # `reste` = ce que la regex a capturé APRÈS le nom (ex. « et j' »), remis tel quel.
         reste = m.group(2)[len(" ".join(garde)):] if garde else m.group(2)
         return f"{m.group(1)} [NOM]{reste}" if garde else m.group(0)
+    # sub() accepte une fonction : elle est appelée pour chaque correspondance et renvoie le remplacement.
     t = _INTRO.sub(intro, t)
     for nom in noms:
+        # := (opérateur « morse ») : affecte rx ET teste sa valeur dans la même condition.
         if nom and (rx := _motif_nom(nom)):
             t = rx.sub("[NOM]", t)
+    # « [NOM] [NOM] » (prénom et nom remplacés séparément) → un seul « [NOM] ».
     return re.sub(r"\[NOM\](?:[ ,]*\[NOM\])+", "[NOM]", t)
 
 
 def tranche_age(age) -> str | None:
+    """Âge ramené à une tranche de 10 ans (47 → « 40-49 ») ; None si l'âge est inconnu."""
     try:
         a = int(age)
     except (TypeError, ValueError):
         return None
+    # a // 10 * 10 : division entière puis multiplication → arrondi à la dizaine inférieure.
     return f"{a // 10 * 10}-{a // 10 * 10 + 9}"
 
 
@@ -82,20 +101,26 @@ class Journal:
     """Un journal par appel ; écrit au fil de l'eau dans data/journaux/AAAA-MM-JJ.jsonl."""
 
     def __init__(self, dossier: Path | None = DOSSIER, appel_id: str | None = None):
+        """`dossier=None` : lignes gardées en mémoire seulement (tests, démo)."""
+        # Identifiant aléatoire (UUID4) : ne contient aucune information sur le patient.
         self.appel_id = appel_id or uuid.uuid4().hex[:12]
         self.dossier = dossier
         self.lignes: list[dict] = []
 
     def _ecrire(self, ligne: dict) -> None:
+        """Ajoute une ligne en mémoire et, si un dossier est donné, à la fin du fichier du jour."""
         self.lignes.append(ligne)
         if self.dossier is None:
             return
         self.dossier.mkdir(parents=True, exist_ok=True)
+        # Format JSONL : un objet JSON par ligne ; "a" = ajout en fin de fichier.
+        # ensure_ascii=False garde les accents lisibles au lieu de é.
         with (self.dossier / f"{datetime.now():%Y-%m-%d}.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(ligne, ensure_ascii=False) + "\n")
 
     def tour(self, n: int, patient: str, agent: str, action: str, phase: str, details: dict,
              noms: list[str]) -> None:
+        """Journalise un tour de dialogue (textes masqués, noms d'entités seulement)."""
         d = details or {}
         self._ecrire({
             "appel": self.appel_id, "type": "tour", "tour": n,
@@ -114,6 +139,7 @@ class Journal:
 
     def fin(self, issue: str, prestation_id: str | None, patient: dict, categorie: str | None,
             tours: int, appels_llm: int) -> None:
+        """Journalise la fin de l'appel : issue, escalade, prestation, tranche d'âge (jamais l'âge exact)."""
         self._ecrire({
             "appel": self.appel_id, "type": "fin", "heure": datetime.now().isoformat(timespec="seconds"),
             "issue": issue, "escalade": categorie, "prestation": prestation_id, "tours": tours,

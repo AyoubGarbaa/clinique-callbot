@@ -42,6 +42,7 @@ EMOWOZ = ROOT / "data" / "externe" / "emowoz_frustration.csv"
 
 
 def main() -> int:
+    """Mesure si ajouter EmoWOZ à l'entraînement aide le détecteur de frustration (validation et holdout)."""
     t0 = time.time()
     if not EMOWOZ.exists():
         print("Lancer d'abord : python scripts/build_emowoz.py")

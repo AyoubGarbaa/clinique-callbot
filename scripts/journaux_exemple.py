@@ -35,6 +35,7 @@ SENSIBLES = r"(?i)sami|salah|ben amor|\bali\b|nour|hamdi|hela|mansour|mouna|riah
 
 
 def main() -> int:
+    """Joue quelques appels fictifs sur un agenda temporaire et copie le journal anonymisé dans results/."""
     d = Path(tempfile.mkdtemp())
     agent = Agent(llm=LLMRegles(), agenda=Agenda(creer_base(d / "a.sqlite", depart=date(2026, 12, 1))),
                   journaux=d / "journaux")

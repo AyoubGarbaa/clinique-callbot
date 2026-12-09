@@ -62,6 +62,7 @@ ACTIONS_BOT = {"identifier", "clarifier", "proposer_MG"}   # restent toutes dans
 
 
 def charger_jeux() -> dict[str, pd.DataFrame]:
+    """Charge les 416 phrases et le holdout de sécurité, avec le transfert et l'action attendus."""
     _, pp = charger()                       # 416 phrases + catégorie (urgence, frustration…)
     pp["transfert_attendu"] = pp.action_attendue.isin(TRANSFERTS_ATTENDUS)
     h = pd.read_csv(HOLDOUT)
@@ -78,6 +79,7 @@ def charger_jeux() -> dict[str, pd.DataFrame]:
 
 
 def router(routeur: Routeur, df: pd.DataFrame, nom: str) -> pd.DataFrame:
+    """Route chaque phrase avec `routeur` ; colonnes suffixées par `nom` (étape, action, transfert, proba)."""
     lignes = []
     for texte in df.texte:
         t0 = time.perf_counter()
@@ -89,6 +91,7 @@ def router(routeur: Routeur, df: pd.DataFrame, nom: str) -> pd.DataFrame:
 
 
 def bilan(df: pd.DataFrame, nom: str, holdout: bool) -> dict:
+    """Indicateurs de sécurité d'une version : rappel urgence / frustration, fausses alertes, transferts."""
     tr, et, ac = df[f"transfert_{nom}"] == 1, df[f"etape_{nom}"], df[f"action_{nom}"]
     att, cat = df.transfert_attendu, df.categorie
     urg = df.urgence == 1
@@ -117,6 +120,7 @@ def bilan(df: pd.DataFrame, nom: str, holdout: bool) -> dict:
 
 
 def main() -> int:
+    """Compare les versions du détecteur de frustration dans le routage complet ; écrit results/routage_*."""
     t0 = time.time()
     jeux = charger_jeux()
     faq, bot = FAQ(), Bot()

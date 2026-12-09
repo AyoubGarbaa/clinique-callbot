@@ -57,6 +57,7 @@ torch.set_num_threads(6)
 
 
 def charger():
+    """Charge le jeu de spécialités découpé, les phrases patient « nouveau RDV » et la liste des 20 codes."""
     df = pd.read_csv(ROOT / "data" / "phrases" / "specialites.csv")
     df["jeu"] = decouper(df, GRAINE, col_strat="strate")
     codes = sorted(pd.read_csv(ROOT / "data" / "catalogue" / "specialites.csv").code)
@@ -101,6 +102,7 @@ def combinaison_gardee(action: str, specs: list[str], proba: np.ndarray, codes: 
 
 
 def figure_courbes(h, nom_cfg, chemin):
+    """Courbes perte et accuracy, train vs validation."""
     fig, axs = plt.subplots(1, 2, figsize=(11, 4))
     ep = np.arange(1, len(h["perte_train"]) + 1)
     for ax, (cle, ylab) in zip(axs, [("perte", "perte (entropie croisée pondérée)"), ("acc", "accuracy")]):
@@ -119,6 +121,7 @@ def figure_courbes(h, nom_cfg, chemin):
 
 
 def figure_confusion(cm, codes, titre, chemin):
+    """Matrice de confusion normalisée par ligne (20 × 20 spécialités)."""
     fig, ax = plt.subplots(figsize=(9, 8))
     norm = cm / np.maximum(cm.sum(1, keepdims=True), 1)
     ax.imshow(norm, cmap="Blues", vmin=0, vmax=1)
@@ -138,6 +141,7 @@ def figure_confusion(cm, codes, titre, chemin):
 
 
 def main() -> int:
+    """Grille, seuil de confiance, évaluation unique sur le test, comparaison gazetteer / MLP / combinaisons, sauvegarde."""
     t0 = time.time()
     df, ext, codes = charger()
     K, idx = len(codes), {c: i for i, c in enumerate(codes)}
@@ -208,6 +212,7 @@ def main() -> int:
                 "symptômes → spécialiste": f"{int((orient & sym).sum())}/{int(sym.sum())}"}
 
     def methodes(proba, rg, lr_proba):
+        """Top-3 de chaque méthode comparée : gazetteer seul, MLP seul, logistique, gazetteer + MLP."""
         gaz = [s[0] if s else None for _, s in rg]
         top3_mlp = [[codes[i] for i in np.argsort(-p)[:3]] for p in proba]
         acc_mlp = list(proba.max(1) >= seuil)

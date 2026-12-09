@@ -330,6 +330,7 @@ GABARITS_DARIJA = ["n7eb maw3ed {kw}", "n7eb na5ou rendez-vous {kw}"]
 
 
 def main() -> int:
+    """Génère les 416 phrases patient annotées (manuelles + gabarits) et écrit data/phrases/phrases_patient.csv."""
     random.seed(42)
     with open(CATALOGUE, encoding="utf-8") as fh:
         cat = {r["id"]: r for r in csv.DictReader(fh)}
@@ -338,6 +339,7 @@ def main() -> int:
 
     def add(texte, branche, action, presta="", spec="", faq="", urgence=0,
             frustration=0, piege=0, langue="fr", difficulte="direct", source="manuel"):
+        """Ajoute une phrase annotée ; vérifie que les prestations existent et déduit la spécialité si absente."""
         ids = [p for p in presta.split("|") if p]
         for p in ids:
             if p not in cat:
