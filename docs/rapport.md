@@ -16,9 +16,9 @@ du patient et répond par la voix, ou transfère l'appel à un humain avec une f
 Le pipeline enchaîne : filtrage et mesure de la qualité audio, transcription (faster-whisper),
 script d'urgence par mots-clés, qualification en 4 branches, identification de la prestation parmi
 182 (gazetteer et recherche floue RapidFuzz), agent de dialogue hybride (règles d'abord, LLM local
-en secours, sortie JSON), agenda SQLite et synthèse vocale. Deux réseaux de neurones ont été
-entraînés : un détecteur de frustration (modèle obligatoire) et un classifieur de spécialité
-(extension).
+en secours, sortie JSON), agenda SQLite et synthèse vocale. Trois réseaux de neurones ont été
+entraînés : un détecteur de frustration (modèle obligatoire), un classifieur de spécialité et un
+classifieur d'intention qui fait la qualification sous la garde des règles (extensions).
 
 Le principe directeur du cahier des charges, « le système n'évalue jamais un contenu médical », a
 guidé l'architecture : le LLM ne décide de rien, et un modèle appris n'a jamais le droit de choisir
@@ -225,7 +225,8 @@ Score de mots-clés pondérés (poids 1 à 5) par branche ; la plus haute gagne 
 ordre de sécurité autre > RDV existant > information > nouveau RDV. Une question médicale
 (« est-ce grave ? ») l'emporte toujours, même dans une demande de rendez-vous. Des symptômes seuls
 ne sont **pas** une question médicale : c'est une demande de consultation, qui mène à la
-médecine générale.
+médecine générale. Depuis, la qualification du premier tour est confiée à un modèle entraîné,
+toujours sous la garde de ces règles (section 7.3).
 
 ### 5.3 FAQ par RAG simple
 
@@ -304,7 +305,7 @@ lieu de deviner. Latence : 1 à 2 ms par phrase.
 
 ## 7. Modèles neuronaux entraînés
 
-Les deux modèles partagent le code d'entraînement (`src/clinibot/training.py`) : embeddings
+Les trois modèles partagent le code d'entraînement (`src/clinibot/training.py`) : embeddings
 multilingues **gelés** (`paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions) + MLP entraîné
 par nous ; recherche en grille de 108 configurations (taux d'apprentissage {1e-4, 1e-3, 1e-2} ×
 batch {16, 32} × couches {[64], [128], [128, 64]} × dropout {0,2 ; 0,3 ; 0,5} × weight decay
@@ -397,6 +398,36 @@ que le patient n'a pas nommée ; un test vérifie qu'un faux classifieur sûr à
 ne la fait jamais apparaître. Une variante qui réordonnait les candidats du Bot était meilleure en
 validation, mais elle dégradait 10 phrases des 416 : écartée. Gain mesurable modeste (+2 points de
 top-1 en test), mais un branchement sûr par construction.
+
+### 7.3 Modèle 3 — classifieur d'intention (qualification par un modèle)
+
+**Tâche.** Première phrase du patient → une des 4 branches. Même méthode que les modèles 1 et 2
+(MiniLM gelé + MLP, grille de 108 configurations, seuil de confiance choisi sur la validation).
+Données : 820 phrases (`data/phrases/intentions.csv`) : phrases du modèle 2 pour « nouveau RDV »,
+questions de la FAQ pour « information », gabarits pour « RDV existant » et « autre ». Les 416
+phrases annotées n'ont servi ni à écrire ni à entraîner ce modèle : elles sont son test externe.
+
+**Trois garde-fous** (`intention.py`) : les règles de la branche « autre » (question médicale,
+résultats, demande d'un humain) gardent toujours le dernier mot ; sous son seuil (0,70) le modèle
+s'abstient ; une phrase sans mot utile (« euh ») reste aux règles. Pendant le dialogue, l'agent
+garde les règles seules : comme le détecteur de frustration, le modèle n'a vu que des premières phrases.
+
+| Accuracy (391 phrases non urgentes des 416) | À l'aveugle | Après ajustement |
+|---|---|---|
+| Règles seules | 81,6 % | 95,7 % (ajustées sur ces phrases) |
+| MLP seul | 79,3 % | 74,9 % |
+| **Hybride retenu (MLP sous garde des règles)** | **84,9 %** | 87,5 % |
+| Questions pièges transférées (32) | 32/32 | 32/32 |
+
+*Tableau 8 bis — `results/intentions_resume.md` (et `intentions_resume_v1_aveugle.md`). Ajustement :
+symptômes seuls, prescriptions et reports d'examens ajoutés par familles après le premier test.*
+
+**Lecture honnête.** À l'aveugle, l'hybride fait mieux que les règles (84,9 % contre 81,6 %) ; sur le
+test interne, qu'aucune des deux méthodes n'avait vu, aussi (92,3 % contre 83,5 %). Mais sur les 416
+phrases, les règles ajustées restent devant (95,7 %), car elles ont été corrigées sur ces phrases
+mêmes. Seul, le MLP ne transfère que 22 questions pièges sur 32 : comme pour le modèle 2, la sécurité
+reste garantie par les règles, pas par l'apprentissage. Sur les 23 appels scriptés de l'agent, le
+résultat est identique avec et sans le modèle.
 
 ---
 

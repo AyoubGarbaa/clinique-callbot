@@ -10,7 +10,7 @@ Projet 3 (variante clinique pluridisciplinaire) — cahier des charges : `docs/c
 ## Pipeline
 ```
 Audio patient → filtrage + qualité (SNR) → STT (Whisper) + confiance → script d'urgence
-→ qualification (4 branches : nouveau RDV · RDV existant · information · autre)
+→ qualification (4 branches : nouveau RDV · RDV existant · information · autre) : classifieur d'intention (MLP) sous garde des règles
 → Bot niveau 1 : gazetteer + recherche floue → classifieur de spécialité (MLP) → LLM en secours
 → agent virtuel (1 appel LLM / tour, sortie JSON) → agenda SQLite + confirmation → TTS → audio de réponse
 ```
@@ -46,6 +46,8 @@ python scripts/demo_wp2.py data/audio/input/tts/A02.wav --bruit 8
 python scripts/bench_latence.py      # latence sur machine libre (+ pip install torch openai-whisper)
 # Étape 4 — urgence + qualification + FAQ (détails : docs/etape4_wp3_qualification.md)
 python scripts/eval_qualification.py --etiquette mon_essai   # -> results/qualification_resume.md
+# Modèle 3 — classifieur d'intention (qualification par un modèle)
+python scripts/build_intentions.py && python scripts/train_intentions.py   # -> results/intentions_resume.md
 # Étape 5 — Bot niveau 1 (détails : docs/etape5_wp4_bot.md)
 python scripts/eval_bot.py --etiquette mon_essai             # -> results/bot_resume.md
 # Étapes 6–7 — modèles (détails : docs/resumes/etape_6.md, etape_7.md)
@@ -150,7 +152,22 @@ Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, i
 
 ---
 
-## Surapprentissage (les deux modèles)
+## Modèle 3 — classifieur d'intention (qualification en 4 branches)
+
+- Phrase du 1er tour → nouveau_rdv · rdv_existant · info_generale · autre. Mêmes embeddings gelés + MLP,
+  même grille, code d'entraînement partagé (`src/clinibot/training.py`).
+- Données : `data/phrases/intentions.csv` (820 phrases, `scripts/build_intentions.py`). Les 416 phrases
+  annotées n'ont servi ni à l'écrire ni à l'entraîner : elles sont son **test externe**.
+- Branché dans le Routeur (`src/clinibot/intention.py`) avec trois garde-fous : les règles de la
+  branche « autre » (question médicale, résultats, humain) gardent le dernier mot ; sous son seuil de
+  confiance le modèle s'abstient ; une phrase sans mot utile (« euh ») reste aux règles.
+  Pendant le dialogue, l'agent garde les règles seules. `QUALIFICATION=regles` dans le `.env` désactive le modèle.
+- Résultats (`results/intentions_resume.md`) : sur les 391 phrases non urgentes des 416, hybride
+  **84,9 % à l'aveugle** puis 87,5 % après un ajustement des données (règles : 81,6 % à l'aveugle,
+  95,7 % après ajustement **sur ces mêmes phrases**) ; questions pièges 32/32 transférées.
+  Test interne (jamais vu ni par les règles ni par le modèle) : hybride 92,3 %, règles 83,5 %.
+
+## Surapprentissage (les trois modèles)
 - Courbes perte / accuracy train vs validation à chaque époque (figures dans le rapport).
 - Signe : la perte d'entraînement baisse pendant que la perte de validation remonte → l'early stopping arrête là.
 - Parades : embeddings gelés (peu de paramètres appris), dropout, L2, early stopping, augmentation des données.
@@ -170,7 +187,7 @@ Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, i
 - [x] Étape 1 — squelette du projet + catalogue fictif
 - [x] Étape 2 — 416 phrases patient annotées
 - [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
-- [x] Étape 4 — qualification 4 branches + FAQ (WP3)
+- [x] Étape 4 — qualification 4 branches + FAQ (WP3) ; puis classifieur d'intention (modèle 3) sous garde des règles
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [x] Étape 6 — modèle 1 : détecteur de frustration (WP5) — voir `docs/resumes/etape_6.md`
 - [x] Étape 7 — modèle 2 : classifieur de spécialité (extension), sous garde — voir `docs/resumes/etape_7.md`
