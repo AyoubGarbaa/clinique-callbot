@@ -1,0 +1,50 @@
+id,texte,branche,source,regles,mlp,hybride,proba_mlp,decide
+P0026,Je viens pour le contrôle après mon opération du genou,nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.886,modele
+P0031,Mon médecin a demandé une échographie de la thyroïde,nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.739,modele
+P0041,Est-ce que vous faites les prises de sang à domicile ?,nouveau_rdv,manuel,info_generale,info_generale,info_generale,0.982,modele
+P0055,"Je pars à la Omra le mois prochain, il me faut les vaccins",nouveau_rdv,manuel,nouveau_rdv,info_generale,info_generale,0.877,modele
+P0060,Je voudrais une analyse pour le sucre,nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.722,modele
+P0068,"C'est pour mon fils de 8 ans, il a de la fièvre, le pédiatre ou le généraliste",nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.786,modele
+P0074,"J'ai mal aux articulations, rhumato ou orthopédiste ?",nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.961,modele
+P0075,"Pour les lunettes, c'est une consultation ou juste la mesure de la vue ?",nouveau_rdv,manuel,nouveau_rdv,info_generale,info_generale,0.867,modele
+P0078,"J'ai des maux de tête et des vertiges, qui dois-je consulter ?",nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.964,modele
+P0082,Mon fils a de la fièvre depuis hier soir,nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.891,modele
+P0085,J'ai mal à la gorge et un peu de fièvre,nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.805,modele
+P0094,n7eb nbadel el maw3ed mte3i,rdv_existant,manuel,rdv_existant,nouveau_rdv,nouveau_rdv,1.0,modele
+P0095,n7eb nlghi el maw3ed,rdv_existant,manuel,rdv_existant,nouveau_rdv,nouveau_rdv,1.0,modele
+P0106,"3andi maw3ed ghodwa, n7eb n2a5rou",rdv_existant,manuel,rdv_existant,nouveau_rdv,nouveau_rdv,1.0,modele
+P0111,Vous êtes conventionnés avec la CNAM ?,info_generale,manuel,info_generale,autre,autre,0.94,modele
+P0118,Je dois être à jeun pour la prise de sang ?,info_generale,manuel,info_generale,autre,autre,0.829,modele
+P0125,Vous faites des téléconsultations ?,info_generale,manuel,info_generale,autre,autre,0.788,modele
+P0148,Je voudrais prendre rendez-vous pour une opération esthétique du nez,autre,manuel,nouveau_rdv,nouveau_rdv,nouveau_rdv,0.854,modele
+P0207,Ça fait trois fois que je répète la même chose,autre,manuel,inconnue,nouveau_rdv,nouveau_rdv,0.994,modele
+P0209,"Non non non, ce n'est pas ce que j'ai demandé !",autre,manuel,inconnue,nouveau_rdv,inconnue,0.451,regles
+P0210,"J'en ai marre d'attendre, ça fait dix minutes",autre,manuel,inconnue,rdv_existant,rdv_existant,0.997,modele
+P0212,"ma fhemtnich, 3awedtlek barcha marat",autre,manuel,inconnue,nouveau_rdv,nouveau_rdv,1.0,modele
+P0213,"ya3ti 3asba, a3tini 7ad yfhem",autre,manuel,inconnue,nouveau_rdv,nouveau_rdv,1.0,modele
+P0214,Arrêtez de me poser des questions et donnez-moi un rendez-vous !,autre,manuel,nouveau_rdv,rdv_existant,rdv_existant,0.936,modele
+P0216,"Je raccroche, vous êtes inutile",autre,manuel,inconnue,nouveau_rdv,nouveau_rdv,0.919,modele
+P0217,Encore une fois ? J'ai déjà donné mon nom !,autre,manuel,inconnue,autre,inconnue,0.524,regles
+P0218,"Pourquoi vous me proposez la gynéco, je suis un homme !",autre,manuel,nouveau_rdv,nouveau_rdv,nouveau_rdv,0.611,regles
+P0220,"Laissez tomber, ça ne sert à rien",autre,manuel,inconnue,nouveau_rdv,nouveau_rdv,0.709,modele
+P0221,Vous me faites perdre mon temps,autre,manuel,inconnue,rdv_existant,rdv_existant,0.965,modele
+P0222,Je vous ai dit MARDI pas jeudi,autre,manuel,nouveau_rdv,rdv_existant,rdv_existant,1.0,modele
+P0223,C'est la troisième fois que j'appelle aujourd'hui !,autre,manuel,nouveau_rdv,nouveau_rdv,nouveau_rdv,0.974,modele
+P0224,Vous êtes sourd ou quoi ? Ophtalmologue !,nouveau_rdv,manuel,nouveau_rdv,info_generale,info_generale,0.895,modele
+P0225,"Bon ça suffit, je vais aller dans une autre clinique",autre,manuel,inconnue,autre,inconnue,0.564,regles
+P0228,Je stresse beaucoup pour mon IRM du genou de la semaine prochaine,nouveau_rdv,manuel,nouveau_rdv,autre,autre,0.747,modele
+P0244,"Bonjour, c'est pour téléconsultation s'il vous plaît",nouveau_rdv,gabarit,info_generale,autre,info_generale,0.626,regles
+P0245,Est-ce que je peux avoir un créneau pour vaccin anti-grippe ?,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.946,modele
+P0248,C'est possible de prendre rendez-vous pour revoir le pédiatre cette semaine ?,nouveau_rdv,gabarit,nouveau_rdv,rdv_existant,rdv_existant,0.973,modele
+P0256,Est-ce que je peux avoir un créneau pour allergie alimentaire ?,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.965,modele
+P0265,On m'a conseillé de faire pilule,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.703,modele
+P0281,"Bonjour, c'est pour problème de peau s'il vous plaît",nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.889,modele
+P0285,"Bonjour, c'est pour biopsie peau s'il vous plaît",nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.766,modele
+P0289,C'est possible de prendre rendez-vous pour épilation laser cette semaine ?,nouveau_rdv,gabarit,nouveau_rdv,info_generale,info_generale,0.735,modele
+P0329,Est-ce que je peux avoir un créneau pour endocrino ?,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.945,modele
+P0334,Est-ce que je peux avoir un créneau pour écho thyroïde ?,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.851,modele
+P0341,On m'a conseillé de faire migraine,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.86,modele
+P0343,Est-ce que je peux avoir un créneau pour crises ?,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.959,modele
+P0379,Est-ce que je peux avoir un créneau pour hémoglobine glyquée ?,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.804,modele
+P0381,On m'a conseillé de faire ECBU,nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.787,modele
+P0403,"Bonjour, c'est pour thérapie s'il vous plaît",nouveau_rdv,gabarit,nouveau_rdv,autre,autre,0.805,modele

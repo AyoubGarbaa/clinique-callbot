@@ -6,7 +6,8 @@
               ② détecteur de frustration (MLP, étape 6) ── frustré ──► excuse + TRANSFERT humain
                      │ non
                      ▼
-              ③ qualification (4 branches, règles)
+              ③ qualification (4 branches) : modèle d'intention (modèle 3) sous garde des règles,
+                ou règles seules (QUALIFICATION=regles dans le .env)
                      ├─ nouveau_rdv   ──► Bot niveau 1 (bot.py) : identifier / clarifier / proposer_MG
                      ├─ rdv_existant  ──► agent virtuel (étape 8)
                      ├─ info_generale ──► ④ RAG sur la FAQ ──► réponse, ou transfert si rien trouvé
@@ -30,6 +31,7 @@ from typing import Callable
 from clinibot.bot import Bot
 from clinibot.faq import FAQ
 from clinibot.frustration import FICHIER_MODELE, DetecteurFrustration
+from clinibot.config import lire
 from clinibot.qualification import QUESTION_FERMEE, qualifier
 from clinibot.urgence import detecter_urgence
 
@@ -40,12 +42,15 @@ MSG_FRUSTRATION = ("Je suis désolé pour ce désagrément. Je vous mets en rela
                    "de l'équipe, merci de patienter.")
 
 # Un détecteur : texte → (frustré ?, probabilité). DetecteurFrustration en est un.
+# Callable[[str], …] = « toute fonction (ou objet appelable) qui prend une chaîne ».
+# Cela permet aux tests de passer un faux détecteur simple (lambda) à la place du MLP.
 Detecteur = Callable[[str], "tuple[bool, float]"]
 AUTO = "auto"
 
 
 @dataclass
 class DecisionRoutage:
+    """Ce que le routeur a décidé pour une phrase (et pourquoi)."""
     etape: str                 # "urgence" | "frustration" | "qualification"
     branche: str | None        # branche retenue (None si urgence ou frustration)
     action: str                # script_urgence · transferer_humain · repondre_FAQ
@@ -57,16 +62,23 @@ class DecisionRoutage:
 
 
 class Routeur:
+    """Enchaîne urgence → frustration → qualification → (Bot | FAQ | agent | transfert)."""
+
     def __init__(self, faq: FAQ | None = None, bot: Bot | None = None,
-                 frustration: Detecteur | None | str = AUTO):
+                 frustration: Detecteur | None | str = AUTO, intention=AUTO):
         """`frustration` : "auto" charge le MLP de l'étape 6 s'il existe ; None le désactive
-        (évaluation de la qualification seule) ; ou tout détecteur texte → (bool, proba)."""
+        (évaluation de la qualification seule) ; ou tout détecteur texte → (bool, proba).
+
+        `intention` (modèle 3, qualification par un modèle) : "auto" charge le classifieur
+        d'intention s'il existe, sauf si QUALIFICATION=regles dans le .env ; None = règles seules ;
+        ou tout classifieur texte → (branche, proba) avec un attribut `seuil`."""
         self.faq = faq or FAQ()
         if bot is None:                  # étape 7 : classifieur de spécialité, sous garde, s'il existe
             from .specialite import FICHIER_MODELE as MODELE_SPEC, ClassifieurSpecialite
             if MODELE_SPEC.exists():
                 bot = Bot(classifieur=ClassifieurSpecialite())
             else:
+                # Pas de modèle entraîné : on continue sans (avertissement, pas d'erreur).
                 warnings.warn(f"{MODELE_SPEC} absent (scripts/train_specialites.py) : "
                               "Bot SANS classifieur de spécialité.", stacklevel=2)
                 bot = Bot()
@@ -79,13 +91,27 @@ class Routeur:
                               "routage SANS détecteur de frustration.", stacklevel=2)
                 frustration = None
         self.frustration = frustration
+        if intention == AUTO:
+            from .intention import FICHIER_MODELE as MODELE_INT, ClassifieurIntention
+            if lire("QUALIFICATION", "modele") == "regles":
+                intention = None                         # choix explicite : règles seules
+            elif MODELE_INT.exists():
+                intention = ClassifieurIntention()
+            else:
+                warnings.warn(f"{MODELE_INT} absent (scripts/train_intentions.py) : "
+                              "qualification par les RÈGLES seules.", stacklevel=2)
+                intention = None
+        self.intention = intention
 
     def router(self, texte: str) -> DecisionRoutage:
+        """Décide quoi faire d'une phrase du patient (voir le schéma en tête de fichier)."""
+        # ① Urgence, toujours en premier.
         u = detecter_urgence(texte)
         if u.urgence:
             return DecisionRoutage("urgence", None, "script_urgence", u.message, True,
                                    {"groupes": u.groupes, "extraits": u.extraits})
 
+        # ② Frustration (si un détecteur est disponible).
         det = {}
         if self.frustration is not None:
             frustre, p = self.frustration(texte)
@@ -94,12 +120,21 @@ class Routeur:
                 return DecisionRoutage("frustration", None, "transferer_humain", MSG_FRUSTRATION,
                                        True, det)
 
-        q = qualifier(texte)
-        det |= {"scores": q.scores, "indices": q.indices, "ambigu": q.ambigu}
+        # ③ Qualification en 4 branches.
+        # Modèle d'intention (avec ses garde-fous, intention.py) s'il est chargé, sinon règles seules.
+        if self.intention is not None:
+            from .intention import qualifier_avec_modele
+            q = qualifier_avec_modele(texte, self.intention)
+        else:
+            q = qualifier(texte)
+        # `det |= {...}` fusionne le dict de droite dans `det` (Python ≥ 3.9).
+        det |= {"scores": q.scores, "indices": q.indices, "ambigu": q.ambigu,
+                "qualification": q.source, "proba_intention": q.proba_modele}
         if q.branche == "autre":
             return DecisionRoutage("qualification", "autre", "transferer_humain",
                                    MSG_TRANSFERT_AUTRE, True, det)
         if q.branche == "info_generale":
+            # ④ Recherche dans la FAQ.
             r = self.faq.repondre(texte)
             det |= {"faq": r.fiche.id if r.fiche else None, "score_faq": round(r.score, 3),
                     "candidats": r.candidats}
@@ -114,5 +149,6 @@ class Routeur:
             return DecisionRoutage("qualification", "nouveau_rdv", b.action, b.message, False, det)
         if q.branche == "rdv_existant":
             return DecisionRoutage("qualification", "rdv_existant", "vers_agent", None, False, det)
+        # Aucune branche reconnue : on pose la question fermée (« nouveau rendez-vous, … ? »).
         return DecisionRoutage("qualification", "inconnue", "question_fermee",
                                QUESTION_FERMEE, False, det)

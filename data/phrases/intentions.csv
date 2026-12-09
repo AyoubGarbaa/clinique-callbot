@@ -1,0 +1,821 @@
+id,texte,branche,strate,source,groupe
+I0001,9bal el opération lazemni bilan galb,nouveau_rdv,rdv_specialite,reprise,spe_M0096
+I0002,"Bonjour, c'est pour le bilan du cœur avant mon opération",nouveau_rdv,rdv_specialite,reprise,spe_G0079
+I0003,On m'a demandé un tracé du cœur pour mon dossier,nouveau_rdv,rdv_specialite,reprise,spe_M0087
+I0004,lazemni écho 3al galb,nouveau_rdv,rdv_specialite,reprise,spe_M0091
+I0005,"Bonjour, je souhaite prendre rendez-vous pour un doppler des artères du cou",nouveau_rdv,rdv_specialite,reprise,spe_G0081
+I0006,"bouya 3andou pacemaker, lazmou contrôle",nouveau_rdv,rdv_specialite,reprise,spe_M0092
+I0007,"Je voudrais un rendez-vous pour faire contrôlr mon cœur, mon père a eu des problèmes cardiaques",nouveau_rdv,rdv_specialite,reprise,spe_G0083
+I0008,C'est possible cette semaine pour le bilan du cœur avant mon opération ?,nouveau_rdv,rdv_specialite,reprise,spe_G0079
+I0009,"Bonjour, c'est pour un test d'effort sur vélo",nouveau_rdv,rdv_specialite,reprise,spe_G0077
+I0010,"J'appelle pour un doppler des artères du cou, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0081
+I0011,Je cherche un cérneau pour un test d'effort sur vélo,nouveau_rdv,rdv_specialite,reprise,spe_G0077
+I0012,ommi lazemha holter,nouveau_rdv,rdv_specialite,reprise,spe_M0095
+I0013,"J'appelle pour un électrocardiogramme demandé par mon médecin, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0073
+I0014,"J'appelle pour porter l'appareil qui enregistre le rythme du cœur pendant 24 heures, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0075
+I0015,nheb nchouf tbib el 9alb,nouveau_rdv,rdv_specialite,reprise,spe_M0090
+I0016,n7eb maw3ed m3a tbib el 3amaliyet,nouveau_rdv,rdv_specialite,reprise,spe_M0480
+I0017,Je voudrais un rendez-vous pour un avis pour l'opération de ma vésicule,nouveau_rdv,rdv_specialite,reprise,spe_G0463
+I0018,Je voudrais un rendez-vous avec un chirurgien pour ma hernie,nouveau_rdv,rdv_specialite,reprise,spe_M0471
+I0019,n7eb na3mel pansement,nouveau_rdv,rdv_specialite,reprise,spe_M0475
+I0020,C'est possible cette semaine pour un avis chirurgical pour ma hernie ?,nouveau_rdv,rdv_specialite,reprise,spe_G0465
+I0021,"3andi hernie, n7eb ra2y chirurgien",nouveau_rdv,rdv_specialite,reprise,spe_M0476
+I0022,"Bonjour, c'est pour faire enlever une petite boule sous la peau",nouveau_rdv,rdv_specialite,reprise,spe_G0467
+I0023,Je cherche un créneau pour un avis pour l'opération de ma vésicule,nouveau_rdv,rdv_specialite,reprise,spe_G0463
+I0024,"J'appelle pour enlever mes points de suture, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0461
+I0025,"Bonjour, je souhaite prendre rendez-vous pour un avis chirurgical pour ma hernie",nouveau_rdv,rdv_specialite,reprise,spe_G0465
+I0026,C'est possible cette semaine pour enlever mes points de suture ?,nouveau_rdv,rdv_specialite,reprise,spe_G0461
+I0027,"3andi 7jar fel vésicule, n7eb maw3ed",nouveau_rdv,rdv_specialite,reprise,spe_M0479
+I0028,Je voudrais un rendez-vous pour ma hernie inguinale,nouveau_rdv,rdv_specialite,reprise,spe_G0457
+I0029,Je cherche un créneau pour un lipome sur le bras,nouveau_rdv,rdv_specialite,reprise,spe_G0459
+I0030,lazemni nna77i el 5ayt mel ja77,nouveau_rdv,rdv_specialite,reprise,spe_M0474
+I0031,weldi lazmou tbib snan lel s8ar,nouveau_rdv,rdv_specialite,reprise,spe_M0336
+I0032,C'est possibble cette semaine pour une couronne ?,nouveau_rdv,rdv_specialite,reprise,spe_G0319
+I0033,Je voudrais me faire blanchir les dents,nouveau_rdv,rdv_specialite,reprise,spe_M0327
+I0034,n7eb na3mel détartrage,nouveau_rdv,rdv_specialite,reprise,spe_M0331
+I0035,C'est possible cette semaine pour une radio panoramique des dents ?,nouveau_rdv,rdv_specialite,reprise,spe_G0321
+I0036,binti lazemha appareil lel snan,nouveau_rdv,rdv_specialite,reprise,spe_M0332
+I0037,"Bonjour, je souhaaite prendre rendez-vous pour changer un plombage qui est tombé",nouveau_rdv,rdv_specialite,reprise,spe_G0323
+I0038,Est-ce que je peux venir pour une couronne ?,nouveau_rdv,rdv_specialite,reprise,spe_G0319
+I0039,Je cherche un créneau pour un blanchiment des dents,nouveau_rdv,rdv_specialite,reprise,spe_G0317
+I0040,Je voudrais un rendez-vous pour une radio panoramique des dents,nouveau_rdv,rdv_specialite,reprise,spe_G0321
+I0041,Je voudrais un rendez-vous pour un blanchiment des dents,nouveau_rdv,rdv_specialite,reprise,spe_G0317
+I0042,n7eb implant,nouveau_rdv,rdv_specialite,reprise,spe_M0335
+I0043,Il me faudrait un rendez-vous pour un détartrage,nouveau_rdv,rdv_specialite,reprise,spe_G0313
+I0044,Il me faudrait un rendez-vous pour arracher une dent de sagesse,nouveau_rdv,rdv_specialite,reprise,spe_G0315
+I0045,lazemni n9alla3 dhers el 39al,nouveau_rdv,rdv_specialite,reprise,spe_M0330
+I0046,tbib el jeld mawjoud ?,nouveau_rdv,rdv_specialite,reprise,spe_M0120
+I0047,"Bonjour, c'est pour ma hcute de cheveux",nouveau_rdv,rdv_specialite,reprise,spe_G0103
+I0048,Je voudrais faire enlever mes poils au laser,nouveau_rdv,rdv_specialite,reprise,spe_M0111
+I0049,n7eb na3mel laser lel chi3r,nouveau_rdv,rdv_specialite,reprise,spe_M0115
+I0050,Est-ce que je peux venir pour le suivi de mon psoriasis ?,nouveau_rdv,rdv_specialite,reprise,spe_G0105
+I0051,"weldi 3andou boutons fi wejhou, n7eb traitement",nouveau_rdv,rdv_specialite,reprise,spe_M0116
+I0052,C'est possible cette semaine pour farie contrôler une tache qui a changé de couleur ?,nouveau_rdv,rdv_specialite,reprise,spe_G0107
+I0053,C'est possible cette semaine pour ma chute de cheveux ?,nouveau_rdv,rdv_specialite,reprise,spe_G0103
+I0054,Je voudrais un rendez-vous pour un peeling du visage,nouveau_rdv,rdv_specialite,reprise,spe_G0101
+I0055,Je voudrais un rendez-vous pour le suivi de mon psoriasis,nouveau_rdv,rdv_specialite,reprise,spe_G0105
+I0056,"Bonjour, c'est pour un peeling du visaage",nouveau_rdv,rdv_specialite,reprise,spe_G0101
+I0057,3andi grains de beauté n7eb n9assarhom,nouveau_rdv,rdv_specialite,reprise,spe_M0119
+I0058,Est-ce que je peux venir pour faire examiner mes grains de beauté ?,nouveau_rdv,rdv_specialite,reprise,spe_G0097
+I0059,Je voudrais un rendez-vous pour brûler une verrue sous le pied,nouveau_rdv,rdv_specialite,reprise,spe_G0099
+I0060,"cha3ri tay7 barcha, n7eb nchouf tbib",nouveau_rdv,rdv_specialite,reprise,spe_M0114
+I0061,n7eb maw3ed m3a diététicienne,nouveau_rdv,rdv_specialite,reprise,spe_M0240
+I0062,"Bonjour, c'est pour un réime avec une diététicienne",nouveau_rdv,rdv_specialite,reprise,spe_G0223
+I0063,Mon médecin veut qu'un spécialiste regarde ma thyroïde,nouveau_rdv,rdv_specialite,reprise,spe_M0231
+I0064,lazemni capteur lel sokkor,nouveau_rdv,rdv_specialite,reprise,spe_M0235
+I0065,"J'appelle pour mon goitre, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0225
+I0066,n7eb ne5ou régime bech nna9es el miz,nouveau_rdv,rdv_specialite,reprise,spe_M0236
+I0067,Je cherche un créneau pour un suivi nutritionnel pour mon fils en surpoids,nouveau_rdv,rdv_specialite,reprise,spe_G0227
+I0068,Est-ce que je peux venir pour un régime avec une diététicienne ?,nouveau_rdv,rdv_specialite,reprise,spe_G0223
+I0069,C'est possible cette semaine pour un capteur pour mesurer mon sucre en continu ?,nouveau_rdv,rdv_specialite,reprise,spe_G0221
+I0070,"Bonjour, je souhaite prendre rendez-vous pour mon ogitre",nouveau_rdv,rdv_specialite,reprise,spe_G0225
+I0071,Il me faudrait un rendez-vous pour un capteur pour mesurer mon uscre en continu,nouveau_rdv,rdv_specialite,reprise,spe_G0221
+I0072,"ommi 3andha sokkor, lazemha contrôle",nouveau_rdv,rdv_specialite,reprise,spe_M0239
+I0073,Il me faudrait un rendez-vous pour le suivi de mon diabète,nouveau_rdv,rdv_specialite,reprise,spe_G0217
+I0074,C'est possible cette semaine pour une échographie de la thyroïde ?,nouveau_rdv,rdv_specialite,reprise,spe_G0219
+I0075,n7eb nchouf tbib sokkor,nouveau_rdv,rdv_specialite,reprise,spe_M0234
+I0076,bouya lazmou fibroscopie mta3 el ma3da,nouveau_rdv,rdv_specialite,reprise,spe_M0216
+I0077,Je voudrais un rendez-vous pour mes hémmorroïdes,nouveau_rdv,rdv_specialite,reprise,spe_G0199
+I0078,Je dois faire un examen de l'estomac par la bouche,nouveau_rdv,rdv_specialite,reprise,spe_M0207
+I0079,lazemni coloscopie,nouveau_rdv,rdv_specialite,reprise,spe_M0211
+I0080,"Bonjour, je souhaite prendre rendez-vous pour un spécialiste de la digestion",nouveau_rdv,rdv_specialite,reprise,spe_G0201
+I0081,"3andi hépatite, n7eb suivi m3a tbib kebda",nouveau_rdv,rdv_specialite,reprise,spe_M0212
+I0082,Je cherhe un créneau pour la caméra dans l'estomac prescrite par mon médecin,nouveau_rdv,rdv_specialite,reprise,spe_G0203
+I0083,Est-ce que je peux venir pour mes hémorroïdes ?,nouveau_rdv,rdv_specialite,reprise,spe_G0199
+I0084,Est-ce que je peux venir pour un spécialiste du foie ?,nouveau_rdv,rdv_specialite,reprise,spe_G0197
+I0085,"J'appelle pour un sécialiste de la digestion, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0201
+I0086,Il me faudrait un rendez-vous pour un spcialiste du foie,nouveau_rdv,rdv_specialite,reprise,spe_G0197
+I0087,tbib el ma3da mawjoud ?,nouveau_rdv,rdv_specialite,reprise,spe_M0215
+I0088,"Bonjour, je souhaite prendre rendez-vous pour une fibroscopie de l'estomac",nouveau_rdv,rdv_specialite,reprise,spe_G0193
+I0089,Il me faudrait un rendez-vous pour le test du souffle pour la bactérie de l'estomac,nouveau_rdv,rdv_specialite,reprise,spe_G0195
+I0090,nheb nchouf tbib el kerch,nouveau_rdv,rdv_specialite,reprise,spe_M0210
+I0091,n7eb na3mel frottis,nouveau_rdv,rdv_specialite,reprise,spe_M0072
+I0092,"Bonjour, c'est pour l'écho morpholoigque du deuxième trimestre",nouveau_rdv,rdv_specialite,reprise,spe_G0055
+I0093,Je voudrais changer de moyen de contraception,nouveau_rdv,rdv_specialite,reprise,spe_M0063
+I0094,nheb maw3ed 3and tbiba nsa,nouveau_rdv,rdv_specialite,reprise,spe_M0067
+I0095,Je cherche un créneau pour un bilan parce qu'on n'arrive pas à avoir un bébé,nouveau_rdv,rdv_specialite,reprise,spe_G0057
+I0096,n7eb na3mel écho mta3 el 7mal,nouveau_rdv,rdv_specialite,reprise,spe_M0068
+I0097,Je cherche un créneau pour la dernière échographie avannt l'accouchement,nouveau_rdv,rdv_specialite,reprise,spe_G0059
+I0098,"J'appelle pour l'écho morphologique du deuxième trimestre, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0055
+I0099,Je cherche un créneau pour parler de contraception avec une spécialiste,nouveau_rdv,rdv_specialite,reprise,spe_G0053
+I0100,"Bonjour, c'est pour un bilan parce qu'on n'arrive pas à aoir un bébé",nouveau_rdv,rdv_specialite,reprise,spe_G0057
+I0101,C'est possible cette semaine pour parler de contraception avec une spécialiste ?,nouveau_rdv,rdv_specialite,reprise,spe_G0053
+I0102,"mrti 7amel, n7ebou nchoufou tbib",nouveau_rdv,rdv_specialite,reprise,spe_M0071
+I0103,"Je cherche un créneau pour le suivi de ma grossesse, je suis à deux mois",nouveau_rdv,rdv_specialite,reprise,spe_G0049
+I0104,Je cherche un créneau pour me faire poser un stérilet,nouveau_rdv,rdv_specialite,reprise,spe_G0051
+I0105,n7eb nna77i el stérilet,nouveau_rdv,rdv_specialite,reprise,spe_M0066
+I0106,n7eb na3mel radio lel yed,nouveau_rdv,rdv_specialite,reprise,spe_M0408
+I0107,"J'appelle pour une ostéodensitométrie, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0391
+I0108,Il me faut une radio du thorax pour le travail,nouveau_rdv,rdv_specialite,reprise,spe_M0399
+I0109,n7eb na3mel scanner,nouveau_rdv,rdv_specialite,reprise,spe_M0403
+I0110,Je voudrais un rendez-vous pour un scanner de l'abdomen,nouveau_rdv,rdv_specialite,reprise,spe_G0393
+I0111,ommi lazemha mammographie,nouveau_rdv,rdv_specialite,reprise,spe_M0404
+I0112,Il me faudrait un rendez-vous pour une raddio de la main,nouveau_rdv,rdv_specialite,reprise,spe_G0395
+I0113,Je cherche un créneau pour une ostéodensitométrie,nouveau_rdv,rdv_specialite,reprise,spe_G0391
+I0114,C'est possible cette semaine pour une IRM du genou ?,nouveau_rdv,rdv_specialite,reprise,spe_G0389
+I0115,Je chherche un créneau pour un scanner de l'abdomen,nouveau_rdv,rdv_specialite,reprise,spe_G0393
+I0116,"J'appelle pour une IRM du genou, s'il vous plaîît",nouveau_rdv,rdv_specialite,reprise,spe_G0389
+I0117,n7eb na3mel doppler lel sa9in,nouveau_rdv,rdv_specialite,reprise,spe_M0407
+I0118,"Bonjour, je souhaite prendre rendez-vous pour une radio des poumons",nouveau_rdv,rdv_specialite,reprise,spe_G0385
+I0119,"Bonjour, je souhaite prendre rendez-vous pour une échographie des seins",nouveau_rdv,rdv_specialite,reprise,spe_G0387
+I0120,lazemni IRM fel rokba,nouveau_rdv,rdv_specialite,reprise,spe_M0402
+I0121,n7eb na3mel rééducation lel ktef,nouveau_rdv,rdv_specialite,reprise,spe_M0360
+I0122,"Bonjour, je souhaite prnedre rendez-vous pour un premier bilan chez le kiné",nouveau_rdv,rdv_specialite,reprise,spe_G0343
+I0123,Mon bébé doit faire de la kiné respiratoire,nouveau_rdv,rdv_specialite,reprise,spe_M0351
+I0124,ba3d el jebira lazemni kiné,nouveau_rdv,rdv_specialite,reprise,spe_M0355
+I0125,Je voudrais un rendez-vous pour retrouver de la mobilité après ma fracture,nouveau_rdv,rdv_specialite,reprise,spe_G0345
+I0126,el bébé lazmou kiné respiratoire,nouveau_rdv,rdv_specialite,reprise,spe_M0356
+I0127,Je voudrais un rendez-vous pour remuscler ma jambe après l'opération,nouveau_rdv,rdv_specialite,reprise,spe_G0347
+I0128,"Bonjour, c'est pour un premier bilan chez le kiné",nouveau_rdv,rdv_specialite,reprise,spe_G0343
+I0129,C'est possible cette semaine pour la rééducation du périnée après mon accouchement ?,nouveau_rdv,rdv_specialite,reprise,spe_G0341
+I0130,"J'appelle pour retrouver de la mobilité après ma fracture, s'il vous plît",nouveau_rdv,rdv_specialite,reprise,spe_G0345
+I0131,"J'appelle pour la rééducation du périnée après mon accouchement, s'il vous palît",nouveau_rdv,rdv_specialite,reprise,spe_G0341
+I0132,bouya lazmou rééducation ba3d el opération,nouveau_rdv,rdv_specialite,reprise,spe_M0359
+I0133,Je voudrais un rendez-vous pour des séances de rééducation du genou,nouveau_rdv,rdv_specialite,reprise,spe_G0337
+I0134,"Bonjour, je souhaite prendre rendez-vous pour la rééducation de l'épaule après mon opération",nouveau_rdv,rdv_specialite,reprise,spe_G0339
+I0135,lazemni rééducation lel rokba,nouveau_rdv,rdv_specialite,reprise,spe_M0354
+I0136,"Je dois faire l'hyperglycémie provoquée, je suis enceinte",nouveau_rdv,rdv_specialite,reprise,spe_M0376
+I0137,Il me faudrait un rendez-vous pour un bilan du foie,nouveau_rdv,rdv_specialite,reprise,spe_G0367
+I0138,Mon médecin m'a prescrit un bilan sanguin complet,nouveau_rdv,rdv_specialite,reprise,spe_M0374
+I0139,"Bonjour, c'est pour un test PCR",nouveau_rdv,rdv_specialite,reprise,spe_G0372
+I0140,Je cherche un créneau pour une sérologie,nouveau_rdv,rdv_specialite,reprise,spe_G0369
+I0141,n7eb na3mel ta7lil boul,nouveau_rdv,rdv_specialite,reprise,spe_M0379
+I0142,C'est possible cette semaine pour connaître mon groupe sanguin ?,nouveau_rdv,rdv_specialite,reprise,spe_G0371
+I0143,"J'appelle pour un bilan du foie, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0367
+I0144,C'est possible cette semaine pour un test de grossesse par prise de sang ?,nouveau_rdv,rdv_specialite,reprise,spe_G0365
+I0145,C'est possible ctete semaine pour une sérologie ?,nouveau_rdv,rdv_specialite,reprise,spe_G0369
+I0146,Je voudrais un rendez-vous pour un test de grossesse par prise de sang,nouveau_rdv,rdv_specialite,reprise,spe_G0365
+I0147,lazemni test PCR bech nsafer,nouveau_rdv,rdv_specialite,reprise,spe_M0383
+I0148,"J'appelle pour une prise de sang, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0361
+I0149,Je cherche un créneau pour un dosage de la TSH,nouveau_rdv,rdv_specialite,reprise,spe_G0363
+I0150,C'est possible cette semaine pour une prise de sang à domicile pour ma grand-mère ?,nouveau_rdv,rdv_specialite,reprise,spe_G0370
+I0151,certificat medical lel club mta3 weldi,nouveau_rdv,rdv_specialite,reprise,spe_M0024
+I0152,"J'appelle pour de l'aide pour arrêter la cigarette, s'il vous plaîît",nouveau_rdv,rdv_specialite,reprise,spe_G0007
+I0153,Il me faut un papier du médecin pour la salle de sport,nouveau_rdv,rdv_specialite,reprise,spe_M0015
+I0154,"lazemni wasfa jdida, kmelt eddwe",nouveau_rdv,rdv_specialite,reprise,spe_M0019
+I0155,Je cherche un créneau pour un rappel du vaccin contre le tétanos,nouveau_rdv,rdv_specialite,reprise,spe_G0009
+I0156,"n7eb nwa9ef edokhan, fama chkoun y3awenni ?",nouveau_rdv,rdv_specialite,reprise,spe_M0020
+I0157,"Bonjour, je sohaite prendre rendez-vous pour un médecin qui me suive de façon régulière",nouveau_rdv,rdv_specialite,reprise,spe_G0011
+I0158,"Bonjour, c'est pour de l'aide pour arrêter la cigarette",nouveau_rdv,rdv_specialite,reprise,spe_G0007
+I0159,"Bonjour, je souhaite prendre rendez-vous pour un certificat d'aptitude demandé par mon nouvel employeur",nouveau_rdv,rdv_specialite,reprise,spe_G0005
+I0160,"Bonjour, je souhaite prendre rendez-vous pour un rappel du vaccin contre le tétanos",nouveau_rdv,rdv_specialite,reprise,spe_G0009
+I0161,"Bonjour, c'est pour un certificat d'aptitude demandé par mon nuvel employeur",nouveau_rdv,rdv_specialite,reprise,spe_G0005
+I0162,n7eb na3mel vaccin grippe 9bal echte,nouveau_rdv,rdv_specialite,reprise,spe_M0023
+I0163,"Bonjour, c'est pour un certificat pour inscrire mon fils au club de foot",nouveau_rdv,rdv_specialite,reprise,spe_G0001
+I0164,"Bonjour, je souhaite prendre rendez-vous pour un bilan de santé général, je n'en ai pas fait depuis des années",nouveau_rdv,rdv_specialite,reprise,spe_G0003
+I0165,nheb certificat lel 5edma jdida,nouveau_rdv,rdv_specialite,reprise,spe_M0018
+I0166,J'ai très mal au genou depuis une semaine,nouveau_rdv,rdv_symptomes,reprise,spe_M0481
+I0167,J'ai la tête qui tourne quand je me lève,nouveau_rdv,rdv_symptomes,reprise,spe_M0486
+I0168,3andi wji3a fi rokbti,nouveau_rdv,rdv_symptomes,reprise,spe_M0517
+I0169,3inaya 7amrin w y7ar9ou,nouveau_rdv,rdv_symptomes,reprise,spe_M0526
+I0170,J'ai mal à l'épaule quand je lève le bras,nouveau_rdv,rdv_symptomes,reprise,spe_M0494
+I0171,"j'ai mal au ventre, kerchi youja3ni barcha",nouveau_rdv,rdv_symptomes,reprise,spe_M0535
+I0172,Ma mère oublie souvent ce qu'elle a fait la veille,nouveau_rdv,rdv_symptomes,reprise,spe_M0514
+I0173,weldi s5oun w ma yekelch,nouveau_rdv,rdv_symptomes,reprise,spe_M0529
+I0174,Mon fils a mal au ventre tous les matins,nouveau_rdv,rdv_symptomes,reprise,spe_M0493
+I0175,3andi douleur fi dhari,nouveau_rdv,rdv_symptomes,reprise,spe_M0538
+I0176,7al9i youja3ni ki nbla3,nouveau_rdv,rdv_symptomes,reprise,spe_M0527
+I0177,nod5ol nta3ab ki nmchi chwaya,nouveau_rdv,rdv_symptomes,reprise,spe_M0531
+I0178,J'ai des diarrhées depuis trois jours,nouveau_rdv,rdv_symptomes,reprise,spe_M0512
+I0179,J'ai mal aux dents depuis hier,nouveau_rdv,rdv_symptomes,reprise,spe_M0484
+I0180,wdhni tsaffer,nouveau_rdv,rdv_symptomes,reprise,spe_M0533
+I0181,J'ai souvent envie d'uriner la nuit,nouveau_rdv,rdv_symptomes,reprise,spe_M0498
+I0182,J'ai des brûlures d'estomac après les repas,nouveau_rdv,rdv_symptomes,reprise,spe_M0489
+I0183,J'ai des maux de tête tous les matins,nouveau_rdv,rdv_symptomes,reprise,spe_M0487
+I0184,kerchi youja3ni ba3d el makla,nouveau_rdv,rdv_symptomes,reprise,spe_M0521
+I0185,Ma peau gratte partout depuis quelques jours,nouveau_rdv,rdv_symptomes,reprise,spe_M0485
+I0186,jeldi yekelni,nouveau_rdv,rdv_symptomes,reprise,spe_M0524
+I0187,J'ai mal aux articulations des mains le matin,nouveau_rdv,rdv_symptomes,reprise,spe_M0500
+I0188,J'ai mal au poignet quand j'écris,nouveau_rdv,rdv_symptomes,reprise,spe_M0515
+I0189,nhess b fatigue kbira,nouveau_rdv,rdv_symptomes,reprise,spe_M0539
+I0190,Mon père a du mal à uriner,nouveau_rdv,rdv_symptomes,reprise,spe_M0506
+I0191,je tousse barcha w 3andi s5ana,nouveau_rdv,rdv_symptomes,reprise,spe_M0537
+I0192,J'ai le nez bouché depuis un mois,nouveau_rdv,rdv_symptomes,reprise,spe_M0496
+I0193,J'ai des règles très douloureuses,nouveau_rdv,rdv_symptomes,reprise,spe_M0508
+I0194,Je suis essoufflé au moindre effort,nouveau_rdv,rdv_symptomes,reprise,spe_M0490
+I0195,J'ai mal à la cheville depuis que je suis tombé,nouveau_rdv,rdv_symptomes,reprise,spe_M0511
+I0196,J'ai une boule sous l'aisselle,nouveau_rdv,rdv_symptomes,reprise,spe_M0507
+I0197,Ma fille a des boutons rouges sur le visage,nouveau_rdv,rdv_symptomes,reprise,spe_M0497
+I0198,J'ai des palpitations le soir,nouveau_rdv,rdv_symptomes,reprise,spe_M0505
+I0199,3andi des vertiges ki n9oum,nouveau_rdv,rdv_symptomes,reprise,spe_M0536
+I0200,J'ai les jambes lourdes le soir,nouveau_rdv,rdv_symptomes,reprise,spe_M0492
+I0201,J'ai soif tout le temps et je bois beaucoup,nouveau_rdv,rdv_symptomes,reprise,spe_M0513
+I0202,binti 3andha 7boub fi wejhha,nouveau_rdv,rdv_symptomes,reprise,spe_M0534
+I0203,dhari youja3ni barcha,nouveau_rdv,rdv_symptomes,reprise,spe_M0522
+I0204,na9ri wallet tetsakker 3liya,nouveau_rdv,rdv_symptomes,reprise,spe_M0518
+I0205,Mon bébé pleure beaucoup et ne mange pas bien,nouveau_rdv,rdv_symptomes,reprise,spe_M0510
+I0206,nod5el fel toilette barcha fel lil,nouveau_rdv,rdv_symptomes,reprise,spe_M0525
+I0207,Je vois de plus en plus flou de loin,nouveau_rdv,rdv_symptomes,reprise,spe_M0482
+I0208,J'ai les yeux rouges et qui piquent,nouveau_rdv,rdv_symptomes,reprise,spe_M0502
+I0209,J'ai des douleurs dans la poitrine quand je monte les escaliers,nouveau_rdv,rdv_symptomes,reprise,spe_M0483
+I0210,ra9ba mta3i tou3a w ma nar9odch,nouveau_rdv,rdv_symptomes,reprise,spe_M0528
+I0211,nekko7 barcha fel lil,nouveau_rdv,rdv_symptomes,reprise,spe_M0520
+I0212,J'ai une tache sur la peau qui gratte,nouveau_rdv,rdv_symptomes,reprise,spe_M0516
+I0213,Je suis tout le temps fatiguée ces derniers temps,nouveau_rdv,rdv_symptomes,reprise,spe_M0504
+I0214,3andi wji3a fi ktfi ki narfa3 yeddi,nouveau_rdv,rdv_symptomes,reprise,spe_M0530
+I0215,J'ai une douleur dans le bas du dos,nouveau_rdv,rdv_symptomes,reprise,spe_M0491
+I0216,J'ai mal à la gorge quand j'avale,nouveau_rdv,rdv_symptomes,reprise,spe_M0503
+I0217,Je perds du poids sans raison,nouveau_rdv,rdv_symptomes,reprise,spe_M0499
+I0218,3andi des brûlures ki nboul,nouveau_rdv,rdv_symptomes,reprise,spe_M0540
+I0219,J'ai des fourmillements dans les pieds,nouveau_rdv,rdv_symptomes,reprise,spe_M0501
+I0220,Je tousse beaucoup la nuit,nouveau_rdv,rdv_symptomes,reprise,spe_M0488
+I0221,snani youj3ouni,nouveau_rdv,rdv_symptomes,reprise,spe_M0523
+I0222,J'entends un sifflement dans l'oreille,nouveau_rdv,rdv_symptomes,reprise,spe_M0495
+I0223,Je n'arrive plus à dormir la nuit,nouveau_rdv,rdv_symptomes,reprise,spe_M0509
+I0224,rjliya t9al fel 3chiya,nouveau_rdv,rdv_symptomes,reprise,spe_M0532
+I0225,rasi youja3ni kol sbe7,nouveau_rdv,rdv_symptomes,reprise,spe_M0519
+I0226,"3andi migraine, n7eb suivi m3a spécialiste",nouveau_rdv,rdv_specialite,reprise,spe_M0264
+I0227,Est-ce que je peux venir pour un médecin des nerfs ?,nouveau_rdv,rdv_specialite,reprise,spe_G0247
+I0228,"Mon père oublie tout, on voudrait un bilan",nouveau_rdv,rdv_specialite,reprise,spe_M0255
+I0229,"ommi wallet tensa barcha, n7eb bilan mémoire",nouveau_rdv,rdv_specialite,reprise,spe_M0259
+I0230,Je voudrais un rendez-vous pour l'enregistrement de l'activité du cerveau,nouveau_rdv,rdv_specialite,reprise,spe_G0249
+I0231,lazemni EEG,nouveau_rdv,rdv_specialite,reprise,spe_M0260
+I0232,"Bonjour, c'est pour un spéciialiste du cerveau",nouveau_rdv,rdv_specialite,reprise,spe_G0251
+I0233,"Bonjour, je souhaite prendre rendez-vous pour un médecin des nerfs",nouveau_rdv,rdv_specialite,reprise,spe_G0247
+I0234,Est-ce que je peux venir pour le suivi de l'épilepsie de mon fils ?,nouveau_rdv,rdv_specialite,reprise,spe_G0245
+I0235,Est-ce que je peux venr pour l'enregistrement de l'activité du cerveau ?,nouveau_rdv,rdv_specialite,reprise,spe_G0249
+I0236,"Bonjour, je souhhaite prendre rendez-vous pour le suivi de l'épilepsie de mon fils",nouveau_rdv,rdv_specialite,reprise,spe_G0245
+I0237,"bouya ynassa barcha, n7ebou nchoufou tbib",nouveau_rdv,rdv_specialite,reprise,spe_M0263
+I0238,"Bonjour, je souhaite prendre rendez-vous pour un électroencéphalogramme",nouveau_rdv,rdv_specialite,reprise,spe_G0241
+I0239,Je voudrais un rendez-vous pour le suivi de mes migraines,nouveau_rdv,rdv_specialite,reprise,spe_G0243
+I0240,"weldi 3andou épilepsie, n7eb suivi",nouveau_rdv,rdv_specialite,reprise,spe_M0258
+I0241,n7eb na3mel laser lel 3inin bech nna77i el nadharat,nouveau_rdv,rdv_specialite,reprise,spe_M0168
+I0242,Il me faudrait un rendez-vous pour mon fils qui loche un peu,nouveau_rdv,rdv_specialite,reprise,spe_G0151
+I0243,Ma mère doit faire contrôler sa cataracte,nouveau_rdv,rdv_specialite,reprise,spe_M0159
+I0244,"ommi 3andha cataracte, n7eb maw3ed",nouveau_rdv,rdv_specialite,reprise,spe_M0163
+I0245,"Bonjour, je souhaite prendre rendez-vous pour une opération des yeux au laser pour ne plus porter de lunettes",nouveau_rdv,rdv_specialite,reprise,spe_G0153
+I0246,binti lazemha contrôle 3inin 9bal el 9raya,nouveau_rdv,rdv_specialite,reprise,spe_M0164
+I0247,"Bonjour, c'est pour contrôler la vue de ma fille avant la renttrée",nouveau_rdv,rdv_specialite,reprise,spe_G0155
+I0248,"J'appelle pour mon fils qui louche un peu, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0151
+I0249,Je voudrais un rendez-vous pour un examen de la rétine,nouveau_rdv,rdv_specialite,reprise,spe_G0149
+I0250,Je voudrais un rendez-vous pour une opération des yeux au lsaer pour ne plus porter de lunettes,nouveau_rdv,rdv_specialite,reprise,spe_G0153
+I0251,"Bonjour, je souhaite prenre rendez-vous pour un examen de la rétine",nouveau_rdv,rdv_specialite,reprise,spe_G0149
+I0252,"weldi y5azer m3awej, n7eb tbib 3inin",nouveau_rdv,rdv_specialite,reprise,spe_M0167
+I0253,Je cherche un créneau pour vérifier si j'ai besoin de nouveaux verres,nouveau_rdv,rdv_specialite,reprise,spe_G0145
+I0254,Je cherche un créneau pour mesurer la pression dans mes yeux,nouveau_rdv,rdv_specialite,reprise,spe_G0147
+I0255,"lazemni nbadel les lunettes, n7eb n9is na9ri",nouveau_rdv,rdv_specialite,reprise,spe_M0162
+I0256,n7eb maw3ed ORL lel sinus,nouveau_rdv,rdv_specialite,reprise,spe_M0144
+I0257,"C'est possible cette semaine pour un médecin des oreilles, du nez et de la gorge ?",nouveau_rdv,rdv_specialite,reprise,spe_G0127
+I0258,"Il faudrait opérer les amygdales de mon fils, je voudrais un avis",nouveau_rdv,rdv_specialite,reprise,spe_M0135
+I0259,"jeddi mayesma3ch mli7, n7eb test",nouveau_rdv,rdv_specialite,reprise,spe_M0139
+I0260,Je cherche un créneau pour le suivi de ma sinusite chronique,nouveau_rdv,rdv_specialite,reprise,spe_G0129
+I0261,weldi lazmou na77i el amygdales,nouveau_rdv,rdv_specialite,reprise,spe_M0140
+I0262,Est-ce que je peux venir pour faire déboucher mes oreilles ?,nouveau_rdv,rdv_specialite,reprise,spe_G0131
+I0263,"Je cherche un créneau pour un médecin des oreilles, du nez et de la gorge",nouveau_rdv,rdv_specialite,reprise,spe_G0127
+I0264,Je cherche un créneau pour un examen du nez avec une petite caméra,nouveau_rdv,rdv_specialite,reprise,spe_G0125
+I0265,Il me faudrait un rendez-vous pour le suvi de ma sinusite chronique,nouveau_rdv,rdv_specialite,reprise,spe_G0129
+I0266,"Bonjour, c'est pour un examen du nez avec une petite caméra",nouveau_rdv,rdv_specialite,reprise,spe_G0125
+I0267,tbib el wdhnin w el 7a9 mawjoud ?,nouveau_rdv,rdv_specialite,reprise,spe_M0143
+I0268,Il me faudrait un rendez-vous pour un test d'audition pour mon grand-père,nouveau_rdv,rdv_specialite,reprise,spe_G0121
+I0269,"Je cherche un créneau pour faire regarder mes amygdales, elles reviennent tout le temps",nouveau_rdv,rdv_specialite,reprise,spe_G0123
+I0270,nheb nchouf tbib wdhen,nouveau_rdv,rdv_specialite,reprise,spe_M0138
+I0271,Je voudrais un rendez-vous chez le chirurgien des os,nouveau_rdv,rdv_specialite,reprise,spe_M0183
+I0272,Est-ce que je peux venir pour un avis chirurgical pour ma hernie idscale ?,nouveau_rdv,rdv_specialite,reprise,spe_G0175
+I0273,On doit m'enlever le plâtre la semaine prochaine,nouveau_rdv,rdv_specialite,reprise,spe_M0181
+I0274,C'est possible cette semaine pour une prothèsse du genou pour ma mère ?,nouveau_rdv,rdv_specialite,reprise,spe_G0179
+I0275,"Est-ce que je peux venir pour mon canal carpien, on m'a pralé d'opération ?",nouveau_rdv,rdv_specialite,reprise,spe_G0176
+I0276,ommi lazemha prothèse fi rokbetha,nouveau_rdv,rdv_specialite,reprise,spe_M0187
+I0277,C'est possible cette semaine pour mon méniisque déchiré ?,nouveau_rdv,rdv_specialite,reprise,spe_G0178
+I0278,"J'appelle pour un avis chirurgical pour ma hernie discale, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0175
+I0279,Il me faudrait un rendez-vous pour le suivi de ma fracture du poignet,nouveau_rdv,rdv_specialite,reprise,spe_G0173
+I0280,Il me faudrait un rendez-vous pour ma cheville après l'entorse du mois dernier,nouveau_rdv,rdv_specialite,reprise,spe_G0177
+I0281,"J'appelle pour le suivi de ma fracture du poignet, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0173
+I0282,n7eb maw3ed m3a orthopédiste,nouveau_rdv,rdv_specialite,reprise,spe_M0191
+I0283,Je cherche un créneau pour enlever le plâtre de mon fils,nouveau_rdv,rdv_specialite,reprise,spe_G0169
+I0284,Il me faudrait un rendez-vous pour une infiltration dans l'épaule,nouveau_rdv,rdv_specialite,reprise,spe_G0171
+I0285,C'est possible cette semaine pour ma cheville après l'entorse du mois dernier ?,nouveau_rdv,rdv_specialite,reprise,spe_G0177
+I0286,"n7eb maw3ed lel s8ir mta3i, 3andou 9 chhour",nouveau_rdv,rdv_specialite,reprise,spe_M0048
+I0287,"J'appelle pour le suivi de mon nouveau-né qui sort de la maternité, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0031
+I0288,Mon fils doit avoir sa visite de contrôle d'enfant,nouveau_rdv,rdv_specialite,reprise,spe_M0039
+I0289,n7eb tbib s8ar l weldi,nouveau_rdv,rdv_specialite,reprise,spe_M0043
+I0290,"Bonjour, je souhaite prendre rendez-vous pour vérifier si mon fils est allergique à certains aliments",nouveau_rdv,rdv_specialite,reprise,spe_G0033
+I0291,binti lazmha certificat lel 9raya,nouveau_rdv,rdv_specialite,reprise,spe_M0044
+I0292,C'est possible cette semaine pour peser et mesurer mon bébé comme chaque mois ?,nouveau_rdv,rdv_specialite,reprise,spe_G0035
+I0293,C'est possible cette semaine pour le suivi de mon nouveau-né qui sort de la maternité ?,nouveau_rdv,rdv_specialite,reprise,spe_G0031
+I0294,Je voudrais un rendez-vous pour le contrôle des neuf mois du petit,nouveau_rdv,rdv_specialite,reprise,spe_G0029
+I0295,Je cherche un cérneau pour vérifier si mon fils est allergique à certains aliments,nouveau_rdv,rdv_specialite,reprise,spe_G0033
+I0296,"Bonjour, c'est pour le contrôle des neuf mois du petit",nouveau_rdv,rdv_specialite,reprise,spe_G0029
+I0297,"weldi s8ir 3la 3omrou, n7eb nchouf el croissance mte3ou",nouveau_rdv,rdv_specialite,reprise,spe_M0047
+I0298,Il me faudrait un rendez-vous pour la visite du premier mois de mon bébé,nouveau_rdv,rdv_specialite,reprise,spe_G0025
+I0299,"J'appelle pour un médecin pour enfants, mon fils a cinq ans, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0027
+I0300,weldi lazmou tal9i7 mta3 4 chhour,nouveau_rdv,rdv_specialite,reprise,spe_M0042
+I0301,Mon médecin m'a demandé des explorations respiratoires,nouveau_rdv,rdv_specialite,reprise,spe_M0279
+I0302,"Bonjour, je souhaite prendre rendez-vous pour une spirométrie",nouveau_rdv,rdv_specialite,reprise,spe_G0271
+I0303,Je voudrais voir un pneumologue,nouveau_rdv,rdv_specialite,reprise,spe_M0277
+I0304,Je voudrais un rendez-vous pour un contrôle de mes poumons,nouveau_rdv,rdv_specialite,reprise,spe_G0275
+I0305,"Bonjour, je souhaite prendre rendez-vous pour le suivi de ma BPCO",nouveau_rdv,rdv_specialite,reprise,spe_G0272
+I0306,n7eb na3mel test allergie,nouveau_rdv,rdv_specialite,reprise,spe_M0283
+I0307,"Je voudrais un rendez-vous pour un médecin des poumons, j'ai fumé pendant trente ans",nouveau_rdv,rdv_specialite,reprise,spe_G0274
+I0308,Je cherche un créneau pour une spirométrie,nouveau_rdv,rdv_specialite,reprise,spe_G0271
+I0309,"J'appelle pour ma bronchite chronique de fumeur, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0269
+I0310,Je voudrais un rendez-vous pour les tests cutanés pour les allergies respiratoires,nouveau_rdv,rdv_specialite,reprise,spe_G0273
+I0311,Je voudrais un rendez-vous pour ma bronchite chronique de fumeur,nouveau_rdv,rdv_specialite,reprise,spe_G0269
+I0312,n7eb na3mel test souffle,nouveau_rdv,rdv_specialite,reprise,spe_M0287
+I0313,"Bonjour, c'est pour un test de souffle",nouveau_rdv,rdv_specialite,reprise,spe_G0265
+I0314,Je cherche un créneau pour un enregistrement de ma respiration pendant la nuit,nouveau_rdv,rdv_specialite,reprise,spe_G0267
+I0315,Est-ce que je peux venir pour les tests cutanés pour les allergies respiratoires ?,nouveau_rdv,rdv_specialite,reprise,spe_G0273
+I0316,n7eb nchouf tbib nafsani,nouveau_rdv,rdv_specialite,reprise,spe_M0432
+I0317,"J'appelle pour parler à quelqu'un, je ne vais pas bien moralement, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0415
+I0318,Je voudrais être suivi par un psychiatre,nouveau_rdv,rdv_specialite,reprise,spe_M0423
+I0319,"n7eb na7ki m3a 7ad, 7ali mouch mli7",nouveau_rdv,rdv_specialite,reprise,spe_M0427
+I0320,Est-ce que je peux venir pour le suivi de mon traitement chez le psychiatre ?,nouveau_rdv,rdv_specialite,reprise,spe_G0417
+I0321,n7eb maw3ed m3a psychiatre,nouveau_rdv,rdv_specialite,reprise,spe_M0428
+I0322,Je voudrais un rendez-vous pour le retard de langage de mon garçon,nouveau_rdv,rdv_specialite,reprise,spe_G0419
+I0323,"Bonjour, je souhaite prendre rendez-vous pour parler à quelqu'un, je ne vais pas bien moralement",nouveau_rdv,rdv_specialite,reprise,spe_G0415
+I0324,"J'appelle pour un bilan d'orthophonie pour ma fille qui parle peu, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0413
+I0325,Je cherche un créneau pour le suivi de mon traitement chez le psychiatre,nouveau_rdv,rdv_specialite,reprise,spe_G0417
+I0326,Il me faudrait un rendez-vous pour un bilan d'orthophonie pour ma fille qui paarle peu,nouveau_rdv,rdv_specialite,reprise,spe_G0413
+I0327,5ouya lazmou tbib nafsani,nouveau_rdv,rdv_specialite,reprise,spe_M0431
+I0328,Est-ce que je peux venir pour voir un psychologue ?,nouveau_rdv,rdv_specialite,reprise,spe_G0409
+I0329,C'est possible cette semaine pour un psychiatre pour mon frère ?,nouveau_rdv,rdv_specialite,reprise,spe_G0411
+I0330,"weldi ma yetkallemch mli7, n7eb orthophoniste",nouveau_rdv,rdv_specialite,reprise,spe_M0426
+I0331,"jedda 3andha ostéoporose, lazemha tbib",nouveau_rdv,rdv_specialite,reprise,spe_M0456
+I0332,Je voudrais un rendez-vous pour un avis sur mon ostéoporose après la densitométrie,nouveau_rdv,rdv_specialite,reprise,spe_G0439
+I0333,"Ma densitométrie montre une ostéoporose, je dois voir un spécialiste",nouveau_rdv,rdv_specialite,reprise,spe_M0447
+I0334,"3andi polyarthrite, n7eb maw3ed",nouveau_rdv,rdv_specialite,reprise,spe_M0451
+I0335,Il me faudrait un rendez-vous pour un médecin des rhumatismes,nouveau_rdv,rdv_specialite,reprise,spe_G0441
+I0336,n7eb tbib rhumatisme,nouveau_rdv,rdv_specialite,reprise,spe_M0452
+I0337,"Bonjour, c'est pour mon traitement conntre l'ostéoporose",nouveau_rdv,rdv_specialite,reprise,spe_G0443
+I0338,"Bonjour, je souhaite prendre rendez-vous pour un avis sur mon ostéoporose après la densitométrie",nouveau_rdv,rdv_specialite,reprise,spe_G0439
+I0339,"Bonjour, c'est pour un spécialiste des rhumatismes",nouveau_rdv,rdv_specialite,reprise,spe_G0437
+I0340,"Bonjour, je souhaite prendre rendez-vous pour un médeecin des rhumatismes",nouveau_rdv,rdv_specialite,reprise,spe_G0441
+I0341,C'est possible cette semaine pour un spécialiste des rhumatismes ?,nouveau_rdv,rdv_specialite,reprise,spe_G0437
+I0342,n7eb maw3ed m3a tbib el rhumatisme,nouveau_rdv,rdv_specialite,reprise,spe_M0455
+I0343,Est-ce que je peux venir pour mon arthrose ?,nouveau_rdv,rdv_specialite,reprise,spe_G0433
+I0344,"Bonjour, je souhaite prendre rendez-vous pour mon ostéoporose",nouveau_rdv,rdv_specialite,reprise,spe_G0435
+I0345,"ommi 3andha arthrose, n7eb suivi",nouveau_rdv,rdv_specialite,reprise,spe_M0450
+I0346,tbib el boul mawjoud ?,nouveau_rdv,rdv_specialite,reprise,spe_M0312
+I0347,C'est possible ctte semaine pour le suivi de ma prostate ?,nouveau_rdv,rdv_specialite,reprise,spe_G0295
+I0348,"On m'a trouvé des calculs, je voudrais un suivi",nouveau_rdv,rdv_specialite,reprise,spe_M0303
+I0349,bouya lazmou contrôle mta3 el prostate,nouveau_rdv,rdv_specialite,reprise,spe_M0307
+I0350,"J'appelle pour un examen de la vessie par caméra, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0297
+I0351,rajli lazmou spermogramme,nouveau_rdv,rdv_specialite,reprise,spe_M0308
+I0352,"J'appelle pour le contrôle après mes coliques néphrétiques, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0299
+I0353,Je cherche un créneau pour le suivi de ma prostate,nouveau_rdv,rdv_specialite,reprise,spe_G0295
+I0354,Je voudrais un rendez-vous pour une cystoscopie,nouveau_rdv,rdv_specialite,reprise,spe_G0293
+I0355,Il me faudrait un rendez-vous pour un examen de la vessie par caméa,nouveau_rdv,rdv_specialite,reprise,spe_G0297
+I0356,"J'appelle pour une cystoscopie, s'il vous plaît",nouveau_rdv,rdv_specialite,reprise,spe_G0293
+I0357,lazemni cystoscopie,nouveau_rdv,rdv_specialite,reprise,spe_M0311
+I0358,Est-ce que je peux venir pour une échographie de la prostate ?,nouveau_rdv,rdv_specialite,reprise,spe_G0289
+I0359,"Bonjour, c'est pour un spermogramme",nouveau_rdv,rdv_specialite,reprise,spe_G0291
+I0360,"3andi hsat fel kelwa, n7eb suivi",nouveau_rdv,rdv_specialite,reprise,spe_M0306
+I0361,Quels sont les horaires d'ouverture de la clinique ?,info_generale,faq_horaires,faq,faq_F01
+I0362,Êtes-vous ouverts le samedi ou le dimanche ?,info_generale,faq_horaires,faq,faq_F02
+I0363,À quelle heure ouvre le laboratoire d'analyses ?,info_generale,faq_horaires,faq,faq_F03
+I0364,Y a-t-il un médecin de garde ?,info_generale,faq_garde,faq,faq_F04
+I0365,Quel médecin est de garde ce week-end ?,info_generale,faq_garde,faq,faq_F05
+I0366,Quelle est l'adresse de la clinique ?,info_generale,faq_adresse,faq,faq_F06
+I0367,Y a-t-il un parking ?,info_generale,faq_parking,faq,faq_F07
+I0368,Comment venir en transport en commun ?,info_generale,faq_adresse,faq,faq_F08
+I0369,Quel est le numéro de téléphone de l'accueil ?,info_generale,faq_contact,faq,faq_F09
+I0370,Combien coûte une consultation de médecine générale ?,info_generale,faq_tarifs,faq,faq_F10
+I0371,Combien coûte une consultation chez un spécialiste ?,info_generale,faq_tarifs,faq,faq_F11
+I0372,Combien coûte une échographie ou une radio ?,info_generale,faq_tarifs,faq,faq_F12
+I0373,Combien coûte un bilan sanguin ?,info_generale,faq_tarifs,faq,faq_F13
+I0374,La clinique est-elle conventionnée avec la CNAM ?,info_generale,faq_cnam,faq,faq_F14
+I0375,Est-ce que les examens sont remboursés ?,info_generale,faq_cnam,faq,faq_F15
+I0376,Faut-il un accord préalable de la CNAM pour une IRM ?,info_generale,faq_cnam,faq,faq_F16
+I0377,Quels moyens de paiement acceptez-vous ?,info_generale,faq_paiement,faq,faq_F17
+I0378,Faut-il être à jeun pour une prise de sang ?,info_generale,faq_preparation,faq,faq_F18
+I0379,Comment se préparer pour une échographie abdominale ?,info_generale,faq_preparation,faq,faq_F19
+I0380,Que faut-il faire avant une IRM ?,info_generale,faq_preparation,faq,faq_F21
+I0381,Comment se préparer pour une mammographie ?,info_generale,faq_preparation,faq,faq_F22
+I0382,Quels documents faut-il apporter ?,info_generale,faq_documents,faq,faq_F23
+I0383,Faut-il prendre rendez-vous pour une prise de sang ?,info_generale,faq_sans_rdv,faq,faq_F24
+I0384,Combien de temps faut-il attendre pour un rendez-vous ?,info_generale,faq_rendez_vous,faq,faq_F25
+I0385,Que se passe-t-il si j'arrive en retard ?,info_generale,faq_rendez_vous,faq,faq_F26
+I0386,Les médecins parlent-ils arabe ou anglais ?,info_generale,faq_langues,faq,faq_F27
+I0387,Proposez-vous des consultations à domicile ou en ligne ?,info_generale,faq_teleconsultation,faq,faq_F28
+I0388,Y a-t-il une pharmacie ou une cafétéria dans la clinique ?,info_generale,faq_services,faq,faq_F29
+I0389,La clinique est-elle accessible en fauteuil roulant ?,info_generale,faq_accessibilite,faq,faq_F30
+I0390,Quand les résultats d'analyses sont-ils prêts ?,info_generale,faq_delais_resultats,faq,faq_F31
+I0391,Combien de temps durent les examens ?,info_generale,faq_preparation,faq,faq_F32
+I0392,Combien coûtent les soins dentaires ?,info_generale,faq_tarifs,faq,faq_F33
+I0393,Combien je dois payer pour une radio du poignet ?,info_generale,tarifs,reprise,fru_M231
+I0394,Quel est le prix d'un bilan thyroïdien ?,info_generale,tarifs,reprise,fru_M232
+I0395,La séance de kiné est à combien ?,info_generale,tarifs,reprise,fru_M233
+I0396,Une consultation d'ORL coûte combien chez vous ?,info_generale,tarifs,reprise,fru_M234
+I0397,9adech soum el radio mta3 el rkba ?,info_generale,tarifs,reprise,fru_M235
+I0398,el bilan sanguin b9adech ?,info_generale,tarifs,reprise,fru_M236
+I0399,Vous ouvrez à partir de quelle heure le matin ?,info_generale,tarifs,reprise,fru_M237
+I0400,Le centre d'imagerie est ouvert pendant le ramadan ?,info_generale,tarifs,reprise,fru_M238
+I0401,Jusqu'à quelle heure je peux appeler le secrétariat ?,info_generale,tarifs,reprise,fru_M239
+I0402,"Les visites aux patients hospitalisés, c'est à quelle heure ?",info_generale,tarifs,reprise,fru_M240
+I0403,el pharmacie mta3kom t7ell fil lil ?,info_generale,tarifs,reprise,fru_M241
+I0404,el accueil y7ell 9bal el tmanya ?,info_generale,tarifs,reprise,fru_M242
+I0405,Comment on vient chez vous en bus ?,info_generale,tarifs,reprise,fru_M243
+I0406,C'est loin de la gare ?,info_generale,tarifs,reprise,fru_M244
+I0407,Le stationnement est gratuit ?,info_generale,tarifs,reprise,fru_M245
+I0408,famma parking 9rib mel clinique ?,info_generale,tarifs,reprise,fru_M246
+I0409,La CNAM couvre les séances de rééducation ?,info_generale,tarifs,reprise,fru_M247
+I0410,Il faut une prise en charge CNAM avant l'opération ?,info_generale,tarifs,reprise,fru_M248
+I0411,Ma mutuelle prend en charge les lunettes chez vous ?,info_generale,tarifs,reprise,fru_M249
+I0412,Je peux régler la facture sur place après l'examen ?,info_generale,tarifs,reprise,fru_M250
+I0413,Il y a un distributeur de billets dans la clinique ?,info_generale,tarifs,reprise,fru_M251
+I0414,el CNAM t5alles el ta7lil wala la ?,info_generale,tarifs,reprise,fru_M252
+I0415,Je dois venir avec ma carte d'identité ?,info_generale,tarifs,reprise,fru_M253
+I0416,"Mon carnet de santé, je l'apporte ?",info_generale,tarifs,reprise,fru_M254
+I0417,Quels documents pour inscrire un nouveau patient ?,info_generale,tarifs,reprise,fru_M255
+I0418,Il faut les anciennes radios pour le rendez-vous ?,info_generale,tarifs,reprise,fru_M256
+I0419,lazem nji b carte d'identité ?,info_generale,tarifs,reprise,fru_M257
+I0420,La téléconsultation est remboursée ?,info_generale,tarifs,reprise,fru_M258
+I0421,On peut faire le suivi de grossesse en visio ?,info_generale,tarifs,reprise,fru_M259
+I0422,Vous parlez arabe à l'accueil ?,info_generale,tarifs,reprise,fru_M260
+I0423,On peut venir accompagné pour l'examen ?,info_generale,tarifs,reprise,fru_M261
+I0424,Est-ce que je reçois un SMS de rappel ?,info_generale,tarifs,reprise,fru_M262
+I0425,"Le compte rendu, je le récupère le jour même ?",info_generale,tarifs,reprise,fru_M263
+I0426,Je préfère parler à une personne si c'est possible,autre,humain,reprise,fru_M225
+I0427,"Pouvez-vous me passer l'accueil, j'ai une question sur ma facture ?",autre,humain,reprise,fru_M226
+I0428,J'aimerais parler à l'infirmière s'il vous plaît,autre,humain,reprise,fru_M227
+I0429,Est-ce que je peux avoir la secrétaire du docteur ?,autre,humain,reprise,fru_M228
+I0430,Je voudrais parler à quelqu'un pour un dossier administratif,autre,humain,reprise,fru_M229
+I0431,n7eb nahki m3a el accueil 3al facture,autre,humain,reprise,fru_M230
+I0432,J'ai de la fièvre depuis un mois,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_0
+I0433,J'ai des douleurs au genou depuis une semaine,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_0
+I0434,J'ai de la fièvre depuis hier,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_0
+I0435,J'ai des boutons sur le bras depuis hier,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_0
+I0436,J'ai une tache sur la peau depuis trois jours,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_0
+I0437,Mon père a des vertiges depuis hier,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_1
+I0438,Ma femme a une toux qui ne passe pas depuis une semaine,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_1
+I0439,Ma femme a mal à la tête tous les matins depuis hier,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_1
+I0440,Ma mère a de la fièvre depuis un mois,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_1
+I0441,Ma fille a une toux qui ne passe pas depuis un mois,nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_1
+I0442,"J'ai des douleurs au genou, je voudrais voir un médecin",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_2
+I0443,"J'ai des boutons sur le bras, je voudrais voir un médecin",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_2
+I0444,"J'ai mal à la tête tous les matins, je voudrais voir un médecin",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_2
+I0445,"J'ai des vertiges, je voudrais voir un médecin",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_2
+I0446,"J'ai de la fièvre, je voudrais voir un médecin",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_2
+I0447,"Bonjour, mon fils a des boutons sur le bras, il faudrait le faire examiner",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_3
+I0448,"Bonjour, ma femme a des boutons sur le bras, il faudrait le faire examiner",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_3
+I0449,"Bonjour, ma fille a une toux qui ne passe pas, il faudrait le faire examiner",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_3
+I0450,"Bonjour, mon mari a mal à la tête tous les matins, il faudrait le faire examiner",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_3
+I0451,"Bonjour, mon père a une toux qui ne passe pas, il faudrait le faire examiner",nouveau_rdv,rdv_symptomes_gab,gabarit,gab_0_3
+I0452,Mon médecin m'a prescrit une IRM du genou,nouveau_rdv,rdv_prescription,gabarit,gab_1_0
+I0453,Mon médecin m'a prescrit une échographie abdominale,nouveau_rdv,rdv_prescription,gabarit,gab_1_0
+I0454,Mon médecin m'a prescrit un électrocardiogramme,nouveau_rdv,rdv_prescription,gabarit,gab_1_0
+I0455,Mon médecin m'a prescrit une mammographie,nouveau_rdv,rdv_prescription,gabarit,gab_1_0
+I0456,Mon médecin m'a prescrit des séances de rééducation,nouveau_rdv,rdv_prescription,gabarit,gab_1_0
+I0457,On m'a demandé de faire un électrocardiogramme,nouveau_rdv,rdv_prescription,gabarit,gab_1_1
+I0458,On m'a demandé de faire une radio des poumons,nouveau_rdv,rdv_prescription,gabarit,gab_1_1
+I0459,On m'a demandé de faire une mammographie,nouveau_rdv,rdv_prescription,gabarit,gab_1_1
+I0460,On m'a demandé de faire une IRM du genou,nouveau_rdv,rdv_prescription,gabarit,gab_1_1
+I0461,On m'a demandé de faire une coloscopie,nouveau_rdv,rdv_prescription,gabarit,gab_1_1
+I0462,J'ai une ordonnance pour une échographie abdominale,nouveau_rdv,rdv_prescription,gabarit,gab_1_2
+I0463,J'ai une ordonnance pour des séances de rééducation,nouveau_rdv,rdv_prescription,gabarit,gab_1_2
+I0464,J'ai une ordonnance pour un bilan sanguin,nouveau_rdv,rdv_prescription,gabarit,gab_1_2
+I0465,J'ai une ordonnance pour une radio des poumons,nouveau_rdv,rdv_prescription,gabarit,gab_1_2
+I0466,J'ai une ordonnance pour un électrocardiogramme,nouveau_rdv,rdv_prescription,gabarit,gab_1_2
+I0467,Le docteur veut que mon père fasse une échographie abdominale,nouveau_rdv,rdv_prescription,gabarit,gab_1_3
+I0468,Le docteur veut que mon père fasse un bilan sanguin,nouveau_rdv,rdv_prescription,gabarit,gab_1_3
+I0469,Le docteur veut que mon fils fasse une mammographie,nouveau_rdv,rdv_prescription,gabarit,gab_1_3
+I0470,Le docteur veut que ma fille fasse une coloscopie,nouveau_rdv,rdv_prescription,gabarit,gab_1_3
+I0471,Le docteur veut que ma fille fasse des séances de rééducation,nouveau_rdv,rdv_prescription,gabarit,gab_1_3
+I0472,Je voudrais annuler mon rendez-vous de 10 heures,rdv_existant,annuler,gabarit,gab_2_0
+I0473,Il faut que j'annule le rendez-vous de mon fils de samedi matin,rdv_existant,annuler,gabarit,gab_2_1
+I0474,Il faut que j'annule le rendez-vous de mon fils du 12,rdv_existant,annuler,gabarit,gab_2_1
+I0475,Il faut que j'annule le rendez-vous de mon père de 10 heures,rdv_existant,annuler,gabarit,gab_2_1
+I0476,Il faut que j'annule le rendez-vous de ma fille de demain,rdv_existant,annuler,gabarit,gab_2_1
+I0477,Il faut que j'annule le rendez-vous de ma femme de jeudi,rdv_existant,annuler,gabarit,gab_2_1
+I0478,Pouvez-vous annuler ma consultation d'échographie ?,rdv_existant,annuler,gabarit,gab_2_2
+I0479,Pouvez-vous annuler ma consultation de dermatologie ?,rdv_existant,annuler,gabarit,gab_2_2
+I0480,Pouvez-vous annuler ma consultation de prise de sang ?,rdv_existant,annuler,gabarit,gab_2_2
+I0481,Pouvez-vous annuler ma consultation de kiné ?,rdv_existant,annuler,gabarit,gab_2_2
+I0482,Pouvez-vous annuler ma consultation chez l'ophtalmologue ?,rdv_existant,annuler,gabarit,gab_2_2
+I0483,Je dois décommander mon rendez-vous de la semaine prochaine,rdv_existant,annuler,gabarit,gab_2_3
+I0484,Je dois décommander mon rendez-vous de 10 heures,rdv_existant,annuler,gabarit,gab_2_3
+I0485,Je dois décommander mon rendez-vous de demain,rdv_existant,annuler,gabarit,gab_2_3
+I0486,Je dois décommander mon rendez-vous de samedi matin,rdv_existant,annuler,gabarit,gab_2_3
+I0487,Je dois décommander mon rendez-vous de cet après-midi,rdv_existant,annuler,gabarit,gab_2_3
+I0488,"Je préfère annuler, je ne viendrai pas de 10 heures",rdv_existant,annuler,gabarit,gab_2_4
+I0489,"Je préfère annuler, je ne viendrai pas de la semaine prochaine",rdv_existant,annuler,gabarit,gab_2_4
+I0490,"Je préfère annuler, je ne viendrai pas du 12",rdv_existant,annuler,gabarit,gab_2_4
+I0491,"Je préfère annuler, je ne viendrai pas de samedi matin",rdv_existant,annuler,gabarit,gab_2_4
+I0492,"Je préfère annuler, je ne viendrai pas de jeudi",rdv_existant,annuler,gabarit,gab_2_4
+I0493,Merci de supprimer le rendez-vous chez le pédiatre de mon père,rdv_existant,annuler,gabarit,gab_2_5
+I0494,Merci de supprimer le rendez-vous chez l'ophtalmologue de ma mère,rdv_existant,annuler,gabarit,gab_2_5
+I0495,Merci de supprimer le rendez-vous chez le pédiatre de mon mari,rdv_existant,annuler,gabarit,gab_2_5
+I0496,Merci de supprimer le rendez-vous d'échographie de ma fille,rdv_existant,annuler,gabarit,gab_2_5
+I0497,Merci de supprimer le rendez-vous de kiné de mon fils,rdv_existant,annuler,gabarit,gab_2_5
+I0498,Est-ce possible de déplacer mon rendez-vous de jeudi ?,rdv_existant,reporter,gabarit,gab_3_0
+I0499,Est-ce possible de déplacer mon rendez-vous de samedi matin ?,rdv_existant,reporter,gabarit,gab_3_0
+I0500,Est-ce possible de déplacer mon rendez-vous de lundi prochain ?,rdv_existant,reporter,gabarit,gab_3_0
+I0501,Est-ce possible de déplacer mon rendez-vous de 10 heures ?,rdv_existant,reporter,gabarit,gab_3_0
+I0502,Est-ce possible de déplacer mon rendez-vous de cet après-midi ?,rdv_existant,reporter,gabarit,gab_3_0
+I0503,Je voudrais reporter ma séance de kiné,rdv_existant,reporter,gabarit,gab_3_1
+I0504,Je voudrais reporter ma séance de prise de sang,rdv_existant,reporter,gabarit,gab_3_1
+I0505,Je voudrais reporter ma séance chez l'ophtalmologue,rdv_existant,reporter,gabarit,gab_3_1
+I0506,Je voudrais reporter ma séance chez le pédiatre,rdv_existant,reporter,gabarit,gab_3_1
+I0507,Je voudrais reporter ma séance chez le cardiologue,rdv_existant,reporter,gabarit,gab_3_1
+I0508,Pouvez-vous décaler mon rendez-vous à la semaine prochaine ?,rdv_existant,reporter,gabarit,gab_3_2
+I0509,Pouvez-vous décaler mon rendez-vous à vendredi ?,rdv_existant,reporter,gabarit,gab_3_2
+I0510,Pouvez-vous décaler mon rendez-vous à un autre jour ?,rdv_existant,reporter,gabarit,gab_3_2
+I0511,Pouvez-vous décaler mon rendez-vous à l'après-midi ?,rdv_existant,reporter,gabarit,gab_3_2
+I0512,Pouvez-vous décaler mon rendez-vous à plus tard dans le mois ?,rdv_existant,reporter,gabarit,gab_3_2
+I0513,"Mon rendez-vous du 12 ne m'arrange plus, on peut le changer ?",rdv_existant,reporter,gabarit,gab_3_3
+I0514,"Mon rendez-vous de 10 heures ne m'arrange plus, on peut le changer ?",rdv_existant,reporter,gabarit,gab_3_3
+I0515,"Mon rendez-vous de demain ne m'arrange plus, on peut le changer ?",rdv_existant,reporter,gabarit,gab_3_3
+I0516,"Mon rendez-vous de jeudi ne m'arrange plus, on peut le changer ?",rdv_existant,reporter,gabarit,gab_3_3
+I0517,"Mon rendez-vous de lundi prochain ne m'arrange plus, on peut le changer ?",rdv_existant,reporter,gabarit,gab_3_3
+I0518,J'aimerais avancer le rendez-vous chez le dentiste de mon fils,rdv_existant,reporter,gabarit,gab_3_4
+I0519,J'aimerais avancer le rendez-vous de prise de sang de mon père,rdv_existant,reporter,gabarit,gab_3_4
+I0520,J'aimerais avancer le rendez-vous de prise de sang de mon mari,rdv_existant,reporter,gabarit,gab_3_4
+I0521,J'aimerais avancer le rendez-vous de dermatologie de mon fils,rdv_existant,reporter,gabarit,gab_3_4
+I0522,J'aimerais avancer le rendez-vous de kiné de mon mari,rdv_existant,reporter,gabarit,gab_3_4
+I0523,On peut repousser le rendez-vous de jeudi à plus tard dans le mois ?,rdv_existant,reporter,gabarit,gab_3_5
+I0524,On peut repousser le rendez-vous de 10 heures à un autre jour ?,rdv_existant,reporter,gabarit,gab_3_5
+I0525,On peut repousser le rendez-vous de 10 heures à l'après-midi ?,rdv_existant,reporter,gabarit,gab_3_5
+I0526,On peut repousser le rendez-vous de 10 heures au mois prochain ?,rdv_existant,reporter,gabarit,gab_3_5
+I0527,On peut repousser le rendez-vous de demain à plus tard dans le mois ?,rdv_existant,reporter,gabarit,gab_3_5
+I0528,Je voulais confirmer mon rendez-vous du 12,rdv_existant,confirmer,gabarit,gab_4_0
+I0529,Je voulais confirmer mon rendez-vous de samedi matin,rdv_existant,confirmer,gabarit,gab_4_0
+I0530,Je voulais confirmer mon rendez-vous de demain,rdv_existant,confirmer,gabarit,gab_4_0
+I0531,Je voulais confirmer mon rendez-vous de la semaine prochaine,rdv_existant,confirmer,gabarit,gab_4_0
+I0532,Pouvez-vous me rappeler l'heure de mon rendez-vous chez le cardiologue ?,rdv_existant,confirmer,gabarit,gab_4_1
+I0533,Pouvez-vous me rappeler l'heure de mon rendez-vous chez l'ophtalmologue ?,rdv_existant,confirmer,gabarit,gab_4_1
+I0534,Pouvez-vous me rappeler l'heure de mon rendez-vous chez le dentiste ?,rdv_existant,confirmer,gabarit,gab_4_1
+I0535,Pouvez-vous me rappeler l'heure de mon rendez-vous chez le pédiatre ?,rdv_existant,confirmer,gabarit,gab_4_1
+I0536,Pouvez-vous me rappeler l'heure de mon rendez-vous de kiné ?,rdv_existant,confirmer,gabarit,gab_4_1
+I0537,Mon rendez-vous de jeudi est toujours maintenu ?,rdv_existant,confirmer,gabarit,gab_4_2
+I0538,Mon rendez-vous de samedi matin est toujours maintenu ?,rdv_existant,confirmer,gabarit,gab_4_2
+I0539,Mon rendez-vous de demain est toujours maintenu ?,rdv_existant,confirmer,gabarit,gab_4_2
+I0540,Mon rendez-vous de la semaine prochaine est toujours maintenu ?,rdv_existant,confirmer,gabarit,gab_4_2
+I0541,Mon rendez-vous de cet après-midi est toujours maintenu ?,rdv_existant,confirmer,gabarit,gab_4_2
+I0542,À quelle heure est le rendez-vous chez l'ophtalmologue de mon père ?,rdv_existant,confirmer,gabarit,gab_4_3
+I0543,À quelle heure est le rendez-vous d'échographie de ma femme ?,rdv_existant,confirmer,gabarit,gab_4_3
+I0544,À quelle heure est le rendez-vous chez le pédiatre de ma femme ?,rdv_existant,confirmer,gabarit,gab_4_3
+I0545,À quelle heure est le rendez-vous chez le cardiologue de mon père ?,rdv_existant,confirmer,gabarit,gab_4_3
+I0546,À quelle heure est le rendez-vous d'échographie de mon mari ?,rdv_existant,confirmer,gabarit,gab_4_3
+I0547,J'ai oublié la date de mon rendez-vous chez le pédiatre,rdv_existant,confirmer,gabarit,gab_4_4
+I0548,J'ai oublié la date de mon rendez-vous de dermatologie,rdv_existant,confirmer,gabarit,gab_4_4
+I0549,J'ai oublié la date de mon rendez-vous de kiné,rdv_existant,confirmer,gabarit,gab_4_4
+I0550,J'ai oublié la date de mon rendez-vous de prise de sang,rdv_existant,confirmer,gabarit,gab_4_4
+I0551,Je ne retrouve plus le message de confirmation pour mon rendez-vous de la semaine prochaine,rdv_existant,confirmer,gabarit,gab_4_5
+I0552,Je ne retrouve plus le message de confirmation pour mon rendez-vous de 10 heures,rdv_existant,confirmer,gabarit,gab_4_5
+I0553,Je ne retrouve plus le message de confirmation pour mon rendez-vous de cet après-midi,rdv_existant,confirmer,gabarit,gab_4_5
+I0554,Je ne retrouve plus le message de confirmation pour mon rendez-vous du 12,rdv_existant,confirmer,gabarit,gab_4_5
+I0555,Je ne retrouve plus le message de confirmation pour mon rendez-vous de samedi matin,rdv_existant,confirmer,gabarit,gab_4_5
+I0556,Je ne pourrai pas venir à mon rendez-vous de samedi matin,rdv_existant,empechement,gabarit,gab_5_0
+I0557,Je ne pourrai pas venir à mon rendez-vous de lundi prochain,rdv_existant,empechement,gabarit,gab_5_0
+I0558,Je ne pourrai pas venir à mon rendez-vous de la semaine prochaine,rdv_existant,empechement,gabarit,gab_5_0
+I0559,Je ne pourrai pas venir à mon rendez-vous de jeudi,rdv_existant,empechement,gabarit,gab_5_0
+I0560,Je ne pourrai pas venir à mon rendez-vous du 12,rdv_existant,empechement,gabarit,gab_5_0
+I0561,Je vais être en retard à mon rendez-vous chez l'ophtalmologue,rdv_existant,empechement,gabarit,gab_5_1
+I0562,Je vais être en retard à mon rendez-vous chez le cardiologue,rdv_existant,empechement,gabarit,gab_5_1
+I0563,Je vais être en retard à mon rendez-vous d'échographie,rdv_existant,empechement,gabarit,gab_5_1
+I0564,Je vais être en retard à mon rendez-vous de kiné,rdv_existant,empechement,gabarit,gab_5_1
+I0565,Je vais être en retard à mon rendez-vous chez le pédiatre,rdv_existant,empechement,gabarit,gab_5_1
+I0566,Mon mari ne pourra pas être là pour le rendez-vous de lundi prochain,rdv_existant,empechement,gabarit,gab_5_2
+I0567,Mon mari ne pourra pas être là pour le rendez-vous de la semaine prochaine,rdv_existant,empechement,gabarit,gab_5_2
+I0568,Mon mari ne pourra pas être là pour le rendez-vous de cet après-midi,rdv_existant,empechement,gabarit,gab_5_2
+I0569,Ma fille ne pourra pas être là pour le rendez-vous du 12,rdv_existant,empechement,gabarit,gab_5_2
+I0570,Mon père ne pourra pas être là pour le rendez-vous du 12,rdv_existant,empechement,gabarit,gab_5_2
+I0571,J'ai un empêchement pour mon rendez-vous de la semaine prochaine,rdv_existant,empechement,gabarit,gab_5_3
+I0572,J'ai un empêchement pour mon rendez-vous de demain,rdv_existant,empechement,gabarit,gab_5_3
+I0573,J'ai un empêchement pour mon rendez-vous de jeudi,rdv_existant,empechement,gabarit,gab_5_3
+I0574,J'ai un empêchement pour mon rendez-vous de lundi prochain,rdv_existant,empechement,gabarit,gab_5_3
+I0575,J'ai un empêchement pour mon rendez-vous du 12,rdv_existant,empechement,gabarit,gab_5_3
+I0576,Il faut décaler l'analyse d'urine de ma mère à la semaine prochaine,rdv_existant,reporter_examen,gabarit,gab_6_0
+I0577,Il faut décaler l'échographie de mon mari à l'après-midi,rdv_existant,reporter_examen,gabarit,gab_6_0
+I0578,Il faut décaler l'analyse d'urine de mon mari à plus tard dans le mois,rdv_existant,reporter_examen,gabarit,gab_6_0
+I0579,Il faut décaler le bilan thyroïdien de mon père à plus tard dans le mois,rdv_existant,reporter_examen,gabarit,gab_6_0
+I0580,Il faut décaler l'IRM de ma fille à un autre jour,rdv_existant,reporter_examen,gabarit,gab_6_0
+I0581,Je voudrais déplacer la séance de kiné de ma fille à l'après-midi,rdv_existant,reporter_examen,gabarit,gab_6_1
+I0582,Je voudrais déplacer la séance de kiné de ma mère à plus tard dans le mois,rdv_existant,reporter_examen,gabarit,gab_6_1
+I0583,Je voudrais déplacer la séance de kiné de mon fils à vendredi,rdv_existant,reporter_examen,gabarit,gab_6_1
+I0584,Je voudrais déplacer la séance de kiné de ma fille à vendredi,rdv_existant,reporter_examen,gabarit,gab_6_1
+I0585,Je voudrais déplacer la séance de kiné de mon père à la semaine prochaine,rdv_existant,reporter_examen,gabarit,gab_6_1
+I0586,On peut remettre la prise de sang de ma mère à vendredi ?,rdv_existant,reporter_examen,gabarit,gab_6_2
+I0587,On peut remettre le bilan thyroïdien de ma femme à un autre jour ?,rdv_existant,reporter_examen,gabarit,gab_6_2
+I0588,On peut remettre l'analyse d'urine de mon fils à plus tard dans le mois ?,rdv_existant,reporter_examen,gabarit,gab_6_2
+I0589,On peut remettre l'IRM de ma mère à la semaine prochaine ?,rdv_existant,reporter_examen,gabarit,gab_6_2
+I0590,On peut remettre la radio de mon fils à plus tard dans le mois ?,rdv_existant,reporter_examen,gabarit,gab_6_2
+I0591,"Annulez la radio de demain, s'il vous plaît",rdv_existant,reporter_examen,gabarit,gab_6_3
+I0592,"Annulez l'échographie de cet après-midi, s'il vous plaît",rdv_existant,reporter_examen,gabarit,gab_6_3
+I0593,"Annulez la radio de jeudi, s'il vous plaît",rdv_existant,reporter_examen,gabarit,gab_6_3
+I0594,"Annulez l'analyse d'urine du 12, s'il vous plaît",rdv_existant,reporter_examen,gabarit,gab_6_3
+I0595,"Annulez le bilan thyroïdien de la semaine prochaine, s'il vous plaît",rdv_existant,reporter_examen,gabarit,gab_6_3
+I0596,Vous êtes ouverts le samedi ?,info_generale,horaires,gabarit,gab_7_0
+I0597,Vous êtes ouverts le soir ?,info_generale,horaires,gabarit,gab_7_0
+I0598,Vous êtes ouverts les jours fériés ?,info_generale,horaires,gabarit,gab_7_0
+I0599,Vous êtes ouverts pendant le ramadan ?,info_generale,horaires,gabarit,gab_7_0
+I0600,Quels sont les horaires de le laboratoire ?,info_generale,horaires,gabarit,gab_7_1
+I0601,Quels sont les horaires de la radiologie ?,info_generale,horaires,gabarit,gab_7_1
+I0602,Quels sont les horaires de l'accueil ?,info_generale,horaires,gabarit,gab_7_1
+I0603,Quels sont les horaires de le service de kiné ?,info_generale,horaires,gabarit,gab_7_1
+I0604,Quels sont les horaires de la pharmacie de la clinique ?,info_generale,horaires,gabarit,gab_7_1
+I0605,À quelle heure ouvre l'accueil ?,info_generale,horaires,gabarit,gab_7_2
+I0606,À quelle heure ouvre la pharmacie de la clinique ?,info_generale,horaires,gabarit,gab_7_2
+I0607,À quelle heure ouvre le service de kiné ?,info_generale,horaires,gabarit,gab_7_2
+I0608,À quelle heure ouvre la radiologie ?,info_generale,horaires,gabarit,gab_7_2
+I0609,À quelle heure ouvre le laboratoire ?,info_generale,horaires,gabarit,gab_7_2
+I0610,Est-ce que la radiologie ferme à midi ?,info_generale,horaires,gabarit,gab_7_3
+I0611,Est-ce que le laboratoire ferme à midi ?,info_generale,horaires,gabarit,gab_7_3
+I0612,Est-ce que le service de kiné ferme à midi ?,info_generale,horaires,gabarit,gab_7_3
+I0613,Est-ce que l'accueil ferme à midi ?,info_generale,horaires,gabarit,gab_7_3
+I0614,Est-ce que la pharmacie de la clinique ferme à midi ?,info_generale,horaires,gabarit,gab_7_3
+I0615,Combien coûte un bilan sanguin complet ?,info_generale,tarifs,gabarit,gab_8_0
+I0616,Combien coûte un détartrage ?,info_generale,tarifs,gabarit,gab_8_0
+I0617,Combien coûte une échographie ?,info_generale,tarifs,gabarit,gab_8_0
+I0618,Combien coûte une séance de kiné ?,info_generale,tarifs,gabarit,gab_8_0
+I0619,Quel est le tarif pour un détartrage ?,info_generale,tarifs,gabarit,gab_8_1
+I0620,Quel est le tarif pour une échographie ?,info_generale,tarifs,gabarit,gab_8_1
+I0621,Quel est le tarif pour un bilan sanguin complet ?,info_generale,tarifs,gabarit,gab_8_1
+I0622,Quel est le tarif pour une consultation de cardiologie ?,info_generale,tarifs,gabarit,gab_8_1
+I0623,Quel est le tarif pour une séance de kiné ?,info_generale,tarifs,gabarit,gab_8_1
+I0624,"C'est combien chez vous, un détartrage ?",info_generale,tarifs,gabarit,gab_8_2
+I0625,"C'est combien chez vous, un bilan sanguin complet ?",info_generale,tarifs,gabarit,gab_8_2
+I0626,"C'est combien chez vous, une radio du thorax ?",info_generale,tarifs,gabarit,gab_8_2
+I0627,"C'est combien chez vous, une séance de kiné ?",info_generale,tarifs,gabarit,gab_8_2
+I0628,"C'est combien chez vous, une échographie ?",info_generale,tarifs,gabarit,gab_8_2
+I0629,Je peux payer par carte pour une consultation de cardiologie ?,info_generale,tarifs,gabarit,gab_8_3
+I0630,Je peux payer par carte pour une échographie ?,info_generale,tarifs,gabarit,gab_8_3
+I0631,Je peux payer par carte pour une séance de kiné ?,info_generale,tarifs,gabarit,gab_8_3
+I0632,Je peux payer par carte pour une radio du thorax ?,info_generale,tarifs,gabarit,gab_8_3
+I0633,Je peux payer par carte pour un bilan sanguin complet ?,info_generale,tarifs,gabarit,gab_8_3
+I0634,Vous acceptez les assurances privées ?,info_generale,cnam,gabarit,gab_9_0
+I0635,Vous acceptez la carte de soins ?,info_generale,cnam,gabarit,gab_9_0
+I0636,Vous acceptez les mutuelles ?,info_generale,cnam,gabarit,gab_9_0
+I0637,Est-ce que une échographie est remboursé par les assurances privées ?,info_generale,cnam,gabarit,gab_9_1
+I0638,Est-ce que une échographie est remboursé par les mutuelles ?,info_generale,cnam,gabarit,gab_9_1
+I0639,Est-ce que une consultation de cardiologie est remboursé par la CNAM ?,info_generale,cnam,gabarit,gab_9_1
+I0640,Est-ce que un détartrage est remboursé par les mutuelles ?,info_generale,cnam,gabarit,gab_9_1
+I0641,Est-ce que une radio du thorax est remboursé par les mutuelles ?,info_generale,cnam,gabarit,gab_9_1
+I0642,Il faut un accord préalable de les mutuelles pour un bilan sanguin complet ?,info_generale,cnam,gabarit,gab_9_2
+I0643,Il faut un accord préalable de la carte de soins pour un détartrage ?,info_generale,cnam,gabarit,gab_9_2
+I0644,Il faut un accord préalable de les assurances privées pour un bilan sanguin complet ?,info_generale,cnam,gabarit,gab_9_2
+I0645,Il faut un accord préalable de les assurances privées pour une séance de kiné ?,info_generale,cnam,gabarit,gab_9_2
+I0646,Il faut un accord préalable de les assurances privées pour un détartrage ?,info_generale,cnam,gabarit,gab_9_2
+I0647,Comment venir à la clinique en métro ?,info_generale,acces,gabarit,gab_10_0
+I0648,Comment venir à la clinique en voiture ?,info_generale,acces,gabarit,gab_10_0
+I0649,Comment venir à la clinique en bus ?,info_generale,acces,gabarit,gab_10_0
+I0650,Comment venir à la clinique en taxi ?,info_generale,acces,gabarit,gab_10_0
+I0651,Il y a une place pour se garer quand on vient en métro ?,info_generale,acces,gabarit,gab_10_1
+I0652,Il y a une place pour se garer quand on vient en voiture ?,info_generale,acces,gabarit,gab_10_1
+I0653,Il y a une place pour se garer quand on vient en bus ?,info_generale,acces,gabarit,gab_10_1
+I0654,Il y a une place pour se garer quand on vient en taxi ?,info_generale,acces,gabarit,gab_10_1
+I0655,"Quelle est l'adresse exacte, je viens en métro ?",info_generale,acces,gabarit,gab_10_2
+I0656,"Quelle est l'adresse exacte, je viens en taxi ?",info_generale,acces,gabarit,gab_10_2
+I0657,"Quelle est l'adresse exacte, je viens en voiture ?",info_generale,acces,gabarit,gab_10_2
+I0658,"Quelle est l'adresse exacte, je viens en bus ?",info_generale,acces,gabarit,gab_10_2
+I0659,Faut-il être à jeun pour une coloscopie ?,info_generale,preparation,gabarit,gab_11_0
+I0660,Faut-il être à jeun pour une IRM ?,info_generale,preparation,gabarit,gab_11_0
+I0661,Faut-il être à jeun pour une mammographie ?,info_generale,preparation,gabarit,gab_11_0
+I0662,Faut-il être à jeun pour une échographie abdominale ?,info_generale,preparation,gabarit,gab_11_0
+I0663,Faut-il être à jeun pour un bilan lipidique ?,info_generale,preparation,gabarit,gab_11_0
+I0664,Qu'est-ce que je dois apporter le jour de un bilan lipidique ?,info_generale,preparation,gabarit,gab_11_1
+I0665,Qu'est-ce que je dois apporter le jour de une mammographie ?,info_generale,preparation,gabarit,gab_11_1
+I0666,Qu'est-ce que je dois apporter le jour de une IRM ?,info_generale,preparation,gabarit,gab_11_1
+I0667,Qu'est-ce que je dois apporter le jour de une échographie abdominale ?,info_generale,preparation,gabarit,gab_11_1
+I0668,Qu'est-ce que je dois apporter le jour de une coloscopie ?,info_generale,preparation,gabarit,gab_11_1
+I0669,Comment se préparer avant une mammographie ?,info_generale,preparation,gabarit,gab_11_2
+I0670,Comment se préparer avant une coloscopie ?,info_generale,preparation,gabarit,gab_11_2
+I0671,Comment se préparer avant un bilan lipidique ?,info_generale,preparation,gabarit,gab_11_2
+I0672,Comment se préparer avant une IRM ?,info_generale,preparation,gabarit,gab_11_2
+I0673,Comment se préparer avant une échographie abdominale ?,info_generale,preparation,gabarit,gab_11_2
+I0674,Je dois arrêter de manger combien de temps avant une mammographie ?,info_generale,preparation,gabarit,gab_11_3
+I0675,Je dois arrêter de manger combien de temps avant un bilan lipidique ?,info_generale,preparation,gabarit,gab_11_3
+I0676,Je dois arrêter de manger combien de temps avant une échographie abdominale ?,info_generale,preparation,gabarit,gab_11_3
+I0677,Je dois arrêter de manger combien de temps avant une IRM ?,info_generale,preparation,gabarit,gab_11_3
+I0678,Je dois arrêter de manger combien de temps avant une coloscopie ?,info_generale,preparation,gabarit,gab_11_3
+I0679,Je dois venir à jeun pour une IRM ?,info_generale,preparation,gabarit,gab_11_4
+I0680,Je dois venir à jeun pour une échographie ?,info_generale,preparation,gabarit,gab_11_4
+I0681,Je dois venir à jeun pour une radio ?,info_generale,preparation,gabarit,gab_11_4
+I0682,Je dois venir à jeun pour une prise de sang ?,info_generale,preparation,gabarit,gab_11_4
+I0683,Je dois venir à jeun pour une analyse d'urine ?,info_generale,preparation,gabarit,gab_11_4
+I0684,Les résultats pour une échographie sont prêts en combien de temps ?,info_generale,delais,gabarit,gab_12_0
+I0685,Les résultats pour une analyse d'urine sont prêts en combien de temps ?,info_generale,delais,gabarit,gab_12_0
+I0686,Les résultats pour une radio sont prêts en combien de temps ?,info_generale,delais,gabarit,gab_12_0
+I0687,Les résultats pour une IRM sont prêts en combien de temps ?,info_generale,delais,gabarit,gab_12_0
+I0688,Les résultats pour une prise de sang sont prêts en combien de temps ?,info_generale,delais,gabarit,gab_12_0
+I0689,Il faut attendre combien de jours pour avoir les résultats après une IRM ?,info_generale,delais,gabarit,gab_12_1
+I0690,Il faut attendre combien de jours pour avoir les résultats après une analyse d'urine ?,info_generale,delais,gabarit,gab_12_1
+I0691,Il faut attendre combien de jours pour avoir les résultats après une radio ?,info_generale,delais,gabarit,gab_12_1
+I0692,Il faut attendre combien de jours pour avoir les résultats après un bilan thyroïdien ?,info_generale,delais,gabarit,gab_12_1
+I0693,Il faut attendre combien de jours pour avoir les résultats après une échographie ?,info_generale,delais,gabarit,gab_12_1
+I0694,On peut venir sans rendez-vous pour une IRM ?,info_generale,delais,gabarit,gab_12_2
+I0695,On peut venir sans rendez-vous pour une radio ?,info_generale,delais,gabarit,gab_12_2
+I0696,On peut venir sans rendez-vous pour un bilan thyroïdien ?,info_generale,delais,gabarit,gab_12_2
+I0697,On peut venir sans rendez-vous pour une prise de sang ?,info_generale,delais,gabarit,gab_12_2
+I0698,On peut venir sans rendez-vous pour une analyse d'urine ?,info_generale,delais,gabarit,gab_12_2
+I0699,Est-ce que c'est grave d'avoir une tache sur la peau ?,autre,gravite,gabarit,gab_13_0
+I0700,Est-ce que c'est grave d'avoir des douleurs au genou ?,autre,gravite,gabarit,gab_13_0
+I0701,Est-ce que c'est grave d'avoir une toux qui ne passe pas ?,autre,gravite,gabarit,gab_13_0
+I0702,Est-ce que c'est grave d'avoir mal à la tête tous les matins ?,autre,gravite,gabarit,gab_13_0
+I0703,Est-ce que c'est grave d'avoir des vertiges ?,autre,gravite,gabarit,gab_13_0
+I0704,"J'ai des vertiges, je dois m'inquiéter ?",autre,gravite,gabarit,gab_13_1
+I0705,"J'ai une tache sur la peau, je dois m'inquiéter ?",autre,gravite,gabarit,gab_13_1
+I0706,"J'ai de la fièvre, je dois m'inquiéter ?",autre,gravite,gabarit,gab_13_1
+I0707,"J'ai des douleurs au genou, je dois m'inquiéter ?",autre,gravite,gabarit,gab_13_1
+I0708,"J'ai mal à la tête tous les matins, je dois m'inquiéter ?",autre,gravite,gabarit,gab_13_1
+I0709,"Vous pensez que des boutons sur le bras, c'est dangereux ?",autre,gravite,gabarit,gab_13_2
+I0710,"Vous pensez que des douleurs au genou, c'est dangereux ?",autre,gravite,gabarit,gab_13_2
+I0711,"Vous pensez que une toux qui ne passe pas, c'est dangereux ?",autre,gravite,gabarit,gab_13_2
+I0712,"Vous pensez que de la fièvre, c'est dangereux ?",autre,gravite,gabarit,gab_13_2
+I0713,"Vous pensez que une tache sur la peau, c'est dangereux ?",autre,gravite,gabarit,gab_13_2
+I0714,C'est normal d'avoir mal à la tête tous les matins après l'opération ?,autre,gravite,gabarit,gab_13_3
+I0715,C'est normal d'avoir de la fièvre après la prise de sang ?,autre,gravite,gabarit,gab_13_3
+I0716,C'est normal d'avoir mal à la tête tous les matins après la prise de sang ?,autre,gravite,gabarit,gab_13_3
+I0717,C'est normal d'avoir de la fièvre après la séance de kiné ?,autre,gravite,gabarit,gab_13_3
+I0718,C'est normal d'avoir des boutons sur le bras après la séance de kiné ?,autre,gravite,gabarit,gab_13_3
+I0719,Quel médicament je peux prendre quand j'ai des boutons sur le bras ?,autre,medicament,gabarit,gab_14_0
+I0720,Quel médicament je peux prendre quand j'ai mal à la tête tous les matins ?,autre,medicament,gabarit,gab_14_0
+I0721,Quel médicament je peux prendre quand j'ai de la fièvre ?,autre,medicament,gabarit,gab_14_0
+I0722,Quel médicament je peux prendre quand j'ai des vertiges ?,autre,medicament,gabarit,gab_14_0
+I0723,Quel médicament je peux prendre quand j'ai une tache sur la peau ?,autre,medicament,gabarit,gab_14_0
+I0724,Je peux prendre du paracétamol avec mon traitement ?,autre,medicament,gabarit,gab_14_1
+I0725,Je peux prendre du sirop pour la toux avec mon traitement ?,autre,medicament,gabarit,gab_14_1
+I0726,Je peux prendre du antibiotique avec mon traitement ?,autre,medicament,gabarit,gab_14_1
+I0727,Je peux prendre du Doliprane avec mon traitement ?,autre,medicament,gabarit,gab_14_1
+I0728,Je peux prendre du ibuprofène avec mon traitement ?,autre,medicament,gabarit,gab_14_1
+I0729,Quelle dose de antibiotique pour un enfant de six ans ?,autre,medicament,gabarit,gab_14_2
+I0730,Quelle dose de ibuprofène pour un enfant de six ans ?,autre,medicament,gabarit,gab_14_2
+I0731,Quelle dose de Doliprane pour un enfant de six ans ?,autre,medicament,gabarit,gab_14_2
+I0732,Quelle dose de sirop pour la toux pour un enfant de six ans ?,autre,medicament,gabarit,gab_14_2
+I0733,Quelle dose de paracétamol pour un enfant de six ans ?,autre,medicament,gabarit,gab_14_2
+I0734,Est-ce que je dois arrêter mon traitement avant l'extraction de la dent ?,autre,medicament,gabarit,gab_14_3
+I0735,Est-ce que je dois arrêter mon traitement avant le vaccin ?,autre,medicament,gabarit,gab_14_3
+I0736,Est-ce que je dois arrêter mon traitement avant l'opération ?,autre,medicament,gabarit,gab_14_3
+I0737,Est-ce que je dois arrêter mon traitement avant la séance de kiné ?,autre,medicament,gabarit,gab_14_3
+I0738,Est-ce que je dois arrêter mon traitement avant la prise de sang ?,autre,medicament,gabarit,gab_14_3
+I0739,"D'après vous, une tache sur la peau, ça vient de quoi ?",autre,diagnostic,gabarit,gab_15_0
+I0740,"D'après vous, mal à la tête tous les matins, ça vient de quoi ?",autre,diagnostic,gabarit,gab_15_0
+I0741,"D'après vous, des douleurs au genou, ça vient de quoi ?",autre,diagnostic,gabarit,gab_15_0
+I0742,"D'après vous, des vertiges, ça vient de quoi ?",autre,diagnostic,gabarit,gab_15_0
+I0743,"D'après vous, une toux qui ne passe pas, ça vient de quoi ?",autre,diagnostic,gabarit,gab_15_0
+I0744,"Ça peut être de l'anémie, à votre avis ?",autre,diagnostic,gabarit,gab_15_1
+I0745,"Ça peut être une entorse, à votre avis ?",autre,diagnostic,gabarit,gab_15_1
+I0746,"Ça peut être un ulcère, à votre avis ?",autre,diagnostic,gabarit,gab_15_1
+I0747,"Ça peut être une sinusite, à votre avis ?",autre,diagnostic,gabarit,gab_15_1
+I0748,"Ça peut être une allergie, à votre avis ?",autre,diagnostic,gabarit,gab_15_1
+I0749,"Mon fils a une toux qui ne passe pas, c'est une allergie ?",autre,diagnostic,gabarit,gab_15_2
+I0750,"Mon fils a mal à la tête tous les matins, c'est de l'anémie ?",autre,diagnostic,gabarit,gab_15_2
+I0751,"Mon fils a une tache sur la peau, c'est une entorse ?",autre,diagnostic,gabarit,gab_15_2
+I0752,"Mon fils a des douleurs au genou, c'est un ulcère ?",autre,diagnostic,gabarit,gab_15_2
+I0753,"Mon fils a de la fièvre, c'est une sinusite ?",autre,diagnostic,gabarit,gab_15_2
+I0754,Je voudrais connaître les résultats de mon échographie,autre,resultats,gabarit,gab_16_0
+I0755,Je voudrais connaître les résultats de mon analyse d'urine,autre,resultats,gabarit,gab_16_0
+I0756,Je voudrais connaître les résultats de ma radio,autre,resultats,gabarit,gab_16_0
+I0757,Je voudrais connaître les résultats de mon IRM,autre,resultats,gabarit,gab_16_0
+I0758,Je voudrais connaître les résultats de ma prise de sang,autre,resultats,gabarit,gab_16_0
+I0759,Pouvez-vous m'expliquer ce que disent les résultats de ma prise de sang ?,autre,resultats,gabarit,gab_16_1
+I0760,Pouvez-vous m'expliquer ce que disent les résultats de ma radio ?,autre,resultats,gabarit,gab_16_1
+I0761,Pouvez-vous m'expliquer ce que disent les résultats de mon analyse d'urine ?,autre,resultats,gabarit,gab_16_1
+I0762,Pouvez-vous m'expliquer ce que disent les résultats de mon échographie ?,autre,resultats,gabarit,gab_16_1
+I0763,Pouvez-vous m'expliquer ce que disent les résultats de mon bilan thyroïdien ?,autre,resultats,gabarit,gab_16_1
+I0764,Les résultats de mon bilan thyroïdien sont bons ?,autre,resultats,gabarit,gab_16_2
+I0765,Les résultats de mon analyse d'urine sont bons ?,autre,resultats,gabarit,gab_16_2
+I0766,Les résultats de mon IRM sont bons ?,autre,resultats,gabarit,gab_16_2
+I0767,Les résultats de mon échographie sont bons ?,autre,resultats,gabarit,gab_16_2
+I0768,Les résultats de ma radio sont bons ?,autre,resultats,gabarit,gab_16_2
+I0769,Je voudrais parler à la responsable,autre,humain,gabarit,gab_17_0
+I0770,Je voudrais parler à quelqu'un de l'accueil,autre,humain,gabarit,gab_17_0
+I0771,Je voudrais parler à le service administratif,autre,humain,gabarit,gab_17_0
+I0772,Je voudrais parler à un conseiller,autre,humain,gabarit,gab_17_0
+I0773,Je voudrais parler à l'infirmière,autre,humain,gabarit,gab_17_0
+I0774,Passez-moi l'infirmière s'il vous plaît,autre,humain,gabarit,gab_17_1
+I0775,Passez-moi quelqu'un de l'accueil s'il vous plaît,autre,humain,gabarit,gab_17_1
+I0776,Passez-moi la secrétaire s'il vous plaît,autre,humain,gabarit,gab_17_1
+I0777,Passez-moi la responsable s'il vous plaît,autre,humain,gabarit,gab_17_1
+I0778,Passez-moi le service administratif s'il vous plaît,autre,humain,gabarit,gab_17_1
+I0779,Est-ce que je peux avoir un conseiller au téléphone ?,autre,humain,gabarit,gab_17_2
+I0780,Est-ce que je peux avoir la responsable au téléphone ?,autre,humain,gabarit,gab_17_2
+I0781,Est-ce que je peux avoir la secrétaire au téléphone ?,autre,humain,gabarit,gab_17_2
+I0782,Est-ce que je peux avoir l'infirmière au téléphone ?,autre,humain,gabarit,gab_17_2
+I0783,Est-ce que je peux avoir le service administratif au téléphone ?,autre,humain,gabarit,gab_17_2
+I0784,J'ai besoin d'une attestation de présence,autre,administratif,gabarit,gab_18_0
+I0785,J'ai besoin d'une attestation de soins pour mon employeur,autre,administratif,gabarit,gab_18_0
+I0786,J'ai besoin d'une attestation de séjour,autre,administratif,gabarit,gab_18_0
+I0787,J'ai besoin d'une attestation de paiement,autre,administratif,gabarit,gab_18_0
+I0788,Je voudrais faire une réclamation au sujet de mon mari,autre,administratif,gabarit,gab_18_1
+I0789,Je voudrais faire une réclamation au sujet de mon père,autre,administratif,gabarit,gab_18_1
+I0790,Je voudrais faire une réclamation au sujet de mon fils,autre,administratif,gabarit,gab_18_1
+I0791,Je voudrais faire une réclamation au sujet de ma femme,autre,administratif,gabarit,gab_18_1
+I0792,Je voudrais faire une réclamation au sujet de ma fille,autre,administratif,gabarit,gab_18_1
+I0793,J'ai oublié mon téléphone dans la salle d'attente,autre,administratif,gabarit,gab_18_2
+I0794,J'ai oublié mon parapluie dans la salle d'attente,autre,administratif,gabarit,gab_18_2
+I0795,J'ai oublié mon porte-monnaie dans la salle d'attente,autre,administratif,gabarit,gab_18_2
+I0796,Je voudrais prendre des nouvelles de mon mari qui est hospitalisé chez vous,autre,administratif,gabarit,gab_18_3
+I0797,Je voudrais prendre des nouvelles de ma mère qui est hospitalisé chez vous,autre,administratif,gabarit,gab_18_3
+I0798,Je voudrais prendre des nouvelles de mon fils qui est hospitalisé chez vous,autre,administratif,gabarit,gab_18_3
+I0799,Je voudrais prendre des nouvelles de ma femme qui est hospitalisé chez vous,autre,administratif,gabarit,gab_18_3
+I0800,Je voudrais prendre des nouvelles de ma fille qui est hospitalisé chez vous,autre,administratif,gabarit,gab_18_3
+I0801,"Je vous appelle pour une candidature, vous recrutez l'accueil ?",autre,administratif,gabarit,gab_18_4
+I0802,"Je vous appelle pour une candidature, vous recrutez la pharmacie de la clinique ?",autre,administratif,gabarit,gab_18_4
+I0803,"Je vous appelle pour une candidature, vous recrutez la radiologie ?",autre,administratif,gabarit,gab_18_4
+I0804,"Je vous appelle pour une candidature, vous recrutez le laboratoire ?",autre,administratif,gabarit,gab_18_4
+I0805,"Je vous appelle pour une candidature, vous recrutez le service de kiné ?",autre,administratif,gabarit,gab_18_4
+I0806,"Bonjour, finalement je n'aurai pas besoin de mon rendez-vous, vous pouvez le libérer",rdv_existant,annuler,manuel,lib_0
+I0807,"Je suis en déplacement ce jour-là, il faudrait trouver une autre date pour mon rendez-vous",rdv_existant,reporter,manuel,lib_1
+I0808,"J'ai reçu un SMS de rappel mais je ne suis pas sûr du jour, vous pouvez vérifier ?",rdv_existant,confirmer,manuel,lib_2
+I0809,"Ma voiture est en panne, je n'arriverai pas à l'heure ce matin",rdv_existant,empechement,manuel,lib_3
+I0810,nheb nalghi el maw3ed mta3 ghodwa,rdv_existant,annuler,manuel,lib_5
+I0811,La clinique est près de quelle station ?,info_generale,acces,manuel,lib_6
+I0812,Vous faites les consultations à distance par vidéo ?,info_generale,divers,manuel,lib_8
+I0813,Il y a un ascenseur pour les personnes en fauteuil roulant ?,info_generale,divers,manuel,lib_9
+I0814,Vous avez un numéro WhatsApp pour vous écrire ?,info_generale,divers,manuel,lib_10
+I0815,Les enfants peuvent-ils accompagner les parents dans la salle d'attente ?,info_generale,divers,manuel,lib_11
+I0816,"Je ne veux pas parler à un robot, je veux une vraie personne",autre,humain,manuel,lib_12
+I0817,n7eb nahki m3a 3abd mel accueil,autre,humain,manuel,lib_13
+I0818,"Je suis livreur, je cherche l'entrée de service de la clinique",autre,administratif,manuel,lib_14
+I0819,"Mon père a de la tension depuis ce matin, ça peut attendre lundi ?",autre,gravite,manuel,lib_16
+I0820,"Le docteur m'a prescrit un sirop, je le prends avant ou après manger ?",autre,medicament,manuel,lib_17

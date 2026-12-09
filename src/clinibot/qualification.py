@@ -149,6 +149,8 @@ REGLES: dict[str, list[tuple[str, int]]] = {
         (r"\w*موعد\w*|\w*نحب\w*|\w*حجز\w*|\w*اريد\w*", 2),
     ],
 }
+# Compréhension de dict imbriquée : pour chaque branche b, chaque motif m est compilé UNE fois
+# en regex (avec ses \b) et gardé avec son poids p → {branche: [(regex, poids), …]}.
 _REGEX = {b: [(compiler([m]), p) for m, p in regles] for b, regles in REGLES.items()}
 
 
@@ -164,16 +166,18 @@ def _charger_gazetteer() -> list[str]:
         for fichier, col in (("specialites.csv", "mots_cles"), ("catalogue.csv", "mots_cles")):
             with open(d / fichier, encoding="utf-8") as f:
                 for r in csv.DictReader(f):
+                    # Les mots-clés d'une ligne sont séparés par « ; » ; update ajoute tout l'ensemble.
                     mots.update(normaliser(m) for m in r[col].split(";"))
     except FileNotFoundError:
-        pass
+        pass   # catalogue absent (tests isolés) : la qualification marche sans le gazetteer
     # on garde les sigles de 3 lettres (IRM, ECG, OCT, DIU, psy) mais pas les mots
     # trop généraux qui apparaissent aussi hors demande de rendez-vous
     return sorted(m for m in mots if len(m) >= 3 and m not in {"femme", "enfant", "consultation"})
 
 
 _MOTS_CATALOGUE = _charger_gazetteer()
-_GAZETTEER = compiler([m.replace(" ", r"\s") for m in _MOTS_CATALOGUE]) if _MOTS_CATALOGUE else None
+# Un mot-clé de plusieurs mots (« prise de sang ») : l'espace devient \s dans la regex.
+_GAZETTEER =compiler([m.replace(" ", r"\s") for m in _MOTS_CATALOGUE]) if _MOTS_CATALOGUE else None
 
 # Réponses courtes à la question fermée (« un », « le deuxième », « info »…)
 _CHOIX_FERME = {
@@ -186,27 +190,39 @@ _CHOIX_FERME = {
 
 @dataclass
 class Qualification:
-    branche: str                               # une des BRANCHES, ou "inconnue"
+    """Branche retenue pour une phrase, avec les scores et les motifs qui l'expliquent."""
+    branche: str                              # une des BRANCHES, ou "inconnue"
     scores: dict[str, int]
     indices: dict[str, list[str]] = field(default_factory=dict)  # motifs trouvés (explication)
     ambigu: bool = False                       # deux branches à égalité
+    # Qui a décidé : regles · question_fermee · garde_regles · modele (voir intention.py)
+    source: str = "regles"
+    proba_modele: float | None = None          # confiance du classifieur d'intention, s'il a été appelé
 
 
 def qualifier(texte: str) -> Qualification:
+    """Range la phrase du patient dans une des 4 branches (ou « inconnue ») par score de mots-clés."""
     t = normaliser(texte)
 
     # 1) réponse courte à la question fermée (≤ 3 mots)
     if len(t.split()) <= 3:
         for b, rx in _CHOIX_FERME.items():
+            # fullmatch : TOUTE la réponse doit être le choix (« deux », « le deuxième »),
+            # sinon « un rendez-vous » serait pris pour le choix « un ».
             if rx.fullmatch(t) or rx.fullmatch(t.replace("le ", "").replace("la ", "")):
-                return Qualification(b, {x: int(x == b) for x in BRANCHES}, {b: [t]})
+                # Score 1 pour la branche choisie, 0 pour les autres (int(True) = 1).
+                return Qualification(b, {x: int(x == b) for x in BRANCHES}, {b: [t]},
+                                     source="question_fermee")
 
     # 2) score par mots-clés
     scores, indices = {}, {}
     for b, regles in _REGEX.items():
+        # (m := rx.search(t)) : cherche le motif ET garde le résultat dans m ; le `if` ne
+        # garde que les motifs trouvés. Chaque motif compte au plus une fois.
         trouves = [(m.group(0), p) for rx, p in regles if (m := rx.search(t))]
-        scores[b] = sum(p for _, p in trouves)
-        indices[b] = [m for m, _ in trouves]
+        scores[b] = sum(p for _, p in trouves)     # somme des poids des motifs trouvés
+        indices[b] = [m for m, _ in trouves]       # les extraits, pour expliquer la décision
+    # Un mot du catalogue (« échographie », « ORL ») ajoute un indice faible de nouveau RDV.
     if _GAZETTEER is not None and (m := _GAZETTEER.search(t)):
         scores["nouveau_rdv"] += 1
         indices["nouveau_rdv"].append(m.group(0))
@@ -214,6 +230,7 @@ def qualifier(texte: str) -> Qualification:
     best = max(scores.values())
     if best == 0:
         return Qualification("inconnue", scores, indices)
+    # Branches ex æquo, rangées dans l'ordre de PRIORITE (sécurité) : la première gagne.
     gagnants = [b for b in PRIORITE if scores[b] == best]
     return Qualification(gagnants[0], scores, {b: v for b, v in indices.items() if v},
                          ambigu=len(gagnants) > 1)

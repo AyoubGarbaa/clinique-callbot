@@ -6,3 +6,4 @@ date,etiquette,n,rappel_urgence,fausses_alertes,accuracy_branche,acc_manuel,acc_
 2026-11-24T21:26:35,apres_ajout_fiches_faq,417,1.0,0.0,0.9566,0.9238,0.9945,0.8276,0.8276,1.0
 2026-11-24T21:31:46,correction_nitnaffes,417,1.0,0.0,0.9566,0.9238,0.9945,0.8276,0.8276,1.0
 2026-11-24T21:58:16,correction_donnees_etiquetage,416,1.0,0.0,0.9565,0.9238,0.9945,0.8276,0.8276,1.0
+2026-12-09T16:51:39,modele_intention_hybride,416,1.0,0.0,0.8747,0.8381,0.9171,0.8276,0.8276,1.0
