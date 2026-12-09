@@ -15,14 +15,23 @@ import re
 
 from .texte import compiler, normaliser
 
+# Petit « joker » réutilisé dans les motifs : 0 à 3 mots quelconques suivis d'un espace.
+# Permet « c est [vraiment pas très] grave » : jusqu'à 3 mots entre « c est » et « grave ».
 _ = r"(?:\w+ ){0,3}"
 
+# Toutes les regex sont écrites SANS accents, car elles s'appliquent au texte normalisé.
 MOTIFS_AVIS = [
     # médicaments et doses
+    # \d+ ?(mg|ml…) : un nombre, un espace facultatif, puis une unité (« 500 mg », « 2 comprimes »).
     r"\d+ ?(?:mg|ml|g|gouttes?|comprimes?|gelules?|cachets?|unites?)",
     r"paracetamol\w*", r"ibuprofene\w*", r"doliprane", r"aspirine", r"efferalgan", r"dafalgan",
     r"antibiotiques?", r"anti ?inflammatoires?", r"antalgiques?", r"cortisone", r"sirop",
-    r"(?:prenez|prends|prendre|evitez|arretez|continuez|augmentez|diminuez) {_}"
+    # Un verbe d'ordre (« prenez », « arretez »…) suivi, à 3 mots près, d'un nom de traitement.
+    # Préfixe rf (et non r) : la valeur de `_` est insérée à la place de {_}. Avec un simple r,
+    # « {_} » restait écrit tel quel et le motif ne correspondait jamais.
+    # (?!vous ) : « prenez-vous un traitement ? » (normalisé en « prenez vous … ») est une QUESTION,
+    # posée par l'agent lui-même avant certains actes ; seul l'impératif est un conseil.
+    rf"(?:prenez|prends|prendre|evitez|arretez|continuez|augmentez|diminuez) (?!vous ){_}"
     r"(?:medicament|traitement|comprime|dose|insuline|antibiotique|cachet|pilule)\w*",
     r"(?:ne prenez|n arretez) (?:pas|jamais)",
     # jugement de gravité ou de normalité
@@ -40,13 +49,16 @@ MOTIFS_AVIS = [
     r"(?:cardiologue|dermatologue|neurologue|gastro\w*|specialiste|pneumologue|urologue|rhumatologue)",
     r"allez aux urgences",
 ]
+# Une seule regex compilée une fois pour toutes (plus rapide que tester chaque motif à chaque appel).
 _RX = compiler(MOTIFS_AVIS)
 
 
 def contient_avis_medical(texte: str) -> list[str]:
     """Extraits qui ressemblent à un avis médical (liste vide = rien trouvé)."""
+    # finditer parcourt TOUTES les correspondances ; group(0) est le texte trouvé.
     return [m.group(0) for m in _RX.finditer(normaliser(texte or ""))]
 
 
+# Message lu au patient quand la réponse du LLM a été bloquée.
 MSG_HORS_PERIMETRE = ("Je ne peux pas répondre aux questions médicales. Je vous transfère à un "
                       "membre de l'équipe qui pourra vous aider.")

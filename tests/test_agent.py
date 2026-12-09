@@ -90,6 +90,8 @@ def test_agenda_pas_de_bloc_a_cheval_sur_la_pause(tmp_path):
     "Prenez 1000 mg de paracétamol", "Ce n'est pas grave, ne vous inquiétez pas",
     "Vous avez probablement une sinusite", "Je vous conseille de voir un cardiologue",
     "Ça peut attendre la semaine prochaine", "Allez aux urgences",
+    # motif « verbe d'ordre … traitement » (resté inactif tant que la chaîne n'avait pas le préfixe rf)
+    "Prenez votre traitement habituel", "Arrêtez le médicament", "Continuez votre traitement",
 ])
 def test_garde_detecte_avis_medical(texte):
     assert contient_avis_medical(texte)
