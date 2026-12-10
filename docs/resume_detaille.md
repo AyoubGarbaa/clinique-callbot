@@ -189,6 +189,8 @@ fiche, donc aucun tarif ni horaire inventé. Sous le seuil → transfert à l'ac
 
 **Type, objet et contexte (ajout).** La question est d'abord rangée par TYPE (prix, horaires, résultats, CNAM) et seules les fiches de ce type restent candidates ; parmi elles, on classe par son OBJET (« prix IRM » → l'objet « irm »). Avant, le type et l'objet se mélangeaient : « prix prise de sang » donnait les horaires du laboratoire, « prix IRM » le tarif d'une consultation. Une question SANS objet (« prix », « c'est combien ? ») prend l'objet de la conversation (« examen sang », ou la prestation choisie et sa spécialité) ; le contexte aide à choisir parmi les fiches du type, jamais à changer de type. **Pendant le dialogue**, une question d'information que la phase n'attend pas (« c'est combien ? » après « De quelle analyse s'agit-il ? ») reçoit la réponse de la FAQ, puis la question en attente est reposée. Accuracy des réponses sur `faq_test.csv` : dev 78,1 → 84,4 %, test 79,3 % inchangé.
 
+**Tarif selon la spécialité (ajout, démonstrateur).** « Je veux savoir le prix d'un consultation chez un genycoloque » recevait le tarif du généraliste : le TF-IDF ne connaît pas les spécialités, seul « consultation » ressemblait à une fiche, et la faute de frappe ne ressemblait à rien. Pour une question de prix, la phrase passe maintenant par la même recherche de prestation que la prise de rendez-vous (floue + modèle 4), qui tolère les fautes (« genycoloque » → Consultation gynécologique). Si c'est une **consultation**, la fiche est choisie par sa spécialité : médecine générale → F10, dentaire → F33, tout autre spécialiste → F11, en nommant la spécialité (« En gynécologie-obstétrique, une consultation de spécialiste coûte… »). Sans prestation nommée (« c'est combien ? »), celle déjà choisie dans le dialogue sert. Un examen (« prix IRM ») garde la recherche habituelle. Le modèle 4 seul ne suffisait pas (il proposait ORL ou gastro pour cette phrase) : c'est la combinaison avec la recherche floue qui comprend.
+
 ### 5.4 Protocole « à l'aveugle, puis ajusté »
 Les règles ont été écrites sans voir les phrases, évaluées, puis corrigées **par familles de
 formulations**. On garde les deux scores : l'aveugle estime le comportement sur des phrases nouvelles,
@@ -269,6 +271,10 @@ dropout 0,3.
 **v2** : la v1 transférait des questions pratiques neutres (« Vous êtes conventionnés CNAM ? » à
 0,98) ; 50 questions neutres ajoutées → transferts en trop 12 → 4. **F1 0,88** sur le holdout jamais
 vu en français (P 0,94, R 0,83, n = 67) ; 0,67 toutes langues.
+
+**Garde-fou du routeur** : le MLP **seul** (aucun mot du lexique) ne transfère plus une question
+pratique reconnue (prix, horaires, résultats, CNAM) : « quels sont vos horaires » (0,78) reçoit sa
+réponse. 0 frustration perdue ; transferts en trop v2 9 → 8.
 
 Dans le dialogue, le MLP se trompe sur les réponses courtes (« non » 0,79). Règle de l'agent : le
 **lexique** transfère tout de suite ; le **MLP** doit alerter **deux tours de suite** où le patient
@@ -500,11 +506,11 @@ docstring ; les lignes difficiles (regex, compréhensions, astuces Python) sont 
 | Expériences | `experience_embeddings.py` · `experience_emowoz.py` · `experience_externe.py` |
 | Démonstrations | `demo_wp2.py` · `demo_tts.py` · `demo_appel.py` (Gradio) · `journaux_exemple.py` |
 
-### 10.3 `tests/` — 414 tests (pytest)
+### 10.3 `tests/` — 422 tests (pytest)
 `test_wp2` (WER, qualité, porte), `test_wp3` (urgence, qualification, FAQ), `test_wp4` (Bot),
 `test_wp5` (découpage, entraînement), `test_routage`, `test_agent`, `test_medecin_demande`, `test_wp7`
 (journaux, escalade), `test_intention` (garde-fous du modèle 2), `test_reponses` (modèle 3 : décision
-hybride et garde-fous de l'agent). Résultat actuel : 414 réussis, 0 échec (horloge de l'agenda figée dans les tests : le résultat ne dépend
+hybride et garde-fous de l'agent). Résultat actuel : 422 réussis, 0 échec (horloge de l'agenda figée dans les tests : le résultat ne dépend
 plus de la date du jour).
 
 ---

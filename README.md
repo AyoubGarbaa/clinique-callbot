@@ -133,6 +133,8 @@ Graine aléatoire fixée (reproductibilité). Tous les essais sont enregistrés 
 - Précision, rappel, F1, matrice de confusion, courbe précision-rappel.
 - Taux de faux déclenchements sur les phrases d'inquiétude.
 - Comparaison règles vs logistique vs MLP ; analyse des erreurs.
+- Garde-fou dans le routeur : le MLP **seul** (aucun mot du lexique) ne transfère pas une question pratique
+  (prix, horaires, résultats, CNAM) : « quels sont vos horaires » reçoit sa réponse ; 0 frustration perdue.
 
 ---
 
@@ -205,7 +207,8 @@ Graine aléatoire fixée (reproductibilité). Tous les essais sont enregistrés 
 - [x] Étape 1 — squelette du projet + catalogue fictif
 - [x] Étape 2 — 416 phrases patient annotées
 - [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
-- [x] Étape 4 — qualification 4 branches + FAQ (WP3) ; puis classifieur d'intention (modèle 2) sous garde des règles
+- [x] Étape 4 — qualification 4 branches + FAQ (WP3) ; puis classifieur d'intention (modèle 2) sous garde des règles ;
+  question de prix : la recherche de prestation (floue + modèle 4) trouve la spécialité, même mal écrite (« genycoloque »)
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [x] Étape 6 — modèle 1 : détecteur de frustration (WP5) — voir `docs/resumes/etape_6.md`
 - [x] Étape 7 — classifieur de spécialité : essayé puis **retiré** (aucun gain sur le gazetteer ; seul, il orientait des symptômes vers un spécialiste) — voir `docs/rapport.md`, § 7.6

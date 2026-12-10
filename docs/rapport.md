@@ -112,7 +112,7 @@ du texte du LLM.
 
 **Outils.** Python 3, faster-whisper (CTranslate2), librosa / SciPy, RapidFuzz, scikit-learn
 (TF-IDF, régression logistique), PyTorch (MLP), sentence-transformers, Ollama (qwen2.5:3b),
-SQLite, gTTS / pyttsx3, Gradio. 414 tests automatiques (pytest).
+SQLite, gTTS / pyttsx3, Gradio. 422 tests automatiques (pytest).
 
 ---
 
@@ -243,6 +243,8 @@ jeu principal : 22/25, puis 25/25 après l'ajout de 3 fiches manquantes (score o
 
 **Type, objet et contexte (ajout).** La question est d'abord rangée par TYPE (prix, horaires, résultats, CNAM) et seules les fiches de ce type restent candidates ; parmi elles, on classe par son OBJET (« prix IRM » → l'objet « irm »). Avant, le type et l'objet se mélangeaient : « prix prise de sang » donnait les horaires du laboratoire, « prix IRM » le tarif d'une consultation. Une question SANS objet (« prix », « c'est combien ? ») prend l'objet de la conversation (« examen sang », ou la prestation choisie et sa spécialité) ; le contexte aide à choisir parmi les fiches du type, jamais à changer de type. **Pendant le dialogue**, une question d'information que la phase n'attend pas (« c'est combien ? » après « De quelle analyse s'agit-il ? ») reçoit la réponse de la FAQ, puis la question en attente est reposée. Accuracy des réponses sur `faq_test.csv` : dev 78,1 → 84,4 %, test 79,3 % inchangé.
 
+**Tarif selon la spécialité (ajout, démonstrateur).** « Je veux savoir le prix d'un consultation chez un genycoloque » recevait le tarif du généraliste : le TF-IDF ne connaît pas les spécialités, seul « consultation » ressemblait à une fiche, et la faute de frappe ne ressemblait à rien. Pour une question de prix, la phrase passe maintenant par la même recherche de prestation que la prise de rendez-vous (floue + modèle 4), qui tolère les fautes (« genycoloque » → Consultation gynécologique). Si c'est une **consultation**, la fiche est choisie par sa spécialité : médecine générale → F10, dentaire → F33, tout autre spécialiste → F11, en nommant la spécialité (« En gynécologie-obstétrique, une consultation de spécialiste coûte… »). Sans prestation nommée (« c'est combien ? »), celle déjà choisie dans le dialogue sert. Un examen (« prix IRM ») garde la recherche habituelle. Le modèle 4 seul ne suffisait pas (il proposait ORL ou gastro pour cette phrase) : c'est la combinaison avec la recherche floue qui comprend.
+
 ### 5.4 Protocole « à l'aveugle, puis ajusté »
 
 Les règles ont été écrites avant de regarder les phrases, puis évaluées une première fois.
@@ -350,6 +352,14 @@ decay. Validation croisée : F1 = 0,892 ± 0,065.
 (« Vous êtes conventionnés avec la CNAM ? » à 0,98) : le modèle associait « vous … ? » à une
 plainte. Nous avons ajouté 50 questions pratiques nouvelles étiquetées 0, sans toucher au
 découpage des 482 anciennes phrases. Transferts en trop sur le jeu jamais vu : 12 → 4.
+
+**Garde-fou du routeur (ajout, démonstrateur).** « quels sont vos horaires » (0,78) partait encore
+chez un humain avec des excuses. Désormais le MLP **seul** (aucun mot du lexique de frustration) ne
+transfère pas une question pratique reconnue par son type (prix, horaires, résultats, CNAM) : elle
+reçoit sa réponse. Sur les données du projet, 0 phrase frustrée perdue ; transferts en trop du
+routeur : v1 23 → 17, v2 9 → 8 (« Vous êtes conventionnés avec la CNAM ? »), v3 inchangé (5).
+Une plainte avec un mot du lexique (« vous ne comprenez rien, c'est quoi vos horaires ») transfère
+toujours.
 
 | Détecteur v2 (seuil 0,50) | n | P | R | **F1** |
 |---|---|---|---|---|
@@ -803,7 +813,7 @@ python scripts/build_agenda.py
 python scripts/eval_agent.py --moteur ollama      # LLM_MOTEUR=ollama, OLLAMA_MODELE=qwen2.5:3b
 python scripts/bilan.py                           # → results/bilan.md
 python scripts/demo_appel.py                      # démonstrateur
-python -m pytest tests -q                         # 414 tests
+python -m pytest tests -q                         # 422 tests
 ```
 
 ## Annexe B — Livrables

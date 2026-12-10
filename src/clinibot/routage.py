@@ -29,8 +29,8 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from clinibot.bot import Bot, _sans_outils
-from clinibot.faq import FAQ
-from clinibot.frustration import FICHIER_MODELE, DetecteurFrustration
+from clinibot.faq import FAQ, objet_question, type_question
+from clinibot.frustration import FICHIER_MODELE, DetecteurFrustration, regle_frustration
 from clinibot.config import lire
 from clinibot.qualification import QUESTION_FERMEE, qualifier
 from clinibot.urgence import detecter_urgence
@@ -100,6 +100,24 @@ class Routeur:
                 intention = None
         self.intention = intention
 
+    def consultation_citee(self, texte: str, prestation_defaut: str | None = None) -> tuple[str, str] | None:
+        """Question de TARIF : (code, nom de la spécialité) de la consultation dont parle la phrase, ou None.
+
+        Utilise la même recherche que la prise de rendez-vous (floue + modèle 4) : elle tolère les fautes
+        (« genycoloque » → Consultation gynécologique). Sans prestation dans la phrase, `prestation_defaut`
+        (celle déjà choisie dans le dialogue) sert. None si ce n'est pas une consultation (« prix IRM » :
+        la FAQ garde sa recherche habituelle)."""
+        if type_question(texte) != "tarifs":
+            return None
+        # « c'est combien ? » ne nomme rien : la recherche (avec le modèle 4) y renvoie des candidats
+        # au hasard ; on prend alors la prestation déjà choisie dans le dialogue.
+        top = self.bot.identifier(texte).top if objet_question(texte) else []
+        pid = top[0] if top else prestation_defaut
+        p = self.bot.prestations.get(pid) if pid else None
+        if p is None or "consultation" not in p.type:
+            return None
+        return p.specialite, self.bot.noms_specialites.get(p.specialite, p.specialite)
+
     def router(self, texte: str, contexte: str | None = None) -> DecisionRoutage:
         """Décide quoi faire d'une phrase du patient (voir le schéma en tête de fichier).
 
@@ -119,6 +137,13 @@ class Routeur:
         if self.frustration is not None and _sans_outils(texte):
             frustre, p = self.frustration(texte)
             det["proba_frustration"] = round(float(p), 3)
+            if frustre and not regle_frustration(texte) and type_question(texte):
+                # Garde-fou : le MLP SEUL (aucun mot du lexique) ne transfère pas une question pratique
+                # reconnue (prix, horaires, résultats, CNAM). « quels sont vos horaires » (0,78) et
+                # « Vous êtes conventionnés avec la CNAM ? » (0,92) partaient chez un humain avec des
+                # excuses. Sur les données du projet : 0 phrase frustrée perdue.
+                frustre = False
+                det["frustration_ignoree"] = True
             if frustre:
                 return DecisionRoutage("frustration", None, "transferer_humain", MSG_FRUSTRATION,
                                        True, det)
@@ -138,7 +163,7 @@ class Routeur:
                                    MSG_TRANSFERT_AUTRE, True, det)
         if q.branche == "info_generale":
             # ④ Recherche dans la FAQ.
-            r = self.faq.repondre(texte, contexte)
+            r = self.faq.repondre(texte, contexte, self.consultation_citee(texte))
             det |= {"faq": r.fiche.id if r.fiche else None, "score_faq": round(r.score, 3),
                     "candidats": r.candidats}
             action = "transferer_humain" if r.transfert else "repondre_FAQ"

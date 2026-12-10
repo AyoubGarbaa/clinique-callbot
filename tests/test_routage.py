@@ -78,3 +78,29 @@ def test_vraies_urgences_jugees_frustrees_donnent_le_script(detecteur):
     routeur = Routeur(frustration=detecteur)
     for p in URGENCES:
         assert routeur.router(p).action == "script_urgence", p
+
+
+def test_mlp_seul_ne_transfere_pas_une_question_pratique():
+    """Démonstrateur : « quels sont vos horaires » transféré avec des excuses (MLP 0,78, aucun mot du lexique)."""
+    r = Routeur(frustration=ToujoursFrustre())
+    d = r.router("quels sont vos horaires")
+    assert not d.transfert and d.action == "repondre_FAQ" and d.details["frustration_ignoree"]
+
+
+def test_lexique_de_frustration_transfere_toujours():
+    r = Routeur(frustration=ToujoursFrustre())
+    d = r.router("vous ne comprenez rien, c'est quoi vos horaires")
+    assert d.transfert and d.message == MSG_FRUSTRATION
+
+
+@pytest.mark.parametrize("phrase, fiche, specialite", [
+    ("je veux savoir le prix d un consultation chez un genycoloque", "F11", "gynécologie"),   # faute de frappe
+    ("combien coûte le dermatologe", "F11", "dermatologie"),
+    ("prix ORL", "F11", "En ORL"),
+    ("c'est combien une consultation", "F10", "médecine générale"),
+    ("prix d'une IRM", "F12", "IRM"),                     # pas une consultation : recherche habituelle
+])
+def test_tarif_selon_la_specialite(phrase, fiche, specialite):
+    r = Routeur(frustration=None)
+    d = r.router(phrase)
+    assert d.details["faq"] == fiche and specialite in d.message

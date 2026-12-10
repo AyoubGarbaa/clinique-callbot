@@ -493,7 +493,8 @@ class Conversation:
             ctx = f"{p.prestation} {p.specialite}"
         else:
             ctx = self.e.sujet
-        r = self.a.routeur.faq.repondre(texte, ctx)
+        r = self.a.routeur.faq.repondre(texte, ctx,
+                                        self.a.routeur.consultation_citee(texte, self.e.prestation_id))
         if r.fiche is None:
             return None
         suite = f" Pour revenir à votre demande : {self.e.derniere_question}" if self.e.derniere_question else ""

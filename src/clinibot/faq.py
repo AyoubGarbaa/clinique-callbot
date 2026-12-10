@@ -71,6 +71,14 @@ _MOTS_DE_TYPE = re.compile(r"\b(?:prix|tarifs?|combien|coute\w*|cout\w*|payer|pa
                            r"ouvert\w*|ferme\w*|ouvre\w*|resultats?|cnam|rembours\w*|fait|faut)\b")
 
 
+# Tarif d'une CONSULTATION selon sa spécialité (code du catalogue) → fiche de la FAQ ; toute autre
+# spécialité → la fiche « consultation chez un spécialiste ». La recherche TF-IDF seule ne connaît pas
+# les spécialités : « prix d'une consultation chez un genycoloque » (faute de frappe) ramenait le tarif
+# du généraliste, car seul « consultation » ressemblait à une fiche.
+FICHE_TARIF_CONSULTATION = {"MG": "F10", "DEN": "F33"}
+FICHE_TARIF_SPECIALISTE = "F11"
+
+
 def type_question(texte: str) -> str | None:
     """Le sujet de fiche visé (« tarifs », « horaires »…) si UN seul type est reconnu, sinon None."""
     t = normaliser(texte)
@@ -147,6 +155,20 @@ class FAQ:
         # fit_transform apprend le vocabulaire + les IDF, puis renvoie la matrice (documents × n-grammes).
         self.matrice = self.vec.fit_transform(docs)
 
+    def _tarif_consultation(self, code: str, specialite: str) -> ReponseFAQ | None:
+        """Fiche de tarif d'une consultation de cette spécialité ; pour un spécialiste, la réponse nomme
+        la spécialité (« En gynécologie-obstétrique, une consultation de spécialiste coûte… »)."""
+        fid = FICHE_TARIF_CONSULTATION.get(code, FICHE_TARIF_SPECIALISTE)
+        fiche = next((f for f in self.fiches if f.id == fid), None)
+        if fiche is None:
+            return None
+        message = fiche.reponse
+        if fid == FICHE_TARIF_SPECIALISTE:
+            # « ORL » reste en majuscules ; sinon minuscule initiale (« gynécologie-obstétrique »).
+            nom = specialite if specialite.isupper() else specialite[:1].lower() + specialite[1:]
+            message = f"En {nom}, {message[:1].lower()}{message[1:]}"
+        return ReponseFAQ(fiche, 1.0, [(fid, 1.0)], message, False)
+
     def scores(self, question: str) -> np.ndarray:
         """Similarité cosinus (0 à 1) entre la question et chaque fiche."""
         q = self.vec.transform([_nettoyer(question)])     # même vocabulaire que l'index
@@ -157,12 +179,19 @@ class FAQ:
         np.maximum.at(out, self._fiche_de, s)
         return out
 
-    def repondre(self, question: str, contexte: str | None = None) -> ReponseFAQ:
+    def repondre(self, question: str, contexte: str | None = None,
+                 consultation: tuple[str, str] | None = None) -> ReponseFAQ:
         """Réponse de la meilleure fiche, ou message « je n'ai pas cette information » + transfert.
 
         contexte : l'objet de la conversation (« examen sang », nom de la prestation). Il complète une
         question SANS objet (« prix », « c'est combien ? ») : « prix » seul donnait le tarif d'une
         consultation de médecine générale, alors que le patient parlait d'une prise de sang."""
+        if consultation and type_question(question) == "tarifs":
+            # consultation = (code, nom de la spécialité), trouvés par la recherche de prestation
+            # (floue, tolère les fautes) : la fiche de tarif est choisie par la spécialité.
+            r = self._tarif_consultation(*consultation)
+            if r is not None:
+                return r
         seule = question                          # la question telle que dite, sans le contexte
         if contexte and not objet_question(question):
             question = f"{question} {contexte}"

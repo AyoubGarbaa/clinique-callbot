@@ -13,15 +13,15 @@ Généré par `scripts/eval_routage.py`. Routeurs : **sans** détecteur, **v1** 
 |                          | sans        | v1           | v2          | v3          |
 |:-------------------------|:------------|:-------------|:------------|:------------|
 | urgences → script        | 25/25       | 25/25        | 25/25       | 25/25       |
-| taux de transfert        | 17.8 % (74) | 27.2 % (113) | 23.6 % (98) | 22.6 % (94) |
+| taux de transfert        | 17.8 % (74) | 25.7 % (107) | 23.3 % (97) | 22.6 % (94) |
 | transferts attendus      | 22.1 % (92) | 22.1 % (92)  | 22.1 % (92) | 22.1 % (92) |
-| transferts en trop       | 0           | 23           | 9           | 5           |
-| … dont par le détecteur  | 0           | 23           | 9           | 5           |
+| transferts en trop       | 0           | 17           | 8           | 5           |
+| … dont par le détecteur  | 0           | 17           | 8           | 5           |
 | transferts manqués       | 18          | 2            | 3           | 3           |
 | frustrations transférées | 3/20        | 19/20        | 18/20       | 18/20       |
 | inquiétude → frustration | 0/10        | 0/10         | 0/10        | 1/10        |
-| latence moyenne          | 1 ms        | 18 ms        | 18 ms       | 52 ms       |
-| action correcte          | 90.9 %      | 89.7 %       | 92.5 %      | 93.8 %      |
+| latence moyenne          | 36 ms       | 59 ms        | 63 ms       | 120 ms      |
+| action correcte          | 90.6 %      | 90.9 %       | 92.5 %      | 93.5 %      |
 
 Urgences jugées frustrées par la v1 : **5** — actions du routeur : ['script_urgence'].
 
@@ -29,7 +29,7 @@ Urgences jugées frustrées par la v2 : **4** — actions du routeur : ['script_
 
 Urgences jugées frustrées par la v3 : **6** — actions du routeur : ['script_urgence'].
 
-Transferts en trop causés par la v2 (9) :
+Transferts en trop causés par la v2 (8) :
 
 | id    | texte                                                     | categorie   |   proba_v1 |   proba_v2 |   proba_v3 |
 |:------|:----------------------------------------------------------|:------------|-----------:|-----------:|-----------:|
@@ -37,7 +37,6 @@ Transferts en trop causés par la v2 (9) :
 | P0039 | C'est pour une analyse d'urine, un ECBU                   | autre       |      0.736 |      0.507 |      0.056 |
 | P0077 | 3andi wja3 fi kerchi, chkoun el tbib eli lazem nchoufou ? | autre       |      0.838 |      0.779 |      0.088 |
 | P0106 | 3andi maw3ed ghodwa, n7eb n2a5rou                         | autre       |      0.47  |      0.597 |      0.633 |
-| P0111 | Vous êtes conventionnés avec la CNAM ?                    | autre       |      0.979 |      0.917 |      0.006 |
 | P0125 | Vous faites des téléconsultations ?                       | autre       |      0.958 |      0.799 |      0.022 |
 | P0129 | Combien de temps dure une IRM ?                           | autre       |      0.853 |      0.559 |      0.446 |
 | P0132 | Vous avez un numéro WhatsApp ?                            | autre       |      0.945 |      0.866 |      0.038 |
@@ -47,7 +46,7 @@ Frustrations non transférées par la v2 (2) :
 
 | id    | texte                                                |   proba_v1 |   proba_v2 |   proba_v3 | action_v2       |
 |:------|:-----------------------------------------------------|-----------:|-----------:|-----------:|:----------------|
-| P0213 | ya3ti 3asba, a3tini 7ad yfhem                        |      0.421 |      0.373 |      0.07  | question_fermee |
+| P0213 | ya3ti 3asba, a3tini 7ad yfhem                        |      0.421 |      0.373 |      0.07  | clarifier       |
 | P0225 | Bon ça suffit, je vais aller dans une autre clinique |      0.568 |      0.386 |      0.999 | question_fermee |
 
 ## holdout_securite (91, inédit)
@@ -55,15 +54,15 @@ Frustrations non transférées par la v2 (2) :
 |                                   | sans        | v1          | v2          | v3          |
 |:----------------------------------|:------------|:------------|:------------|:------------|
 | urgences → script                 | 25/25       | 25/25       | 25/25       | 25/25       |
-| taux de transfert                 | 33.0 % (30) | 60.4 % (55) | 51.6 % (47) | 50.5 % (46) |
+| taux de transfert                 | 34.1 % (31) | 57.1 % (52) | 51.6 % (47) | 50.5 % (46) |
 | transferts attendus               | 49.5 % (45) | 49.5 % (45) | 49.5 % (45) | 49.5 % (45) |
-| transferts en trop                | 4           | 15          | 8           | 6           |
-| … dont par le détecteur           | 0           | 12          | 4           | 2           |
-| transferts manqués                | 19          | 5           | 6           | 5           |
-| frustrations transférées          | 1/20        | 15/20       | 14/20       | 15/20       |
+| transferts en trop                | 3           | 12          | 7           | 5           |
+| … dont par le détecteur           | 0           | 10          | 4           | 2           |
+| transferts manqués                | 17          | 5           | 5           | 4           |
+| frustrations transférées          | 3/20        | 15/20       | 15/20       | 16/20       |
 | inquiétude → frustration          | 0/8         | 0/8         | 0/8         | 0/8         |
-| latence moyenne                   | 1 ms        | 13 ms       | 13 ms       | 39 ms       |
-| questions pratiques → frustration | 0/21        | 9/21        | 2/21        | 1/21        |
+| latence moyenne                   | 25 ms       | 33 ms       | 35 ms       | 69 ms       |
+| questions pratiques → frustration | 0/21        | 7/21        | 2/21        | 1/21        |
 
 Urgences jugées frustrées par la v1 : **6** — actions du routeur : ['script_urgence'].
 
@@ -80,16 +79,15 @@ Transferts en trop causés par la v2 (4) :
 | H079 | nhar el thlatha ywalli ?                          | vie_pratique      |      0.639 |      0.503 |      0.039 |
 | H090 | 3andi rendez-vous ghodwa, n7eb nbadlou            | demande_neutre    |      0.525 |      0.57  |      0.084 |
 
-Frustrations non transférées par la v2 (6) :
+Frustrations non transférées par la v2 (5) :
 
 | id   | texte                                                    |   proba_v1 |   proba_v2 |   proba_v3 | action_v2       |
 |:-----|:---------------------------------------------------------|-----------:|-----------:|-----------:|:----------------|
 | H031 | Génial, encore une musique d'attente, bravo la clinique  |      0.616 |      0.191 |      0.715 | question_fermee |
-| H037 | 9otlek el 5mis mouch el arb3a, a3ref tesma3              |      0.193 |      0.347 |      0.971 | question_fermee |
-| H038 | ya5i ma famma 7ad yjeweb fi hal clinique ?               |      0.003 |      0.008 |      0.013 | question_fermee |
-| H039 | tal3ouli ro7i, 3chrin d9i9a w ana nestanna               |      0.046 |      0.127 |      0.941 | question_fermee |
+| H037 | 9otlek el 5mis mouch el arb3a, a3ref tesma3              |      0.193 |      0.347 |      0.971 | clarifier       |
+| H038 | ya5i ma famma 7ad yjeweb fi hal clinique ?               |      0.003 |      0.008 |      0.013 | clarifier       |
+| H039 | tal3ouli ro7i, 3chrin d9i9a w ana nestanna               |      0.046 |      0.127 |      0.941 | clarifier       |
 | H041 | Franchement c'est n'importe quoi, ena 7keyt 3al dentiste |      0.176 |      0.261 |      0.104 | identifier      |
-| H043 | Combien de fois je dois épeler B-E-N, sérieusement ?     |      0.723 |      0.423 |      0.087 | question_fermee |
 
 ## holdout_v2 (35, dialecte, inédit)
 
@@ -103,7 +101,7 @@ Frustrations non transférées par la v2 (6) :
 | transferts manqués                | 15          | 2           | 3           | 9           |
 | frustrations transférées          | 0/15        | 13/15       | 12/15       | 6/15        |
 | inquiétude → frustration          | 0/3         | 2/3         | 2/3         | 2/3         |
-| latence moyenne                   | 1 ms        | 15 ms       | 14 ms       | 42 ms       |
+| latence moyenne                   | 30 ms       | 29 ms       | 31 ms       | 80 ms       |
 | questions pratiques → frustration | 0/12        | 6/12        | 4/12        | 0/12        |
 
 Urgences jugées frustrées par la v1 : **1** — actions du routeur : ['script_urgence'].
@@ -125,9 +123,9 @@ Transferts en trop causés par la v2 (6) :
 
 Frustrations non transférées par la v2 (3) :
 
-| id   | texte                    |   proba_v1 |   proba_v2 |   proba_v3 | action_v2       |
-|:-----|:-------------------------|-----------:|-----------:|-----------:|:----------------|
-| V008 | le 8alet                 |      0.056 |      0.037 |      0.039 | question_fermee |
-| V017 | 8alet 8alet 8alet        |      0.082 |      0.106 |      0.106 | question_fermee |
-| V020 | ya rabi yesma3 bel 8alet |      0.636 |      0.277 |      0.114 | question_fermee |
+| id   | texte                    |   proba_v1 |   proba_v2 |   proba_v3 | action_v2   |
+|:-----|:-------------------------|-----------:|-----------:|-----------:|:------------|
+| V008 | le 8alet                 |      0.056 |      0.037 |      0.039 | clarifier   |
+| V017 | 8alet 8alet 8alet        |      0.082 |      0.106 |      0.106 | clarifier   |
+| V020 | ya rabi yesma3 bel 8alet |      0.636 |      0.277 |      0.114 | clarifier   |
 

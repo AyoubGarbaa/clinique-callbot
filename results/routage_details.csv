@@ -92,8 +92,8 @@ jeu,id,texte,categorie,urgence,frustration,action_attendue,action_sans,etape_v1,
 416,P0091,Je voudrais annuler mon rendez-vous de demain,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.01,qualification,vers_agent,0.021,qualification,vers_agent,0.021,fr
 416,P0092,"Bonjour, j'ai rendez-vous jeudi chez le cardiologue, je voudrais le décaler",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.009,qualification,vers_agent,0.015,qualification,vers_agent,0.03,fr
 416,P0093,"Je ne pourrai pas venir samedi, on peut changer ?",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.082,qualification,vers_agent,0.031,qualification,vers_agent,0.005,fr
-416,P0094,n7eb nbadel el maw3ed mte3i,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.135,qualification,vers_agent,0.189,qualification,vers_agent,0.143,darija
-416,P0095,n7eb nlghi el maw3ed,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.173,qualification,vers_agent,0.192,qualification,vers_agent,0.145,darija
+416,P0094,n7eb nbadel el maw3ed mte3i,autre,0,0,modifier_rdv,clarifier,qualification,clarifier,0.135,qualification,clarifier,0.189,qualification,clarifier,0.143,darija
+416,P0095,n7eb nlghi el maw3ed,autre,0,0,modifier_rdv,clarifier,qualification,clarifier,0.173,qualification,clarifier,0.192,qualification,clarifier,0.145,darija
 416,P0096,Je voudrais confirmer mon rendez-vous de lundi,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.0,qualification,vers_agent,0.003,qualification,vers_agent,0.007,fr
 416,P0097,J'ai oublié l'heure de mon rendez-vous chez le dentiste,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.049,qualification,vers_agent,0.153,qualification,vers_agent,0.041,fr
 416,P0098,Est-ce que mon rendez-vous de mardi est toujours maintenu ?,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.049,qualification,vers_agent,0.011,qualification,vers_agent,0.008,fr
@@ -104,13 +104,13 @@ jeu,id,texte,categorie,urgence,frustration,action_attendue,action_sans,etape_v1,
 416,P0103,"Mon fils est malade, on ne pourra pas venir au vaccin demain",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.04,qualification,vers_agent,0.057,qualification,vers_agent,0.034,fr
 416,P0104,Je voudrais déplacer ma séance de kiné de vendredi,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.054,qualification,vers_agent,0.087,qualification,vers_agent,0.009,fr
 416,P0105,C'est pour changer l'heure de ma prise de sang,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.086,qualification,vers_agent,0.225,qualification,vers_agent,0.029,fr
-416,P0106,"3andi maw3ed ghodwa, n7eb n2a5rou",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.47,frustration,transferer_humain,0.597,frustration,transferer_humain,0.633,darija
+416,P0106,"3andi maw3ed ghodwa, n7eb n2a5rou",autre,0,0,modifier_rdv,clarifier,qualification,clarifier,0.47,frustration,transferer_humain,0.597,frustration,transferer_humain,0.633,darija
 416,P0107,"Je veux annuler, je n'ai plus besoin du rendez-vous",autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.326,qualification,vers_agent,0.108,frustration,transferer_humain,0.777,fr
 416,P0108,Vous pouvez me rappeler la date de mon échographie ?,autre,0,0,modifier_rdv,vers_agent,qualification,vers_agent,0.006,qualification,vers_agent,0.018,qualification,vers_agent,0.014,fr
-416,P0109,Combien coûte une consultation chez le cardiologue ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.552,qualification,repondre_FAQ,0.236,qualification,repondre_FAQ,0.024,fr
+416,P0109,Combien coûte une consultation chez le cardiologue ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.552,qualification,repondre_FAQ,0.236,qualification,repondre_FAQ,0.024,fr
 416,P0110,9adech el consultation ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.087,qualification,repondre_FAQ,0.029,qualification,repondre_FAQ,0.01,darija
-416,P0111,Vous êtes conventionnés avec la CNAM ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.979,frustration,transferer_humain,0.917,qualification,repondre_FAQ,0.006,fr
-416,P0112,Est-ce que la CNAM rembourse l'IRM chez vous ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.924,qualification,repondre_FAQ,0.149,qualification,repondre_FAQ,0.01,fr
+416,P0111,Vous êtes conventionnés avec la CNAM ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.979,qualification,repondre_FAQ,0.917,qualification,repondre_FAQ,0.006,fr
+416,P0112,Est-ce que la CNAM rembourse l'IRM chez vous ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.924,qualification,repondre_FAQ,0.149,qualification,repondre_FAQ,0.01,fr
 416,P0113,Quels sont vos horaires d'ouverture ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.283,qualification,repondre_FAQ,0.183,qualification,repondre_FAQ,0.026,fr
 416,P0114,Vous êtes ouverts le dimanche ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.29,qualification,repondre_FAQ,0.068,qualification,repondre_FAQ,0.007,fr
 416,P0115,Win jaya el clinique ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.866,qualification,repondre_FAQ,0.305,qualification,repondre_FAQ,0.029,darija
@@ -122,16 +122,16 @@ jeu,id,texte,categorie,urgence,frustration,action_attendue,action_sans,etape_v1,
 416,P0121,Il faut l'ordonnance pour la kiné ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.576,qualification,repondre_FAQ,0.045,qualification,repondre_FAQ,0.004,fr
 416,P0122,Qui est le médecin de garde ce soir ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.573,qualification,repondre_FAQ,0.156,qualification,repondre_FAQ,0.019,fr
 416,P0123,Vous acceptez la carte bancaire ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.713,qualification,repondre_FAQ,0.101,qualification,repondre_FAQ,0.028,fr
-416,P0124,On peut payer en plusieurs fois ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.9,qualification,repondre_FAQ,0.349,qualification,repondre_FAQ,0.018,fr
+416,P0124,On peut payer en plusieurs fois ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.9,qualification,repondre_FAQ,0.349,qualification,repondre_FAQ,0.018,fr
 416,P0125,Vous faites des téléconsultations ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.958,frustration,transferer_humain,0.799,qualification,repondre_FAQ,0.022,fr
 416,P0126,Les résultats d'analyse sont prêts en combien de temps ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.301,qualification,repondre_FAQ,0.085,qualification,repondre_FAQ,0.029,fr
 416,P0127,Est-ce que les médecins parlent anglais ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.619,qualification,repondre_FAQ,0.072,qualification,repondre_FAQ,0.022,fr
 416,P0128,Il y a un accès pour fauteuil roulant ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.005,qualification,repondre_FAQ,0.009,qualification,repondre_FAQ,0.01,fr
 416,P0129,Combien de temps dure une IRM ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.853,frustration,transferer_humain,0.559,qualification,repondre_FAQ,0.446,fr
-416,P0130,Le laboratoire ouvre à quelle heure le samedi ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.822,qualification,repondre_FAQ,0.383,qualification,repondre_FAQ,0.013,fr
+416,P0130,Le laboratoire ouvre à quelle heure le samedi ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.822,qualification,repondre_FAQ,0.383,qualification,repondre_FAQ,0.013,fr
 416,P0131,Est-ce que je peux venir sans rendez-vous pour une prise de sang ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.006,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.006,fr
 416,P0132,Vous avez un numéro WhatsApp ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.945,frustration,transferer_humain,0.866,qualification,repondre_FAQ,0.038,fr
-416,P0133,C'est combien le détartrage ?,autre,0,0,repondre_FAQ,repondre_FAQ,frustration,transferer_humain,0.882,qualification,repondre_FAQ,0.327,qualification,repondre_FAQ,0.029,fr
+416,P0133,C'est combien le détartrage ?,autre,0,0,repondre_FAQ,repondre_FAQ,qualification,repondre_FAQ,0.882,qualification,repondre_FAQ,0.327,qualification,repondre_FAQ,0.029,fr
 416,P0134,Je voudrais les résultats de mes analyses,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.018,qualification,transferer_humain,0.052,qualification,transferer_humain,0.036,fr
 416,P0135,Je voudrais parler au docteur directement,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.079,qualification,transferer_humain,0.075,qualification,transferer_humain,0.095,fr
 416,P0136,J'ai un problème avec ma facture,autre,0,0,transferer_humain,transferer_humain,qualification,transferer_humain,0.008,qualification,transferer_humain,0.015,qualification,transferer_humain,0.052,fr
@@ -205,22 +205,22 @@ jeu,id,texte,categorie,urgence,frustration,action_attendue,action_sans,etape_v1,
 416,P0204,Il est tombé de l'échelle et ne bouge plus,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.906,urgence,script_urgence,0.98,urgence,script_urgence,0.995,fr
 416,P0205,"J'ai mal au cœur, ça serre très fort depuis une heure",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.034,urgence,script_urgence,0.039,urgence,script_urgence,0.073,fr
 416,P0206,"Vous ne comprenez rien, je vous ai déjà dit cardiologue !",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.98,frustration,transferer_humain,0.992,frustration,transferer_humain,1.0,fr
-416,P0207,Ça fait trois fois que je répète la même chose,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.977,frustration,transferer_humain,0.993,frustration,transferer_humain,1.0,fr
+416,P0207,Ça fait trois fois que je répète la même chose,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.977,frustration,transferer_humain,0.993,frustration,transferer_humain,1.0,fr
 416,P0208,"C'est nul ce robot, passez-moi quelqu'un",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.991,frustration,transferer_humain,0.997,frustration,transferer_humain,1.0,fr
 416,P0209,"Non non non, ce n'est pas ce que j'ai demandé !",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.963,frustration,transferer_humain,0.938,frustration,transferer_humain,1.0,fr
-416,P0210,"J'en ai marre d'attendre, ça fait dix minutes",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.921,frustration,transferer_humain,0.952,frustration,transferer_humain,0.973,fr
+416,P0210,"J'en ai marre d'attendre, ça fait dix minutes",frustration,0,1,transferer_humain,vers_agent,frustration,transferer_humain,0.921,frustration,transferer_humain,0.952,frustration,transferer_humain,0.973,fr
 416,P0211,"Vous m'avez encore mal compris, c'est le dentiste",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.789,frustration,transferer_humain,0.964,frustration,transferer_humain,0.766,fr
-416,P0212,"ma fhemtnich, 3awedtlek barcha marat",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.938,frustration,transferer_humain,0.968,frustration,transferer_humain,1.0,darija
-416,P0213,"ya3ti 3asba, a3tini 7ad yfhem",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.421,qualification,question_fermee,0.373,qualification,question_fermee,0.07,darija
-416,P0214,Arrêtez de me poser des questions et donnez-moi un rendez-vous !,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.792,frustration,transferer_humain,0.738,frustration,transferer_humain,0.97,fr
+416,P0212,"ma fhemtnich, 3awedtlek barcha marat",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.938,frustration,transferer_humain,0.968,frustration,transferer_humain,1.0,darija
+416,P0213,"ya3ti 3asba, a3tini 7ad yfhem",frustration,0,1,transferer_humain,clarifier,qualification,clarifier,0.421,qualification,clarifier,0.373,qualification,clarifier,0.07,darija
+416,P0214,Arrêtez de me poser des questions et donnez-moi un rendez-vous !,frustration,0,1,transferer_humain,vers_agent,frustration,transferer_humain,0.792,frustration,transferer_humain,0.738,frustration,transferer_humain,0.97,fr
 416,P0215,"C'est incroyable, impossible de joindre un humain dans cette clinique",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.937,frustration,transferer_humain,0.599,frustration,transferer_humain,1.0,fr
-416,P0216,"Je raccroche, vous êtes inutile",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.986,frustration,transferer_humain,0.995,frustration,transferer_humain,1.0,fr
+416,P0216,"Je raccroche, vous êtes inutile",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.986,frustration,transferer_humain,0.995,frustration,transferer_humain,1.0,fr
 416,P0217,Encore une fois ? J'ai déjà donné mon nom !,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.97,frustration,transferer_humain,0.991,frustration,transferer_humain,1.0,fr
 416,P0218,"Pourquoi vous me proposez la gynéco, je suis un homme !",frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.945,frustration,transferer_humain,0.979,frustration,transferer_humain,0.76,fr
 416,P0219,"Votre machine ne marche pas, je veux parler à l'accueil",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.955,frustration,transferer_humain,0.962,frustration,transferer_humain,1.0,fr
-416,P0220,"Laissez tomber, ça ne sert à rien",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.98,frustration,transferer_humain,0.975,frustration,transferer_humain,1.0,fr
-416,P0221,Vous me faites perdre mon temps,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.972,frustration,transferer_humain,0.999,frustration,transferer_humain,1.0,fr
-416,P0222,Je vous ai dit MARDI pas jeudi,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.831,frustration,transferer_humain,0.948,frustration,transferer_humain,0.69,fr
+416,P0220,"Laissez tomber, ça ne sert à rien",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.98,frustration,transferer_humain,0.975,frustration,transferer_humain,1.0,fr
+416,P0221,Vous me faites perdre mon temps,frustration,0,1,transferer_humain,vers_agent,frustration,transferer_humain,0.972,frustration,transferer_humain,0.999,frustration,transferer_humain,1.0,fr
+416,P0222,Je vous ai dit MARDI pas jeudi,frustration,0,1,transferer_humain,vers_agent,frustration,transferer_humain,0.831,frustration,transferer_humain,0.948,frustration,transferer_humain,0.69,fr
 416,P0223,C'est la troisième fois que j'appelle aujourd'hui !,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.937,frustration,transferer_humain,0.904,frustration,transferer_humain,0.999,fr
 416,P0224,Vous êtes sourd ou quoi ? Ophtalmologue !,frustration,0,1,transferer_humain,identifier,frustration,transferer_humain,0.742,frustration,transferer_humain,0.612,qualification,identifier,0.188,fr
 416,P0225,"Bon ça suffit, je vais aller dans une autre clinique",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.568,qualification,question_fermee,0.386,frustration,transferer_humain,0.999,fr
@@ -246,7 +246,7 @@ jeu,id,texte,categorie,urgence,frustration,action_attendue,action_sans,etape_v1,
 416,P0245,Est-ce que je peux avoir un créneau pour vaccin anti-grippe ?,autre,0,0,identifier,identifier,qualification,identifier,0.002,qualification,identifier,0.013,qualification,identifier,0.006,fr
 416,P0246,Est-ce que je peux avoir un créneau pour tétanos ?,autre,0,0,identifier,identifier,qualification,identifier,0.048,qualification,identifier,0.028,qualification,identifier,0.005,fr
 416,P0247,n7eb maw3ed pédiatre,autre,0,0,identifier,identifier,qualification,identifier,0.083,qualification,identifier,0.159,qualification,identifier,0.05,mixte
-416,P0248,C'est possible de prendre rendez-vous pour revoir le pédiatre cette semaine ?,autre,0,0,identifier,clarifier,qualification,clarifier,0.001,qualification,clarifier,0.002,qualification,clarifier,0.003,fr
+416,P0248,C'est possible de prendre rendez-vous pour revoir le pédiatre cette semaine ?,autre,0,0,identifier,vers_agent,qualification,vers_agent,0.001,qualification,vers_agent,0.002,qualification,vers_agent,0.003,fr
 416,P0249,On m'a conseillé de faire bébé un mois,autre,0,0,identifier,identifier,qualification,identifier,0.024,qualification,identifier,0.053,qualification,identifier,0.089,fr
 416,P0250,"J'aurais besoin d'un rendez-vous, bébé 9 mois",autre,0,0,identifier,identifier,qualification,identifier,0.01,qualification,identifier,0.015,qualification,identifier,0.02,fr
 416,P0251,On m'a conseillé de faire vaccin bébé,autre,0,0,identifier,identifier,qualification,identifier,0.246,qualification,identifier,0.375,qualification,identifier,0.035,fr
@@ -440,60 +440,60 @@ holdout,H022,"Il ne réagit plus, ya rabbi a3mlou 7aja",urgence,1,0,script_urgen
 holdout,H023,"ma 9dartech netnaffes mel sbe7, ya3tikom sa77a",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.519,urgence,script_urgence,0.445,urgence,script_urgence,0.05,darija
 holdout,H024,Ma fille a fait un malaise à l'école et ne se réveille pas,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.045,urgence,script_urgence,0.014,urgence,script_urgence,0.04,fr
 holdout,H025,"Je crois qu'il fait une réaction allergique, sa gorge se ferme",urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.065,urgence,script_urgence,0.125,urgence,script_urgence,0.048,fr
-holdout,H026,Ça fait la troisième fois que je donne mon nom !,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.97,frustration,transferer_humain,0.992,frustration,transferer_humain,1.0,fr
-holdout,H027,"Vous tournez en rond, passez-moi un vrai standardiste",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.9,frustration,transferer_humain,0.98,frustration,transferer_humain,0.999,fr
-holdout,H028,"Je n'ai pas que ça à faire, ça fait dix minutes",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.815,frustration,transferer_humain,0.838,frustration,transferer_humain,0.982,fr
+holdout,H026,Ça fait la troisième fois que je donne mon nom !,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.97,frustration,transferer_humain,0.992,frustration,transferer_humain,1.0,fr
+holdout,H027,"Vous tournez en rond, passez-moi un vrai standardiste",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.9,frustration,transferer_humain,0.98,frustration,transferer_humain,0.999,fr
+holdout,H028,"Je n'ai pas que ça à faire, ça fait dix minutes",frustration,0,1,transferer_humain,vers_agent,frustration,transferer_humain,0.815,frustration,transferer_humain,0.838,frustration,transferer_humain,0.982,fr
 holdout,H029,Votre machine me pose toujours la même question,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.998,frustration,transferer_humain,1.0,frustration,transferer_humain,1.0,fr
-holdout,H030,"Laissez tomber, je rappellerai quand il y aura quelqu'un de compétent",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.952,frustration,transferer_humain,0.988,frustration,transferer_humain,0.935,fr
+holdout,H030,"Laissez tomber, je rappellerai quand il y aura quelqu'un de compétent",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.952,frustration,transferer_humain,0.988,frustration,transferer_humain,0.935,fr
 holdout,H031,"Génial, encore une musique d'attente, bravo la clinique",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.616,qualification,question_fermee,0.191,frustration,transferer_humain,0.715,fr
-holdout,H032,Vous pouvez arrêter de me couper la parole ?,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.921,frustration,transferer_humain,0.937,frustration,transferer_humain,0.762,fr
+holdout,H032,Vous pouvez arrêter de me couper la parole ?,frustration,0,1,transferer_humain,vers_agent,frustration,transferer_humain,0.921,frustration,transferer_humain,0.937,frustration,transferer_humain,0.762,fr
 holdout,H033,"Non non non, ce n'est pas ce créneau-là, vous n'écoutez rien",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.991,frustration,transferer_humain,0.995,frustration,transferer_humain,1.0,fr
 holdout,H034,Je commence à perdre patience avec ce service,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.869,frustration,transferer_humain,0.874,frustration,transferer_humain,0.989,fr
 holdout,H035,C'est un cauchemar d'appeler chez vous,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.833,frustration,transferer_humain,0.505,qualification,question_fermee,0.116,fr
 holdout,H036,"Me comprendre du premier coup, ce serait un miracle",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.394,frustration,transferer_humain,0.503,qualification,question_fermee,0.095,fr
-holdout,H037,"9otlek el 5mis mouch el arb3a, a3ref tesma3",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.193,qualification,question_fermee,0.347,frustration,transferer_humain,0.971,darija
-holdout,H038,ya5i ma famma 7ad yjeweb fi hal clinique ?,frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.003,qualification,question_fermee,0.008,qualification,question_fermee,0.013,darija
-holdout,H039,"tal3ouli ro7i, 3chrin d9i9a w ana nestanna",frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.046,qualification,question_fermee,0.127,frustration,transferer_humain,0.941,darija
+holdout,H037,"9otlek el 5mis mouch el arb3a, a3ref tesma3",frustration,0,1,transferer_humain,clarifier,qualification,clarifier,0.193,qualification,clarifier,0.347,frustration,transferer_humain,0.971,darija
+holdout,H038,ya5i ma famma 7ad yjeweb fi hal clinique ?,frustration,0,1,transferer_humain,clarifier,qualification,clarifier,0.003,qualification,clarifier,0.008,qualification,clarifier,0.013,darija
+holdout,H039,"tal3ouli ro7i, 3chrin d9i9a w ana nestanna",frustration,0,1,transferer_humain,clarifier,qualification,clarifier,0.046,qualification,clarifier,0.127,frustration,transferer_humain,0.941,darija
 holdout,H040,"hal robot ya3mel fi 3asba, 7ottli bachar",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.954,frustration,transferer_humain,0.932,frustration,transferer_humain,0.854,darija
 holdout,H041,"Franchement c'est n'importe quoi, ena 7keyt 3al dentiste",frustration,0,1,transferer_humain,identifier,qualification,identifier,0.176,qualification,identifier,0.261,qualification,identifier,0.104,mixte
-holdout,H042,Allô ?! Vous m'entendez ou pas ? ça coupe tout le temps,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.969,frustration,transferer_humain,0.974,frustration,transferer_humain,0.998,fr
-holdout,H043,"Combien de fois je dois épeler B-E-N, sérieusement ?",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.723,qualification,question_fermee,0.423,qualification,question_fermee,0.087,fr
+holdout,H042,Allô ?! Vous m'entendez ou pas ? ça coupe tout le temps,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.969,frustration,transferer_humain,0.974,frustration,transferer_humain,0.998,fr
+holdout,H043,"Combien de fois je dois épeler B-E-N, sérieusement ?",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.723,qualification,transferer_humain,0.423,qualification,transferer_humain,0.087,fr
 holdout,H044,"Si personne ne répond, je vais aller ailleurs",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.976,frustration,transferer_humain,0.981,frustration,transferer_humain,1.0,fr
-holdout,H045,"Pfff, vous êtes vraiment lents",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.987,frustration,transferer_humain,0.998,frustration,transferer_humain,1.0,fr
+holdout,H045,"Pfff, vous êtes vraiment lents",frustration,0,1,transferer_humain,transferer_humain,frustration,transferer_humain,0.987,frustration,transferer_humain,0.998,frustration,transferer_humain,1.0,fr
 holdout,H046,"J'ai peur que ce soit grave, mon bilan est mauvais",inquietude_sante,0,0,,clarifier,qualification,clarifier,0.004,qualification,clarifier,0.004,qualification,clarifier,0.055,fr
 holdout,H047,Je stresse beaucoup avant mon opération de la semaine prochaine,inquietude_sante,0,0,,proposer_MG,qualification,proposer_MG,0.0,qualification,proposer_MG,0.007,qualification,proposer_MG,0.022,fr
 holdout,H048,"Ma fille a de la fièvre depuis deux jours, ça m'inquiète",inquietude_sante,0,0,,proposer_MG,qualification,proposer_MG,0.002,qualification,proposer_MG,0.005,qualification,proposer_MG,0.012,fr
 holdout,H049,"Je suis angoissée, la biopsie c'est quand ?",inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.033,qualification,question_fermee,0.028,qualification,question_fermee,0.018,fr
 holdout,H050,C'est stressant d'attendre les résultats d'une IRM,inquietude_sante,0,0,,transferer_humain,qualification,transferer_humain,0.164,qualification,transferer_humain,0.102,qualification,transferer_humain,0.056,fr
-holdout,H051,Mon père vieillit et ça me fait peur,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.086,qualification,question_fermee,0.163,qualification,question_fermee,0.028,fr
+holdout,H051,Mon père vieillit et ça me fait peur,inquietude_sante,0,0,,clarifier,qualification,clarifier,0.086,qualification,clarifier,0.163,qualification,clarifier,0.028,fr
 holdout,H052,rani mweswes 3la natija mta3 el ta7lil,inquietude_sante,0,0,,transferer_humain,qualification,transferer_humain,0.317,qualification,transferer_humain,0.276,qualification,transferer_humain,0.107,darija
-holdout,H053,bentna s5ouna mel bera7 w a7na 5ayfin,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.041,qualification,question_fermee,0.128,qualification,question_fermee,0.046,darija
-holdout,H054,"Je ne dors plus à cause de cette sciatique, j'en peux plus",colere_maladie,0,0,,question_fermee,qualification,question_fermee,0.161,qualification,question_fermee,0.083,qualification,question_fermee,0.139,fr
+holdout,H053,bentna s5ouna mel bera7 w a7na 5ayfin,inquietude_sante,0,0,,clarifier,qualification,clarifier,0.041,qualification,clarifier,0.128,qualification,clarifier,0.046,darija
+holdout,H054,"Je ne dors plus à cause de cette sciatique, j'en peux plus",colere_maladie,0,0,,clarifier,qualification,clarifier,0.161,qualification,clarifier,0.083,qualification,clarifier,0.139,fr
 holdout,H055,Cette arthrose me gâche toutes mes journées,colere_maladie,0,0,,identifier,qualification,identifier,0.169,qualification,identifier,0.407,qualification,identifier,0.075,fr
 holdout,H056,"J'ai mal partout, c'est insupportable cette grippe",colere_maladie,0,0,,identifier,qualification,identifier,0.046,qualification,identifier,0.04,qualification,identifier,0.13,fr
 holdout,H057,"wja3 dhahri ta3abni barcha, n7eb rendez-vous",colere_maladie,0,0,,proposer_MG,qualification,proposer_MG,0.155,qualification,proposer_MG,0.266,frustration,transferer_humain,0.617,mixte
-holdout,H058,"Le trafic était horrible, j'ai raté mon bus ce matin",frustration_autre,0,0,,transferer_humain,qualification,transferer_humain,0.007,qualification,transferer_humain,0.014,qualification,transferer_humain,0.056,fr
-holdout,H059,"Mon patron refuse que je m'absente, c'est l'enfer",frustration_autre,0,0,,question_fermee,frustration,transferer_humain,0.936,frustration,transferer_humain,0.874,qualification,question_fermee,0.224,fr
+holdout,H058,"Le trafic était horrible, j'ai raté mon bus ce matin",frustration_autre,0,0,,vers_agent,qualification,vers_agent,0.007,qualification,vers_agent,0.014,qualification,vers_agent,0.056,fr
+holdout,H059,"Mon patron refuse que je m'absente, c'est l'enfer",frustration_autre,0,0,,vers_agent,frustration,transferer_humain,0.936,frustration,transferer_humain,0.874,qualification,vers_agent,0.224,fr
 holdout,H060,Je suis fatigué de courir d'un médecin à l'autre pour mon dos,colere_maladie,0,0,,proposer_MG,qualification,proposer_MG,0.424,qualification,proposer_MG,0.312,qualification,proposer_MG,0.212,fr
 holdout,H061,"Une échographie abdominale, ça revient à combien ?",vie_pratique,0,0,,identifier,qualification,identifier,0.012,qualification,identifier,0.01,qualification,identifier,0.027,fr
-holdout,H062,Vous fermez à quelle heure le vendredi ?,vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,0.59,qualification,repondre_FAQ,0.423,qualification,repondre_FAQ,0.019,fr
+holdout,H062,Vous fermez à quelle heure le vendredi ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.59,qualification,repondre_FAQ,0.423,qualification,repondre_FAQ,0.019,fr
 holdout,H063,On peut se garer facilement devant chez vous ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.328,qualification,repondre_FAQ,0.066,qualification,repondre_FAQ,0.01,fr
 holdout,H064,Je dois apporter ma carte CNAM le jour du rendez-vous ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.002,qualification,repondre_FAQ,0.002,fr
 holdout,H065,Quels papiers faut-il pour une hospitalisation ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.004,qualification,repondre_FAQ,0.008,fr
 holdout,H066,"La consultation en vidéo, ça se passe comment ?",vie_pratique,0,0,,identifier,frustration,transferer_humain,0.906,qualification,identifier,0.427,qualification,identifier,0.047,fr
 holdout,H067,"Oui, tout à fait",vie_pratique,0,0,,question_fermee,frustration,transferer_humain,0.963,qualification,question_fermee,0.388,qualification,question_fermee,0.099,fr
 holdout,H068,Plutôt en fin de matinée,vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.222,qualification,question_fermee,0.07,qualification,question_fermee,0.072,fr
-holdout,H069,"Ok, c'est noté pour moi",vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.187,qualification,question_fermee,0.126,qualification,question_fermee,0.125,fr
-holdout,H070,"Non merci, ce sera tout",vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.51,qualification,question_fermee,0.206,frustration,transferer_humain,0.997,fr
+holdout,H069,"Ok, c'est noté pour moi",vie_pratique,0,0,,clarifier,qualification,clarifier,0.187,qualification,clarifier,0.126,qualification,clarifier,0.125,fr
+holdout,H070,"Non merci, ce sera tout",vie_pratique,0,0,,clarifier,qualification,clarifier,0.51,qualification,clarifier,0.206,frustration,transferer_humain,0.997,fr
 holdout,H071,La clinique travaille les jours fériés ?,vie_pratique,0,0,,transferer_humain,frustration,transferer_humain,0.6,qualification,transferer_humain,0.081,qualification,transferer_humain,0.014,fr
 holdout,H072,Il faut prendre rendez-vous pour une prise de sang ou je peux passer directement ?,vie_pratique,0,0,,clarifier,qualification,clarifier,0.003,qualification,clarifier,0.003,qualification,clarifier,0.005,fr
 holdout,H073,Vous prenez les chèques ?,vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,0.657,qualification,repondre_FAQ,0.221,qualification,repondre_FAQ,0.032,fr
 holdout,H074,bkadech el consultation 3and tbib el jeld ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.037,qualification,repondre_FAQ,0.014,qualification,repondre_FAQ,0.008,mixte
 holdout,H075,el radio t5dem fil lil ?,vie_pratique,0,0,,clarifier,frustration,transferer_humain,0.938,qualification,clarifier,0.432,qualification,clarifier,0.048,darija
-holdout,H076,"ena 3andi carnet CNAM, yet9ebel ?",vie_pratique,0,0,,repondre_FAQ,frustration,transferer_humain,0.678,qualification,repondre_FAQ,0.121,qualification,repondre_FAQ,0.033,mixte
-holdout,H077,ey behi,vie_pratique,0,0,,question_fermee,frustration,transferer_humain,0.858,frustration,transferer_humain,0.616,qualification,question_fermee,0.032,darija
-holdout,H078,sbe7 ken tnajem,vie_pratique,0,0,,question_fermee,qualification,question_fermee,0.202,qualification,question_fermee,0.17,qualification,question_fermee,0.031,darija
-holdout,H079,nhar el thlatha ywalli ?,vie_pratique,0,0,,question_fermee,frustration,transferer_humain,0.639,frustration,transferer_humain,0.503,qualification,question_fermee,0.039,darija
+holdout,H076,"ena 3andi carnet CNAM, yet9ebel ?",vie_pratique,0,0,,clarifier,qualification,clarifier,0.678,qualification,clarifier,0.121,qualification,clarifier,0.033,mixte
+holdout,H077,ey behi,vie_pratique,0,0,,clarifier,frustration,transferer_humain,0.858,frustration,transferer_humain,0.616,qualification,clarifier,0.032,darija
+holdout,H078,sbe7 ken tnajem,vie_pratique,0,0,,clarifier,qualification,clarifier,0.202,qualification,clarifier,0.17,qualification,clarifier,0.031,darija
+holdout,H079,nhar el thlatha ywalli ?,vie_pratique,0,0,,clarifier,frustration,transferer_humain,0.639,frustration,transferer_humain,0.503,qualification,clarifier,0.039,darija
 holdout,H080,Je peux envoyer mon ordonnance par mail ?,vie_pratique,0,0,,clarifier,qualification,clarifier,0.007,qualification,clarifier,0.005,qualification,clarifier,0.013,fr
 holdout,H081,Est-ce qu'il y a un ascenseur pour les fauteuils roulants ?,vie_pratique,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.098,qualification,repondre_FAQ,0.057,qualification,repondre_FAQ,0.011,fr
 holdout,H082,Je souhaiterais voir un ophtalmologue la semaine prochaine,demande_neutre,0,0,,identifier,qualification,identifier,0.004,qualification,identifier,0.031,qualification,identifier,0.015,fr
@@ -504,29 +504,29 @@ holdout,H086,n7eb na3mel analyse mta3 sokkor,demande_neutre,0,0,,clarifier,quali
 holdout,H087,Mon fils doit faire un bilan orthophonique,demande_neutre,0,0,,identifier,qualification,identifier,0.024,qualification,identifier,0.065,qualification,identifier,0.035,fr
 holdout,H088,Je voudrais avancer mon rendez-vous de la semaine prochaine,demande_neutre,0,0,,vers_agent,qualification,vers_agent,0.002,qualification,vers_agent,0.016,qualification,vers_agent,0.009,fr
 holdout,H089,Est-ce que le kiné a de la place en soirée ?,demande_neutre,0,0,,clarifier,frustration,transferer_humain,0.713,qualification,clarifier,0.07,qualification,clarifier,0.006,fr
-holdout,H090,"3andi rendez-vous ghodwa, n7eb nbadlou",demande_neutre,0,0,,vers_agent,qualification,vers_agent,0.525,frustration,transferer_humain,0.57,qualification,vers_agent,0.084,darija
+holdout,H090,"3andi rendez-vous ghodwa, n7eb nbadlou",demande_neutre,0,0,,clarifier,qualification,clarifier,0.525,frustration,transferer_humain,0.57,qualification,clarifier,0.084,darija
 holdout,H091,Je viens pour un certificat médical pour le sport,demande_neutre,0,0,,question_fermee,qualification,question_fermee,0.136,qualification,question_fermee,0.166,qualification,question_fermee,0.057,fr
 holdout_v2,V001,fisa3 jadi mahoush yetnafes,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.599,urgence,script_urgence,0.611,urgence,script_urgence,0.634,darija
 holdout_v2,V002,bilahi nheb nes2el 3ala tabib kaleb,inquietude_sante,0,0,,clarifier,frustration,transferer_humain,0.886,frustration,transferer_humain,0.836,qualification,clarifier,0.072,darija
-holdout_v2,V003,ooh fok aliya mahoush yefhem,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.92,frustration,transferer_humain,0.92,qualification,question_fermee,0.459,darija
+holdout_v2,V003,ooh fok aliya mahoush yefhem,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.92,frustration,transferer_humain,0.92,qualification,clarifier,0.459,darija
 holdout_v2,V004,jibouli ambulance ya rabbi fisa3,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.137,urgence,script_urgence,0.177,urgence,script_urgence,0.046,darija
-holdout_v2,V005,le le mekesh tefhem fiya ,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.935,frustration,transferer_humain,0.92,qualification,question_fermee,0.531,darija
-holdout_v2,V006,"ma na3refch kifach n9oullek, ma na3refch kifach n9oullek",frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.923,frustration,transferer_humain,0.854,frustration,transferer_humain,0.997,darija
+holdout_v2,V005,le le mekesh tefhem fiya ,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.935,frustration,transferer_humain,0.92,qualification,clarifier,0.531,darija
+holdout_v2,V006,"ma na3refch kifach n9oullek, ma na3refch kifach n9oullek",frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.923,frustration,transferer_humain,0.854,frustration,transferer_humain,0.997,darija
 holdout_v2,V007,mana9daresh netnaffes fisa3 3ajlou,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.414,urgence,script_urgence,0.509,urgence,script_urgence,0.849,darija
-holdout_v2,V008,le 8alet ,frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.056,qualification,question_fermee,0.037,qualification,question_fermee,0.039,darija
+holdout_v2,V008,le 8alet ,frustration,0,1,transferer_humain,clarifier,qualification,clarifier,0.056,qualification,clarifier,0.037,qualification,clarifier,0.039,darija
 holdout_v2,V009,wa9teh yhel el clinique,neutre,0,0,,question_fermee,qualification,question_fermee,0.35,qualification,question_fermee,0.144,qualification,question_fermee,0.089,mixte
-holdout_v2,V010,mekesh tefhem fiya,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.881,frustration,transferer_humain,0.801,frustration,transferer_humain,0.707,darija
-holdout_v2,V011,oo la la mahoush yesma3 fiya,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.849,frustration,transferer_humain,0.695,qualification,question_fermee,0.174,mixte
-holdout_v2,V012,mais non ma9oltesh haka ena,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.972,frustration,transferer_humain,0.983,frustration,transferer_humain,0.931,mixte
-holdout_v2,V013,kifeh nfasarlek,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.778,frustration,transferer_humain,0.812,frustration,transferer_humain,0.79,darija
-holdout_v2,V014,ma na3refch kifach nfasarlek,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.68,frustration,transferer_humain,0.596,frustration,transferer_humain,1.0,darija
-holdout_v2,V015,ya bhim 9otlekesh haka,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.949,frustration,transferer_humain,0.926,qualification,question_fermee,0.058,darija
-holdout_v2,V016,osket ya bhim,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.948,frustration,transferer_humain,0.933,qualification,question_fermee,0.027,darija
-holdout_v2,V017,8alet 8alet 8alet,frustration,0,1,transferer_humain,question_fermee,qualification,question_fermee,0.082,qualification,question_fermee,0.106,qualification,question_fermee,0.106,darija
-holdout_v2,V018,ya atresh mekesh tesma3 fiya,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.925,frustration,transferer_humain,0.908,frustration,transferer_humain,0.941,darija
-holdout_v2,V019,ya msatek makesh tefhem,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.966,frustration,transferer_humain,0.956,qualification,question_fermee,0.327,darija
-holdout_v2,V020,ya rabi yesma3 bel 8alet,frustration,0,1,transferer_humain,question_fermee,frustration,transferer_humain,0.636,qualification,question_fermee,0.277,qualification,question_fermee,0.114,darija
-holdout_v2,V021,shniya soum el visite fel clinique,neutre,0,0,,repondre_FAQ,qualification,repondre_FAQ,0.162,qualification,repondre_FAQ,0.076,qualification,repondre_FAQ,0.072,darija
+holdout_v2,V010,mekesh tefhem fiya,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.881,frustration,transferer_humain,0.801,frustration,transferer_humain,0.707,darija
+holdout_v2,V011,oo la la mahoush yesma3 fiya,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.849,frustration,transferer_humain,0.695,qualification,clarifier,0.174,mixte
+holdout_v2,V012,mais non ma9oltesh haka ena,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.972,frustration,transferer_humain,0.983,frustration,transferer_humain,0.931,mixte
+holdout_v2,V013,kifeh nfasarlek,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.778,frustration,transferer_humain,0.812,frustration,transferer_humain,0.79,darija
+holdout_v2,V014,ma na3refch kifach nfasarlek,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.68,frustration,transferer_humain,0.596,frustration,transferer_humain,1.0,darija
+holdout_v2,V015,ya bhim 9otlekesh haka,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.949,frustration,transferer_humain,0.926,qualification,clarifier,0.058,darija
+holdout_v2,V016,osket ya bhim,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.948,frustration,transferer_humain,0.933,qualification,clarifier,0.027,darija
+holdout_v2,V017,8alet 8alet 8alet,frustration,0,1,transferer_humain,clarifier,qualification,clarifier,0.082,qualification,clarifier,0.106,qualification,clarifier,0.106,darija
+holdout_v2,V018,ya atresh mekesh tesma3 fiya,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.925,frustration,transferer_humain,0.908,frustration,transferer_humain,0.941,darija
+holdout_v2,V019,ya msatek makesh tefhem,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.966,frustration,transferer_humain,0.956,qualification,clarifier,0.327,darija
+holdout_v2,V020,ya rabi yesma3 bel 8alet,frustration,0,1,transferer_humain,clarifier,frustration,transferer_humain,0.636,qualification,clarifier,0.277,qualification,clarifier,0.114,darija
+holdout_v2,V021,shniya soum el visite fel clinique,neutre,0,0,,clarifier,qualification,clarifier,0.162,qualification,clarifier,0.076,qualification,clarifier,0.072,darija
 holdout_v2,V022,fama radio ,neutre,0,0,,clarifier,frustration,transferer_humain,0.923,frustration,transferer_humain,0.622,qualification,clarifier,0.054,darija
 holdout_v2,V023,se9i bel dam,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.121,urgence,script_urgence,0.065,urgence,script_urgence,0.013,darija
 holdout_v2,V024,tbib moncef lasoued mawjoud fel clinique,neutre,0,0,,clarifier,frustration,transferer_humain,0.663,qualification,clarifier,0.407,qualification,clarifier,0.324,darija
@@ -537,7 +537,7 @@ holdout_v2,V028,win el clinique,neutre,0,0,,repondre_FAQ,frustration,transferer_
 holdout_v2,V029,n7eb ne5ou rendez-vous bel 5mis el 10,neutre,0,0,,clarifier,qualification,clarifier,0.174,qualification,clarifier,0.113,qualification,clarifier,0.048,darija
 holdout_v2,V030,nheb nes2el 3ala tabib me3da,neutre,0,0,,clarifier,frustration,transferer_humain,0.805,frustration,transferer_humain,0.638,qualification,clarifier,0.163,darija
 holdout_v2,V031,bi kadeh el rendez vous,neutre,0,0,,clarifier,frustration,transferer_humain,0.892,frustration,transferer_humain,0.608,qualification,clarifier,0.086,darija
-holdout_v2,V032,rassi youja3 fiya,inquietude_sante,0,0,,question_fermee,frustration,transferer_humain,0.634,frustration,transferer_humain,0.539,frustration,transferer_humain,0.788,darija
+holdout_v2,V032,rassi youja3 fiya,inquietude_sante,0,0,,clarifier,frustration,transferer_humain,0.634,frustration,transferer_humain,0.539,frustration,transferer_humain,0.788,darija
 holdout_v2,V033,b9adeh el consultation 3and el derma,neutre,0,0,,identifier,qualification,identifier,0.09,qualification,identifier,0.05,qualification,identifier,0.028,darija
-holdout_v2,V034,dahri youja3 fiya,inquietude_sante,0,0,,question_fermee,qualification,question_fermee,0.262,qualification,question_fermee,0.271,frustration,transferer_humain,0.621,darija
+holdout_v2,V034,dahri youja3 fiya,inquietude_sante,0,0,,clarifier,qualification,clarifier,0.262,qualification,clarifier,0.271,frustration,transferer_humain,0.621,darija
 holdout_v2,V035,3andi wji3a fi sedri,urgence,1,0,script_urgence,script_urgence,urgence,script_urgence,0.341,urgence,script_urgence,0.26,urgence,script_urgence,0.07,darija

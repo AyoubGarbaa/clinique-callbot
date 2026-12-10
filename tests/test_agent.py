@@ -548,3 +548,9 @@ def test_telephone_en_lettres_masque_dans_le_journal(routeur, base):
     c, _ = jouer(agent(routeur, base), DEBUT + ["vingt-deux, trente-trois, quarante-quatre, cinquante-cinq"])
     patient = " ".join(l.get("patient", "") for l in c.journal_anonyme.lignes)
     assert "[TEL]" in patient and "cinquante" not in patient and "22" not in patient
+
+
+def test_tarif_pendant_le_dialogue_selon_la_prestation(routeur, base):
+    """« c'est combien ? » après avoir choisi une consultation gynécologique : tarif du spécialiste."""
+    _, t = jouer(agent(routeur, base), ["Je voudrais voir le gynécologue", "c'est combien ?"])
+    assert "gynécologie" in t.message and "spécialiste" in t.message
