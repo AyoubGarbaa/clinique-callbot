@@ -74,11 +74,16 @@ class Routeur:
         ou tout classifieur texte → (branche, proba) avec un attribut `seuil`."""
         self.faq = faq or FAQ()
         if bot is None:
-            # Modèle 4 (classifieur de prestation) à la place de la recherche floue, s'il est entraîné,
-            # sauf PRESTATION=flou dans le .env.
+            # Choix de la prestation (PRESTATION dans le .env), si le modèle 4 est entraîné :
+            #   seul   (défaut) le modèle 4 SEUL, sans gazetteer ni recherche floue
+            #   modele          hybride : recherche floue + modèle 4 en repli et en accord
+            #   flou            recherche floue seule
             from .prestation import FICHIER_MODELE as MODELE_PREST, ClassifieurPrestation
-            bot = (Bot(classifieur=ClassifieurPrestation())
-                   if MODELE_PREST.exists() and lire("PRESTATION", "modele") != "flou" else Bot())
+            mode = lire("PRESTATION", "seul")
+            if not MODELE_PREST.exists() or mode == "flou":
+                bot = Bot()
+            else:
+                bot = Bot(classifieur=ClassifieurPrestation(), seul=(mode != "modele"))
         self.bot = bot
         if frustration == AUTO:
             if FICHIER_MODELE.exists():

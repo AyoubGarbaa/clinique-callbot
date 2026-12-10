@@ -125,8 +125,9 @@ def main() -> None:
     ap.add_argument("--nature", default="ajustement_regles",
                     choices=["evaluation_aveugle", "ajustement_regles", "correction_donnees",
                              "correction_etiquetage"])
-    ap.add_argument("--moteur", choices=["modele", "flou"], default=None,
-                    help="Bot détaillé : modèle 4 ou recherche floue (défaut : comme le pipeline)")
+    ap.add_argument("--moteur", choices=["seul", "modele", "flou"], default=None,
+                    help="Bot détaillé : modèle 4 seul, hybride (flou + modèle 4) ou recherche floue "
+                         "(défaut : comme le pipeline, modèle 4 seul)")
     args = ap.parse_args()
 
     df = pd.read_csv(PHRASES, dtype=str).fillna("")
@@ -141,14 +142,17 @@ def main() -> None:
     jeux = ["manuel", "gabarit", "gabarit+fautes"]
 
     clf = _classifieur()
-    moteur = args.moteur or ("modele" if clf is not None else "flou")
-    bot = Bot(classifieur=clf) if moteur == "modele" and clf is not None else Bot()   # flou + modèle 4
+    moteur = args.moteur or ("seul" if clf is not None else "flou")
+    # Les symptômes sont évalués en mode « cahier des charges » (orienter=False) : la section 2 mesure
+    # le principe directeur ; l'orientation vers un spécialiste a ses propres tests.
+    bot = (Bot(classifieur=clf, seul=(moteur == "seul"), orienter=False) if moteur != "flou" and clf is not None
+           else Bot(orienter=False))
     res = evaluer(bot, data)
     RESULTS.mkdir(exist_ok=True)
     res.to_csv(RESULTS / "bot_details.csv", index=False, encoding="utf-8")
 
     L = ["# Résultats du Bot niveau 1 (étape 5 / WP4)", "",
-         f"Exécution « {args.etiquette} » — Bot détaillé : **{'modèle 4 (classifieur de prestation)' if moteur == 'modele' else 'recherche floue'}**. Phrases « nouveau RDV » : "
+         f"Exécution « {args.etiquette} » — Bot détaillé : **{ {'seul': 'modèle 4 seul', 'modele': 'recherche floue + modèle 4 (hybride)'}.get(moteur, 'recherche floue')}**. Phrases « nouveau RDV » : "
          + ", ".join(f"{j} = {len(res[res['jeu'] == j])}" for j in jeux) + ".", "",
          "## 1. Identification de la prestation (phrases à action « identifier »)", "",
          "| Jeu | n | top-1 | top-3 | identifiée directement | erreur confiante | clarification | filtre A (spécialité) |",
@@ -186,10 +190,11 @@ def main() -> None:
                     ("gazetteer + flou + pénalité des paires", dict(flou=True, penalite_paires=True)),
                     ("gazetteer exact + modèle 4 (à la place du flou)", dict(flou=False, classifieur=clf)),
                     ("flou + modèle 4 en repli", dict(classifieur=clf, accord=False)),
-                    ("flou + modèle 4 en repli et accord", dict(classifieur=clf, accord=True))]:
+                    ("flou + modèle 4 en repli et accord", dict(classifieur=clf, accord=True)),
+                    ("modèle 4 seul (ni gazetteer ni flou)", dict(classifieur=clf, seul=True))]:
         if "modèle 4" in nom and clf is None:
             continue                        # modèle 4 pas entraîné : lignes absentes
-        r = evaluer(Bot(**kw), data)
+        r = evaluer(Bot(**kw, orienter=False), data)
         cells = []
         for j in jeux:
             s = resume(r[r["jeu"] == j])

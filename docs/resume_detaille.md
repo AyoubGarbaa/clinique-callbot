@@ -495,6 +495,11 @@ main) : il travaille donc **avec** elle. Mots-clés exacts et RapidFuzz d'abord,
 
 Erreurs confiantes inchangées, symptômes → spécialiste 0 %. `PRESTATION=flou` revient au flou seul.
 
+**Défaut depuis le 10/12/2026 : `PRESTATION=seul`** — le modèle 4 décide seul (ni mots-clés, ni flou) :
+≥ 0,80 → identifie ; sinon il fait confirmer ou choisir ; sous 0,40 → « Pouvez-vous préciser ? ».
+Coût mesuré : top-1 manuel 98,5 → **60,0 %** (gabarit 100 → 65,2 % ; fautes 96,7 → 47,5 %) ; appels
+complets 27/28 → **24/28**. `PRESTATION=modele` revient à l'hybride.
+
 ### 7.5 Robustesse au bruit de transcription — `scripts/eval_bruit.py`
 
 Phrases de test sans accents ni ponctuation, puis avec 10 / 20 / 30 % de mots écorchés (comme une

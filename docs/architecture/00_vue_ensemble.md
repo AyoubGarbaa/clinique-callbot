@@ -115,6 +115,8 @@ que charger les poids).
 |---|---|
 | `QUALIFICATION=regles` | modèle 2 désactivé → règles seules |
 | `REPONSES=regles` | modèle 3 désactivé → règles seules |
+| `PRESTATION=seul` (défaut) | modèle 4 seul, ni mots-clés ni recherche floue |
+| `PRESTATION=modele` | hybride : recherche floue + modèle 4 |
 | `PRESTATION=flou` | modèle 4 désactivé → recherche floue seule |
 | `ORIENTATION=mg` | symptômes seuls → toujours médecine générale (sinon : organe précis → spécialiste, à confirmer) |
 | `LLM_API_KEY` vide | pas de Claude → moteur par règles (`LLMRegles`) |

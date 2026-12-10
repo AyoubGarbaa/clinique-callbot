@@ -85,7 +85,9 @@ SCENARIOS = [
                                                     "la première consultation", "oui elle est déjà venue",
                                                     "assurance", "le premier", "oui"], "rdv", "PED-01|Yasmine Gharbi"),
     # --- symptômes → médecine générale -----------------------------------------------------------
-    ("symptômes → MG", "MG", ["J'ai mal au ventre depuis trois jours", "oui", "Rania Sassi", "24 680 246", "30 ans",
+    # Plainte VAGUE (fièvre) : médecine générale dans les deux modes d'ORIENTATION. Avant le 10/12/2026 :
+    # « J'ai mal au ventre depuis trois jours », qui propose maintenant la gastro-entérologie (organe précis).
+    ("symptômes → MG", "MG", ["J'ai de la fièvre depuis trois jours", "oui", "Rania Sassi", "24 680 246", "30 ans",
                               "non", "sans prise en charge", "le premier", "oui"], "rdv", "MG-01|Rania Sassi"),
     ("symptômes → MG refusé", "MG", ["J'ai une toux qui ne passe pas", "non", "je voudrais une radio des poumons",
                                      "Fares Gharbi", "26 262 626", "38 ans", "oui", "CNAM",

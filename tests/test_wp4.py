@@ -190,3 +190,39 @@ def test_symptomes_avant_le_modele(phrase):
 def test_analyse_generique_avant_le_modele():
     r = Bot(classifieur=FauxClassifieurPrestation([("LAB-07", 0.99)])).identifier("examen de sang")
     assert r.action == "clarifier" and r.top == ["LAB-01", "LAB-02", "LAB-03"]
+
+
+# --- Modèle 4 SEUL (PRESTATION=seul, défaut du pipeline) : ni gazetteer ni recherche floue -----------
+def test_modele_seul_identifie_quand_il_est_sur():
+    r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.92), ("CAR-04", 0.03)]), seul=True).identifier(
+        "le truc pour le cœur avec les électrodes")
+    assert r.action == "identifier" and r.prestation_id == "CAR-03"
+
+
+def test_modele_seul_ignore_les_mots_cles():
+    """Même un mot-clé exact du catalogue ne compte plus : seul le modèle décide."""
+    r = Bot(classifieur=FauxClassifieurPrestation([("DER-01", 0.95)]), seul=True).identifier(
+        "Je voudrais faire un électrocardiogramme")
+    assert r.prestation_id == "DER-01"
+
+
+def test_modele_seul_hesite_entre_deux():
+    r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.50), ("CAR-04", 0.42)]), seul=True).identifier("x")
+    assert r.action == "clarifier" and r.top[:2] == ["CAR-03", "CAR-04"] and r.message.startswith("Voulez-vous dire")
+
+
+def test_modele_seul_peu_sur_confirme():
+    r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.60), ("CAR-04", 0.10)]), seul=True).identifier("x")
+    assert r.action == "clarifier" and r.message.startswith("S'agit-il bien de")
+
+
+def test_modele_seul_sous_son_seuil_demande_de_preciser():
+    r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.30)]), seul=True).identifier("x")
+    assert r.action == "clarifier" and r.candidats == []
+
+
+def test_modele_seul_garde_la_regle_des_symptomes():
+    """La sécurité reste avant le modèle : symptômes → médecine générale (ou spécialiste à confirmer)."""
+    r = Bot(classifieur=FauxClassifieurPrestation([("NEU-06", 0.99)]), seul=True, orienter=False).identifier(
+        "j'ai des vertiges")
+    assert r.action == "proposer_MG"

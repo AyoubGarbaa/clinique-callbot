@@ -571,7 +571,9 @@ class Conversation:
             return bool(d["prestation_id"]) or self.a.bot.identifier(texte).action == "identifier"
         if ph == "annulation":
             return ent["oui_non"] is not None or ent["action_rdv"] is not None
-        if ph in ("confirmer_mg", "securite", "confirmation", "dossier"):
+        if ph == "confirmer_mg":          # oui / non, ou une prestation nommée à la place
+            return ent["oui_non"] is not None or self.a.bot.identifier(texte).action == "identifier"
+        if ph in ("securite", "confirmation", "dossier"):
             return ent["oui_non"] is not None
         if ph in ("creneau", "confirmation") and preference_creneau(texte, self.a.agenda.maintenant()):
             return True
@@ -688,6 +690,15 @@ class Conversation:
         """Réponse à « Je peux vous proposer : X. Cela vous convient-il ? » (oui / non)."""
         if ent.get("oui_non") == "oui":
             return self._prestation_choisie(self.e.proposition, det=det)
+        # Le patient NOMME une prestation au lieu de répondre oui (« non, je voudrais une radio des
+        # poumons » ou directement « une radio des poumons ») : sa demande passe avant la proposition.
+        b = self.a.bot.identifier(texte)
+        if b.action == "identifier":
+            return self._prestation_choisie(b.prestation_id, det=det | {"source": "demande_du_patient"})
+        if b.action == "clarifier" and b.candidats:
+            self.e.phase, self.e.candidats = "prestation", b.top[:3]
+            self.e.option_unique = b.top[0] if b.message.startswith("S'agit-il") else None
+            return Tour(b.message, "question", details=det | {"candidats": self.e.candidats})
         if ent.get("oui_non") == "non":
             if self.e.proposition != PRESTATION_MG:
                 # Spécialiste refusé : la médecine générale reste possible (le médecin orientera).

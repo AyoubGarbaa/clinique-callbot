@@ -59,6 +59,7 @@ PENALITE_PAIRE_TROUVEE = 0.25   # les deux membres d'une paire confondable sont 
 PENALITE_PAIRE = 0.10           # la prestation appartient à une paire confondable
 PENALITE_PROCHE = 0.15          # un autre candidat a presque le même score
 PRESTATION_MG = "MG-01"
+SEUIL_SEUL = 0.80        # modèle 4 seul : probabilité minimale pour identifier sans demander
 
 MOTS_OUTILS = set("""
 a ai au aux avec c ca ce ces cette chez d dans de depuis des du e en est et euh il ils j je
@@ -273,8 +274,10 @@ class Bot:
     """Bot niveau 1 : identifie la prestation demandée (gazetteer + flou + garde « symptômes → MG »)."""
 
     def __init__(self, flou: bool = True, penalite_paires: bool = True, classifieur=None,
-                 accord: bool = True, orienter: bool | None = None):
-        """orienter : symptômes d'un organe précis → consultation de cette spécialité, à confirmer
+                 accord: bool = True, orienter: bool | None = None, seul: bool = False):
+        """seul (PRESTATION=seul, défaut du pipeline) : le MODÈLE 4 SEUL choisit la prestation, sans
+        gazetteer ni recherche floue (voir _modele_seul). Les règles de sécurité restent avant lui.
+        orienter : symptômes d'un organe précis → consultation de cette spécialité, à confirmer
         (« mal aux dents » → Consultation dentaire ?). None = lu dans le .env (ORIENTATION=specialiste
         par défaut ; ORIENTATION=mg revient au cahier des charges : symptômes → médecine générale).
         flou / penalite_paires : variantes comparées par scripts/eval_bot.py.
@@ -283,6 +286,7 @@ class Bot:
         son 1er candidat quand elle hésite. Avec flou=False, il la remplace (mots-clés exacts, puis lui)."""
         self.classifieur = classifieur
         self.accord = accord
+        self.seul = seul and classifieur is not None
         if orienter is None:
             from .config import lire
             orienter = lire("ORIENTATION", "specialiste") != "mg"
@@ -405,6 +409,33 @@ class Bot:
                     return pid, f"le modèle 4 ({p:.2f})"
         return self.defaut[sp], "la consultation par défaut"
 
+    # ------------------------------------------------------------ modèle 4 seul
+    def _modele_seul(self, texte: str, specs: list[str], symptomes: list[str]) -> ResultatBot:
+        """Décision par le modèle 4 SEUL (PRESTATION=seul) : ses probabilités, rien d'autre.
+
+            p1 < seuil du modèle (0,40, choisi sur la validation)   → « Pouvez-vous préciser… ? »
+            p1 ≥ SEUIL_SEUL et aucun 2e candidat proche           → identifier
+            sinon                                                 → « S'agit-il bien de X ? » ou
+                                                                    « Voulez-vous dire A ; ou B ? »
+        Les règles de sécurité sont passées AVANT (symptômes → MG ou spécialiste à confirmer)."""
+        props = self.classifieur.top(texte, 5)
+        pid1, p1 = props[0]
+        cands = [Candidat(pid, round(100 * p, 1), "modèle", "acte") for pid, p in props if p >= 0.05]
+        raisons = [f"modèle 4 seul : {pid1} ({p1:.2f})"]
+        if p1 < self.classifieur.seuil:
+            return ResultatBot("clarifier", None, [], round(p1, 2), specs, symptomes, raisons + ["sous le seuil"],
+                               "Pouvez-vous me préciser la consultation ou l'examen que vous souhaitez ?")
+        # 2e candidat à moins de ECART_CANDIDATS points : le modèle hésite entre deux prestations
+        proches = [c for c in cands[1:] if c.score >= 100 * p1 - ECART_CANDIDATS]
+        if p1 >= SEUIL_SEUL and not proches:
+            return ResultatBot("identifier", pid1, cands, round(p1, 2), specs, symptomes, raisons,
+                               f"Très bien : {self.prestations[pid1].nom}.")
+        noms = [self.prestations[c.prestation_id].nom for c in [cands[0]] + proches[:2]]
+        msg = (f"Voulez-vous dire : {' ; ou '.join(noms)} ?" if len(noms) > 1
+               else f"S'agit-il bien de : {noms[0]} ?")
+        return ResultatBot("clarifier", None, cands, round(p1, 2), specs, symptomes,
+                           raisons + ["confirmation demandée"], msg)
+
     # ------------------------------------------------------------ décision
     def identifier(self, texte: str) -> ResultatBot:
         """Décision complète du Bot : identifier · clarifier · proposer_MG (voir le schéma en tête)."""
@@ -444,6 +475,9 @@ class Bot:
                                ["symptômes décrits sans acte ni spécialiste nommé"],
                                "Je peux vous proposer une consultation de médecine générale : "
                                "le médecin vous orientera si besoin. Cela vous convient-il ?")
+        # ── modèle 4 SEUL : tout le reste de la décision lui revient (ni gazetteer, ni flou, ni paires)
+        if self.seul:
+            return self._modele_seul(texte, specs, symptomes)
         # ── laboratoire, imagerie, kiné nommés SANS l'acte précis → on demande lequel (exemples)
         generiques = list(specs)
         if ANALYSES_GENERIQUES.search(t_norm) and "LAB" not in generiques:

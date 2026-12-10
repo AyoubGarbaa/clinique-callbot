@@ -531,6 +531,25 @@ patient l'emporte toujours, et le modèle seul fait toujours confirmer. Gain mod
 perte de sécurité : environ une question de moins tous les 50 appels de ce type, et un top-1 meilleur
 quand la transcription est fautive. `PRESTATION=flou` dans le `.env` revient à la recherche floue seule.
 
+**Le modèle 4 seul (`PRESTATION=seul`, défaut depuis le 10/12/2026, choix de l'équipe).** Pour que la
+prestation soit choisie par le modèle entraîné et non par l'index des mots-clés, un mode « modèle
+seul » a été ajouté : ni gazetteer, ni recherche floue, ni pénalité des paires. Le modèle identifie
+si sa probabilité atteint 0,80 sans 2e candidat à moins de 15 points ; sinon il fait confirmer
+(« S'agit-il bien de … ? ») ou choisir (« Voulez-vous dire A ; ou B ? ») ; sous son seuil (0,40), il
+demande de préciser. Les règles de sécurité restent AVANT lui (urgences, garde médicale, symptômes).
+
+| Choix de la prestation | top-1 manuel | top-1 gabarit | top-1 avec fautes | appels complets (`eval_agent`) |
+|---|---|---|---|---|
+| Hybride (recherche floue + modèle 4), `PRESTATION=modele` | **98,5 %** | **100 %** | **96,7 %** | **27/28** |
+| Modèle 4 seul, `PRESTATION=seul` | 60,0 % | 65,2 % | 47,5 % | 24/28 |
+
+*Le modèle seul hésite plus souvent (49 % de questions de clarification contre 12 %) et se trompe
+avec assurance dans 6,2 % des phrases écrites à la main (0 % en hybride). Il ne comprend pas une
+demande trop générale (« consultation ») ni le dialecte (« tbib snan »), absents de son entraînement.
+Les appels ratés : 3 transferts « ambiguïté » après trois clarifications, et « électro ou écho »
+réservé sur l'échographie au lieu de l'ECG. Les tests du dialogue tournent en hybride
+(`tests/conftest.py`) ; le mode seul a ses propres tests.*
+
 ### 7.5 Robustesse au bruit de transcription
 
 Le texte réel vient de Whisper. Les règles ont été écrites sur du texte propre ; les embeddings
