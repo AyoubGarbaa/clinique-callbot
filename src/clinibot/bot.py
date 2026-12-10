@@ -127,7 +127,7 @@ ORIENTATION_SYMPTOMES: list[tuple[str, re.Pattern]] = [(code, re.compile(r"\b(?:
     ("CAR", r"coeur|palpitations?|tension|cardiaque|galb|9alb"),
     ("PNE", r"poumons?|tousse\w*|toux|essouffl\w*|respir\w*|sifflements?|asthme|ria"),
     ("GAS", r"ventre|estomac|digestion|diarrhee|constipe\w*|brulures? d estomac|nausees?|vomi\w*|kerch"),
-    ("URO", r"urines?|uriner|vessie|prostate|reins?"),
+    ("URO", r"urines?|uriner|vessie|prostate|reins?|testicul\w*|testicules?|bourses?|verge|penis"),
     ("END", r"thyroide|diabete|sucre|sokkor"),
     ("NEU", r"tete|migraines?|maux de tete|fourmill\w*|engourdi\w*"),
     ("RHU", r"articulations?|rhumatismes?"),

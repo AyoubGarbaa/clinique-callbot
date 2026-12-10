@@ -148,6 +148,16 @@ MOTIFS: dict[str, list[str]] = {
         r"samu", r"ambulance", r"190", r"urgences? vitales?",
         r"\w*اسعاف\w*", r"\w*انتحار\w*",
     ],
+    # Ajouté le 10/12/2026 après la démo (« j'ai une torsion testiculaire » → « Pouvez-vous préciser la
+    # consultation ? ») : urgences chirurgicales NOMMÉES par le patient. Le bot ne juge pas la gravité :
+    # il reconnaît un nom d'urgence connue, comme « AVC » ou « infarctus » plus haut.
+    "urgences_chirurgicales": [
+        rf"torsion {_}(?:testicul\w*|testicules?|ovair\w*|ovaires?|bourses?)",
+        rf"(?:testicul\w*|bourses?) {_}(?:torsion|tordu\w*|enfl\w*|gonfl\w*)",
+        r"appendicite", r"peritonite", r"occlusion\w*(?: intestinale)?",
+        r"grossesse extra ?uterine", r"meningite", r"embolie\w*", r"anevrisme",
+        r"saigne\w* (?:enceinte|pendant (?:la|ma|sa) grossesse)",
+    ],
     # Ajouté après le holdout (« avalé toute une boîte de médicaments », « a bu de l'eau de
     # javel » ratés) : toute la catégorie, pas seulement ces deux phrases.
     # Deux familles de produits :

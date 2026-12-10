@@ -772,6 +772,14 @@ comparaison vérifie qu'elle ne fait perdre aucune urgence déjà détectée ni 
 alerte. Une première version de la correction 1 ratait « Ma fille a avalé des médicaments », qui
 était détectée avant : la comparaison l'a signalé.
 
+**Correction 4 (10/12/2026, démonstration).** « j'ai une torsion testiculaire » n'était pas reconnue :
+l'agent demandait « Pouvez-vous me préciser la consultation… ». Nouveau groupe `urgences_chirurgicales`
+: urgences **nommées** par le patient (torsion du testicule ou de l'ovaire, appendicite, péritonite,
+occlusion, grossesse extra-utérine, méningite, embolie, anévrisme). Le bot ne juge toujours pas la
+gravité : il reconnaît un nom, comme « AVC » ou « infarctus ». Toujours 0 fausse alerte sur les phrases
+non urgentes ; effet voulu : « opéré de l'appendicite l'an dernier » déclenche aussi le script (on
+préfère une fausse alerte à une urgence ratée).
+
 **Conclusion honnête** : 100 % est atteint sur tous les jeux connus, mais **chaque nouveau jeu a
 trouvé des urgences ratées**. Le 100 % ne se généralise pas tant qu'il n'a pas été confirmé sur
 des phrases écrites par quelqu'un d'autre.

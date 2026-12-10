@@ -213,7 +213,8 @@ morceaux de 3 à 5 lettres (une faute de frappe ne change que quelques morceaux)
 
 ### 5.1 Script d'urgence — `urgence.py`
 Motifs regex regroupés par situation : douleur thoracique, respiration, perte de connaissance,
-saignement, autres urgences vitales (AVC, convulsions, idées suicidaires…), intoxication. En
+saignement, autres urgences vitales (AVC, convulsions, idées suicidaires…), intoxication, urgences
+chirurgicales nommées (torsion testiculaire, appendicite, méningite… ajoutées le 10/12/2026). En
 français, dialecte (arabizi) et arabe. Message **fixe** avec les numéros lus dans le `.env`
 (`NUMERO_URGENCE`, 190 par défaut ; `NUMERO_TRANSFERT`).
 

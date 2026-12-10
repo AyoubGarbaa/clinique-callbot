@@ -302,3 +302,18 @@ def faq_ctx():
 ])
 def test_faq_type_objet_contexte(faq_ctx, question, contexte, attendu):
     assert faq_ctx.repondre(question, contexte).fiche.id == attendu
+
+
+# --- Urgences chirurgicales nommées (démo du 10/12/2026 : « torsion testiculaire » était ratée) -----
+@pytest.mark.parametrize("phrase", ["j ai une torsion testiculaire", "Je crois que c'est une torsion du testicule",
+                                    "torsion de l'ovaire", "je pense que c'est une appendicite",
+                                    "on m'a parlé d'une méningite", "grossesse extra-utérine"])
+def test_urgence_chirurgicale_nommee(phrase):
+    assert detecter_urgence(phrase).urgence
+
+
+def test_testicules_sans_urgence_oriente_vers_l_urologue():
+    """« mal aux testicules » sans nom d'urgence : pas de script, l'urologue est proposé."""
+    from clinibot.bot import Bot
+    assert not detecter_urgence("j'ai mal aux testicules").urgence
+    assert Bot(orienter=True).identifier("j'ai mal aux testicules").prestation_id.startswith("URO")
