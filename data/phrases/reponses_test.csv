@@ -1,0 +1,121 @@
+id,texte,classe
+T001,"oui oui c'est parfait pour moi, merci beaucoup",oui
+T002,ah oui ça m'arrange bien ce jour-là,oui
+T003,d'accord je prends ce créneau,oui
+T004,"oui allez-y, vous pouvez réserver",oui
+T005,c'est très bien comme ça,oui
+T006,"parfait, on garde ça",oui
+T007,"ok ça marche, je serai là",oui
+T008,"oui c'est bien ma mère, elle a un dossier chez vous",oui
+T009,"c'est bien lui, c'est mon mari",oui
+T010,"tout à fait, c'est mon dossier",oui
+T011,"oui vous pouvez l'annuler, je ne pourrai pas venir",oui
+T012,"allez-y annulez, je rappellerai plus tard",oui
+T013,"bon d'accord, faites comme ça",oui
+T014,ça me convient parfaitement,oui
+T015,avec plaisir,oui
+T016,oui c'est exactement ça,oui
+T017,"oui je confirme, c'est bon",oui
+T018,oui j'y suis déjà allé l'année dernière,oui
+T019,"c'est d'accord, réservez",oui
+T020,oui sans souci,oui
+T021,"bien sûr, aucun problème",oui
+T022,ok c'est noté pour moi,oui
+T023,oui c'est correct,oui
+T024,"c'est bon, validez",oui
+T025,ça me va très bien,oui
+T026,ouais c'est bon,oui
+T027,oui oui allez-y,oui
+T028,pas de problème pour moi,oui
+T029,évidemment oui,oui
+T030,oui merci beaucoup c'est gentil,oui
+T031,ça me paraît très bien,oui
+T032,on peut partir là-dessus,oui
+T033,je suis partant,oui
+T034,"voilà, c'est bien ça",oui
+T035,oui c'est moi qui ai appelé la semaine dernière,oui
+T036,"non ça ne va pas être possible, je travaille ce jour-là",non
+T037,"non merci, je préfère garder mon rendez-vous",non
+T038,"non non, ne l'annulez pas",non
+T039,"pas du tout, je ne suis pas enceinte",non
+T040,non je n'ai aucun appareil,non
+T041,"non c'est pas elle, c'est sa sœur",non
+T042,"ce n'est pas mon dossier, je n'ai jamais été chez vous",non
+T043,non ça ne m'arrange vraiment pas,non
+T044,aucun de ces horaires ne me convient,non
+T045,"non, laissez tomber, je le garde",non
+T046,"absolument pas, je n'ai jamais eu d'allergie",non
+T047,non je ne prends aucun traitement,non
+T048,"non attendez, ne confirmez pas",non
+T049,ce jour-là je ne peux pas,non
+T050,c'est pas possible ce créneau,non
+T051,"ah non, pas mardi",non
+T052,"non, ce n'est pas la bonne personne",non
+T053,jamais de la vie,non
+T054,non c'est la première fois,non
+T055,non c'est trop tôt pour moi,non
+T056,malheureusement non,non
+T057,non désolé,non
+T058,ça ne m'arrange pas du tout,non
+T059,non pas celui-ci,non
+T060,"non, c'est une erreur",non
+T061,je ne préfère pas,non
+T062,hors de question,non
+T063,non je n'en veux pas,non
+T064,non vraiment pas,non
+T065,nan c'est pas ça,non
+T066,"honnêtement je ne sais pas, il faudrait que je demande",incertain
+T067,"je ne suis pas sûre, peut-être",incertain
+T068,"aucune idée, c'est mon mari qui gère ça",incertain
+T069,je crois que oui mais je n'en suis pas certain,incertain
+T070,je ne me souviens pas si j'y suis déjà allée,incertain
+T071,il faudrait que je vérifie avec mon médecin,incertain
+T072,je pense pas mais je ne suis pas sûr,incertain
+T073,"c'est possible, je ne sais plus",incertain
+T074,difficile à dire franchement,incertain
+T075,je dois regarder mes papiers,incertain
+T076,je n'en ai aucune idée,incertain
+T077,"peut-être bien, je ne sais pas",incertain
+T078,je ne saurais pas vous dire,incertain
+T079,là comme ça je ne sais pas,incertain
+T080,il me semble mais je n'en suis pas sûre,incertain
+T081,je ne me rappelle plus du tout,incertain
+T082,faudrait que je demande à ma femme,incertain
+T083,j'hésite,incertain
+T084,je ne sais vraiment pas,incertain
+T085,possible mais pas certain,incertain
+T086,euh je ne sais pas trop,incertain
+T087,je ne crois pas mais je vais vérifier,incertain
+T088,"bonne question, je ne sais pas",incertain
+T089,je ne suis pas au courant,incertain
+T090,c'est ma mère qui sait ça,incertain
+T091,"attendez, c'est à quelle heure déjà ?",autre
+T092,vous pouvez répéter les horaires ?,autre
+T093,c'est le docteur qui ?,autre
+T094,je m'appelle Nadia Chaabane,autre
+T095,c'est pour mon fils Adam,autre
+T096,mon numéro c'est le 21 456 789,autre
+T097,elle a soixante-deux ans,autre
+T098,plutôt le jeudi si possible,autre
+T099,le deuxième créneau,autre
+T100,vous n'avez rien le samedi ?,autre
+T101,il faut apporter quoi ?,autre
+T102,combien ça coûte la consultation ?,autre
+T103,"excusez-moi, je n'ai pas entendu",autre
+T104,"une minute, je prends un stylo",autre
+T105,c'est remboursé par la CNAM ?,autre
+T106,je voudrais aussi prendre rendez-vous chez le dentiste,autre
+T107,c'est où la clinique exactement ?,autre
+T108,"allô, vous êtes toujours là ?",autre
+T109,je préfère avec une femme médecin,autre
+T110,et pour ma fille aussi c'est possible ?,autre
+T111,j'ai une assurance privée,autre
+T112,le plus tard possible dans la journée,autre
+T113,mardi après-midi,autre
+T114,ça va durer longtemps ?,autre
+T115,je vous entends mal,autre
+T116,le troisième s'il vous plaît,autre
+T117,c'est quoi l'adresse ?,autre
+T118,attendez je cherche ma carte vitale,autre
+T119,après 17 heures,autre
+T120,Mohamed Ali Ben Salem,autre

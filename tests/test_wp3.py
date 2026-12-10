@@ -284,3 +284,21 @@ def test_respiration_francais_parle(phrase):
 ])
 def test_respiration_sans_urgence(phrase):
     assert not detecter_urgence(phrase).urgence, phrase
+
+
+# --- FAQ : type de question, objet, contexte de la conversation --------------------------------------
+@pytest.fixture(scope="module")
+def faq_ctx():
+    return FAQ()
+
+
+@pytest.mark.parametrize("question, contexte, attendu", [
+    ("prix prise de sang", None, "F13"),            # avant : horaires du laboratoire (type et objet mêlés)
+    ("prix IRM", None, "F12"),                       # avant : tarif d'une consultation de médecine générale
+    ("prix", "examen sang", "F13"),                  # question sans objet : l'objet vient de la conversation
+    ("c'est combien ?", "IRM du genou Imagerie médicale", "F12"),
+    ("quels sont vos horaires ?", "Consultation dermatologique Dermatologie", "F01"),  # le type ne change pas
+    ("prix", None, "F10"),
+])
+def test_faq_type_objet_contexte(faq_ctx, question, contexte, attendu):
+    assert faq_ctx.repondre(question, contexte).fiche.id == attendu

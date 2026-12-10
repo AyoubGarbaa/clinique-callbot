@@ -7,7 +7,7 @@ la neurologue ; un « oui » tapé à « J'ai compris : 37. Est-ce bien cela ? �
 Lancer : python -m pytest tests -q        Patients FICTIFS.
 """
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import numpy as np
@@ -60,7 +60,7 @@ def test_consultation_exacte_avant_teleconsultation():
 
 @pytest.fixture
 def agent(tmp_path):
-    return Agent(llm=LLMRegles(), agenda=Agenda(creer_base(tmp_path / "a.sqlite", depart=date(2026, 12, 1))))
+    return Agent(llm=LLMRegles(), agenda=Agenda(creer_base(tmp_path / "a.sqlite", depart=date(2026, 12, 1)), maintenant=datetime(2026, 11, 30, 18, 0)))
 
 
 def _jouer(agent, phrases):
@@ -71,7 +71,7 @@ def _jouer(agent, phrases):
     return c, t
 
 
-INFOS = ["Ayoub Garba", "37 ans", "22 111 333", "oui", "CNAM"]
+INFOS = ["Ayoub Garba", "22 111 333", "37 ans", "oui", "CNAM"]
 
 
 def test_rdv_avec_le_medecin_demande(agent):
@@ -113,7 +113,7 @@ def appel(agent, monkeypatch):
 
     def fabriquer(sorties):
         a = module_appel.Appel(agent, FauxSTT(sorties), voix=False)
-        for p in ["Je veux une consultation de médecine générale", "Ayoub Garba"]:
+        for p in ["Je veux une consultation de médecine générale", "Ayoub Garba", "22 111 333"]:
             a.tour_texte(p)
         return a
     return fabriquer
@@ -126,7 +126,7 @@ def test_oui_tape_confirme_l_audio(appel):
     a = appel([("37.", 0.5)])
     assert a.tour_audio(SILENCE).action == "confirmer_audio"
     r = a.tour_texte("oui")
-    assert a.conv.e.patient.get("age") == 37 and "téléphone" in r.message, r.message
+    assert a.conv.e.patient.get("age") == 37 and "déjà venu" in r.message, r.message
 
 
 def test_non_tape_avec_correction(appel):

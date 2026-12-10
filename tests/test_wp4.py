@@ -88,37 +88,72 @@ def test_rien_reconnu_clarifie(bot):
     assert r.action == "clarifier" and r.candidats == []
 
 
-# --- Étape 7 : classifieur de spécialité SOUS GARDE -------------------------------------------
-class FauxClassifieur:
-    """Renvoie toujours la même spécialité avec la même probabilité."""
-    def __init__(self, code, p, seuil=0.6):
-        self.code, self.p, self.seuil = code, p, seuil
-
-    def __call__(self, texte):
-        return self.code, self.p
-
-
-@pytest.mark.parametrize("phrase", ["kerchi youja3ni barcha", "jeldi yekelni", "nheb maw3ed"])
-def test_classifieur_ne_propose_jamais_un_specialiste(phrase):
-    """Même sûr à 99 %, le classifieur n'ajoute pas une spécialité que le patient n'a pas nommée."""
-    r = Bot(classifieur=FauxClassifieur("GAS", 0.99)).identifier(phrase)
-    assert r.action == "clarifier" and r.prestation_id is None and not r.candidats
+# --- Demandes génériques (laboratoire, imagerie, kiné) et sang dans les urines -----------------------
+@pytest.mark.parametrize("phrase", ["examen de sang", "examen sang", "Je voudrais une analyse de sang", "une prise de sang",
+                                    "bilan sanguin", "je dois faire des analyses", "laboratoire"])
+def test_analyse_generique_demande_laquelle(bot, phrase):
+    """Le laboratoire est nommé sans l'analyse : on demande laquelle (avant : « examen » → ECBU)."""
+    r = bot.identifier(phrase)
+    assert r.action == "clarifier" and r.top == ["LAB-01", "LAB-02", "LAB-03"] and "analyse" in r.message
 
 
-def test_classifieur_mg_sur_devient_proposition_mg():
-    r = Bot(classifieur=FauxClassifieur("MG", 0.80)).identifier("kerchi youja3ni barcha")
-    assert r.action == "proposer_MG" and r.prestation_id == "MG-01"
+@pytest.mark.parametrize("phrase,attendu", [("une prise de sang à domicile", "LAB-12"), ("glycémie à jeun", "LAB-02"),
+                                            ("radio dents", "DEN-10"), ("une analyse d'urine", "LAB-07")])
+def test_acte_precis_reste_identifie(bot, phrase, attendu):
+    assert bot.identifier(phrase).prestation_id == attendu
 
 
-def test_classifieur_mg_peu_sur_ne_change_rien():
-    r = Bot(classifieur=FauxClassifieur("MG", 0.40)).identifier("kerchi youja3ni barcha")
+def test_sang_dans_les_urines_est_un_symptome(bot):
+    """Un symptôme, pas une demande d'analyse : médecine générale, jamais le laboratoire."""
+    assert bot.identifier("J'ai du sang dans les urines").action == "proposer_MG"
+
+
+# --- Modèle 4 : classifieur de prestation à la place de la recherche floue -------------------------
+class FauxClassifieurPrestation:
+    """Renvoie toujours le même classement [(prestation, proba), …] ; seuil fixé."""
+    def __init__(self, classement, seuil=0.5):
+        self.classement, self.seuil = classement, seuil
+
+    def top(self, texte, k=5):
+        return self.classement[:k]
+
+
+def test_modele_seul_propose_et_fait_confirmer():
+    """Aucun mot-clé trouvé : le modèle propose, mais ne réserve jamais sans confirmation (même à 95 %)."""
+    r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.95), ("CAR-04", 0.02)])).identifier(
+        "le truc pour le cœur avec les électrodes")
+    assert r.action == "clarifier" and r.top[0] == "CAR-03" and r.message.startswith("S'agit-il bien de")
+
+
+def test_hesitation_du_patient_jamais_effacee_par_le_modele():
+    phrase = "Pour les lunettes, c'est une consultation ou juste la mesure de la vue ?"
+    r = Bot(classifieur=FauxClassifieurPrestation([("OPH-02", 0.95)])).identifier(phrase)
     assert r.action == "clarifier"
 
 
-@pytest.mark.parametrize("phrase,attendu", [
-    ("Je voudrais faire un électrocardiogramme", "CAR-03"),
-    ("Il me faut une IRM du genou", "IMG-09"),
-])
-def test_classifieur_ne_touche_pas_ce_que_le_gazetteer_reconnait(phrase, attendu):
-    r = Bot(classifieur=FauxClassifieur("MG", 0.99)).identifier(phrase)
-    assert r.prestation_id == attendu
+def test_modele_peu_sur_pose_une_question():
+    r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.55), ("CAR-04", 0.40)])).identifier(
+        "le truc pour le cœur")
+    assert r.action == "clarifier" and r.top[:2] == ["CAR-03", "CAR-04"]
+
+
+def test_modele_sous_son_seuil_ne_propose_rien():
+    r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.30)])).identifier("je voudrais un rendez-vous")
+    assert r.action == "clarifier" and "CAR-03" not in r.top
+
+
+def test_mot_cle_exact_passe_avant_le_modele():
+    r = Bot(classifieur=FauxClassifieurPrestation([("DER-01", 0.99)])).identifier("Je voudrais faire un électrocardiogramme")
+    assert r.prestation_id == "CAR-03"
+
+
+@pytest.mark.parametrize("phrase", ["J'ai mal au ventre depuis trois jours", "j'ai des vertiges"])
+def test_symptomes_avant_le_modele(phrase):
+    """Même sûr à 99 % d'une spécialité, le modèle ne voit jamais une phrase de symptômes seuls."""
+    r = Bot(classifieur=FauxClassifieurPrestation([("GAS-01", 0.99)])).identifier(phrase)
+    assert r.action == "proposer_MG"
+
+
+def test_analyse_generique_avant_le_modele():
+    r = Bot(classifieur=FauxClassifieurPrestation([("LAB-07", 0.99)])).identifier("examen de sang")
+    assert r.action == "clarifier" and r.top == ["LAB-01", "LAB-02", "LAB-03"]

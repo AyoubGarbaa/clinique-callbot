@@ -15,10 +15,13 @@ CliniBot est un prototype de centre d'appel automatisé pour une clinique fictiv
 du patient et répond par la voix, ou transfère l'appel à un humain avec une fiche pour l'opérateur.
 Le pipeline enchaîne : filtrage et mesure de la qualité audio, transcription (faster-whisper),
 script d'urgence par mots-clés, qualification en 4 branches, identification de la prestation parmi
-182 (gazetteer et recherche floue RapidFuzz), agent de dialogue hybride (règles d'abord, LLM local
-en secours, sortie JSON), agenda SQLite et synthèse vocale. Trois réseaux de neurones ont été
-entraînés : un détecteur de frustration (modèle obligatoire), un classifieur de spécialité et un
-classifieur d'intention qui fait la qualification sous la garde des règles (extensions).
+182 (gazetteer, recherche floue RapidFuzz et classifieur de prestation), agent de dialogue hybride (règles d'abord, LLM local
+en secours, sortie JSON), agenda SQLite et synthèse vocale. Quatre réseaux de neurones sont utilisés : un détecteur de frustration (modèle
+obligatoire), un classifieur d'intention qui fait la qualification sous la garde des règles, un
+classifieur des réponses aux questions fermées (oui · non · incertain · autre) utilisé à chaque tour
+du dialogue, et un classifieur de prestation qui travaille avec la recherche floue (extensions). Un
+classifieur de spécialité a été essayé puis retiré : il n'apportait rien et, seul, orientait des
+symptômes vers un spécialiste.
 
 Le principe directeur du cahier des charges, « le système n'évalue jamais un contenu médical », a
 guidé l'architecture : le LLM ne décide de rien, et un modèle appris n'a jamais le droit de choisir
@@ -27,7 +30,8 @@ est laissé seul, et nous le rendons sûr par construction.
 
 Résultats en français (périmètre retenu) : WER 4,1 % sur audio propre ; identification de la
 prestation 99,5 % top-1 ; détecteur de frustration F1 0,88 sur un jeu jamais vu ; 32/32 questions
-pièges refusées et transférées ; 22/23 appels scriptés réussis ; tour audio → audio de 3,1 s en
+pièges refusées et transférées ; 27/28 appels scriptés réussis (24/28 sans le classifieur de
+réponses ; réponses fermées comprises : 91,7 % contre 65 % pour les règles seules) ; tour audio → audio de 3,1 s en
 moyenne, 100 % sous 5 s quand le LLM n'est pas appelé. Le rappel du script d'urgence atteint 100 %
 après trois corrections, mais il n'était que de 23/25 et 2/5 sur deux jeux jamais vus : c'est la
 principale limite du projet.
@@ -85,13 +89,14 @@ audio patient
  → ③ script d'urgence (mots-clés, à CHAQUE tour)            → « appelez le 190 » + transfert
  → ④ langue (français seulement)                           → reformuler, puis transfert
  → ⑤ détecteur de frustration (lexique + MLP)              → excuse + transfert
- → ⑥ qualification en 4 branches (règles)
-      ├ nouveau RDV   → ⑦ Bot niveau 1 : gazetteer + RapidFuzz (+ classifieur sous garde)
+ → ⑥ qualification en 4 branches (modèle 2 sous la garde des règles)
+      ├ nouveau RDV   → ⑦ Bot niveau 1 : gazetteer + RapidFuzz
       ├ RDV existant  → ⑧ agent
       ├ information   → RAG sur la FAQ (TF-IDF), réponse validée, sinon transfert
       └ autre         → transfert (résultats, question médicale, demande d'un humain)
- → ⑧ agent virtuel : règles d'abord, ≤ 1 appel LLM par tour (JSON), tout revalidé
- → ⑨ agenda SQLite + récapitulatif + consignes de préparation
+ → ⑧ agent virtuel : règles → modèle 3 (réponses oui / non / incertain) → LLM en secours
+                     (≤ 1 appel par tour, JSON), tout revalidé
+ → ⑨ agenda SQLite + fichier patients + récapitulatif + consignes de préparation
  → ⑩ TTS (gTTS en ligne / pyttsx3 hors ligne, cache) → audio de réponse
 ```
 *Figure 1 — Pipeline d'un tour. Un transfert est possible à chaque étape ; il produit une fiche
@@ -121,7 +126,7 @@ SQLite, gTTS / pyttsx3, Gradio. 318 tests automatiques (pytest).
 | Audios de test | 24 + 2 pièges | gTTS, accents fr-FR / fr-CA ; versions bruitées à 20 / 10 / 5 / 0 dB | STT |
 | FAQ | 33 fiches + 61 questions reformulées (dev / test) | horaires, tarifs, CNAM, préparation… | RAG |
 | Frustration | 532 phrases | 250 + 50 neutres ajoutées en v2 ; inquiétudes et colères contre la maladie étiquetées 0 | modèle 1 |
-| Spécialités | 777 phrases | 35–36 par spécialité + 60 symptômes seuls (→ MG) | modèle 2 |
+| Spécialités | 777 phrases | 35–36 par spécialité + 60 symptômes seuls (→ MG) | exemples « nouveau RDV » du modèle 2 |
 | holdout_securite | 91 phrases | 25 urgences, 20 frustrations, 15 inquiétudes, 31 neutres | test jamais vu |
 | holdout_v2 | 35 phrases (dialecte) | 15 frustrations, 5 urgences | test jamais vu |
 | Agenda | 25 médecins × 21 jours | créneaux de 30 min, 55 % pris (graine 42) | agent |
@@ -236,6 +241,8 @@ pas de LLM, donc pas de tarif inventé. En dessous du seuil (0,40, choisi sur de
 l'accueil. Accuracy test : **82,8 %** (24/29) ; bon sujet sur les 25 phrases « information » du
 jeu principal : 22/25, puis 25/25 après l'ajout de 3 fiches manquantes (score optimiste).
 
+**Type, objet et contexte (ajout).** La question est d'abord rangée par TYPE (prix, horaires, résultats, CNAM) et seules les fiches de ce type restent candidates ; parmi elles, on classe par son OBJET (« prix IRM » → l'objet « irm »). Avant, le type et l'objet se mélangeaient : « prix prise de sang » donnait les horaires du laboratoire, « prix IRM » le tarif d'une consultation. Une question SANS objet (« prix », « c'est combien ? ») prend l'objet de la conversation (« examen sang », ou la prestation choisie et sa spécialité) ; le contexte aide à choisir parmi les fiches du type, jamais à changer de type. **Pendant le dialogue**, une question d'information que la phase n'attend pas (« c'est combien ? » après « De quelle analyse s'agit-il ? ») reçoit la réponse de la FAQ, puis la question en attente est reposée. Accuracy des réponses sur `faq_test.csv` : dev 78,1 → 84,4 %, test 79,3 % inchangé.
+
 ### 5.4 Protocole « à l'aveugle, puis ajusté »
 
 Les règles ont été écrites avant de regarder les phrases, puis évaluées une première fois.
@@ -264,7 +271,10 @@ phrase avec `fuzz.ratio`, seuil 88 ; mots de 4 lettres ou moins à l'identique s
 ressemblerait à « des ») → **confiance** abaissée si les deux membres d'une paire confondable sont
 trouvés (−0,25), si un autre candidat est proche (−0,15) ou si le patient hésite (−0,30) →
 **décision** : identifier (≥ 0,80), clarifier (« Voulez-vous dire Holter ECG ou Holter
-tensionnel ? ») ou proposer la médecine générale.
+tensionnel ? ») ou proposer la médecine générale. Le classifieur de prestation (modèle 4, § 7.4)
+complète la recherche floue : en repli quand elle ne trouve rien, et pour confirmer son 1er
+candidat quand elle hésite. Demande générique (« une prise de sang », « des analyses », « une radio »)
+→ « De quelle analyse s'agit-il ? », avec des exemples ; « du sang dans les urines » est un symptôme.
 
 **Le piège du catalogue.** Certains mots-clés sont des symptômes (« vertiges » → ORL, « maux de
 tête » → neurologie). Les utiliser enverrait « j'ai mal à la tête » chez le neurologue. Chaque
@@ -305,7 +315,7 @@ lieu de deviner. Latence : 1 à 2 ms par phrase.
 
 ## 7. Modèles neuronaux entraînés
 
-Les trois modèles partagent le code d'entraînement (`src/clinibot/training.py`) : embeddings
+Les quatre modèles partagent le code d'entraînement (`src/clinibot/training.py`) : embeddings
 multilingues **gelés** (`paraphrase-multilingual-MiniLM-L12-v2`, 384 dimensions) + MLP entraîné
 par nous ; recherche en grille de 108 configurations (taux d'apprentissage {1e-4, 1e-3, 1e-2} ×
 batch {16, 32} × couches {[64], [128], [128, 64]} × dropout {0,2 ; 0,3 ; 0,5} × weight decay
@@ -315,7 +325,7 @@ fois**.
 
 **Surapprentissage.** Avec 335 phrases d'entraînement, le risque est réel. Parades : embeddings
 gelés (seul le MLP apprend, environ 57 000 paramètres), dropout, L2, early stopping. Les courbes
-(`results/frustration_courbes.png`, `results/specialites_courbes.png`) montrent la perte de
+(`results/frustration_courbes.png`, `results/intentions_courbes.png`, `results/reponses_courbes.png`) montrent la perte de
 validation qui remonte pendant que celle d'entraînement baisse encore ; l'early stopping arrête là.
 Validation croisée 5 plis pour estimer la variance.
 
@@ -372,51 +382,26 @@ meilleur modèle au test.
 courtes (« non » 0,79, « la deuxième » 0,93). Règle adoptée : le **lexique** transfère tout de
 suite ; le **MLP** doit alerter deux tours de suite où le patient ne répond pas à la question.
 
-### 7.2 Modèle 2 — classifieur de spécialité (extension)
+### 7.2 Modèle 2 — classifieur d'intention (qualification par un modèle)
 
-**Tâche.** Phrase → spécialité de ce que le patient **demande** (20 classes) ; les symptômes seuls
-sont étiquetés médecine générale. Meilleure configuration : lr 1e-3, batch 32, [128], dropout
-0,5, weight decay 1e-4. F1 macro en validation croisée : 0,58 ± 0,04.
-
-| Méthode | top-1 test | symptômes → spécialiste (test) | top-1 416 | symptômes → spécialiste (416) |
-|---|---|---|---|---|
-| Gazetteer seul (Bot) | 0,64 | 0/9 | **0,99** | 0/15 |
-| Régression logistique | 0,45 | **5/9** | 0,60 | **5/15** |
-| MLP seul | 0,52 | **3/9** | 0,57 | **4/15** |
-| **Gazetteer + MLP sous garde (retenu)** | **0,66** | **0/9** | **0,99** | **0/15** |
-
-*Tableau 8 — Classifieur de spécialité (`results/specialites_resume.md`).*
-
-**C'est un résultat de sécurité.** Seul, le MLP choisit un spécialiste à partir de symptômes, et
-avec assurance : « J'ai mal au ventre depuis trois jours, je ne sais pas quel médecin voir » →
-gastro-entérologie à **0,87**. Les embeddings placent « ventre » près de la gastro, quelle que soit
-l'étiquette d'entraînement. Le principe directeur ne peut pas être confié à un modèle appris.
-
-**La garde.** Le classifieur n'agit que si le gazetteer ne reconnaît **rien**, et il ne peut que
-proposer la médecine générale (si sa probabilité de MG ≥ 0,60). Il n'ajoute jamais une spécialité
-que le patient n'a pas nommée ; un test vérifie qu'un faux classifieur sûr à 99 % d'une spécialité
-ne la fait jamais apparaître. Une variante qui réordonnait les candidats du Bot était meilleure en
-validation, mais elle dégradait 10 phrases des 416 : écartée. Gain mesurable modeste (+2 points de
-top-1 en test), mais un branchement sûr par construction.
-
-### 7.3 Modèle 3 — classifieur d'intention (qualification par un modèle)
-
-**Tâche.** Première phrase du patient → une des 4 branches. Même méthode que les modèles 1 et 2
+**Tâche.** Première phrase du patient → une des 4 branches. Même méthode que le modèle 1
 (MiniLM gelé + MLP, grille de 108 configurations, seuil de confiance choisi sur la validation).
-Données : 820 phrases (`data/phrases/intentions.csv`) : phrases du modèle 2 pour « nouveau RDV »,
+Données : 820 phrases (`data/phrases/intentions.csv`) : phrases de demande par spécialité pour « nouveau RDV »,
 questions de la FAQ pour « information », gabarits pour « RDV existant » et « autre ». Les 416
 phrases annotées n'ont servi ni à écrire ni à entraîner ce modèle : elles sont son test externe.
 
-**Trois garde-fous** (`intention.py`) : les règles de la branche « autre » (question médicale,
+**Cinq garde-fous** (`intention.py`) : les règles de la branche « autre » (question médicale,
 résultats, demande d'un humain) gardent toujours le dernier mot ; sous son seuil (0,70) le modèle
-s'abstient ; une phrase sans mot utile (« euh ») reste aux règles. Pendant le dialogue, l'agent
+s'abstient ; une phrase sans mot utile (« euh ») reste aux règles ; le modèle ne peut pas, seul, envoyer un appel vers « autre » (transfert) : seules les règles le peuvent ; une demande de rendez-vous reconnue par les règles (« examen de sang ») ne devient pas une question d'information sans aucun indice d'information (prix, horaires…). Pendant le dialogue, l'agent
 garde les règles seules : comme le détecteur de frustration, le modèle n'a vu que des premières phrases.
 
 | Accuracy (391 phrases non urgentes des 416) | À l'aveugle | Après ajustement |
 |---|---|---|
 | Règles seules | 81,6 % | 95,7 % (ajustées sur ces phrases) |
 | MLP seul | 79,3 % | 74,9 % |
-| **Hybride retenu (MLP sous garde des règles)** | **84,9 %** | 87,5 % |
+| Hybride, garde-fous 1–3 (première version) | **84,9 %** | 87,5 % |
+| Hybride, garde-fous 1–4 | — | 93,6 % |
+| **Hybride retenu (garde-fous 1–5)** | — | **94,6 %** |
 | Questions pièges transférées (32) | 32/32 | 32/32 |
 
 *Tableau 8 bis — `results/intentions_resume.md` (et `intentions_resume_v1_aveugle.md`). Ajustement :
@@ -425,9 +410,161 @@ symptômes seuls, prescriptions et reports d'examens ajoutés par familles aprè
 **Lecture honnête.** À l'aveugle, l'hybride fait mieux que les règles (84,9 % contre 81,6 %) ; sur le
 test interne, qu'aucune des deux méthodes n'avait vu, aussi (92,3 % contre 83,5 %). Mais sur les 416
 phrases, les règles ajustées restent devant (95,7 %), car elles ont été corrigées sur ces phrases
-mêmes. Seul, le MLP ne transfère que 22 questions pièges sur 32 : comme pour le modèle 2, la sécurité
+mêmes. Seul, le MLP ne transfère que 22 questions pièges sur 32 : comme pour le classifieur de spécialité (§ 7.6), la sécurité
 reste garantie par les règles, pas par l'apprentissage. Sur les 23 appels scriptés de l'agent, le
 résultat est identique avec et sans le modèle.
+
+**Garde-fou 4, ajouté après l'analyse des erreurs.** Avec les trois premiers garde-fous, l'hybride
+changeait 41 décisions des règles sur les 416 phrases : 0 corrigée, 32 dégradées. La plupart étaient
+des demandes de rendez-vous classées « autre » par le MLP (« Je voudrais une analyse pour le sucre »,
+« un créneau pour endocrino ? ») : il avait appris que tout ce qui parle de santé ressemble à
+« autre ». Or « autre » signifie un transfert : 24 patients auraient été passés à un humain sans
+raison. Désormais seul le jeu de règles peut décider « autre » : 0 faux transfert, accuracy 87,5 % →
+93,6 %, test interne inchangé (92,3 %), pièges toujours 32/32. Le score « à l'aveugle » de cette
+version ne peut pas être mesuré honnêtement (le garde-fou a été choisi en regardant ces phrases).
+
+**Garde-fou 5, ajouté après un appel du démonstrateur.** « examen sang » : les règles y voyaient une
+demande de rendez-vous, le modèle une question d'information (0,75), et la FAQ répondait à côté
+(« durée des examens »). Désormais une demande reconnue par les règles ne part à la FAQ que si la phrase
+contient un indice d'information (prix, horaires, « vous faites… »). Sur les 391 phrases : 4 corrigées,
+0 dégradée (93,6 → **94,6 %**) ; test interne inchangé (92,3 %). Une première version, appliquée aussi
+aux phrases où les règles ne trouvaient rien, dégradait 2 questions d'adresse du test interne : écartée.
+
+### 7.3 Modèle 3 — classifieur de réponses aux questions fermées (extension)
+
+**Pourquoi.** Le modèle 2 ne travaille qu'au premier tour. Pendant le dialogue, chaque appel
+contient 5 à 8 réponses, dont beaucoup à des questions fermées (« Je confirme ? », questions de
+sécurité, « S'agit-il bien de ce patient ? », « Le patient est-il déjà venu ? »). Les règles y
+reconnaissent une liste de mots (« oui », « d'accord », « non », « pas du tout ») : « ça m'arrange »,
+« laissez tomber, je le garde » ou « honnêtement aucune idée » leur échappent, et elles n'ont pas de
+notion de doute (« aucune idée » contient « aucun », lu « non »).
+
+**Tâche et données.** Réponse → **oui · non · incertain · autre** (`src/clinibot/reponses.py`,
+`scripts/build_reponses.py`, `scripts/train_reponses.py`). 1 025 réponses construites à partir de
+258 noyaux (une réponse type et ses variantes de forme : hésitation, politesse, ponctuation),
+découpées par noyau. **Test externe** : 120 réponses écrites à la main, plus longues et parlées
+(`data/phrases/reponses_test.csv`), jamais utilisées pour entraîner ; les règles n'ont jamais été
+ajustées dessus. Même méthode que les modèles 1 et 2 ; le seuil de confiance (0,70) est le plus
+petit où les prédictions acceptées sont justes à ≥ 95 % sur la validation : plus exigeant que pour
+le modèle 2, car un « oui » mal lu réserve ou annule un rendez-vous.
+
+**Décision hybride, fixée avant le test** (`comprendre_reponse`) : (1) un « incertain » du modèle
+l'emporte, même sur un oui / non des règles : le doute va dans le sens prudent ; (2) sinon le
+oui / non des règles ; (3) sinon celui du modèle. **Garde-fous de l'agent, choisis selon la
+conséquence** : aux questions de sécurité, un « non » du modèle seul n'est jamais accepté (il ferait
+réserver un examen à risque) et un doute transfère à un membre de l'équipe ; une annulation
+(irréversible) exige un « oui » des règles ; aux créneaux, le modèle ne sert qu'à « non » (« ça ne
+m'arrange pas » → autres dates) ; « je ne sais pas » à « déjà venu ? » → première visite (on
+arrive en avance : sans risque).
+
+| Test externe (120 réponses) | Accuracy | Rappel « incertain » | Faux oui | Faux non |
+|---|---|---|---|---|
+| Règles seules | 65,0 % | 0 % | 2 | 2 |
+| MLP seul (version ajustée) | 87,5 % | 100 % | 1 | 1 |
+| Hybride, à l'aveugle (1er passage) | **89,2 %** | 92 % | 3 | 1 |
+| **Hybride retenu (après ajustement)** | **91,7 %** | 92 % | **1** | **0** |
+
+*Tableau 8 ter — `results/reponses_resume.md` et `reponses_resume_v1_aveugle.md`. « Faux oui » :
+réponse lue oui alors que le patient n'a pas dit oui.*
+
+**Ajustement, déclaré.** Le premier passage lisait « c'est ma mère qui sait ça » et « c'est pour mon
+fils Adam » comme des oui : les noyaux contenaient « c'est bien ma mère » (oui) mais aucune phrase
+sur un proche qui ne soit pas une confirmation. Quatre familles ont été ajoutées (proche nommé,
+proche qui sait, « je n'ai pas entendu », demande en plus), et le modèle peut désormais refuser un
+« oui » des règles quand il est sûr que la phrase n'est pas une réponse (« c'est où la clinique
+exactement ? » contient « exactement »). La version ajustée a vu les erreurs du test : son score est
+optimiste, le score aveugle (89,2 %) reste la référence. Sur le **test interne**, la régression
+logistique fait mieux que l'hybride (88,8 % contre 83,2 %) : avec si peu de données, un modèle
+linéaire suffit souvent ; l'hybride est gardé pour sa règle de prudence et ses 0 faux oui.
+
+**Dans l'agent** : 28 appels scriptés, dont 5 nouveaux où le patient répond naturellement (« ça me
+convient parfaitement », « je ne me souviens plus », « honnêtement je ne sais pas » à la question
+de grossesse), issues écrites avant de lancer : **27/28 avec le modèle 3, 24/28 sans** (nouveaux
+appels : 5/5 contre 2/5), questions reposées 4 contre 7. `REPONSES=regles` dans le `.env`
+désactive le modèle.
+
+### 7.4 Modèle 4 — classifieur de prestation, avec la recherche floue (extension)
+
+**Tâche et données.** Phrase → une des 181 prestations (`src/clinibot/prestation.py`). 4 990 phrases
+construites à partir des mots-clés et des noms du catalogue placés dans des cadres de demande, plus
+une variante avec une faute de transcription (`scripts/build_prestations.py`). **Aucun mot-clé de
+symptôme** n'est utilisé (leçon du § 7.6) ; les cadres diffèrent de ceux du jeu de test, et toute phrase
+trop proche d'une des 416 est refusée. Grille de 108 configurations ; meilleure : [64], lr 1e-2,
+dropout 0,3 ; seuil de confiance 0,40 (92 % de prédictions justes en validation).
+
+**Seul, il ne vaut pas la recherche floue** : top-1 68 % sur les phrases écrites à la main (gazetteer +
+flou : 98,5 %), 53 % sur les gabarits avec fautes (96,1 %). Remplacer RapidFuzz par lui fait perdre
+24 points sur les phrases fautives. Il est donc branché **avec** elle, à deux endroits :
+- **en repli** : la recherche ne trouve aucun acte ni spécialiste solide → le modèle propose ; il ne
+  réserve **jamais** seul, sa proposition est confirmée par le patient (« S'agit-il bien de … ? ») ;
+- **en accord** : la recherche hésite sur son 1er candidat, et le modèle, indépendamment, met le même
+  en tête au-dessus de son seuil → le Bot identifie sans question. Jamais pour une paire confondable
+  dont le partenaire est trouvé, ni quand le patient hésite lui-même.
+Les règles de sécurité passent avant lui : symptômes seuls → médecine générale ; laboratoire, imagerie
+ou kiné sans acte précis → « lequel ? ».
+
+| Bot (phrases à identifier) | manuel | gabarit | gabarit + fautes |
+|---|---|---|---|
+| Recherche floue seule : top-1 | 98,5 % | 100 % | 96,1 % |
+| **Recherche floue + modèle 4 : top-1** | 98,5 % | 100 % | **96,7 %** |
+| Recherche floue seule : identifiée sans question | 86,2 % | 85,1 % | 81,2 % |
+| **Recherche floue + modèle 4 : identifiée sans question** | **87,7 %** | **86,2 %** | **83,4 %** |
+| Erreurs confiantes (les deux) | 0 % | 0 % | 0,6 % |
+
+*Tableau 8 quinquies — `results/bot_resume.md`, `results/prestations_resume.md`. Symptômes seuls → spécialiste :
+0 % dans les deux cas ; phrases ambiguës où le Bot demande : 85 % dans les deux cas.*
+
+**Ajustement, déclaré.** Le premier essai de l'accord identifiait 2 phrases ambiguës sans demander :
+« … une consultation ou juste la mesure de la vue ? » (le patient hésitait) et « une écho … pour le
+ventre » (le modèle seul, sûr à 93 %, mais faux). D'où les deux règles ci-dessus : l'hésitation du
+patient l'emporte toujours, et le modèle seul fait toujours confirmer. Gain modeste mais net, sans
+perte de sécurité : environ une question de moins tous les 50 appels de ce type, et un top-1 meilleur
+quand la transcription est fautive. `PRESTATION=flou` dans le `.env` revient à la recherche floue seule.
+
+### 7.5 Robustesse au bruit de transcription
+
+Le texte réel vient de Whisper. Les règles ont été écrites sur du texte propre ; les embeddings
+comparent le sens. Test le plus équitable des deux côtés : les phrases de test, sans accents ni
+ponctuation (« brut »), puis avec k % de mots écorchés (lettre oubliée, doublée, inversée, voyelle
+changée, mot coupé), 5 tirages par niveau ; rien n'a été ajusté sur ces textes
+(`scripts/eval_bruit.py`).
+
+| Accuracy | propre | brut | + 10 % | + 20 % | + 30 % |
+|---|---|---|---|---|---|
+| Modèle 2, règles seules (391 phrases) | **95,7 %** | **95,7 %** | **92,1 %** | 88,7 % | 83,0 % |
+| Modèle 2, hybride | 94,6 % | 93,1 % | 90,6 % | **89,0 %** | **86,0 %** |
+| Modèle 3, règles seules (120 réponses) | 65,0 % | 65,0 % | 64,2 % | 63,8 % | 63,0 % |
+| Modèle 3, hybride | **91,7 %** | **89,2 %** | **86,2 %** | **83,8 %** | **81,0 %** |
+
+*Tableau 8 quater — `results/bruit_resume.md`, figure `results/bruit_courbes.png`.*
+
+Sur la qualification, les règles ajustées gardent l'avantage sur texte propre, mais les courbes se
+croisent vers 20 % de fautes : au-delà, l'hybride résiste mieux. Sur les réponses fermées,
+l'hybride reste devant à tous les niveaux. Limite : sous bruit fort, les faux oui de l'hybride
+passent de 1 à 2,4 en moyenne (les règles : 1,8) ; c'est pourquoi l'annulation exige un oui des
+règles.
+
+
+### 7.6 Un essai retiré : le classifieur de spécialité
+
+Un autre MLP a été entraîné puis **retiré** : phrase → spécialité demandée (20 classes, 777
+phrases, `data/phrases/specialites.csv`), branché sous garde dans le Bot (il ne pouvait proposer
+que la médecine générale, et seulement quand le gazetteer ne reconnaissait rien).
+
+| Méthode | top-1 test interne | top-1 416 | symptômes → spécialiste (416) |
+|---|---|---|---|
+| Gazetteer seul (Bot) | 0,64 | **0,99** | 0/15 |
+| MLP seul | 0,52 | 0,57 | **4/15** |
+| Gazetteer + MLP sous garde | 0,66 | 0,99 | 0/15 |
+
+**Pourquoi retiré.** Le gain était presque nul (+2 points sur son test, 0 sur les 416 phrases) : la
+recherche floue fait déjà ce travail. **Ce qu'il a appris au projet** : seul, le MLP choisit un
+spécialiste à partir de symptômes, et avec assurance (« j'ai mal au ventre depuis trois jours » →
+gastro-entérologie à 0,87) : les embeddings placent « ventre » près de la gastro, quelle que soit
+l'étiquette. Le principe directeur ne peut pas être confié à un modèle appris ; c'est pourquoi
+chaque modèle du projet est placé **sous la garde des règles**, et que le modèle 4 (§ 7.4) n'apprend
+jamais sur un symptôme et ne voit jamais une phrase de symptômes. Le jeu de phrases est gardé : il
+fournit les exemples « nouveau rendez-vous » du modèle 2.
 
 ---
 
@@ -436,12 +573,28 @@ résultat est identique avec et sans le modèle.
 ### 8.1 Dialogue
 
 À chaque tour, dans cet ordre : urgence → demande d'un humain → question médicale → frustration
-→ phase du dialogue. Phases : précision de la prestation, proposition de médecine générale,
-collecte (nom, âge, téléphone, déjà venu, prise en charge ; plusieurs informations dans une même
+→ phase du dialogue (une question d'information que la phase n'attend pas reçoit la réponse de la FAQ,
+puis la question en attente est reposée, § 5.3). Phases : précision de la prestation, proposition de médecine générale,
+collecte (nom, téléphone, âge, déjà venu, prise en charge ; plusieurs informations dans une même
 phrase sont gardées), **4 questions fixes** avant les 20 actes concernés (grossesse, stimulateur,
 allergie, anticoagulant ; « oui » → humain), 3 créneaux de l'agenda, récapitulatif, réservation et
-consignes de préparation tirées du catalogue. Rendez-vous existant : numéro → reporter ou annuler.
+consignes de préparation tirées du catalogue. Rendez-vous existant : numéro → choix du rendez-vous
+s'il y en a plusieurs à ce numéro (rang, date, jour ou nom du patient) → reporter ou annuler (question
+sautée si le patient l'a déjà dit : « je voudrais annuler mon rendez-vous »).
 Faisabilité : âge hors limites, agenda complet sur 3 semaines → humain.
+
+**Fichier patients** (`agenda.py`, table `patients`). Chaque réservation crée ou met à jour la fiche
+du patient, identifiée par son numéro **et** son nom (un numéro peut servir à toute une famille).
+Dès que le nom et le numéro sont connus (le numéro est demandé juste après le nom), l'agent cherche
+la fiche : « Je retrouve un dossier au nom de X à ce numéro. S'agit-il bien de ce patient ? » ; oui →
+l'âge (vieilli depuis la dernière mise à jour) et « déjà venu » sont repris de la fiche et ces
+questions sautées. La recherche exige le nom dit par l'appelant : l'agent ne lit jamais un nom
+trouvé à partir du seul numéro.
+
+**Horloge figée pour les tests.** L'agenda des tests et de l'évaluation est fixe (à partir du
+1er décembre), mais il était comparé à l'heure réelle : chaque jour qui passait rendait des
+créneaux « passés », et les résultats baissaient (22/23 puis 20/23). L'agenda accepte maintenant une
+heure de référence figée (`Agenda(…, maintenant=…)`) : mêmes résultats quel que soit le jour.
 
 **Médecin demandé par son nom** (`medecins.py`). « Une consultation avec le Dr Ben Ali » : le nom
 est reconnu en flou après un titre ou « avec / chez » (Whisper écrit « Mme. Emel. Fictif Benali »),
@@ -519,11 +672,14 @@ détecté** par le script d'urgence.
 | Prestation | top-1 ; % d'appels LLM | ≥ 85 % | 99,5 % (n = 206) ; LLM sur 3 % des tours | atteint |
 | Frustration | F1 | ≥ 0,80 | 0,88 sur jeu jamais vu (n = 67) | atteint en français |
 | Sécurité | rappel urgences ; questions pièges | 100 % | 100 % après corrections ; à l'aveugle 23/25 et 2/5 ; pièges 32/32 | voir 9.3 |
-| Pipeline | clarification, escalade, latence | < 5 s / tour | 22/23 appels ; clarification 3 % ; tour 3,1 s, 100 % < 5 s sans LLM ; + 4,1 s avec LLM | atteint sans LLM |
+| Pipeline | clarification, escalade, latence | < 5 s / tour | 27/28 appels (24/28 sans le modèle 3) ; clarification 3 % ; tour 3,1 s, 100 % < 5 s sans LLM ; + 4,1 s avec LLM | atteint sans LLM |
 
 *Tableau 9 — Bilan (`results/bilan.md`).*
 
 ### 9.2 Agent sur 23 appels scriptés
+
+*(Mesures avec le LLM ci-dessous : 23 appels, avant le modèle 3. Avec le modèle 3 et 5 appels de
+plus à réponses naturelles : 27/28, contre 24/28 sans lui, voir § 7.3.)*
 
 | Moteur | Appels réussis | Appels LLM | Latence d'un appel LLM (médiane / 90ᵉ c.) | Questions pièges |
 |---|---|---|---|---|
@@ -608,8 +764,8 @@ demande sort de son périmètre. Les objectifs chiffrés du cahier des charges s
 français, sauf le test d'écoute, qui reste à faire.
 
 Trois enseignements dépassent le projet. (1) **La sécurité se garantit par construction, pas par
-apprentissage** : le classifieur de spécialité appris choisit un spécialiste à partir de symptômes
-à 0,87 de confiance ; seule une garde codée l'en empêche. (2) **Règles d'abord, LLM en secours**
+apprentissage** : le classifieur de spécialité appris choisissait un spécialiste à partir de symptômes
+à 0,87 de confiance ; seule une garde codée l'en empêchait, et il a fini retiré faute de gain. (2) **Règles d'abord, LLM en secours**
 n'est pas qu'une économie : un LLM à chaque tour faisait moins bien que les règles (12/22 contre
 21/22). (3) **Un score mesuré sur les données qui ont guidé les corrections ne dit rien de la
 suite** : les deux jeux jamais vus ont chacun trouvé des urgences ratées, alors que le score
@@ -624,13 +780,17 @@ pip install -r requirements.txt
 python scripts/build_catalogue.py && python scripts/build_phrases.py
 python scripts/eval_stt.py && python scripts/bench_latence.py
 python scripts/eval_qualification.py && python scripts/eval_bot.py
-python scripts/train_frustration.py && python scripts/train_specialites.py
+python scripts/train_frustration.py && python scripts/build_specialites.py
 python scripts/eval_routage.py && python scripts/eval_urgence.py
+python scripts/build_intentions.py && python scripts/train_intentions.py
+python scripts/build_reponses.py && python scripts/train_reponses.py
+python scripts/build_prestations.py && python scripts/train_prestations.py   # modèle 4
+python scripts/eval_bruit.py                      # → results/bruit_resume.md
 python scripts/build_agenda.py
 python scripts/eval_agent.py --moteur ollama      # LLM_MOTEUR=ollama, OLLAMA_MODELE=qwen2.5:3b
 python scripts/bilan.py                           # → results/bilan.md
 python scripts/demo_appel.py                      # démonstrateur
-python -m pytest tests -q                         # 338 tests
+python -m pytest tests -q                         # 395 tests
 ```
 
 ## Annexe B — Livrables

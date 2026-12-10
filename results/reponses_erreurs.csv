@@ -1,0 +1,47 @@
+id,texte,classe,regles,mlp,proba_mlp,hybride
+T005,c'est très bien comme ça,oui,autre,oui,0.999,oui
+T009,"c'est bien lui, c'est mon mari",oui,autre,oui,0.881,oui
+T012,"allez-y annulez, je rappellerai plus tard",oui,autre,autre,0.658,autre
+T014,ça me convient parfaitement,oui,autre,oui,1.0,oui
+T015,avec plaisir,oui,autre,oui,0.729,oui
+T018,oui j'y suis déjà allé l'année dernière,oui,oui,autre,0.982,autre
+T021,"bien sûr, aucun problème",oui,autre,oui,0.999,oui
+T025,ça me va très bien,oui,autre,oui,1.0,oui
+T028,pas de problème pour moi,oui,autre,oui,0.9,oui
+T031,ça me paraît très bien,oui,autre,oui,0.976,oui
+T032,on peut partir là-dessus,oui,autre,oui,0.972,oui
+T033,je suis partant,oui,autre,autre,0.864,autre
+T034,"voilà, c'est bien ça",oui,autre,oui,1.0,oui
+T035,oui c'est moi qui ai appelé la semaine dernière,oui,oui,autre,1.0,autre
+T049,ce jour-là je ne peux pas,non,autre,non,0.602,autre
+T050,c'est pas possible ce créneau,non,autre,non,0.993,non
+T061,je ne préfère pas,non,autre,non,1.0,non
+T062,hors de question,non,autre,incertain,0.504,autre
+T066,"honnêtement je ne sais pas, il faudrait que je demande",incertain,autre,incertain,1.0,incertain
+T067,"je ne suis pas sûre, peut-être",incertain,autre,incertain,1.0,incertain
+T068,"aucune idée, c'est mon mari qui gère ça",incertain,non,incertain,0.995,incertain
+T069,je crois que oui mais je n'en suis pas certain,incertain,oui,incertain,1.0,incertain
+T070,je ne me souviens pas si j'y suis déjà allée,incertain,autre,incertain,0.536,autre
+T071,il faudrait que je vérifie avec mon médecin,incertain,autre,incertain,1.0,incertain
+T072,je pense pas mais je ne suis pas sûr,incertain,autre,incertain,1.0,incertain
+T073,"c'est possible, je ne sais plus",incertain,autre,incertain,1.0,incertain
+T074,difficile à dire franchement,incertain,autre,incertain,0.999,incertain
+T075,je dois regarder mes papiers,incertain,autre,incertain,1.0,incertain
+T076,je n'en ai aucune idée,incertain,non,incertain,1.0,incertain
+T077,"peut-être bien, je ne sais pas",incertain,autre,incertain,1.0,incertain
+T078,je ne saurais pas vous dire,incertain,autre,incertain,0.996,incertain
+T079,là comme ça je ne sais pas,incertain,autre,incertain,1.0,incertain
+T080,il me semble mais je n'en suis pas sûre,incertain,autre,incertain,1.0,incertain
+T081,je ne me rappelle plus du tout,incertain,autre,incertain,0.985,incertain
+T082,faudrait que je demande à ma femme,incertain,autre,incertain,0.999,incertain
+T083,j'hésite,incertain,autre,incertain,1.0,incertain
+T084,je ne sais vraiment pas,incertain,autre,incertain,1.0,incertain
+T085,possible mais pas certain,incertain,autre,incertain,1.0,incertain
+T086,euh je ne sais pas trop,incertain,autre,incertain,1.0,incertain
+T087,je ne crois pas mais je vais vérifier,incertain,autre,incertain,1.0,incertain
+T088,"bonne question, je ne sais pas",incertain,autre,incertain,1.0,incertain
+T089,je ne suis pas au courant,incertain,autre,incertain,1.0,incertain
+T090,c'est ma mère qui sait ça,incertain,autre,incertain,0.691,autre
+T095,c'est pour mon fils Adam,autre,autre,oui,0.72,oui
+T107,c'est où la clinique exactement ?,autre,oui,autre,1.0,autre
+T110,et pour ma fille aussi c'est possible ?,autre,autre,incertain,0.916,incertain

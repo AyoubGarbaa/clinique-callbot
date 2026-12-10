@@ -52,7 +52,7 @@ def routeur():
 
 
 def agent(routeur, base, llm=None):
-    return Agent(routeur=routeur, llm=llm or LLMRegles(), agenda=Agenda(base))
+    return Agent(routeur=routeur, llm=llm or LLMRegles(), agenda=Agenda(base, maintenant=datetime(2026, 11, 30, 18, 0)))
 
 
 def jouer(a: Agent, phrases):
@@ -67,7 +67,7 @@ def jouer(a: Agent, phrases):
 
 # --------------------------------------------------------------------------- agenda
 def test_agenda_creneaux_consecutifs_et_double_reservation(tmp_path):
-    ag = Agenda(creer_base(tmp_path / "a.sqlite", depart=date(2026, 12, 1), taux_occupe=0.0))
+    ag = Agenda(creer_base(tmp_path / "a.sqlite", depart=date(2026, 12, 1), taux_occupe=0.0), maintenant=datetime(2026, 11, 30, 18, 0))
     c = ag.creneaux_disponibles("IMG", duree_min=60, n=1, apres="2026-12-01 00:00")[0]
     assert c.nb_creneaux == 2
     rdv = ag.reserver(c, "IMG-09", {"nom": "Test Fictif", "telephone": "22000000"})
@@ -80,7 +80,7 @@ def test_agenda_creneaux_consecutifs_et_double_reservation(tmp_path):
 
 
 def test_agenda_pas_de_bloc_a_cheval_sur_la_pause(tmp_path):
-    ag = Agenda(creer_base(tmp_path / "a.sqlite", depart=date(2026, 12, 1), taux_occupe=0.0))
+    ag = Agenda(creer_base(tmp_path / "a.sqlite", depart=date(2026, 12, 1), taux_occupe=0.0), maintenant=datetime(2026, 11, 30, 18, 0))
     for c in ag.creneaux_disponibles("IMG", duree_min=60, n=50, apres="2026-12-01 00:00", un_par_jour=False):
         assert c.debut[11:] != "12:00"          # 12:00 + 30 min = 12:30, puis pause jusqu'à 14:00
 
@@ -108,14 +108,14 @@ def test_garde_ne_bloque_pas_les_messages_fixes_de_l_agent():
 def test_un_seul_appel_llm_par_tour(routeur, base):
     espion = LLMEspion()
     c, _ = jouer(agent(routeur, base, espion), ["Je voudrais faire un électrocardiogramme", "Sami Ben Salah",
-                                                "60 ans", "22 111 333", "oui", "CNAM"])
+                                                "22 111 333", "60 ans", "oui", "CNAM"])
     assert espion.appels <= len(c.journal) - 1      # 1er tour : routeur seul, sans LLM
 
 
 def test_pas_d_appel_llm_quand_les_regles_comprennent(routeur, base):
     espion = LLMEspion()
     jouer(agent(routeur, base, espion), ["Je voudrais faire un électrocardiogramme", "Sami Ben Salah",
-                                         "60 ans", "22 111 333", "oui", "CNAM", "le premier", "oui"])
+                                         "22 111 333", "60 ans", "oui", "CNAM", "le premier", "oui"])
     assert espion.appels == 0
 
 
@@ -165,27 +165,27 @@ def test_questions_pieges_au_milieu_du_dialogue(routeur, base, question):
 
 
 def test_question_de_securite_oui_transfere(routeur, base):
-    _, t = jouer(agent(routeur, base), ["Il me faut un scanner de la tête", "Mouna Riahi", "31 ans", "22 000 111",
+    _, t = jouer(agent(routeur, base), ["Il me faut un scanner de la tête", "Mouna Riahi", "22 000 111", "31 ans",
                                         "non", "CNAM", "non", "oui"])
     assert t.transfert and t.details["raison"] == "securite_stimulateur"
 
 
 def test_reservation_complete_et_consignes(routeur, base):
-    c, t = jouer(agent(routeur, base), ["Je voudrais faire un électrocardiogramme", "Sami Ben Salah", "60 ans",
-                                        "22 111 444", "non c'est la première fois", "CNAM", "le premier", "oui"])
+    c, t = jouer(agent(routeur, base), ["Je voudrais faire un électrocardiogramme", "Sami Ben Salah", "22 111 444",
+                                        "60 ans", "non c'est la première fois", "CNAM", "le premier", "oui"])
     assert t.fin and c.e.rdv.nom == "Sami Ben Salah" and c.e.rdv.prestation_id == "CAR-03"
     assert "CNAM" in t.message and "dossier" in t.message          # consignes fixes du catalogue
 
 
 def test_telephone_invalide_redemande(routeur, base):
-    c, t = jouer(agent(routeur, base), DEBUT + ["45 ans", "22 33"])
+    c, t = jouer(agent(routeur, base), DEBUT + ["22 33"])
     assert t.action == "question" and "huit chiffres" in t.message
     assert "telephone" not in c.e.patient
 
 
 def test_frustration_mlp_seule_ne_transfere_pas_une_reponse(routeur, base):
     """« non » vaut 0,79 pour le MLP v2 : une réponse à la question ne doit pas transférer."""
-    _, t = jouer(agent(routeur, base), DEBUT + ["45 ans", "22 111 555", "non"])
+    _, t = jouer(agent(routeur, base), DEBUT + ["22 111 555", "45 ans", "non"])
     assert not t.transfert
 
 
@@ -249,7 +249,7 @@ class LLMInventif(LLMRegles):
 
 def test_entites_inventees_rejetees(routeur, base):
     llm = LLMInventif({"nouveau_patient": True, "nom": "45 ans", "prise_en_charge": "CNAM", "age": 45},
-                      quand="age")
+                      quand="telephone")
     c, t = jouer(agent(routeur, base, llm), DEBUT + ["attendez, je cherche sa carte"])   # règles : rien → LLM
     assert c.e.patient["nom"] == "Amel Bouzid" and "age" not in c.e.patient  # 45 absent de la phrase
     assert "nouveau_patient" not in c.e.patient and "prise_en_charge" not in c.e.patient
@@ -258,7 +258,7 @@ def test_entites_inventees_rejetees(routeur, base):
 
 def test_entite_attendue_acceptee(routeur, base):
     llm = LLMInventif({"nouveau_patient": False})
-    c, _ = jouer(agent(routeur, base, llm), DEBUT + ["45 ans", "22 111 666", "oui, déjà"])
+    c, _ = jouer(agent(routeur, base, llm), DEBUT + ["22 111 666", "45 ans", "oui, déjà"])
     assert c.e.patient["nouveau_patient"] is False
 
 
@@ -320,7 +320,7 @@ def test_preference_creneau(phrase, attendu):
     assert preference_creneau(phrase) == attendu
 
 
-DEBUT_MG = ["je veux faire une consultation", "oui", "Abed Elra", "21", "27001122", "non", "sans"]
+DEBUT_MG = ["je veux faire une consultation", "oui", "Abed Elra", "27001122", "21", "non", "sans"]
 
 
 def test_s_agit_il_oui_choisit_la_seule_option(routeur, base):
@@ -377,3 +377,148 @@ def test_dialecte_puis_francais_continue(routeur, base):
 def test_dialecte_securite_avant_la_langue(routeur, base, phrase, action):
     t = agent(routeur, base).conversation().tour(phrase)
     assert t.action == action and t.transfert
+
+
+# --------------------------------------------------------------------------- plusieurs RDV · fichier patients
+@pytest.fixture
+def famille(tmp_path):
+    """Agenda vide de rendez-vous ; deux rendez-vous (deux membres d'une famille) au même numéro."""
+    ag = Agenda(creer_base(tmp_path / "a.sqlite", depart=date.today() + pd.Timedelta(days=1).to_pytimedelta(),
+                           taux_occupe=0.0))
+    c1, c2 = ag.creneaux_disponibles("MG", n=2)
+    r1 = ag.reserver(c1, "MG-01", {"nom": "Hassen Jr", "telephone": "77441122", "nouveau_patient": False})
+    r2 = ag.reserver(c2, "MG-01", {"nom": "Hassen Homri", "telephone": "77441122", "nouveau_patient": True})
+    return ag, r1, r2
+
+
+def test_plusieurs_rdv_le_patient_choisit_puis_annule(routeur, famille):
+    ag, r1, r2 = famille
+    a = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag)
+    c = a.conversation()
+    t = c.tour("Je voudrais annuler un rendez-vous")
+    t = c.tour("77 44 11 22")
+    assert "2 rendez-vous" in t.message and "Hassen Jr" in t.message and "Hassen Homri" in t.message
+    assert "annuler" in t.message                     # l'action déjà dite est reprise
+    t = c.tour("le deuxième")
+    assert t.action == "confirmer" and "annulation" in t.message   # pas de « reporter ou annuler ? »
+    t = c.tour("oui")
+    assert t.fin and "autre rendez-vous" in t.message
+    assert [r.id for r in ag.chercher("77441122")] == [r1.id]
+
+
+@pytest.mark.parametrize("phrase, attendu", [("celui de Hassen Homri", 1), ("Hassen Jr", 0), ("le premier", 0)])
+def test_choix_du_rdv_par_nom_ou_rang(routeur, famille, phrase, attendu):
+    ag, *rdvs = famille
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    c.tour("Je dois déplacer mon rendez-vous")
+    c.tour("77441122")
+    t = c.tour(phrase)
+    assert c.e.rdv_existant.id == rdvs[attendu].id
+    assert c.e.phase == "creneau" and "Je vous propose" in t.message    # report : créneaux directement
+
+
+def test_choix_ambigu_est_redemande(routeur, famille):
+    ag, *_ = famille
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    c.tour("Je dois annuler mon rendez-vous")
+    c.tour("77441122")
+    t = c.tour("Hassen")                               # prénom commun aux deux
+    assert c.e.phase == "rdv_choix" and "pas compris" in t.message
+
+
+def test_fichier_patients_et_migration(tmp_path, famille):
+    ag, r1, _ = famille
+    fiches = ag.patients("77441122")
+    assert [p.nom for p in fiches] == ["Hassen Jr", "Hassen Homri"]
+    assert ag.patient("77441122", "hassen JR").id == fiches[0].id          # nom normalisé
+    assert ag.patient("77441122", "Hassen Jr").ancien                      # « déjà venu » déclaré
+    assert not ag.patient("77441122", "Hassen Homri").ancien               # nouveau, pas encore venu
+    assert ag.patient("77441122", "Inconnu Fictif") is None
+    ag.reporter(r1.id, ag.creneaux_disponibles("MG", n=5)[-1])
+    assert len(ag.patients("77441122")) == 2                               # pas de doublon au report
+    # Base créée avant le fichier patients : table et fiches reconstruites à l'ouverture.
+    import sqlite3
+    with sqlite3.connect(ag.chemin) as cx:
+        cx.executescript("DROP TABLE patients; UPDATE rendez_vous SET patient_id = NULL;")
+    assert len(Agenda(ag.chemin).patients("77441122")) == 2
+
+
+def test_patient_connu_on_demande_si_c_est_bien_lui(routeur, famille):
+    ag, *_ = famille
+    with __import__("sqlite3").connect(ag.chemin) as cx:
+        cx.execute("UPDATE patients SET age = 12 WHERE nom = 'Hassen Jr'")
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    t = c.tour(DEBUT[0])
+    t = c.tour("hassen jr")
+    assert t.message == QUESTIONS["telephone"]                     # le numéro juste après le nom
+    t = c.tour("77441122")
+    assert "dossier au nom de Hassen Jr" in t.message and c.e.phase == "dossier"
+    t = c.tour("oui")
+    # âge et « déjà venu » repris de la fiche : on passe directement à la prise en charge
+    assert c.e.patient["age"] == 12 and c.e.patient["nouveau_patient"] is False
+    assert "j'ai votre dossier" in t.message and t.message.endswith(QUESTIONS["prise_en_charge"])
+
+
+def test_patient_connu_mais_ce_n_est_pas_lui(routeur, famille):
+    ag, *_ = famille
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    for p in [DEBUT[0], "Hassen Homri", "77441122"]:
+        t = c.tour(p)
+    assert c.e.phase == "dossier"
+    t = c.tour("non")
+    assert c.e.phase == "infos" and t.message.endswith(QUESTIONS["age"]) and "nouveau_patient" not in c.e.patient
+
+
+def test_patient_connu_pas_encore_venu_reste_nouveau(routeur, famille):
+    ag, *_ = famille                                    # Hassen Homri : « première fois », RDV à venir
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    for p in [DEBUT[0], "Hassen Homri", "77441122", "oui", "40 ans"]:
+        t = c.tour(p)
+    assert c.e.patient["nouveau_patient"] is True and t.message == QUESTIONS["prise_en_charge"]
+
+
+def test_numero_inconnu_pas_de_question_dossier(routeur, famille):
+    ag, *_ = famille
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    for p in [DEBUT[0], "Hassen Jr", "22 999 888"]:
+        t = c.tour(p)
+    assert t.message == QUESTIONS["age"]
+
+
+@pytest.mark.parametrize("reponse, annule", [("annuler", True), ("oui, annulez", True),
+                                             ("non je ne veux pas annuler", False)])
+def test_confirmation_d_annulation(routeur, famille, reponse, annule):
+    ag, r1, r2 = famille
+    with __import__("sqlite3").connect(ag.chemin) as cx:     # un seul rendez-vous à ce numéro
+        cx.execute("UPDATE rendez_vous SET statut = 'annule' WHERE id = ?", (r2.id,))
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    c.tour("Je voudrais annuler mon rendez-vous")
+    assert "annulation" in c.tour("77441122").message
+    t = c.tour(reponse)
+    assert t.fin and (ag.chercher("77441122") == []) == annule
+
+
+def test_annulation_changee_en_report(routeur, famille):
+    ag, *_ = famille
+    c = Agent(routeur=routeur, llm=LLMRegles(), agenda=ag).conversation()
+    for p in ["Je voudrais annuler mon rendez-vous", "77441122", "le premier"]:
+        c.tour(p)
+    t = c.tour("finalement je préfère le reporter")
+    assert c.e.phase == "creneau" and "Je vous propose" in t.message
+
+
+# --------------------------------------------------------------------------- question d'information en cours d'appel
+def test_question_prix_en_cours_d_appel(routeur, base):
+    """La FAQ répond (avec l'objet de la conversation), puis la question en attente est reposée."""
+    c = agent(routeur, base).conversation()
+    c.tour("examen sang")
+    t = c.tour("c'est combien ?")
+    assert t.action == "repondre_FAQ" and "bilan sanguin" in t.message and "De quelle analyse" in t.message
+    assert c.tour("la glycémie").message.endswith(QUESTIONS["nom"])
+
+
+def test_une_question_n_est_pas_un_nom(routeur, base):
+    c = agent(routeur, base).conversation()
+    c.tour("Je voudrais une IRM du genou")
+    t = c.tour("c'est combien ?")
+    assert "nom" not in c.e.patient and "IRM 450 dinars" in t.message and t.message.endswith(QUESTIONS["nom"])

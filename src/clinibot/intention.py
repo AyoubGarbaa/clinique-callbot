@@ -1,4 +1,4 @@
-"""Classifieur d'INTENTION (modèle 3) — qualification en 4 branches par un modèle entraîné.
+"""Classifieur d'INTENTION (modèle 2) — qualification en 4 branches par un modèle entraîné.
 
     texte → embedding gelé (MiniLM, 384) → MLP → softmax sur 4 branches
             (nouveau_rdv · rdv_existant · info_generale · autre)
@@ -6,14 +6,22 @@
 Entraîné par scripts/train_intentions.py sur data/phrases/intentions.csv (scripts/build_intentions.py).
 Les 416 phrases annotées n'ont pas servi à l'entraînement : elles sont son test externe.
 
-Utilisé par le Routeur au PREMIER tour, avec trois garde-fous (`qualifier_avec_modele`) :
+Utilisé par le Routeur au PREMIER tour, avec cinq garde-fous (`qualifier_avec_modele`) :
     1. les RÈGLES de la branche « autre » gardent le dernier mot : une question médicale, une demande
        de résultats ou d'un humain trouvée par les mots-clés est TOUJOURS transférée, quoi que dise
-       le modèle (le principe directeur ne se confie pas à un modèle appris : voir le modèle 2) ;
+       le modèle (le principe directeur ne se confie pas à un modèle appris : voir le rapport, § 7.6) ;
     2. sous son seuil de confiance (choisi sur la validation), le modèle s'abstient et la décision
        des règles est gardée ;
     3. une phrase SANS mot utile (« euh », « allô », « bonjour ») reste aux règles (→ question
-       fermée) : un softmax choisit toujours une des 4 branches, même pour une phrase vide de sens.
+       fermée) : un softmax choisit toujours une des 4 branches, même pour une phrase vide de sens ;
+    4. le modèle ne peut pas, SEUL, envoyer un appel vers « autre » (transfert) : seules les règles le
+       peuvent. Le MLP avait appris que tout ce qui parle de santé ressemble à « autre » : « Je voudrais
+       une analyse pour le sucre », « un créneau pour endocrino ? » partaient chez un humain (24 faux
+       transferts sur les 391 phrases ; 0 avec ce garde-fou, accuracy 87,5 % → 93,6 %) ;
+    5. une DEMANDE de rendez-vous reconnue par les règles (« examen de sang ») ne devient pas une
+       question d'information sans aucun indice d'information (prix, horaires, « vous faites… ») :
+       le modèle l'envoyait à la FAQ, qui répondait à côté (« durée des examens »). 4 phrases
+       corrigées sur les 391, aucune dégradée ; test interne inchangé.
 Les réponses courtes à la question fermée (« deux », « le premier ») restent traitées par les règles.
 Pendant le dialogue (tours suivants), l'agent utilise les règles seules : le modèle a appris sur
 des PREMIÈRES phrases, il n'a jamais vu de réponses courtes (« Adam Jaziri », « le mardi »).
@@ -59,7 +67,7 @@ class ClassifieurIntention:
 
 
 def qualifier_avec_modele(texte: str, classifieur: ClassifieurIntention) -> Qualification:
-    """Qualification du 1er tour : le MODÈLE décide, sous les deux garde-fous décrits en tête de fichier.
+    """Qualification du 1er tour : le MODÈLE décide, sous les garde-fous décrits en tête de fichier.
 
     `source` dans le résultat dit qui a décidé : question_fermee · garde_regles · modele ·
     regles (modèle sous son seuil).
@@ -73,5 +81,10 @@ def qualifier_avec_modele(texte: str, classifieur: ClassifieurIntention) -> Qual
         return r
     code, p = classifieur(texte)
     if p < classifieur.seuil:                             # garde-fou 2 : le modèle n'est pas sûr
+        return replace(r, proba_modele=round(p, 3), source="regles")
+    if code == "autre":                                   # garde-fou 4 : seules les règles transfèrent
+        return replace(r, proba_modele=round(p, 3), source="regles")
+    # garde-fou 5 : demande de RDV reconnue par les règles, aucun indice d'information → pas de FAQ
+    if code == "info_generale" and r.branche == "nouveau_rdv" and not r.scores.get("info_generale", 0):
         return replace(r, proba_modele=round(p, 3), source="regles")
     return replace(r, branche=code, ambigu=False, proba_modele=round(p, 3), source="modele")

@@ -59,12 +59,30 @@ MOTS_OUTILS = set("""
 a ai au aux avec c ca ce ces cette chez d dans de depuis des du e en est et euh il ils j je
 l la le les leur lui m ma me mes moi mon n ne nous on ou par pas pour qu que qui s sa se
 ses si son sur t ta te tes ton tu un une vos votre vous y bonjour allo oui svp plait merci
+bonsoir bonsoire bonjours bonjoure bonne journee soiree salut slt salam aslema coucou bjr bsr
+madame monsieur mademoiselle docteur
 voudrais veux voulais souhaite aimerais faut faire fait besoin dois doit peux peut pouvez
 avoir rendez vous rdv quelqu quelque chose truc juste plus sais peu
 """.split())
 # Synonymes ramenés à une seule forme, dans la phrase ET dans les mots-clés
 SYNONYMES = {"echographie": "echo", "echographies": "echo", "radiographie": "radio",
              "fils": "enfant", "fille": "enfant", "garcon": "enfant", "enfants": "enfant"}
+# Demande GÉNÉRIQUE d'analyses (« une prise de sang », « des analyses ») : le laboratoire est nommé, mais
+# pas l'analyse. Sans cette règle, la recherche floue accrochait un mot (« examen de sang » → « Examen
+# cytobactériologique des urines »). « du sang dans les urines » (un symptôme) n'est PAS reconnu ici.
+ANALYSES_GENERIQUES = re.compile(r"\b(?:prises? de sang|analyses?(?: (?:(?:de |du )?sang|sanguines?|medicales?|biologiques?))?"
+                                 r"|examens? (?:(?:de|du) )?sang|bilans? (?:sanguins?|biologiques?)|tests? sanguins?"
+                                 r"|laboratoire|labo)\b")
+# Spécialités sans « première consultation » : nommées seules, on demande l'acte (exemples lus au patient).
+EXEMPLES_ACTES = {
+    "LAB": ("De quelle analyse s'agit-il ? Par exemple : numération formule sanguine, glycémie à jeun ou "
+            "bilan lipidique. Vous pouvez aussi me lire votre ordonnance."),
+    "IMG": ("Quel examen d'imagerie souhaitez-vous : une radiographie, une échographie, un scanner ou une IRM ? "
+            "Vous pouvez aussi me lire votre ordonnance."),
+    "KIN": ("Pour quelle rééducation : le dos, le genou, l'épaule, ou autre chose ? "
+            "Vous pouvez aussi me lire votre ordonnance."),
+}
+
 # Hésitation du patient entre deux choses → on demande plutôt que de deviner
 HESITATION = re.compile(r"\b(?:je ne sais (?:plus|pas)|je sais pas|ou bien|ou juste|lequel|laquelle)\b")
 PENALITE_HESITATION = 0.30
@@ -73,7 +91,7 @@ PENALITE_HESITATION = 0.30
 # spécialiste nommé, déclenche la proposition de médecine générale.
 # Construction : r"\b(?:" + "motif1|motif2|…" + r")\b" → une seule regex à mots entiers.
 SYMPTOMES = re.compile(r"\b(?:" + "|".join([
-    r"mal (?:au|a la|a l|aux|de|a)", r"maux de", r"douleurs?", r"fievre", r"toux", r"tousse\w*",
+    r"mal (?:au|a la|a l|aux|de|a)", r"maux de", r"(?:du |de )?sang dans (?:les |mes |ses |l )?(?:urines?|selles?|crachats?)", r"douleurs?", r"fievre", r"toux", r"tousse\w*",
     r"vertiges?", r"tete qui tourne", r"(?:voir|vois) flou", r"boutons?", r"demangeaisons?",
     r"gratte\w*", r"fatigue\w*", r"brulures?", r"nausees?", r"vomi\w*", r"diarrhee",
     r"sifflements?", r"fourmill\w*", r"me sens pas bien", r"malade", r"rhume", r"enrhume\w*",
@@ -226,10 +244,14 @@ class ResultatBot:
 class Bot:
     """Bot niveau 1 : identifie la prestation demandée (gazetteer + flou + garde « symptômes → MG »)."""
 
-    def __init__(self, flou: bool = True, penalite_paires: bool = True, classifieur=None):
-        """classifieur : ClassifieurSpecialite (étape 7) ou None. Utilisé SOUS GARDE : seulement
-        quand rien n'est reconnu, et seulement pour proposer la médecine générale."""
+    def __init__(self, flou: bool = True, penalite_paires: bool = True, classifieur=None,
+                 accord: bool = True):
+        """flou / penalite_paires : variantes comparées par scripts/eval_bot.py.
+        classifieur : ClassifieurPrestation (modèle 4) ou None. Avec flou=True, il travaille AVEC la
+        recherche floue : en repli quand elle ne trouve rien de solide, et (accord=True) pour confirmer
+        son 1er candidat quand elle hésite. Avec flou=False, il la remplace (mots-clés exacts, puis lui)."""
         self.classifieur = classifieur
+        self.accord = accord
         # Déballage des 5 valeurs renvoyées par charger_catalogue dans 5 attributs.
         (self.prestations, self.titres, self.organes,
          self.noms_specialites, self.paires) = charger_catalogue()
@@ -356,18 +378,36 @@ class Bot:
                                ["symptômes décrits sans acte ni spécialiste nommé"],
                                "Je peux vous proposer une consultation de médecine générale : "
                                "le médecin vous orientera si besoin. Cela vous convient-il ?")
+        # ── laboratoire, imagerie, kiné nommés SANS l'acte précis → on demande lequel (exemples)
+        generiques = list(specs)
+        if ANALYSES_GENERIQUES.search(t_norm) and "LAB" not in generiques:
+            generiques.append("LAB")
+        for sp in generiques:
+            if sp in self.defaut or sp not in EXEMPLES_ACTES:
+                continue                     # spécialité avec consultation : traitée plus haut
+            # Un acte vraiment nommé, de N'IMPORTE quelle spécialité (« radio dents » → radio dentaire,
+            # « prise de sang à dmoicile » malgré la faute) : on le garde, pas de question. Même seuil que
+            # « explicite » plus haut ; une correspondance partielle (« examen » seul) reste en dessous.
+            if not explicite:
+                # Candidats : les 3 premiers actes de la spécialité (ordre du catalogue), pour que
+                # « le premier » ou « la glycémie » soient compris à la réponse suivante.
+                ex = [pid for pid, pr in self.prestations.items() if pr.specialite == sp][:3]
+                return ResultatBot("clarifier", None, [Candidat(pid, 50, sp, "specialiste") for pid in ex],
+                                   0.5, generiques, symptomes, [f"{sp} nommé sans acte précis"],
+                                   EXEMPLES_ACTES[sp])
+        # ── modèle 4 (repli) : aucun acte ni spécialiste nommé (exactement, ou en flou si la recherche
+        # floue est active) → le classifieur de prestation propose.
+        # Ses probabilités deviennent des scores (0-100) : la suite (paires confondables, candidat proche,
+        # seuil d'identification 0,80) est la même que pour la recherche floue.
+        if self.classifieur is not None and not explicite:
+            props = self.classifieur.top(texte, 5)
+            if props[0][1] >= self.classifieur.seuil:
+                cands = [Candidat(pid, round(100 * p, 1), "modèle", "acte") for pid, p in props if p >= 0.05]
+            # sinon : on garde ce que la correspondance exacte a trouvé (partie du corps, mot générique)
         if not cands:
-            # Étape 7 : rien de reconnu (souvent des symptômes en dialecte, que le motif
-            # SYMPTOMES ne connaît pas). Le classifieur ne peut proposer QUE la médecine générale.
-            if self.classifieur is not None:
-                code, p = self.classifieur(texte)
-                if code == "MG" and p >= self.classifieur.seuil:
-                    return ResultatBot("proposer_MG", PRESTATION_MG,
-                                       [Candidat(PRESTATION_MG, round(100 * p), "classifieur", "acte")],
-                                       round(p, 2), specs, symptomes,
-                                       [f"rien de reconnu ; classifieur de spécialité : MG ({p:.2f})"],
-                                       "Je peux vous proposer une consultation de médecine générale : "
-                                       "le médecin vous orientera si besoin. Cela vous convient-il ?")
+            # Rien de reconnu (ni mot-clé, ni modèle 4 au-dessus de son seuil) : on demande de préciser.
+            # (Un classifieur de SPÉCIALITÉ a été essayé ici puis retiré : seul, il envoyait des symptômes
+            # vers un spécialiste. Voir docs/rapport.md, § 7.6.)
             return ResultatBot("clarifier", None, [], 0.0, specs, symptomes,
                                ["aucune prestation reconnue"],
                                "Pouvez-vous me préciser la consultation ou l'examen que vous souhaitez ?")
@@ -395,6 +435,21 @@ class Bot:
             raisons.append("le patient hésite")
         conf = max(0.0, round(conf, 2))
 
+        # ── modèle 4 (accord) : la recherche a hésité, mais le modèle, indépendamment, met le MÊME
+        # candidat en tête, au-dessus de son seuil → on identifie. Jamais quand le partenaire d'une paire
+        # confondable est trouvé (ECG / échographie cardiaque) : là, on demande toujours.
+        # Ni quand le patient hésite lui-même (« une consultation ou juste la mesure de la vue ? »).
+        if (conf < SEUIL_IDENTIFIER and self.accord and self.classifieur is not None and not partenaires
+                and c1.mot_cle != "modèle" and not HESITATION.search(t_norm)):
+            pid_m, p_m = self.classifieur.top(texte, 1)[0]
+            if pid_m == c1.prestation_id and p_m >= self.classifieur.seuil:
+                conf = SEUIL_IDENTIFIER
+                raisons.append(f"modèle 4 d'accord : {pid_m} ({p_m:.2f})")
+        # Le modèle 4 SEUL (repli, aucun mot-clé trouvé) ne réserve jamais directement : il est juste à
+        # ~70 % sur des phrases nouvelles. Sa proposition est toujours confirmée (« S'agit-il bien de … ? »).
+        if c1.mot_cle == "modèle" and conf >= SEUIL_IDENTIFIER:
+            conf = SEUIL_IDENTIFIER - 0.01
+            raisons.append("proposition du modèle 4 seul : confirmation demandée")
         if conf >= SEUIL_IDENTIFIER:
             p = self.prestations[c1.prestation_id]
             return ResultatBot("identifier", c1.prestation_id, cands, conf, specs, symptomes, raisons,

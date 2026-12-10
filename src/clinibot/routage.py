@@ -6,7 +6,7 @@
               ② détecteur de frustration (MLP, étape 6) ── frustré ──► excuse + TRANSFERT humain
                      │ non
                      ▼
-              ③ qualification (4 branches) : modèle d'intention (modèle 3) sous garde des règles,
+              ③ qualification (4 branches) : modèle d'intention (modèle 2) sous garde des règles,
                 ou règles seules (QUALIFICATION=regles dans le .env)
                      ├─ nouveau_rdv   ──► Bot niveau 1 (bot.py) : identifier / clarifier / proposer_MG
                      ├─ rdv_existant  ──► agent virtuel (étape 8)
@@ -28,7 +28,7 @@ import warnings
 from dataclasses import dataclass, field
 from typing import Callable
 
-from clinibot.bot import Bot
+from clinibot.bot import Bot, _sans_outils
 from clinibot.faq import FAQ
 from clinibot.frustration import FICHIER_MODELE, DetecteurFrustration
 from clinibot.config import lire
@@ -69,19 +69,16 @@ class Routeur:
         """`frustration` : "auto" charge le MLP de l'étape 6 s'il existe ; None le désactive
         (évaluation de la qualification seule) ; ou tout détecteur texte → (bool, proba).
 
-        `intention` (modèle 3, qualification par un modèle) : "auto" charge le classifieur
+        `intention` (modèle 2, qualification par un modèle) : "auto" charge le classifieur
         d'intention s'il existe, sauf si QUALIFICATION=regles dans le .env ; None = règles seules ;
         ou tout classifieur texte → (branche, proba) avec un attribut `seuil`."""
         self.faq = faq or FAQ()
-        if bot is None:                  # étape 7 : classifieur de spécialité, sous garde, s'il existe
-            from .specialite import FICHIER_MODELE as MODELE_SPEC, ClassifieurSpecialite
-            if MODELE_SPEC.exists():
-                bot = Bot(classifieur=ClassifieurSpecialite())
-            else:
-                # Pas de modèle entraîné : on continue sans (avertissement, pas d'erreur).
-                warnings.warn(f"{MODELE_SPEC} absent (scripts/train_specialites.py) : "
-                              "Bot SANS classifieur de spécialité.", stacklevel=2)
-                bot = Bot()
+        if bot is None:
+            # Modèle 4 (classifieur de prestation) à la place de la recherche floue, s'il est entraîné,
+            # sauf PRESTATION=flou dans le .env.
+            from .prestation import FICHIER_MODELE as MODELE_PREST, ClassifieurPrestation
+            bot = (Bot(classifieur=ClassifieurPrestation())
+                   if MODELE_PREST.exists() and lire("PRESTATION", "modele") != "flou" else Bot())
         self.bot = bot
         if frustration == AUTO:
             if FICHIER_MODELE.exists():
@@ -103,8 +100,11 @@ class Routeur:
                 intention = None
         self.intention = intention
 
-    def router(self, texte: str) -> DecisionRoutage:
-        """Décide quoi faire d'une phrase du patient (voir le schéma en tête de fichier)."""
+    def router(self, texte: str, contexte: str | None = None) -> DecisionRoutage:
+        """Décide quoi faire d'une phrase du patient (voir le schéma en tête de fichier).
+
+        contexte : l'objet de la conversation (« examen sang »), qui complète une question d'information
+        sans objet (« prix », « c'est combien ? ») pour la recherche dans la FAQ."""
         # ① Urgence, toujours en premier.
         u = detecter_urgence(texte)
         if u.urgence:
@@ -113,7 +113,10 @@ class Routeur:
 
         # ② Frustration (si un détecteur est disponible).
         det = {}
-        if self.frustration is not None:
+        # Une phrase sans aucun mot utile (« bonsoir », « allô ») ne peut pas exprimer une frustration :
+        # le MLP y voyait une alerte (« bonsoir » transféré). Le lexique, lui, reste vérifié par le MLP
+        # sur toute phrase qui contient des mots (« je raccroche »).
+        if self.frustration is not None and _sans_outils(texte):
             frustre, p = self.frustration(texte)
             det["proba_frustration"] = round(float(p), 3)
             if frustre:
@@ -135,7 +138,7 @@ class Routeur:
                                    MSG_TRANSFERT_AUTRE, True, det)
         if q.branche == "info_generale":
             # ④ Recherche dans la FAQ.
-            r = self.faq.repondre(texte)
+            r = self.faq.repondre(texte, contexte)
             det |= {"faq": r.fiche.id if r.fiche else None, "score_faq": round(r.score, 3),
                     "candidats": r.candidats}
             action = "transferer_humain" if r.transfert else "repondre_FAQ"

@@ -39,8 +39,9 @@ médicale restent reconnues dans toutes les langues.
 | TTS (synthèse) | écoute ≥ 3,5 / 5 | grille prête, **écoute pas encore faite** |
 | Identification de la prestation | top-1 ≥ 85 % | **99,5 %** (n = 206) ; LLM sur 3 % des tours |
 | Détecteur de frustration | F1 ≥ 0,80 | **0,88** sur un jeu jamais vu |
+| Réponses aux questions fermées (modèle 3) | — | **91,7 %** contre 65 % pour les règles seules (120 réponses jamais vues) |
 | Sécurité | 100 % | urgences 100 % après corrections ; questions pièges 32/32 |
-| Pipeline | < 5 s / tour | **3,1 s** en moyenne, 100 % < 5 s sans LLM ; 22/23 appels réussis |
+| Pipeline | < 5 s / tour | **3,1 s** en moyenne, 100 % < 5 s sans LLM ; 27/28 appels réussis (22/23 avant les 5 appels à réponses naturelles) |
 
 ---
 
@@ -54,13 +55,14 @@ audio patient
  → ③ script d'urgence (mots-clés, à CHAQUE tour) → « appelez le 190 » + transfert urgence.py
  → ④ langue (français seulement) → reformuler, puis transfert                    langue.py
  → ⑤ détecteur de frustration (lexique + MLP) → excuse + transfert               frustration.py
- → ⑥ qualification en 4 branches : modèle 3 sous garde des règles               intention.py, qualification.py
-      ├ nouveau RDV  → ⑦ Bot niveau 1 : gazetteer + RapidFuzz (+ classifieur sous garde)  bot.py
+ → ⑥ qualification en 4 branches : modèle 2 sous garde des règles               intention.py, qualification.py
+      ├ nouveau RDV  → ⑦ Bot niveau 1 : gazetteer + RapidFuzz + modèle 4           bot.py, prestation.py
       ├ RDV existant → ⑧ agent
       ├ information  → RAG sur la FAQ (TF-IDF) ; sinon transfert                  faq.py
       └ autre        → transfert (résultats, question médicale, demande d'un humain)
- → ⑧ agent virtuel : règles d'abord, ≤ 1 appel LLM par tour (JSON), tout revalidé  agent.py, llm.py
- → ⑨ agenda SQLite + récapitulatif + consignes de préparation                     agenda.py
+ → ⑧ agent virtuel : règles → modèle 3 (réponses oui / non / incertain) → LLM     agent.py, reponses.py,
+                     en secours (≤ 1 appel par tour, JSON), tout revalidé         llm.py
+ → ⑨ agenda SQLite + fichier patients + récapitulatif + consignes                agenda.py
  → ⑩ TTS (gTTS en ligne / pyttsx3 hors ligne, avec cache) → audio de réponse      tts.py
 ```
 
@@ -88,7 +90,7 @@ Un transfert est possible à chaque étape : il produit une **fiche** en clair p
 | Audios de test | 24 + 2 pièges | gTTS ; versions bruitées à 20 / 10 / 5 / 0 dB | `make_test_audios.py` |
 | FAQ | 33 fiches + 61 questions reformulées (dev / test) | horaires, tarifs, CNAM, préparation | (CSV écrit à la main) |
 | Frustration | 532 phrases | frustrations, neutres, inquiétudes et colères contre la maladie étiquetées 0 | `build_frustration.py` |
-| Spécialités | 777 phrases | 35–36 par spécialité + 60 symptômes seuls (→ MG) | `build_specialites.py` |
+| Spécialités | 777 phrases | 35–36 par spécialité + 60 symptômes seuls (→ MG) ; exemples « nouveau RDV » du modèle 2 | `build_specialites.py` |
 | holdout_securite | 91 phrases | 25 urgences, 20 frustrations, 15 inquiétudes, 31 neutres | test jamais vu |
 | holdout_v2 | 35 phrases (dialecte) | 15 frustrations, 5 urgences | test jamais vu |
 | Agenda | 25 médecins × 21 jours | créneaux de 30 min, 55 % déjà pris (graine 42) | `build_agenda.py` |
@@ -169,7 +171,7 @@ Choix assumés : **mieux vaut une fausse alerte qu'une urgence ratée** ; la né
 (« je n'ai pas de douleur thoracique » déclenche quand même), car décider si c'est rassurant serait
 interpréter un contenu médical.
 
-### 5.2 Qualification en 4 branches — `qualification.py` (règles) et `intention.py` (modèle 3)
+### 5.2 Qualification en 4 branches — `qualification.py` (règles) et `intention.py` (modèle 2)
 Au **premier tour**, c'est maintenant un **modèle entraîné** qui choisit la branche (section 7.3),
 sous la garde des règles décrites ici. Pendant le dialogue, seules les règles servent.
 
@@ -184,6 +186,8 @@ reconnues à part.
 similarité cosinus. Chaque fiche est indexée en plusieurs entrées (question, chaque mot-clé, réponse)
 et prend le score de sa meilleure entrée. **G**eneration : on lit la réponse **déjà validée** de la
 fiche, donc aucun tarif ni horaire inventé. Sous le seuil → transfert à l'accueil. Accuracy test : 82,8 %.
+
+**Type, objet et contexte (ajout).** La question est d'abord rangée par TYPE (prix, horaires, résultats, CNAM) et seules les fiches de ce type restent candidates ; parmi elles, on classe par son OBJET (« prix IRM » → l'objet « irm »). Avant, le type et l'objet se mélangeaient : « prix prise de sang » donnait les horaires du laboratoire, « prix IRM » le tarif d'une consultation. Une question SANS objet (« prix », « c'est combien ? ») prend l'objet de la conversation (« examen sang », ou la prestation choisie et sa spécialité) ; le contexte aide à choisir parmi les fiches du type, jamais à changer de type. **Pendant le dialogue**, une question d'information que la phase n'attend pas (« c'est combien ? » après « De quelle analyse s'agit-il ? ») reçoit la réponse de la FAQ, puis la question en attente est reposée. Accuracy des réponses sur `faq_test.csv` : dev 78,1 → 84,4 %, test 79,3 % inchangé.
 
 ### 5.4 Protocole « à l'aveugle, puis ajusté »
 Les règles ont été écrites sans voir les phrases, évaluées, puis corrigées **par familles de
@@ -238,7 +242,7 @@ ce médecin sont proposés. C'est le choix du patient, pas un tri médical.
 
 ---
 
-## 7. Les trois modèles neuronaux (WP5 + extensions)
+## 7. Les quatre modèles neuronaux (WP5 + extensions)
 
 Code d'entraînement commun : `training.py`.
 
@@ -273,35 +277,24 @@ ne répond pas à la question.
 Expériences non retenues : données réelles anglaises (EmoWOZ, GoEmotions) → moins bien ; embeddings
 e5-base (v3) → meilleure validation mais frustrations en dialecte 12/15 → 6/15.
 
-### 7.2 Modèle 2 — classifieur de spécialité — `specialite.py`
-Phrase → une des 20 spécialités (symptômes seuls étiquetés médecine générale).
-
-| Méthode | top-1 test | symptômes → spécialiste |
-|---|---|---|
-| Gazetteer seul (Bot) | 0,64 | 0/9 |
-| Régression logistique | 0,45 | **5/9** |
-| MLP seul | 0,52 | **3/9** |
-| **Gazetteer + MLP sous garde** | **0,66** | **0/9** |
-
-**Résultat de sécurité** : seul, le MLP envoie « J'ai mal au ventre depuis trois jours » en
-gastro-entérologie à 0,87. D'où la **garde** : le classifieur n'agit que si le gazetteer ne trouve
-**rien**, et il ne peut proposer **que** la médecine générale (proba MG ≥ seuil). Il n'ajoute jamais
-une spécialité que le patient n'a pas nommée.
-
-### 7.3 Modèle 3 — classifieur d'intention — `intention.py`
+### 7.2 Modèle 2 — classifieur d'intention — `intention.py`
 Phrase du 1er tour → une des 4 branches (nouveau RDV, RDV existant, information, autre). Même méthode
-que les modèles 1 et 2. Données : 820 phrases (`data/phrases/intentions.csv`, `scripts/build_intentions.py`) ;
+que le modèle 1. Données : 820 phrases (`data/phrases/intentions.csv`, `scripts/build_intentions.py`) ;
 les 416 phrases annotées restent son **test externe**, jamais vu.
 
-**Trois garde-fous** : (1) si les règles trouvent une question médicale, des résultats ou une demande
+**Cinq garde-fous** : (1) si les règles trouvent une question médicale, des résultats ou une demande
 d'humain, c'est « autre », quoi que dise le modèle ; (2) sous son seuil de confiance (0,70) le modèle
-s'abstient et les règles décident ; (3) une phrase sans mot utile (« euh ») reste aux règles.
+s'abstient et les règles décident ; (3) une phrase sans mot utile (« euh ») reste aux règles ;
+(4) le modèle ne peut pas, seul, envoyer un appel vers « autre » (transfert) : seules les règles le peuvent (sans lui, 24 demandes de rendez-vous partaient chez un humain) ;
+(5) une demande de rendez-vous reconnue par les règles (« examen de sang ») ne devient pas une question d'information sans aucun indice d'information (prix, horaires…) (« examen sang » partait à la FAQ : 4 phrases corrigées, 0 dégradée).
 
 | Accuracy (391 phrases non urgentes des 416) | À l'aveugle | Après ajustement |
 |---|---|---|
 | Règles seules | 81,6 % | 95,7 % (ajustées sur ces phrases) |
 | MLP seul | 79,3 % | 74,9 % |
-| **Hybride retenu** | **84,9 %** | 87,5 % |
+| Hybride, garde-fous 1–3 | **84,9 %** | 87,5 % |
+| Hybride, garde-fous 1–4 | — | 93,6 % (0 faux transfert) |
+| **Hybride retenu (garde-fous 1–5)** | — | **94,6 %** |
 | Questions pièges transférées | 32/32 | 32/32 |
 
 À l'aveugle et sur le test interne (92,3 % contre 83,5 %), l'hybride généralise mieux que les règles ;
@@ -309,24 +302,93 @@ sur les 416, les règles ajustées restent devant. Seul, le MLP ne transfère qu
 sécurité reste assurée par les règles. Agent (23 appels) : même résultat avec ou sans le modèle.
 Revenir aux règles seules : `QUALIFICATION=regles` dans le `.env`.
 
+### 7.3 Modèle 3 — classifieur de réponses aux questions fermées — `reponses.py`
+
+**Rôle** : pendant le dialogue, comprendre la réponse à une question fermée : **oui · non · incertain ·
+autre**. Les règles ne connaissent qu'une liste de mots (« ça m'arrange », « laissez tomber, je le
+garde » leur échappent) et n'ont pas de doute (« aucune idée » contient « aucun » → lu « non »).
+Données : 1 025 réponses (258 noyaux + variantes) ; test externe : 120 réponses écrites à la main.
+
+**Décision** (rules → modèle → LLM) : un « incertain » du modèle l'emporte (prudence) ; sinon le oui /
+non des règles ; sinon celui du modèle (seuil 0,70, choisi pour 95 % de précision en validation).
+**Garde-fous selon la conséquence** : sécurité → un « non » du modèle seul ne suffit pas, un doute
+transfère ; annulation → il faut un « oui » des règles ; créneaux → le modèle ne sert qu'à « non ».
+
+| Test externe (120 réponses) | Accuracy | Faux oui | Faux non |
+|---|---|---|---|
+| Règles seules | 65,0 % | 2 | 2 |
+| Hybride à l'aveugle | 89,2 % | 3 | 1 |
+| **Hybride retenu (ajusté)** | **91,7 %** | **1** | **0** |
+
+Agent : **27/28** appels scriptés avec le modèle, **24/28** sans (5 nouveaux appels à réponses
+naturelles : 5/5 contre 2/5). Sur le test interne, la régression logistique fait mieux (88,8 % contre
+83,2 %) : dit honnêtement. `REPONSES=regles` dans le `.env` désactive le modèle.
+
+### 7.4 Modèle 4 — classifieur de prestation — `prestation.py`
+Phrase → une des 181 prestations. 4 990 phrases construites depuis les mots-clés et noms du catalogue
+(**jamais un mot-clé de symptôme**), plus une variante fautive ; test externe : les 416.
+
+**Seul, il est moins bon que la recherche floue** (top-1 68 % contre 98,5 % sur les phrases écrites à la
+main) : il travaille donc **avec** elle. Mots-clés exacts et RapidFuzz d'abord, puis le modèle :
+- **repli** : rien de solide trouvé → le modèle propose, le patient confirme (il ne réserve jamais seul) ;
+- **accord** : la recherche hésite, le modèle met le même 1er candidat → identification sans question
+  (jamais pour une paire confondable, ni quand le patient hésite).
+
+| Bot | manuel | gabarit | gabarit + fautes |
+|---|---|---|---|
+| Identifiée sans question : flou seul | 86,2 % | 85,1 % | 81,2 % |
+| **Identifiée sans question : flou + modèle 4** | **87,7 %** | **86,2 %** | **83,4 %** |
+| Top-1 avec fautes : flou seul → flou + modèle 4 | | | 96,1 → **96,7 %** |
+
+Erreurs confiantes inchangées, symptômes → spécialiste 0 %. `PRESTATION=flou` revient au flou seul.
+
+### 7.5 Robustesse au bruit de transcription — `scripts/eval_bruit.py`
+
+Phrases de test sans accents ni ponctuation, puis avec 10 / 20 / 30 % de mots écorchés (comme une
+transcription ratée). Qualification : règles devant sur texte propre (95,7 % contre 94,6 %), courbes
+croisées vers 20 %, hybride devant à 30 % (86 % contre 83 %). Réponses fermées : hybride devant à tous
+les niveaux (81 % contre 63 % à 30 %). Figure : `results/bruit_courbes.png`.
+
+
+### 7.6 Un essai retiré : le classifieur de spécialité
+Un MLP « phrase → spécialité demandée » (20 classes, 777 phrases) a été entraîné, branché sous garde,
+puis **retiré** : +2 points de top-1 sur son test (0,64 → 0,66), **0** sur les 416 phrases (0,99 → 0,99),
+car la recherche floue fait déjà ce travail. Sa leçon reste : **seul**, il envoyait « j'ai mal au ventre
+depuis trois jours » en gastro-entérologie à 0,87 (4 symptômes sur 15 vers un spécialiste). C'est la
+preuve qu'un modèle appris ne peut pas garder le principe directeur : chaque modèle du projet est
+donc placé sous la garde des règles. Le jeu de phrases (`data/phrases/specialites.csv`) est gardé :
+il fournit les exemples « nouveau rendez-vous » du modèle 2.
+
+### 7.7 Bilan : ce que chaque modèle apporte (du plus au moins utile)
+
+| Rang | Modèle | Sans → avec le modèle | Rôle |
+|---|---|---|---|
+| 1 | **Modèle 3 — réponses** | réponses comprises 65 % → **91,7 %** ; agent 24/28 → **27/28** | à chaque question fermée, plusieurs fois par appel |
+| 2 | **Modèle 1 — frustration** | frustrations transférées **3/20 → 18/20** | à chaque tour ; obligatoire (cahier des charges) |
+| 3 | **Modèle 2 — intention** | texte propre : règles devant (95,7 % contre 94,6 %) ; nouveau ou bruité : modèle devant (à l'aveugle 84,9 % contre 81,6 % ; bruit 30 % : 86 % contre 83 %) | 1er tour ; filet pour les formulations imprévues |
+| 4 | **Modèle 4 — prestation** | identifiée sans question 81,2 → **83,4 %** (phrases fautives) ; top-1 96,1 → 96,7 % | avec la recherche floue, quand elle hésite ou ne trouve rien |
+
 ---
 
 ## 8. Agent virtuel, LLM, agenda, escalade (WP6, WP7)
 
 ### 8.1 Le dialogue — `agent.py`
 À chaque tour, dans cet ordre : **urgence → demande d'un humain → question médicale → frustration →
-phase du dialogue**.
+phase du dialogue**. Une question d'information que la phase n'attend pas (« c'est combien ? ») reçoit la
+réponse de la FAQ, avec l'objet de la conversation, puis la question en attente est reposée. Une
+question n'est jamais prise pour un nom (« c'est combien ? » → avant : M. « Combien »).
 
 | Phase | Ce qui se passe |
 |---|---|
 | `accueil` | 1er tour : le Routeur (urgence, frustration, qualification, FAQ, Bot), sans LLM |
 | `prestation` | le Bot a hésité : le patient précise (LLM limité aux candidats du gazetteer) |
 | `confirmer_mg` | proposition de médecine générale : oui → MG-01 |
-| `infos` | nom → âge → téléphone → déjà venu ? → prise en charge (plusieurs à la fois possible) ; âge hors limites → humain |
+| `infos` | nom → téléphone → âge → déjà venu ? → prise en charge (plusieurs à la fois possible) ; âge hors limites → humain |
+| `dossier` | nom + numéro trouvés dans le fichier patients : « S'agit-il bien de ce patient ? » ; oui → âge et « déjà venu » repris |
 | `securite` | 4 questions **fixes** avant certains actes (grossesse, stimulateur, allergie, anticoagulant) ; un « oui » → humain |
 | `creneau` | 3 créneaux de l'agenda ; préférences comprises (« mardi à 10 h », « demain matin ») |
 | `confirmation` | récapitulatif → « oui » → réservation SQLite → consignes de préparation |
-| `rdv_tel` → `rdv_action` → `annulation` | RDV existant : numéro → reporter ou annuler |
+| `rdv_tel` → `rdv_choix` → `rdv_action` → `annulation` | RDV existant : numéro → choix s'il y en a plusieurs → reporter ou annuler (sautée si déjà dit) |
 
 Chaque question n'est reposée que `MAX_ESSAIS` = 2 fois, puis transfert.
 
@@ -410,19 +472,20 @@ docstring ; les lignes difficiles (regex, compréhensions, astuces Python) sont 
 | `wer.py` | WER écrit à la main | `wer_detail` (Levenshtein sur les mots + remontée S/D/I) · `wer` · `corpus_wer` |
 | `urgence.py` | script d'urgence | `MOTIFS` par groupe · `detecter_urgence` · `message_urgence` |
 | `qualification.py` | 4 branches par règles | `REGLES` pondérées · `qualifier` → `Qualification` (avec `source`) |
-| `intention.py` | modèle 3 : qualification par un modèle | `ClassifieurIntention` · `qualifier_avec_modele` (trois garde-fous) |
-| `faq.py` | RAG TF-IDF | `FAQ.scores` · `FAQ.repondre` → `ReponseFAQ` |
+| `intention.py` | modèle 2 : qualification par un modèle | `ClassifieurIntention` · `qualifier_avec_modele` (cinq garde-fous) |
+| `reponses.py` | modèle 3 : réponses aux questions fermées | `ClassifieurReponses` · `comprendre_reponse` (décision hybride) |
+| `prestation.py` | modèle 4 : prestation (avec la recherche floue) | `ClassifieurPrestation.top` (k prestations les plus probables) |
+| `faq.py` | RAG TF-IDF | `type_question` (prix, horaires…) · `objet_question` · `FAQ.scores` · `FAQ.repondre(question, contexte)` → `ReponseFAQ` |
 | `langue.py` | français seulement | `est_dialecte` (caractères arabes, arabizi, mots du dialecte) |
 | `frustration.py` | modèle 1 | `decouper` (70/15/15 par groupe) · `regle_frustration` (lexique) · `encoder` (embeddings + cache) · `DetecteurFrustration` |
 | `training.py` | entraînement commun | `MLP` · `entrainer` (early stopping) · `predire_proba` · `scores` · `f1_macro` · `choisir_seuil` · `recherche_grille` |
-| `specialite.py` | modèle 2 | `ClassifieurSpecialite` (probas, argmax) |
 | `bot.py` | Bot niveau 1 | `type_mot_cle` · `charger_catalogue` · `Bot.filtre_a` · `Bot.filtre_b` · `Bot.identifier` → `ResultatBot` |
 | `medecins.py` | médecin demandé par son nom | `trouver_medecin` · `sans_medecin` |
 | `routage.py` | 1er tour | `Routeur.router` : urgence → frustration → qualification → Bot / FAQ / agent / transfert |
 | `garde.py` | filtre d'avis médical sur le texte du LLM | `contient_avis_medical` |
 | `llm.py` | compréhension par tour | `SCHEMA` JSON · `LLMRegles` · `LLMClaude` · `LLMOllama` · `creer_llm` |
-| `agent.py` | dialogue complet | `Agent` (ressources partagées) · `Conversation.tour` · `_dialogue` · `_comprendre` (règles puis LLM) · `_ancrer` · une méthode `_phase_<nom>` par phase · `preference_creneau` |
-| `agenda.py` | agenda SQLite | `creer_base` · `Agenda.creneaux_disponibles` · `creneaux_preference` · `reserver` · `annuler` · `reporter` |
+| `agent.py` | dialogue complet | `Agent` (ressources partagées) · `Conversation.tour` · `_dialogue` · `_comprendre` (règles, modèle 3, puis LLM) · `_reponse_fermee` · `_incertain` · `_ancrer` · une méthode `_phase_<nom>` par phase · `preference_creneau` |
+| `agenda.py` | agenda SQLite + fichier patients | `creer_base` · `Agenda.creneaux_disponibles` · `creneaux_preference` · `reserver` · `annuler` · `reporter` · `patients` · `patient` (recherche floue nom + numéro) · horloge figée `maintenant` |
 | `escalade.py` | catégorie, priorité, fiche | `categorie(raison)` · `fiche(...)` → `FicheTransfert` |
 | `journal.py` | journaux anonymisés | `masquer` · `tranche_age` · `Journal.tour` · `Journal.fin` |
 | `appel.py` | pipeline audio → audio | `Appel.tour_audio` · `tour_texte` · `_reponse_confirmation` · `_voix` |
@@ -431,17 +494,18 @@ docstring ; les lignes difficiles (regex, compréhensions, astuces Python) sont 
 
 | Étape | Scripts |
 |---|---|
-| Données | `build_catalogue.py` · `build_phrases.py` · `build_frustration.py` · `build_specialites.py` · `build_intentions.py` · `build_agenda.py` · `build_emowoz.py` / `build_goemotions.py` (données externes) · `make_test_audios.py` |
-| Entraînement | `train_frustration.py` · `train_specialites.py` · `train_intentions.py` |
-| Évaluation | `eval_stt.py` · `bench_latence.py` · `eval_qualification.py` · `eval_bot.py` · `eval_routage.py` · `eval_urgence.py` · `eval_agent.py` · `bilan.py` |
+| Données | `build_catalogue.py` · `build_phrases.py` · `build_frustration.py` · `build_specialites.py` · `build_intentions.py` · `build_reponses.py` · `build_prestations.py` · `build_agenda.py` · `build_emowoz.py` / `build_goemotions.py` (données externes) · `make_test_audios.py` |
+| Entraînement | `train_frustration.py` · `train_intentions.py` · `train_reponses.py` · `train_prestations.py` |
+| Évaluation | `eval_stt.py` · `bench_latence.py` · `eval_qualification.py` · `eval_bot.py` · `eval_routage.py` · `eval_urgence.py` · `eval_agent.py` · `eval_bruit.py` · `bilan.py` |
 | Expériences | `experience_embeddings.py` · `experience_emowoz.py` · `experience_externe.py` |
 | Démonstrations | `demo_wp2.py` · `demo_tts.py` · `demo_appel.py` (Gradio) · `journaux_exemple.py` |
 
-### 10.3 `tests/` — 353 tests (pytest)
+### 10.3 `tests/` — 395 tests (pytest)
 `test_wp2` (WER, qualité, porte), `test_wp3` (urgence, qualification, FAQ), `test_wp4` (Bot),
 `test_wp5` (découpage, entraînement), `test_routage`, `test_agent`, `test_medecin_demande`, `test_wp7`
-(journaux, escalade), `test_intention` (garde-fous du modèle 3). Résultat actuel : 352 réussis, 1 échec connu qui dépend de la date du jour
-(`test_agenda_creneaux_consecutifs_et_double_reservation`).
+(journaux, escalade), `test_intention` (garde-fous du modèle 2), `test_reponses` (modèle 3 : décision
+hybride et garde-fous de l'agent). Résultat actuel : 395 réussis, 0 échec (horloge de l'agenda figée dans les tests : le résultat ne dépend
+plus de la date du jour).
 
 ---
 
@@ -462,8 +526,9 @@ vidéo de démonstration, noms de l'équipe dans le rapport, report dans le temp
 
 ## 12. Trois enseignements (conclusion)
 
-1. **La sécurité se garantit par construction, pas par apprentissage** : le classifieur appris choisit
-   un spécialiste à 0,87 de confiance ; seule une garde codée l'en empêche.
+1. **La sécurité se garantit par construction, pas par apprentissage** : le classifieur de spécialité
+   (essayé puis retiré) choisissait un spécialiste à 0,87 de confiance ; seule une garde codée l'en
+   empêchait. Les trois modèles gardés travaillent tous sous la garde des règles.
 2. **Règles d'abord, LLM en secours** n'est pas qu'une économie : un LLM à chaque tour faisait moins
    bien que les règles (12/22 contre 21/22).
 3. **Un score mesuré sur les données qui ont guidé les corrections ne dit rien de la suite** : chaque
@@ -473,6 +538,13 @@ vidéo de démonstration, noms de l'équipe dans le rapport, report dans le temp
 
 ## 13. Questions probables du jury (et réponses courtes)
 
+- **Vos règles font 95,7 % sur la qualification : à quoi servent les modèles ?** Les règles ont été
+  ajustées sur ces phrases mêmes. Sur ce qu'elles n'ont jamais vu, les modèles gagnent : qualification
+  à l'aveugle 84,9 % contre 81,6 %, test interne 92,3 % contre 83,5 %, texte bruité à 30 % 86 % contre
+  83 % ; réponses fermées 91,7 % contre 65 %, et l'agent réussit 27/28 appels au lieu de 24/28.
+- **Un modèle peut-il prendre une décision dangereuse ?** Non, par construction : urgence et questions
+  médicales restent aux règles ; aux questions de sécurité, un « non » du modèle seul ne suffit jamais
+  et un doute transfère ; une annulation exige un « oui » des règles.
 - **Pourquoi des mots-clés pour l'urgence et pas un modèle ?** Instantané, explicable, testable ; une
   urgence ratée coûte trop cher pour dépendre d'un modèle appris sur peu de données.
 - **Pourquoi geler les embeddings ?** ~335 phrases d'entraînement : réentraîner le transformeur

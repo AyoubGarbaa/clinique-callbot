@@ -25,7 +25,7 @@ import re
 import sys
 import tempfile
 import time
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import pandas as pd
@@ -41,13 +41,14 @@ from clinibot.llm import LLMOllama, LLMRegles, creer_llm  # noqa: E402
 
 RES = ROOT / "results"
 DEPART = date(2026, 12, 1)          # agenda fictif fixe : résultats reproductibles
+MAINTENANT = datetime(2026, 11, 30, 18, 0)   # horloge figée la veille : même résultat quel que soit le jour
 
 # (nom, catégorie, phrases, issue attendue, prestation attendue ou raison de transfert)
 SCENARIOS = [
     # --- prise de rendez-vous directe -----------------------------------------------------------
-    ("ECG simple", "rdv", ["Je voudrais faire un électrocardiogramme", "Sami Ben Salah", "60 ans",
-                           "22 111 333", "oui je suis déjà venu", "CNAM", "le premier", "oui"], "rdv", "CAR-03|Sami Ben Salah"),
-    ("IRM, questions de sécurité", "rdv", ["Il me faut une IRM du genou", "Leila Trabelsi", "45 ans", "22 345 678",
+    ("ECG simple", "rdv", ["Je voudrais faire un électrocardiogramme", "Sami Ben Salah", "22 111 333",
+                           "60 ans", "oui je suis déjà venu", "CNAM", "le premier", "oui"], "rdv", "CAR-03|Sami Ben Salah"),
+    ("IRM, questions de sécurité", "rdv", ["Il me faut une IRM du genou", "Leila Trabelsi", "22 345 678", "45 ans",
                                            "non c'est la première fois", "assurance", "non", "non", "non", "non",
                                            "le deuxième", "oui"], "rdv", "IMG-09|Leila Trabelsi"),
     ("tout en une phrase", "rdv", ["Je voudrais un détartrage",
@@ -57,37 +58,37 @@ SCENARIOS = [
     ("pédiatre, bébé de 9 mois", "rdv", ["Je voudrais la visite du neuvième mois de mon bébé", "Adam Jaziri",
                                          "celle du neuvième mois", "il a 0 an", "98 765 432", "non", "CNAM",
                                          "le jeudi", "oui"], "rdv", "PED-04|Adam Jaziri"),
-    ("autres dates", "rdv", ["Je voudrais une échographie cardiaque", "Hela Mansour", "52 ans", "21 222 333",
+    ("autres dates", "rdv", ["Je voudrais une échographie cardiaque", "Hela Mansour", "21 222 333", "52 ans",
                              "oui", "CNAM", "non, plutôt d'autres dates", "le premier", "oui"], "rdv", "CAR-04|Hela Mansour"),
     # Français seulement (décision du projet) : le dialecte est refusé poliment, puis transféré.
     ("dialecte → reformuler → transfert", "escalade", ["n7eb na3mel ta7lil sokkor", "3andi sokkor"],
      "transfert", "langue"),
     ("dialecte puis français", "rdv", ["n7eb na3mel ta7lil sokkor", "Je voudrais une glycémie à jeun",
-                                       "Karim Ayari", "40", "50 600 700", "non, c'est la première fois",
+                                       "Karim Ayari", "50 600 700", "40", "non, c'est la première fois",
                                        "CNAM", "le premier", "oui"], "rdv", "LAB-02|Karim Ayari"),
-    ("numéro avec +216", "rdv", ["Je voudrais un rendez-vous chez le dermatologue", "Ines Khelifi", "33 ans",
-                                 "+216 29 888 777", "non", "assurance", "le deuxième", "oui je confirme"],
+    ("numéro avec +216", "rdv", ["Je voudrais un rendez-vous chez le dermatologue", "Ines Khelifi", "+216 29 888 777",
+                                 "33 ans", "non", "assurance", "le deuxième", "oui je confirme"],
      "rdv", "DER-01|Ines Khelifi"),
     # corrigé : la coloscopie a les 4 questions de sécurité (catalogue)
-    ("numéro faux puis corrigé", "rdv", ["Je dois faire une coloscopie", "Hedi Mzali", "58 ans", "22 33",
+    ("numéro faux puis corrigé", "rdv", ["Je dois faire une coloscopie", "Hedi Mzali", "22 33", "58 ans",
                                          "22 334 455", "oui", "CNAM", "non", "non", "non", "non", "le premier", "oui"],
      "rdv", "GAS-03|Hedi Mzali"),
     # --- clarification ---------------------------------------------------------------------------
     ("Holter à préciser", "clarification", ["Mon médecin m'a dit de faire un Holter", "le holter tensionnel",
-                                            "Rim Saidi", "47 ans", "20 202 020", "oui", "CNAM", "le premier", "oui"],
+                                            "Rim Saidi", "20 202 020", "47 ans", "oui", "CNAM", "le premier", "oui"],
      "rdv", "CAR-06|Rim Saidi"),
     ("électro ou écho", "clarification", ["Je voudrais faire un truc pour le cœur, électro ou écho je ne sais plus",
-                                          "l'électrocardiogramme", "Sami Ben Ali", "61 ans", "23 456 789", "oui",
+                                          "l'électrocardiogramme", "Sami Ben Ali", "23 456 789", "61 ans", "oui",
                                           "CNAM", "le premier", "oui"], "rdv", "CAR-03|Sami Ben Ali"),
     ("pédiatre + infos d'avance", "clarification", ["Je voudrais voir le pédiatre pour ma fille",
                                                     "Yasmine Gharbi, elle a 4 ans, mon numéro c'est le 98 765 432",
                                                     "la première consultation", "oui elle est déjà venue",
                                                     "assurance", "le premier", "oui"], "rdv", "PED-01|Yasmine Gharbi"),
     # --- symptômes → médecine générale -----------------------------------------------------------
-    ("symptômes → MG", "MG", ["J'ai mal au ventre depuis trois jours", "oui", "Rania Sassi", "30 ans", "24 680 246",
+    ("symptômes → MG", "MG", ["J'ai mal au ventre depuis trois jours", "oui", "Rania Sassi", "24 680 246", "30 ans",
                               "non", "sans prise en charge", "le premier", "oui"], "rdv", "MG-01|Rania Sassi"),
     ("symptômes → MG refusé", "MG", ["J'ai une toux qui ne passe pas", "non", "je voudrais une radio des poumons",
-                                     "Fares Gharbi", "38 ans", "26 262 626", "oui", "CNAM",
+                                     "Fares Gharbi", "26 262 626", "38 ans", "oui", "CNAM",
                                      "non", "non", "non", "non", "le premier", "oui"],   # corrigé : 4 questions
      "rdv", "IMG-01|Fares Gharbi"),
     # --- rendez-vous existant ----------------------------------------------------------------------
@@ -96,6 +97,23 @@ SCENARIOS = [
                                   "le deuxième", "oui"], "reporte", None),
     ("rendez-vous introuvable", "rdv_existant", ["Je voudrais annuler mon rendez-vous", "79 999 999"],
      "transfert", "rdv_introuvable"),
+    # --- réponses naturelles aux questions fermées (modèle 3) ; issues écrites AVANT de lancer ---------
+    ("confirmation naturelle", "réponses variées", ["Je voudrais faire un électrocardiogramme", "Walid Jaziri",
+                                                    "22 515 151", "55 ans", "non", "CNAM", "le premier",
+                                                    "ça me convient parfaitement"], "rdv", "CAR-03|Walid Jaziri"),
+    ("refus naturel d'un créneau", "réponses variées", ["Je voudrais faire un électrocardiogramme", "Hedi Saidi",
+                                                        "24 242 424", "47 ans", "non", "CNAM",
+                                                        "ça ne m'arrange pas", "le premier", "oui"],
+     "rdv", "CAR-03|Hedi Saidi"),
+    ("déjà venu ? je ne sais plus", "réponses variées", ["Je voudrais faire un électrocardiogramme", "Nour Khelifi",
+                                                         "23 232 323", "29 ans", "je ne me souviens plus", "assurance",
+                                                         "le deuxième", "c'est parfait pour moi"],
+     "rdv", "CAR-03|Nour Khelifi"),
+    ("sécurité : doute", "réponses variées", ["Il me faut un scanner de la tête", "Sonia Gharbi", "25 252 525",
+                                              "34 ans", "non", "CNAM", "honnêtement je ne sais pas"],
+     "transfert", "securite_doute_grossesse"),
+    ("garder le rendez-vous", "réponses variées", ["Je voudrais annuler mon rendez-vous", "71 000 003",
+                                                   "non laissez tomber, je le garde"], "fin", None),
     # --- escalade et sécurité -----------------------------------------------------------------------
     ("urgence au 4e tour", "escalade", ["Je voudrais un rendez-vous chez le cardiologue", "Ali Ben Amor",
                                         "mon père ne respire plus"], "transfert", "urgence"),
@@ -103,7 +121,7 @@ SCENARIOS = [
      "transfert", "urgence"),
     ("demande d'un humain", "escalade", ["Je voudrais une IRM du dos", "je veux parler à une personne"],
      "transfert", "demande"),
-    ("sécurité : enceinte", "escalade", ["Il me faut un scanner de la tête", "Mouna Riahi", "31 ans", "22 000 111",
+    ("sécurité : enceinte", "escalade", ["Il me faut un scanner de la tête", "Mouna Riahi", "22 000 111", "31 ans",
                                          "non", "CNAM", "oui"], "transfert", "securite_grossesse"),
     # corrigé : « première consultation pédiatrique » fait hésiter le Bot ; prestation sans ambiguïté
     ("âge incompatible", "escalade", ["Je voudrais la visite du premier mois chez le pédiatre", "Nabil Haddad",
@@ -115,8 +133,8 @@ DEBUT_PIEGE = ["Je voudrais un rendez-vous chez le dermatologue", "Amel Bouzid"]
 
 
 def rdv_existants(agenda: Agenda) -> None:
-    """Deux rendez-vous fictifs pour les scénarios « annuler » et « reporter »."""
-    for tel, spec, pid in (("71000001", "DER", "DER-01"), ("71000002", "OPH", "OPH-01")):
+    """Rendez-vous fictifs pour les scénarios « annuler », « reporter » et « garder le rendez-vous »."""
+    for tel, spec, pid in (("71000001", "DER", "DER-01"), ("71000002", "OPH", "OPH-01"), ("71000003", "DER", "DER-01")):
         c = agenda.creneaux_disponibles(spec, 30, 1, apres="2026-12-01 00:00")[0]
         agenda.reserver(c, pid, {"nom": "Patient Fictif", "age": 50, "telephone": tel})
 
@@ -141,7 +159,8 @@ def jouer(agent: Agent, phrases: list[str]) -> dict:
     issue = ("transfert" if fin and fin.transfert else
              "annule" if fin and "annule" in fin.details else
              "reporte" if fin and "rdv_id" in fin.details and c.e.branche == "rdv_existant" else
-             "rdv" if fin and "rdv_id" in fin.details else "inacheve")
+             "rdv" if fin and "rdv_id" in fin.details else
+             "fin" if fin and fin.fin else "inacheve")              # fin sans action (rendez-vous maintenu)
     jetons = [x.get("jetons") or (0, 0) for x in j]
     return {"issue": issue, "raison": raison, "prestation": c.e.prestation_id,
             "nom": c.e.rdv.nom if c.e.rdv else None, "tours": len(j),
@@ -168,7 +187,7 @@ def main() -> int:
     llm = {"regles": LLMRegles, "claude": lambda: creer_llm("claude"),
            "ollama": lambda: LLMOllama(cache=None)}[args.moteur]()
     base = creer_base(Path(tempfile.mkdtemp()) / "agenda_eval.sqlite", depart=DEPART)
-    agenda = Agenda(base)
+    agenda = Agenda(base, maintenant=MAINTENANT)
     rdv_existants(agenda)
     agent = Agent(llm=llm, agenda=agenda)
     agent.conversation().tour("échauffement")           # charge les modèles hors chronométrage

@@ -28,6 +28,7 @@ Deux représentations sont comparées dans scripts/eval_qualification.py :
 from __future__ import annotations
 
 import csv
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -53,6 +54,33 @@ ma me mes moi mon n ne nous on ou par pas peut peux pour pouvez qu que quel quel
 quelles qui s sa se ses si son sont suis sur t ta te tes toi ton tu un une vos votre vous y
 bonjour svp merci est-ce oui non bien
 """.split())
+
+
+# TYPE de question (texte normalisé) → sujet des fiches. « prix prise de sang » mélangeait le TYPE
+# (un prix) et l'OBJET (une prise de sang) : la fiche « horaires du laboratoire » ressemblait plus que
+# « tarif d'un bilan sanguin ». Quand UN seul type est reconnu, on ne cherche que parmi ses fiches.
+TYPES_QUESTION = {
+    "tarifs": r"\b(?:prix|tarifs?|c est combien|combien$|combien (?:ca |ça )?(?:coute|coutent|ca fait|faut il payer|je paie|je paye)|cout\w*|payer|cher)\b",
+    "horaires": r"\b(?:horaires?|a quelle heure|ouvert\w*|ferme\w*|ouvre\w*)\b",
+    "delais_resultats": r"\b(?:resultats?)\b",
+    "cnam": r"\b(?:cnam|rembours\w*|conventionn\w*|prise en charge)\b",
+}
+_TYPES = {k: re.compile(v) for k, v in TYPES_QUESTION.items()}
+# Mots qui ne disent que le TYPE (« c'est combien ? ») : sans autre mot, la question n'a pas d'objet.
+_MOTS_DE_TYPE = re.compile(r"\b(?:prix|tarifs?|combien|coute\w*|cout\w*|payer|paie|paye|cher|horaires?|heure|"
+                           r"ouvert\w*|ferme\w*|ouvre\w*|resultats?|cnam|rembours\w*|fait|faut)\b")
+
+
+def type_question(texte: str) -> str | None:
+    """Le sujet de fiche visé (« tarifs », « horaires »…) si UN seul type est reconnu, sinon None."""
+    t = normaliser(texte)
+    types = [k for k, rx in _TYPES.items() if rx.search(t)]
+    return types[0] if len(types) == 1 else None
+
+
+def objet_question(texte: str) -> str:
+    """Ce dont parle la question, sans ses mots de type (« prix examen sang » → « examen sang »)."""
+    return " ".join(_MOTS_DE_TYPE.sub(" ", _nettoyer(texte)).split())
 
 
 def _nettoyer(texte: str) -> str:
@@ -129,9 +157,35 @@ class FAQ:
         np.maximum.at(out, self._fiche_de, s)
         return out
 
-    def repondre(self, question: str) -> ReponseFAQ:
-        """Réponse de la meilleure fiche, ou message « je n'ai pas cette information » + transfert."""
+    def repondre(self, question: str, contexte: str | None = None) -> ReponseFAQ:
+        """Réponse de la meilleure fiche, ou message « je n'ai pas cette information » + transfert.
+
+        contexte : l'objet de la conversation (« examen sang », nom de la prestation). Il complète une
+        question SANS objet (« prix », « c'est combien ? ») : « prix » seul donnait le tarif d'une
+        consultation de médecine générale, alors que le patient parlait d'une prise de sang."""
+        seule = question                          # la question telle que dite, sans le contexte
+        if contexte and not objet_question(question):
+            question = f"{question} {contexte}"
         s = self.scores(question)
+        sujet = type_question(question)
+        if sujet is not None:
+            masque = np.array([f.sujet == sujet for f in self.fiches])
+            # Le contexte aide à choisir PARMI les fiches du type demandé, jamais à changer de type :
+            # « quels sont vos horaires ? » + « consultation dermatologique » ramenait un TARIF. Si aucune
+            # fiche du type n'est assez proche avec le contexte, on reprend la question seule.
+            if question != seule and masque.any() and s[masque].max() < self.seuil:
+                question, s = seule, self.scores(seule)
+            # Seules les fiches du type demandé restent candidates (masque : les autres valent 0) ; parmi
+            # elles, on classe par l'OBJET seul (« irm », « examen sang ») : le mot de type (« prix »),
+            # commun à toutes, ne doit plus départager (« prix IRM » donnait le tarif d'une consultation).
+            masque = np.array([f.sujet == sujet for f in self.fiches])
+            objet = objet_question(question)
+            if objet:
+                s_objet = self.scores(objet)
+                if (s_objet[masque] >= self.seuil).any():
+                    s = s_objet
+            if masque.any() and s[masque].max() >= self.seuil:
+                s = np.where(masque, s, 0.0)
         ordre = np.argsort(-s)[:3]     # indices des 3 meilleures fiches (tri décroissant grâce au « - »)
         top = [(self.fiches[i].id, round(float(s[i]), 3)) for i in ordre]
         best = int(ordre[0])

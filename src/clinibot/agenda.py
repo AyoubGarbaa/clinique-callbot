@@ -4,7 +4,15 @@ Tables
     medecins     id, specialite_code, nom, jours (lun;mar;…), langues        ← data/catalogue/medecins.csv
     creneaux     id, medecin_id, debut (AAAA-MM-JJ HH:MM), libre (0/1)       ← générés (graine fixe)
     rendez_vous  id, prestation_id, medecin_id, debut, nb_creneaux, nom, age, telephone,
-                 nouveau_patient, prise_en_charge, statut (confirme · annule), cree_le
+                 nouveau_patient, prise_en_charge, statut (confirme · annule), cree_le, patient_id
+    patients     id, nom, nom_cle, telephone, age, prise_en_charge, deja_venu, cree_le, mis_a_jour_le
+                 UNIQUE (telephone, nom_cle) : un même numéro peut servir à toute une famille
+
+Fichier patients : chaque réservation crée (ou met à jour) la fiche du patient, retrouvée par son
+numéro ET son nom (nom_cle = nom normalisé, sans accents ni majuscules). On sait ainsi si un
+patient est déjà connu de la clinique : visites passées (rendez-vous confirmés dont la date est
+passée) ou « déjà venu » déclaré lors d'un appel précédent. Une base créée avant ce fichier est
+complétée à l'ouverture (table ajoutée, fiches reconstruites à partir des rendez-vous).
 
 Créneaux : 30 minutes, 08:30–12:30 et 14:00–17:00, les jours de travail de chaque médecin, sur
 N jours ouvrés à partir d'une date de départ. Une part est déjà prise (agenda réaliste, graine
@@ -23,6 +31,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
+from rapidfuzz import fuzz
+
+from .texte import normaliser
 
 ROOT = Path(__file__).resolve().parents[2]
 BASE = ROOT / "data" / "agenda" / "agenda.sqlite"
@@ -94,6 +105,7 @@ def creer_base(chemin: Path = BASE, depart: date | None = None, jours: int = 21,
                                       statut TEXT, cree_le TEXT);
             CREATE INDEX idx_creneaux ON creneaux (medecin_id, debut);
         """)
+        _migrer(cx)                           # fichier patients (vide) + colonne patient_id
         # executemany : une requête préparée exécutée pour chaque ligne ; les « ? » sont remplacés
         # par les valeurs (jamais de concaténation de texte → pas d'injection SQL).
         cx.executemany("INSERT INTO medecins VALUES (?, ?, ?, ?, ?)",
@@ -110,14 +122,110 @@ def creer_base(chemin: Path = BASE, depart: date | None = None, jours: int = 21,
     return chemin
 
 
+@dataclass
+class Patient:
+    """Fiche d'un patient connu de la clinique (fichier patients + historique des rendez-vous)."""
+    id: int
+    nom: str
+    telephone: str
+    age: int | None
+    prise_en_charge: str | None
+    deja_venu: bool | None       # déclaré par le patient lors d'un appel (None = jamais demandé)
+    cree_le: str
+    nb_rendez_vous: int          # rendez-vous confirmés (passés et à venir)
+    nb_visites: int              # rendez-vous confirmés dont la date est passée
+    derniere_visite: str | None  # « AAAA-MM-JJ HH:MM »
+    mis_a_jour_le: str | None = None
+
+    @property
+    def age_actuel(self) -> int | None:
+        """L'âge noté, vieilli des années entières passées depuis la dernière mise à jour de la fiche."""
+        if self.age is None:
+            return None
+        if not self.mis_a_jour_le:
+            return self.age
+        maj = datetime.fromisoformat(self.mis_a_jour_le).date()
+        auj = date.today()
+        # (mois, jour) d'aujourd'hui avant ceux de la mise à jour → l'année n'est pas encore pleine.
+        return self.age + auj.year - maj.year - ((auj.month, auj.day) < (maj.month, maj.day))
+
+    @property
+    def ancien(self) -> bool:
+        """Déjà venu à la clinique : une visite passée dans l'agenda, ou dit lors d'un appel précédent."""
+        return self.nb_visites > 0 or bool(self.deja_venu)
+
+
+_TABLE_PATIENTS = """
+    CREATE TABLE IF NOT EXISTS patients (id INTEGER PRIMARY KEY, nom TEXT, nom_cle TEXT, telephone TEXT,
+                                         age INTEGER, prise_en_charge TEXT, deja_venu INTEGER,
+                                         cree_le TEXT, mis_a_jour_le TEXT, UNIQUE (telephone, nom_cle));
+    CREATE INDEX IF NOT EXISTS idx_patients_tel ON patients (telephone);
+"""
+
+
+def _migrer(cx) -> None:
+    """Ajoute le fichier patients à une base qui ne l'a pas encore, puis rattache chaque rendez-vous
+    sans fiche à la fiche (créée au besoin) de son patient. Sans effet sur une base à jour."""
+    cx.executescript(_TABLE_PATIENTS)
+    colonnes = [r[1] for r in cx.execute("PRAGMA table_info(rendez_vous)")]   # r[1] = nom de colonne
+    if "patient_id" not in colonnes:
+        cx.execute("ALTER TABLE rendez_vous ADD COLUMN patient_id INTEGER")
+    orphelins = cx.execute("SELECT id, nom, age, telephone, nouveau_patient, prise_en_charge, cree_le "
+                           "FROM rendez_vous WHERE patient_id IS NULL AND telephone IS NOT NULL "
+                           "AND nom IS NOT NULL ORDER BY id").fetchall()
+    for rid, nom, age, tel, nouveau, pec, cree in orphelins:
+        pid = _enregistrer_patient(cx, {"nom": nom, "age": age, "telephone": tel, "prise_en_charge": pec,
+                                        "nouveau_patient": None if nouveau is None else bool(nouveau)},
+                                   cree or datetime.now().isoformat(timespec="seconds"))
+        cx.execute("UPDATE rendez_vous SET patient_id = ? WHERE id = ?", (pid, rid))
+
+
+def _enregistrer_patient(cx, patient: dict, maintenant: str) -> int | None:
+    """Crée ou met à jour la fiche (téléphone + nom) ; renvoie son id (None sans nom ni téléphone).
+
+    Mise à jour : l'âge et la prise en charge les plus récents remplacent les anciens ; « déjà venu »
+    ne repasse jamais de vrai à faux (une fois venu, toujours connu)."""
+    nom, tel = patient.get("nom"), patient.get("telephone")
+    if not nom or not tel:
+        return None
+    # nouveau_patient = True → deja_venu = 0 ; False → 1 ; inconnu → None.
+    nv = patient.get("nouveau_patient")
+    venu = None if nv is None else int(not nv)
+    cle = normaliser(nom)
+    ligne = cx.execute("SELECT id FROM patients WHERE telephone = ? AND nom_cle = ?", (tel, cle)).fetchone()
+    if ligne is None:
+        cur = cx.execute("INSERT INTO patients (nom, nom_cle, telephone, age, prise_en_charge, deja_venu, "
+                         "cree_le, mis_a_jour_le) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                         (nom, cle, tel, patient.get("age"), patient.get("prise_en_charge"), venu,
+                          maintenant, maintenant))
+        return cur.lastrowid
+    # COALESCE(a, b) : a s'il n'est pas NULL, sinon b (on ne remplace pas une valeur par « inconnu »).
+    # MAX(deja_venu, ?) : 1 l'emporte sur 0 ; COALESCE autour, car MAX avec un NULL donne NULL.
+    cx.execute("UPDATE patients SET age = COALESCE(?, age), prise_en_charge = COALESCE(?, prise_en_charge), "
+               "deja_venu = COALESCE(MAX(deja_venu, ?), deja_venu, ?), mis_a_jour_le = ? WHERE id = ?",
+               (patient.get("age"), patient.get("prise_en_charge"), venu, venu, maintenant, ligne[0]))
+    return ligne[0]
+
+
 class Agenda:
     """Accès à l'agenda SQLite : recherche de créneaux, réservation, annulation, report."""
 
-    def __init__(self, chemin: Path = BASE):
-        """Ouvre l'agenda ; le crée s'il n'existe pas encore."""
+    def __init__(self, chemin: Path = BASE, maintenant: datetime | None = None):
+        """Ouvre l'agenda ; le crée s'il n'existe pas encore.
+
+        maintenant : heure FIGÉE (tests, évaluation) ; None = l'horloge réelle. Avec un agenda fixe
+        (créé au 1er décembre) et l'horloge réelle, chaque jour qui passe rendait des créneaux
+        « passés » : les résultats des tests et de l'évaluation changeaient selon la date du jour."""
         if not Path(chemin).exists():
             creer_base(chemin)
         self.chemin = Path(chemin)
+        self._fige = maintenant
+        with self._cx() as cx:
+            _migrer(cx)                       # base créée avant le fichier patients
+
+    def maintenant(self) -> datetime:
+        """L'heure de référence de l'agenda : figée si donnée à la création, sinon l'heure réelle."""
+        return self._fige or datetime.now()
 
     def _cx(self):
         """Nouvelle connexion SQLite dont les lignes se lisent par nom de colonne (r["debut"])."""
@@ -141,7 +249,7 @@ class Agenda:
         """
         # Nombre de créneaux de 30 min nécessaires (arrondi au supérieur : 45 min → 2 créneaux).
         k = max(1, math.ceil(duree_min / DUREE_CRENEAU))
-        apres = apres or datetime.now().strftime("%Y-%m-%d %H:%M")
+        apres = apres or self.maintenant().strftime("%Y-%m-%d %H:%M")
         with self._cx() as cx:
             # « ? IS NULL OR c.medecin_id = ? » : si aucun médecin n'est imposé (NULL), la condition
             # est toujours vraie ; sinon on filtre sur ce médecin. D'où medecin_id passé deux fois.
@@ -228,15 +336,17 @@ class Agenda:
                 raise ValueError("créneau déjà pris")
             cx.executemany("UPDATE creneaux SET libre = 0 WHERE medecin_id = ? AND debut = ?",
                            [(creneau.medecin_id, d) for d in debuts])
+            maintenant = self.maintenant().isoformat(timespec="seconds")
+            pid = _enregistrer_patient(cx, patient, maintenant)      # fiche créée ou mise à jour
             cur = cx.execute(
                 "INSERT INTO rendez_vous (prestation_id, medecin_id, debut, nb_creneaux, nom, age, "
-                "telephone, nouveau_patient, prise_en_charge, statut, cree_le) "
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirme', ?)",
+                "telephone, nouveau_patient, prise_en_charge, statut, cree_le, patient_id) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'confirme', ?, ?)",
                 (prestation_id, creneau.medecin_id, creneau.debut, creneau.nb_creneaux,
                  patient.get("nom"), patient.get("age"), patient.get("telephone"),
                  # booléen → 0/1 pour SQLite ; None reste None (inconnu).
                  None if patient.get("nouveau_patient") is None else int(patient["nouveau_patient"]),
-                 patient.get("prise_en_charge"), datetime.now().isoformat(timespec="seconds")))
+                 patient.get("prise_en_charge"), maintenant, pid))
             rid = cur.lastrowid               # identifiant attribué automatiquement au rendez-vous
         return self.rendez_vous(rid)
 
@@ -249,12 +359,46 @@ class Agenda:
 
     def chercher(self, telephone: str) -> list[RendezVous]:
         """Rendez-vous CONFIRMÉS et à venir pour ce numéro (le plus proche d'abord)."""
-        maintenant = datetime.now().strftime("%Y-%m-%d %H:%M")
+        maintenant = self.maintenant().strftime("%Y-%m-%d %H:%M")
         with self._cx() as cx:
             rows = cx.execute("SELECT r.*, m.nom AS medecin FROM rendez_vous r JOIN medecins m "
                               "ON m.id = r.medecin_id WHERE r.telephone = ? AND r.statut = 'confirme' "
                               "AND r.debut > ? ORDER BY r.debut", (telephone, maintenant)).fetchall()
         return [_rdv(r) for r in rows]
+
+    def patients(self, telephone: str) -> list[Patient]:
+        """Toutes les fiches de ce numéro (une famille peut partager un numéro), la plus ancienne d'abord."""
+        maintenant = self.maintenant().strftime("%Y-%m-%d %H:%M")
+        with self._cx() as cx:
+            # Sous-requêtes : nombre de rendez-vous confirmés, dont passés, et date de la dernière visite.
+            rows = cx.execute(
+                "SELECT p.*, "
+                "(SELECT COUNT(*) FROM rendez_vous r WHERE r.patient_id = p.id AND r.statut = 'confirme') AS nb, "
+                "(SELECT COUNT(*) FROM rendez_vous r WHERE r.patient_id = p.id AND r.statut = 'confirme' "
+                " AND r.debut <= ?) AS nb_passes, "
+                "(SELECT MAX(debut) FROM rendez_vous r WHERE r.patient_id = p.id AND r.statut = 'confirme' "
+                " AND r.debut <= ?) AS derniere "
+                "FROM patients p WHERE p.telephone = ? ORDER BY p.id",
+                (maintenant, maintenant, telephone)).fetchall()
+        return [Patient(r["id"], r["nom"], r["telephone"], r["age"], r["prise_en_charge"],
+                        None if r["deja_venu"] is None else bool(r["deja_venu"]), r["cree_le"],
+                        r["nb"], r["nb_passes"], r["derniere"], r["mis_a_jour_le"]) for r in rows]
+
+    def patient(self, telephone: str, nom: str) -> Patient | None:
+        """La fiche de ce patient (même numéro, nom identique ou presque : faute de transcription).
+
+        Recherche floue sur le nom (token_sort_ratio ≥ 90, l'ordre prénom / nom ne compte pas) parmi
+        les fiches du numéro ; None si aucune, ou si deux fiches se ressemblent autant (ambigu)."""
+        cle = normaliser(nom)
+        # (score, fiche) pour chaque fiche du numéro, du plus ressemblant au moins ressemblant.
+        # token_sort_ratio trie les mots avant de comparer : « Homri Hassen » = « Hassen Homri ».
+        scores = sorted(((fuzz.token_sort_ratio(cle, normaliser(p.nom)), p) for p in self.patients(telephone)),
+                        key=lambda sp: -sp[0])
+        if not scores or scores[0][0] < 90:
+            return None
+        if len(scores) > 1 and scores[1][0] >= scores[0][0] - 3:
+            return None
+        return scores[0][1]
 
     def annuler(self, rid: int) -> None:
         """Passe le rendez-vous à « annule » et libère ses créneaux."""

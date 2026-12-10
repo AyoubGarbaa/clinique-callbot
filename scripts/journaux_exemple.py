@@ -11,7 +11,7 @@ from __future__ import annotations
 import re
 import sys
 import tempfile
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +37,7 @@ SENSIBLES = r"(?i)sami|salah|ben amor|\bali\b|nour|hamdi|hela|mansour|mouna|riah
 def main() -> int:
     """Joue quelques appels fictifs sur un agenda temporaire et copie le journal anonymisé dans results/."""
     d = Path(tempfile.mkdtemp())
-    agent = Agent(llm=LLMRegles(), agenda=Agenda(creer_base(d / "a.sqlite", depart=date(2026, 12, 1))),
+    agent = Agent(llm=LLMRegles(), agenda=Agenda(creer_base(d / "a.sqlite", depart=date(2026, 12, 1)), maintenant=datetime(2026, 11, 30, 18, 0)),
                   journaux=d / "journaux")
     for phrases in APPELS:
         c = agent.conversation()

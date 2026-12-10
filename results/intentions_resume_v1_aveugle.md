@@ -1,4 +1,4 @@
-# Classifieur d'intention — résultats (modèle 3, qualification en 4 branches)
+# Classifieur d'intention — résultats (modèle 2, qualification en 4 branches)
 
 Généré par `scripts/train_intentions.py` (graine 42, 283 s).
 

@@ -175,7 +175,10 @@ _MOTS_COURANTS = set("je j suis c est pour ma mon ma mes fille fils pere mere de
                      "bonjour d accord ok euh sais plus "
                      # mots des autres champs : « assurance » n'est pas un nom
                      "cnam caisse assurance assurances mutuelle sans payant cash ans sna "
-                     "premier deuxieme troisieme annuler reporter".split())
+                     "premier deuxieme troisieme annuler reporter "
+                     # questions d'information : « c'est combien ? » n'est pas un nom (« Combien »)
+                     "prix tarif tarifs combien coute coutent cout horaires horaire heure quel quelle quels "
+                     "quelles resultats ouvert ouverte ferme".split())
 
 
 def _nom(brut: str, q: str | None) -> str | None:

@@ -1,8 +1,11 @@
-"""Étape 7 — Jeu d'entraînement du classifieur de spécialité (modèle 2, filtre A du Bot).
+"""Phrases de DEMANDE de rendez-vous par spécialité : data/phrases/specialites.csv.
 
-Sortie : data/phrases/specialites.csv
+Écrit à l'origine pour un classifieur de spécialité (« classifieur de spécialité »), essayé puis RETIRÉ du projet :
+il n'apportait presque rien au gazetteer (+2 points sur son test, 0 sur les 416 phrases) et, seul,
+envoyait des symptômes vers un spécialiste (docs/rapport.md, § 7.6). Le jeu de phrases reste utile :
+scripts/build_intentions.py y prend les exemples de la branche « nouveau_rdv » du modèle 2.
 
-Tâche : phrase du patient → la spécialité de ce qu'il DEMANDE (20 codes de specialites.csv).
+Contenu : phrase du patient → la spécialité de ce qu'il DEMANDE (20 codes de specialites.csv).
 Principe directeur : une phrase qui ne décrit QUE des symptômes (même avec un organe :
 « j'ai mal au genou ») est étiquetée MG. Le modèle n'apprend jamais à choisir un spécialiste à
 partir de symptômes ; il apprend à reconnaître une DEMANDE (un acte, un suivi, un spécialiste

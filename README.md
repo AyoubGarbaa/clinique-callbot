@@ -11,8 +11,10 @@ Projet 3 (variante clinique pluridisciplinaire) — cahier des charges : `docs/c
 ```
 Audio patient → filtrage + qualité (SNR) → STT (Whisper) + confiance → script d'urgence
 → qualification (4 branches : nouveau RDV · RDV existant · information · autre) : classifieur d'intention (MLP) sous garde des règles
-→ Bot niveau 1 : gazetteer + recherche floue → classifieur de spécialité (MLP) → LLM en secours
-→ agent virtuel (1 appel LLM / tour, sortie JSON) → agenda SQLite + confirmation → TTS → audio de réponse
+→ Bot niveau 1 : gazetteer + recherche floue + classifieur de prestation (MLP, en repli et en confirmation)
+  → question de clarification (LLM limité aux candidats en secours)
+→ agent virtuel : règles → classifieur de réponses (MLP, oui · non · incertain · autre) → LLM en secours
+  (1 appel au plus / tour, sortie JSON) → agenda SQLite + fichier patients + confirmation → TTS → audio de réponse
 ```
 Détecteur de frustration (MLP) en parallèle à chaque tour ; escalade humaine possible à toute étape.
 
@@ -46,13 +48,19 @@ python scripts/demo_wp2.py data/audio/input/tts/A02.wav --bruit 8
 python scripts/bench_latence.py      # latence sur machine libre (+ pip install torch openai-whisper)
 # Étape 4 — urgence + qualification + FAQ (détails : docs/etape4_wp3_qualification.md)
 python scripts/eval_qualification.py --etiquette mon_essai   # -> results/qualification_resume.md
-# Modèle 3 — classifieur d'intention (qualification par un modèle)
+# Modèle 2 — classifieur d'intention (qualification par un modèle)
 python scripts/build_intentions.py && python scripts/train_intentions.py   # -> results/intentions_resume.md
+# Modèle 3 — classifieur de réponses aux questions fermées
+python scripts/build_reponses.py && python scripts/train_reponses.py       # -> results/reponses_resume.md
+python scripts/eval_bruit.py         # robustesse au bruit de transcription, règles vs modèles
 # Étape 5 — Bot niveau 1 (détails : docs/etape5_wp4_bot.md)
 python scripts/eval_bot.py --etiquette mon_essai             # -> results/bot_resume.md
-# Étapes 6–7 — modèles (détails : docs/resumes/etape_6.md, etape_7.md)
+# Étape 6 — modèle 1, détecteur de frustration (détails : docs/resumes/etape_6.md)
 python scripts/build_frustration.py && python scripts/train_frustration.py
-python scripts/build_specialites.py && python scripts/train_specialites.py
+# Phrases de demande par spécialité (exemples « nouveau rendez-vous » du modèle 2) — à lancer avant build_intentions.py
+python scripts/build_specialites.py
+# Modèle 4 — classifieur de prestation (avec la recherche floue du Bot)
+python scripts/build_prestations.py && python scripts/train_prestations.py   # -> results/prestations_resume.md
 # Étape 8 — agent virtuel + agenda (détails : docs/resumes/etape_8.md)
 python scripts/build_agenda.py                               # data/agenda/agenda.sqlite (fictif)
 python scripts/eval_agent.py                                 # sans clé : moteur par règles
@@ -73,6 +81,9 @@ Réglages : copier `.env.example` en `.env` (jamais commité) et remplir :
 | `LLM_MOTEUR` | `regles` (aucun LLM) · `ollama` (local, gratuit) · `claude` (API) | `claude` si une clé est remplie, sinon `regles` |
 | `OLLAMA_MODELE` · `OLLAMA_URL` | modèle local (conseillé : `qwen2.5:3b`) et adresse du serveur | `llama3` · `http://localhost:11434` |
 | `LLM_MODELE` · `LLM_EFFORT` | modèle et effort pour Claude | `claude-opus-5-5` · `low` |
+| `QUALIFICATION` | `modele` (modèle 2 sous garde des règles) · `regles` | `modele` (si le modèle est entraîné) |
+| `REPONSES` | `modele` (modèle 3 : réponses aux questions fermées) · `regles` | `modele` (si le modèle est entraîné) |
+| `PRESTATION` | `modele` (recherche floue + modèle 4) · `flou` (recherche floue seule) | `modele` (si le modèle est entraîné) |
 
 Message d'urgence : « Si c'est une urgence vitale, raccrochez et appelez le {NUMERO_URGENCE}.
 Je vous transfère au {NUMERO_TRANSFERT}. » Un numéro n'accepte que des chiffres, des espaces et
@@ -125,49 +136,56 @@ Graine aléatoire fixée (reproductibilité). Tous les essais sont enregistrés 
 
 ---
 
-## Modèle 2 — classifieur de spécialité (extension, filtre A du Bot)
-
-### Tâche
-- Classification multi-classe : phrase du patient → une des 20 spécialités.
-- Les phrases ne décrivant **que des symptômes** sont étiquetées MG (médecine générale) :
-  le modèle n'oriente jamais vers un spécialiste à partir de symptômes (principe directeur).
-
-### Données
-- 30–50 phrases par spécialité (~800), FR / dialecte / mixte, paraphrases et fautes de frappe.
-- Découpage stratifié 70 / 15 / 15, test utilisé une seule fois.
-
-### Modèle
-- Mêmes embeddings gelés + MLP : 384 → Dense(128, ReLU) → Dropout → Dense(20, softmax).
-- Perte : entropie croisée ; mêmes hyperparamètres testés que le modèle 1 ; seuil de confiance réglé sur la validation.
-- Code d'entraînement partagé avec le modèle 1 : `src/clinibot/training.py`.
-
-### Place dans le pipeline
-gazetteer + recherche floue → si **rien** n'est reconnu : MLP, **sous garde** → s'il dit MG avec une probabilité ≥ seuil : proposition de médecine générale → sinon question de clarification (LLM avec candidats seulement : étape 8).
-Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, il choisit un spécialiste à partir de symptômes (« mal au ventre depuis trois jours » → gastro à 0,87). Voir `docs/resumes/etape_7.md`.
-
-### Évaluation
-- Top-1 et top-3 accuracy, F1 macro, matrice de confusion (confusions attendues : orthopédie / rhumatologie / kiné).
-- Comparaison sur le même test : gazetteer seul · MLP seul · gazetteer + MLP · gazetteer + MLP + LLM,
-  avec le % d'appels au LLM et la latence.
-
----
-
-## Modèle 3 — classifieur d'intention (qualification en 4 branches)
+## Modèle 2 — classifieur d'intention (qualification en 4 branches)
 
 - Phrase du 1er tour → nouveau_rdv · rdv_existant · info_generale · autre. Mêmes embeddings gelés + MLP,
   même grille, code d'entraînement partagé (`src/clinibot/training.py`).
 - Données : `data/phrases/intentions.csv` (820 phrases, `scripts/build_intentions.py`). Les 416 phrases
   annotées n'ont servi ni à l'écrire ni à l'entraîner : elles sont son **test externe**.
-- Branché dans le Routeur (`src/clinibot/intention.py`) avec trois garde-fous : les règles de la
+- Branché dans le Routeur (`src/clinibot/intention.py`) avec cinq garde-fous : les règles de la
   branche « autre » (question médicale, résultats, humain) gardent le dernier mot ; sous son seuil de
-  confiance le modèle s'abstient ; une phrase sans mot utile (« euh ») reste aux règles.
+  confiance le modèle s'abstient ; une phrase sans mot utile (« euh ») reste aux règles ; le modèle
+  ne peut pas, seul, décider un transfert (« autre ») ; une demande de rendez-vous reconnue par les règles (« examen de sang ») ne devient pas une question d'information sans aucun indice d'information (prix, horaires…).
   Pendant le dialogue, l'agent garde les règles seules. `QUALIFICATION=regles` dans le `.env` désactive le modèle.
 - Résultats (`results/intentions_resume.md`) : sur les 391 phrases non urgentes des 416, hybride
   **84,9 % à l'aveugle** puis 87,5 % après un ajustement des données (règles : 81,6 % à l'aveugle,
-  95,7 % après ajustement **sur ces mêmes phrases**) ; questions pièges 32/32 transférées.
+  95,7 % après ajustement **sur ces mêmes phrases**) ; avec le 4e garde-fou, 93,6 % et aucun
+  faux transfert (24 avant) ; avec le 5e, **94,6 %** (4 corrigées, 0 dégradée) ; questions pièges 32/32.
   Test interne (jamais vu ni par les règles ni par le modèle) : hybride 92,3 %, règles 83,5 %.
 
-## Surapprentissage (les trois modèles)
+## Modèle 3 — classifieur de réponses aux questions fermées
+
+- Réponse du patient à une question fermée (« Je confirme ? », questions de sécurité, « S'agit-il bien
+  de ce patient ? », « déjà venu ? ») → **oui · non · incertain · autre**. Utilisé à chaque tour concerné,
+  après les règles et avant le LLM (`src/clinibot/reponses.py`).
+- Données : `data/phrases/reponses.csv` (1 025 réponses, 258 noyaux, `scripts/build_reponses.py`) ;
+  test externe `data/phrases/reponses_test.csv` (120 réponses écrites à la main, jamais vues).
+- Décision hybride : un doute du modèle l'emporte (sens prudent) ; sinon le oui / non des règles ;
+  sinon celui du modèle. Garde-fous : aux questions de sécurité, un « non » du modèle seul ne suffit
+  jamais et un doute transfère à un humain ; une annulation exige un « oui » des règles.
+- Résultats (`results/reponses_resume.md`) : test externe **91,7 %** (89,2 % à l'aveugle) contre
+  **65 %** pour les règles seules ; 1 faux oui (règles : 2), 0 faux non. Agent : **27/28** appels
+  scriptés avec le modèle, 24/28 sans. `REPONSES=regles` dans le `.env` désactive le modèle.
+- Bruit de transcription (`results/bruit_resume.md`) : avec 30 % de mots écorchés, réponses fermées
+  81 % (règles 63 %) ; qualification : les courbes se croisent vers 20 %, l'hybride finit devant (86 % contre 83 %).
+
+## Modèle 4 — classifieur de prestation (avec la recherche floue)
+
+- Phrase → une des 181 prestations (`src/clinibot/prestation.py`). Données : `data/phrases/prestations.csv`
+  (4 990 phrases construites à partir des mots-clés et des noms du catalogue, `scripts/build_prestations.py`),
+  **jamais** à partir d'un mot-clé de symptôme ; les 416 phrases restent le test externe.
+- Seul, il est moins bon que la recherche floue (top-1 : 68 % contre 98,5 % sur les phrases écrites à la
+  main) : il travaille donc **avec** elle. Mots-clés exacts et RapidFuzz d'abord ; le modèle (1) en **repli**
+  quand rien de solide n'est trouvé — il propose, le patient confirme, il ne réserve jamais seul — et
+  (2) en **accord** : quand la recherche hésite mais que le modèle met le même candidat en tête, le Bot
+  identifie sans question (jamais pour une paire confondable, ni quand le patient hésite).
+- Règles de sécurité AVANT lui : symptômes seuls → médecine générale ; laboratoire / imagerie / kiné sans
+  acte précis → « lequel ? ».
+- Résultats (`results/bot_resume.md`) : identifiée sans question 86,2 / 85,1 / 81,2 % → **87,7 / 86,2 /
+  83,4 %** (manuel / gabarit / gabarit + fautes) ; top-1 96,1 → 96,7 % avec fautes ; erreurs confiantes
+  inchangées ; symptômes → spécialiste 0 %. `PRESTATION=flou` dans le `.env` revient à la recherche floue seule.
+
+## Surapprentissage (les quatre modèles)
 - Courbes perte / accuracy train vs validation à chaque époque (figures dans le rapport).
 - Signe : la perte d'entraînement baisse pendant que la perte de validation remonte → l'early stopping arrête là.
 - Parades : embeddings gelés (peu de paramètres appris), dropout, L2, early stopping, augmentation des données.
@@ -187,10 +205,10 @@ Le MLP n'ajoute **jamais** une spécialité non nommée par le patient : seul, i
 - [x] Étape 1 — squelette du projet + catalogue fictif
 - [x] Étape 2 — 416 phrases patient annotées
 - [x] Étape 3 — audios de test (≥ 20) + STT / TTS (WP2)
-- [x] Étape 4 — qualification 4 branches + FAQ (WP3) ; puis classifieur d'intention (modèle 3) sous garde des règles
+- [x] Étape 4 — qualification 4 branches + FAQ (WP3) ; puis classifieur d'intention (modèle 2) sous garde des règles
 - [x] Étape 5 — Bot niveau 1 : gazetteer + RapidFuzz (WP4)
 - [x] Étape 6 — modèle 1 : détecteur de frustration (WP5) — voir `docs/resumes/etape_6.md`
-- [x] Étape 7 — modèle 2 : classifieur de spécialité (extension), sous garde — voir `docs/resumes/etape_7.md`
+- [x] Étape 7 — classifieur de spécialité : essayé puis **retiré** (aucun gain sur le gazetteer ; seul, il orientait des symptômes vers un spécialiste) — voir `docs/rapport.md`, § 7.6
 - [x] Étape 8 — agent virtuel + agenda SQLite (WP6) — voir `docs/resumes/etape_8.md` (LLM local Ollama, agent hybride)
 - [x] Étape 9 — escalade, journaux anonymisés, démo Gradio (WP7) — voir `docs/resumes/etape_9.md`
 - [ ] Étape 10 — évaluation complète et rapport (`docs/rapport.md` rédigé ; restent : écoute TTS, vidéo)

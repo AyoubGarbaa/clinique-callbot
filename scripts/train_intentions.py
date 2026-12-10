@@ -1,6 +1,6 @@
-"""Modèle 3 — Entraînement et évaluation du classifieur d'intention (qualification en 4 branches).
+"""Modèle 2 — Entraînement et évaluation du classifieur d'intention (qualification en 4 branches).
 
-Même méthode que les modèles 1 et 2 (src/clinibot/training.py) :
+Même méthode que le modèle 1 (src/clinibot/training.py) :
     1. découpage 70 / 15 / 15 stratifié par sous-catégorie, par groupe (data/phrases/intentions.csv) ;
     2. embeddings gelés paraphrase-multilingual-MiniLM-L12-v2 + MLP ;
     3. grille de 108 configurations notée par le F1 MACRO de validation, early stopping ;
@@ -80,7 +80,13 @@ def hybride(texte: str, regle, proba: np.ndarray, seuil: float) -> str:
     if regle.source == "question_fermee" or regle.branche == "autre" or not _sans_outils(texte):
         return regle.branche
     k = int(proba.argmax())
-    return CODES[k] if proba[k] >= seuil else regle.branche
+    # sous le seuil, ou « autre » (garde-fou 4 : seules les règles transfèrent) → décision des règles
+    if proba[k] < seuil or CODES[k] == "autre":
+        return regle.branche
+    # garde-fou 5 : demande de RDV reconnue par les règles, aucun indice d'information → pas de FAQ
+    if CODES[k] == "info_generale" and regle.branche == "nouveau_rdv" and not regle.scores.get("info_generale", 0):
+        return regle.branche
+    return CODES[k]
 
 
 def figure_courbes(h, nom_cfg, chemin):
@@ -175,7 +181,7 @@ def main() -> int:
         methodes = {"Règles seules (qualification.py)": [r.branche for r in regles],
                     f"Régression logistique (C={C_lr:g})": lrp,
                     "MLP seul": mlp,
-                    f"Hybride retenu : règles « autre » prioritaires + MLP (seuil {seuil})": hyb}
+                    f"Hybride retenu : seules les règles transfèrent (« autre ») + MLP (seuil {seuil})": hyb}
         tabs[nom_jeu] = pd.DataFrame([bilan(n, d.branche, p, pieges) for n, p in methodes.items()])
         if pieges is not None:
             preds_ext = methodes | {"proba": proba.max(1), "source": [
@@ -215,7 +221,7 @@ def main() -> int:
     # --- 5. résumé ------------------------------------------------------------------------------
     fmt = dict(index=False, floatfmt=".3f")
     md = [
-        "# Classifieur d'intention — résultats (modèle 3, qualification en 4 branches)", "",
+        "# Classifieur d'intention — résultats (modèle 2, qualification en 4 branches)", "",
         f"Généré par `scripts/train_intentions.py` (graine {GRAINE}, {time.time() - t0:.0f} s).", "",
         "## Données", "",
         f"- `data/phrases/intentions.csv` ({len(df)} phrases, `scripts/build_intentions.py`) ; découpage par "

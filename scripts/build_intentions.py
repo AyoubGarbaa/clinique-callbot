@@ -1,4 +1,4 @@
-"""Modèle 3 — Jeu d'entraînement du classifieur d'INTENTION (qualification en 4 branches).
+"""Modèle 2 — Jeu d'entraînement du classifieur d'INTENTION (qualification en 4 branches).
 
 Sortie : data/phrases/intentions.csv
 
@@ -13,7 +13,7 @@ elles ne sont pas reprises ici, et toute phrase trop proche (RapidFuzz ≥ 90 ap
 de ces 416 phrases ou des holdouts est refusée. Elles n'ont pas été relues pour écrire ce jeu.
 
 Sources
-    nouveau_rdv    data/phrases/specialites.csv (modèle 2) : 15 phrases tirées par strate
+    nouveau_rdv    data/phrases/specialites.csv (scripts/build_specialites.py) : 15 phrases tirées par strate
                    (20 spécialités + symptômes seuls), graine fixe
     info_generale  questions de data/faq/faq.csv + catégorie « vie_pratique » de frustration.csv
                    + gabarits ci-dessous
@@ -255,7 +255,7 @@ def main() -> int:
         """Ajoute une phrase étiquetée."""
         lignes.append(dict(texte=texte.strip(), branche=branche, strate=strate, source=source, groupe=groupe))
 
-    # nouveau_rdv : reprise du jeu du modèle 2, 15 phrases par strate (les groupes d'origine sont gardés)
+    # nouveau_rdv : reprise de data/phrases/specialites.csv, 15 phrases par strate (les groupes d'origine sont gardés)
     spe = pd.read_csv(ROOT / "data" / "phrases" / "specialites.csv")
     for strate, d in spe.groupby("strate"):
         # Ajustement (après le 1er test) : TOUTES les phrases de symptômes seuls (60), pas seulement 15.

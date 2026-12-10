@@ -20,7 +20,10 @@ Métriques :
                          spécialiste (doit être 0 : principe directeur)
     phrases ambiguës     % où le Bot clarifie ; % où le top-1 est l'un des candidats attendus
 
-Variantes comparées : gazetteer exact seul · + recherche floue · + pénalité des paires.
+Variantes comparées : gazetteer exact seul · + recherche floue · + pénalité des paires ·
+gazetteer exact + classifieur de prestation (modèle 4, à la place de la recherche floue).
+Le Bot évalué en détail (sections 1 à 3) est celui du pipeline : --moteur modele (défaut si le
+modèle 4 est entraîné) ou flou.
 Historique : results/bot_historique.csv (--etiquette).
 
 Usage : python scripts/eval_bot.py --etiquette aveugle
@@ -105,9 +108,9 @@ def resume(res: pd.DataFrame) -> dict:
 
 
 def _classifieur():
-    """Classifieur de l'étape 7 (models/specialite_mlp.pt), ou None s'il n'est pas entraîné."""
-    from clinibot.specialite import FICHIER_MODELE, ClassifieurSpecialite
-    return ClassifieurSpecialite() if FICHIER_MODELE.exists() else None
+    """Classifieur de prestation (modèle 4, models/prestation_mlp.pt), ou None s'il n'est pas entraîné."""
+    from clinibot.prestation import FICHIER_MODELE, ClassifieurPrestation
+    return ClassifieurPrestation() if FICHIER_MODELE.exists() else None
 
 
 def main() -> None:
@@ -122,6 +125,8 @@ def main() -> None:
     ap.add_argument("--nature", default="ajustement_regles",
                     choices=["evaluation_aveugle", "ajustement_regles", "correction_donnees",
                              "correction_etiquetage"])
+    ap.add_argument("--moteur", choices=["modele", "flou"], default=None,
+                    help="Bot détaillé : modèle 4 ou recherche floue (défaut : comme le pipeline)")
     args = ap.parse_args()
 
     df = pd.read_csv(PHRASES, dtype=str).fillna("")
@@ -135,13 +140,15 @@ def main() -> None:
     data = pd.concat([df, fautes], ignore_index=True)
     jeux = ["manuel", "gabarit", "gabarit+fautes"]
 
-    bot = Bot()
+    clf = _classifieur()
+    moteur = args.moteur or ("modele" if clf is not None else "flou")
+    bot = Bot(classifieur=clf) if moteur == "modele" and clf is not None else Bot()   # flou + modèle 4
     res = evaluer(bot, data)
     RESULTS.mkdir(exist_ok=True)
     res.to_csv(RESULTS / "bot_details.csv", index=False, encoding="utf-8")
 
     L = ["# Résultats du Bot niveau 1 (étape 5 / WP4)", "",
-         f"Exécution « {args.etiquette} ». Phrases « nouveau RDV » : "
+         f"Exécution « {args.etiquette} » — Bot détaillé : **{'modèle 4 (classifieur de prestation)' if moteur == 'modele' else 'recherche floue'}**. Phrases « nouveau RDV » : "
          + ", ".join(f"{j} = {len(res[res['jeu'] == j])}" for j in jeux) + ".", "",
          "## 1. Identification de la prestation (phrases à action « identifier »)", "",
          "| Jeu | n | top-1 | top-3 | identifiée directement | erreur confiante | clarification | filtre A (spécialité) |",
@@ -176,9 +183,12 @@ def main() -> None:
           "| Variante | " + " | ".join(jeux) + " |", "|---|" + "---|" * len(jeux)]
     for nom, kw in [("gazetteer exact seul", dict(flou=False, penalite_paires=True)),
                     ("gazetteer + flou, sans pénalité des paires", dict(flou=True, penalite_paires=False)),
-                    ("gazetteer + flou + pénalité des paires (retenu)", dict(flou=True, penalite_paires=True)),
-                    ("… + classifieur de spécialité sous garde (étape 7)",
-                     dict(flou=True, penalite_paires=True, classifieur=_classifieur()))]:
+                    ("gazetteer + flou + pénalité des paires", dict(flou=True, penalite_paires=True)),
+                    ("gazetteer exact + modèle 4 (à la place du flou)", dict(flou=False, classifieur=clf)),
+                    ("flou + modèle 4 en repli", dict(classifieur=clf, accord=False)),
+                    ("flou + modèle 4 en repli et accord", dict(classifieur=clf, accord=True))]:
+        if "modèle 4" in nom and clf is None:
+            continue                        # modèle 4 pas entraîné : lignes absentes
         r = evaluer(Bot(**kw), data)
         cells = []
         for j in jeux:

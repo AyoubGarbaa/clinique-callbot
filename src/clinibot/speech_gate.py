@@ -41,6 +41,7 @@ MSG_TRANSFER = ("Je n'arrive pas à bien vous entendre. Je vous mets en relation
 # Hériter de `str` ET de `Enum` : chaque action se compare à une chaîne
 # (Action.CONTINUE == "continuer") et s'écrit directement en JSON dans les journaux.
 class Action(str, Enum):
+    """Décision de la porte après une transcription (hérite de str : la valeur s'écrit telle quelle dans les journaux)."""
     CONTINUE = "continuer"
     CONFIRM = "confirmer"
     REPEAT = "redemander"
@@ -60,6 +61,7 @@ class SpeechGate:
     """Un objet par appel (il garde le compteur d'échecs consécutifs)."""
 
     def __init__(self, max_failures: int = MAX_FAILURES):
+        """max_failures : nombre d'échecs de transcription avant le transfert à un humain."""
         self.max_failures = max_failures
         self.failures = 0
 

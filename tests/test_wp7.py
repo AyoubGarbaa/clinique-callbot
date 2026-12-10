@@ -5,7 +5,7 @@ Lancer : python -m pytest tests -q        Patients FICTIFS.
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import pytest
@@ -54,7 +54,7 @@ def test_categories(raison, cat):
 @pytest.fixture(scope="module")
 def agent_journalise(tmp_path_factory):
     d = tmp_path_factory.mktemp("j")
-    ag = Agent(llm=LLMRegles(), agenda=Agenda(creer_base(d / "a.sqlite", depart=date(2026, 12, 1))),
+    ag = Agent(llm=LLMRegles(), agenda=Agenda(creer_base(d / "a.sqlite", depart=date(2026, 12, 1)), maintenant=datetime(2026, 11, 30, 18, 0)),
                journaux=d / "journaux")
     return ag, d / "journaux"
 
@@ -70,8 +70,8 @@ def _jouer(ag, phrases):
 
 def test_journal_sans_donnee_identifiante(agent_journalise):
     ag, dossier = agent_journalise
-    c = _jouer(ag, ["Je voudrais faire un électrocardiogramme", "Je m'appelle Sami Ben Salah", "60 ans",
-                    "22 111 333", "oui", "CNAM", "le premier", "oui"])
+    c = _jouer(ag, ["Je voudrais faire un électrocardiogramme", "Je m'appelle Sami Ben Salah", "22 111 333",
+                    "60 ans", "oui", "CNAM", "le premier", "oui"])
     assert c.issue == "rdv"
     texte = "\n".join(f.read_text(encoding="utf-8") for f in dossier.glob("*.jsonl"))
     lignes = [json.loads(x) for x in texte.splitlines() if c.journal_anonyme.appel_id in x]
@@ -83,7 +83,7 @@ def test_journal_sans_donnee_identifiante(agent_journalise):
 
 def test_fiche_de_transfert_en_clair_mais_pas_journalisee(agent_journalise):
     ag, dossier = agent_journalise
-    c = _jouer(ag, ["Il me faut un scanner de la tête", "Mouna Riahi", "31 ans", "22 000 111", "non", "CNAM", "oui"])
+    c = _jouer(ag, ["Il me faut un scanner de la tête", "Mouna Riahi", "22 000 111", "31 ans", "non", "CNAM", "oui"])
     f = c.fiche
     assert f.categorie == "securite_acte" and f.priorite == "haute"
     assert f.patient["nom"] == "Mouna Riahi" and "Mouna Riahi" in f.resume()        # pour l'opérateur

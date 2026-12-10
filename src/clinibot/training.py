@@ -1,11 +1,11 @@
-"""Entraînement d'un petit MLP sur des embeddings gelés (modèle 1, réutilisé par le modèle 2).
+"""Entraînement d'un petit MLP sur des embeddings gelés (modèle 1, réutilisé par les modèles 2 et 3).
 
 Les embeddings (sentence-transformers) sont calculés UNE fois et ne bougent plus : seul le MLP
 apprend. Il a peu de paramètres (384×128 + 128 ≈ 50 000), ce qui limite le surapprentissage
 sur quelques centaines de phrases.
 
     entrée (384) → [Dense(h, ReLU) → Dropout(p)] × len(couches) → Dense(1) → sigmoïde
-    multi-classe (modèle 2) :                                   → Dense(K) → softmax
+    multi-classe (modèles 2, 3) :                                   → Dense(K) → softmax
 
 Choix :
 - Perte : entropie croisée binaire pondérée par classe (pos_weight = n_neg / n_pos), pour que la
@@ -82,6 +82,8 @@ class MLP(nn.Module):
     """Perceptron multicouche : couches cachées (Linear → ReLU → Dropout) puis une couche de sortie."""
 
     def __init__(self, dim_entree: int, couches: tuple, dropout: float, n_sorties: int = 1):
+        """dim_entree : taille de l'embedding (384) ; couches : tailles des couches cachées ;
+        n_sorties : 1 (binaire, sigmoïde) ou K classes (softmax)."""
         super().__init__()
         self.n_sorties = n_sorties
         blocs, d = [], dim_entree

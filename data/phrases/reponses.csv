@@ -1,0 +1,1026 @@
+id,texte,classe,strate,groupe
+R0001,oui,oui,oui_simple,oui_simple_00
+R0002,Alors oui s'il vous plaît,oui,oui_simple,oui_simple_00
+R0003,Oui monsieur,oui,oui_simple,oui_simple_00
+R0004,alors oui monsieur,oui,oui_simple,oui_simple_00
+R0005,ouais,oui,oui_simple,oui_simple_01
+R0006,Euh ouais merci,oui,oui_simple,oui_simple_01
+R0007,Bah ouais s'il vous plaît,oui,oui_simple,oui_simple_01
+R0008,ouais madame,oui,oui_simple,oui_simple_01
+R0009,ok,oui,oui_simple,oui_simple_02
+R0010,écoutez ok monsieur,oui,oui_simple,oui_simple_02
+R0011,Euh ok !,oui,oui_simple,oui_simple_02
+R0012,bah ok,oui,oui_simple,oui_simple_02
+R0013,d'accord,oui,oui_simple,oui_simple_03
+R0014,écoutez d'accord s'il vous plaît,oui,oui_simple,oui_simple_03
+R0015,euh d'accord monsieur,oui,oui_simple,oui_simple_03
+R0016,Bon d'accord.,oui,oui_simple,oui_simple_03
+R0017,très bien,oui,oui_simple,oui_simple_04
+R0018,alors très bien s'il vous plaît,oui,oui_simple,oui_simple_04
+R0019,Très bien s'il vous plaît,oui,oui_simple,oui_simple_04
+R0020,Écoutez très bien.,oui,oui_simple,oui_simple_04
+R0021,parfait,oui,oui_simple,oui_simple_05
+R0022,euh parfait,oui,oui_simple,oui_simple_05
+R0023,euh parfait monsieur,oui,oui_simple,oui_simple_05
+R0024,alors parfait.,oui,oui_simple,oui_simple_05
+R0025,exactement,oui,oui_simple,oui_simple_06
+R0026,alors exactement !,oui,oui_simple,oui_simple_06
+R0027,ah exactement.,oui,oui_simple,oui_simple_06
+R0028,Bon exactement madame,oui,oui_simple,oui_simple_06
+R0029,c'est ça,oui,oui_simple,oui_simple_07
+R0030,hmm c'est ça merci,oui,oui_simple,oui_simple_07
+R0031,Bah c'est ça,oui,oui_simple,oui_simple_07
+R0032,Euh c'est ça !,oui,oui_simple,oui_simple_07
+R0033,absolument,oui,oui_simple,oui_simple_08
+R0034,Bon absolument s'il vous plaît,oui,oui_simple,oui_simple_08
+R0035,euh absolument madame,oui,oui_simple,oui_simple_08
+R0036,bon absolument,oui,oui_simple,oui_simple_08
+R0037,bien sûr,oui,oui_simple,oui_simple_09
+R0038,hmm bien sûr,oui,oui_simple,oui_simple_09
+R0039,Écoutez bien sûr madame,oui,oui_simple,oui_simple_09
+R0040,alors bien sûr madame,oui,oui_simple,oui_simple_09
+R0041,volontiers,oui,oui_simple,oui_simple_10
+R0042,bah volontiers.,oui,oui_simple,oui_simple_10
+R0043,Ah volontiers.,oui,oui_simple,oui_simple_10
+R0044,Ah volontiers !,oui,oui_simple,oui_simple_10
+R0045,tout à fait,oui,oui_simple,oui_simple_11
+R0046,bah tout à fait monsieur,oui,oui_simple,oui_simple_11
+R0047,Euh tout à fait,oui,oui_simple,oui_simple_11
+R0048,hmm tout à fait monsieur,oui,oui_simple,oui_simple_11
+R0049,carrément,oui,oui_simple,oui_simple_12
+R0050,Bon carrément.,oui,oui_simple,oui_simple_12
+R0051,Bah carrément.,oui,oui_simple,oui_simple_12
+R0052,Écoutez carrément merci,oui,oui_simple,oui_simple_12
+R0053,évidemment,oui,oui_simple,oui_simple_13
+R0054,euh évidemment merci,oui,oui_simple,oui_simple_13
+R0055,euh évidemment,oui,oui_simple,oui_simple_13
+R0056,Bon évidemment.,oui,oui_simple,oui_simple_13
+R0057,certainement,oui,oui_simple,oui_simple_14
+R0058,bah certainement.,oui,oui_simple,oui_simple_14
+R0059,Certainement.,oui,oui_simple,oui_simple_14
+R0060,ah certainement !,oui,oui_simple,oui_simple_14
+R0061,sans problème,oui,oui_simple,oui_simple_15
+R0062,Bah sans problème !,oui,oui_simple,oui_simple_15
+R0063,Bah sans problème.,oui,oui_simple,oui_simple_15
+R0064,bon sans problème,oui,oui_simple,oui_simple_15
+R0065,ça marche,oui,oui_simple,oui_simple_16
+R0066,Ça marche madame,oui,oui_simple,oui_simple_16
+R0067,Ça marche s'il vous plaît,oui,oui_simple,oui_simple_16
+R0068,alors ça marche,oui,oui_simple,oui_simple_16
+R0069,entendu,oui,oui_simple,oui_simple_17
+R0070,Euh entendu monsieur,oui,oui_simple,oui_simple_17
+R0071,euh entendu madame,oui,oui_simple,oui_simple_17
+R0072,ah entendu,oui,oui_simple,oui_simple_17
+R0073,c'est bon,oui,oui_simple,oui_simple_18
+R0074,bon c'est bon s'il vous plaît,oui,oui_simple,oui_simple_18
+R0075,euh c'est bon merci,oui,oui_simple,oui_simple_18
+R0076,Hmm c'est bon !,oui,oui_simple,oui_simple_18
+R0077,je confirme,oui,oui_simple,oui_simple_19
+R0078,Hmm je confirme.,oui,oui_simple,oui_simple_19
+R0079,alors je confirme madame,oui,oui_simple,oui_simple_19
+R0080,bah je confirme !,oui,oui_simple,oui_simple_19
+R0081,c'est exact,oui,oui_simple,oui_simple_20
+R0082,Euh c'est exact,oui,oui_simple,oui_simple_20
+R0083,euh c'est exact,oui,oui_simple,oui_simple_20
+R0084,écoutez c'est exact.,oui,oui_simple,oui_simple_20
+R0085,oui oui,oui,oui_simple,oui_simple_21
+R0086,Euh oui oui.,oui,oui_simple,oui_simple_21
+R0087,alors oui oui merci,oui,oui_simple,oui_simple_21
+R0088,écoutez oui oui s'il vous plaît,oui,oui_simple,oui_simple_21
+R0089,oui merci,oui,oui_simple,oui_simple_22
+R0090,oui merci madame,oui,oui_simple,oui_simple_22
+R0091,Écoutez oui merci madame,oui,oui_simple,oui_simple_22
+R0092,Alors oui merci !,oui,oui_simple,oui_simple_22
+R0093,affirmatif,oui,oui_simple,oui_simple_23
+R0094,euh affirmatif madame,oui,oui_simple,oui_simple_23
+R0095,écoutez affirmatif !,oui,oui_simple,oui_simple_23
+R0096,hmm affirmatif.,oui,oui_simple,oui_simple_23
+R0097,bien entendu,oui,oui_simple,oui_simple_24
+R0098,Écoutez bien entendu s'il vous plaît,oui,oui_simple,oui_simple_24
+R0099,Écoutez bien entendu,oui,oui_simple,oui_simple_24
+R0100,alors bien entendu madame,oui,oui_simple,oui_simple_24
+R0101,oui c'est bien ça,oui,oui_simple,oui_simple_25
+R0102,Alors oui c'est bien ça madame,oui,oui_simple,oui_simple_25
+R0103,Ah oui c'est bien ça s'il vous plaît,oui,oui_simple,oui_simple_25
+R0104,euh oui c'est bien ça madame,oui,oui_simple,oui_simple_25
+R0105,oui exactement,oui,oui_simple,oui_simple_26
+R0106,Oui exactement monsieur,oui,oui_simple,oui_simple_26
+R0107,Alors oui exactement merci,oui,oui_simple,oui_simple_26
+R0108,écoutez oui exactement !,oui,oui_simple,oui_simple_26
+R0109,voilà c'est ça,oui,oui_simple,oui_simple_27
+R0110,Voilà c'est ça !,oui,oui_simple,oui_simple_27
+R0111,Bon voilà c'est ça madame,oui,oui_simple,oui_simple_27
+R0112,ah voilà c'est ça s'il vous plaît,oui,oui_simple,oui_simple_27
+R0113,ça me va,oui,oui_accord,oui_accord_00
+R0114,Bon ça me va monsieur,oui,oui_accord,oui_accord_00
+R0115,Alors ça me va merci,oui,oui_accord,oui_accord_00
+R0116,hmm ça me va monsieur,oui,oui_accord,oui_accord_00
+R0117,ça me convient,oui,oui_accord,oui_accord_01
+R0118,Bon ça me convient !,oui,oui_accord,oui_accord_01
+R0119,euh ça me convient merci,oui,oui_accord,oui_accord_01
+R0120,Bah ça me convient.,oui,oui_accord,oui_accord_01
+R0121,ça m'arrange,oui,oui_accord,oui_accord_02
+R0122,Bah ça m'arrange !,oui,oui_accord,oui_accord_02
+R0123,Bon ça m'arrange.,oui,oui_accord,oui_accord_02
+R0124,Bon ça m'arrange merci,oui,oui_accord,oui_accord_02
+R0125,allez-y,oui,oui_accord,oui_accord_03
+R0126,Euh allez-y monsieur,oui,oui_accord,oui_accord_03
+R0127,ah allez-y madame,oui,oui_accord,oui_accord_03
+R0128,Hmm allez-y,oui,oui_accord,oui_accord_03
+R0129,vous pouvez y aller,oui,oui_accord,oui_accord_04
+R0130,écoutez vous pouvez y aller.,oui,oui_accord,oui_accord_04
+R0131,Écoutez vous pouvez y aller,oui,oui_accord,oui_accord_04
+R0132,ah vous pouvez y aller !,oui,oui_accord,oui_accord_04
+R0133,faites-le,oui,oui_accord,oui_accord_05
+R0134,hmm faites-le merci,oui,oui_accord,oui_accord_05
+R0135,euh faites-le merci,oui,oui_accord,oui_accord_05
+R0136,Bon faites-le !,oui,oui_accord,oui_accord_05
+R0137,je suis d'accord,oui,oui_accord,oui_accord_06
+R0138,ah je suis d'accord,oui,oui_accord,oui_accord_06
+R0139,Bon je suis d'accord !,oui,oui_accord,oui_accord_06
+R0140,Hmm je suis d'accord s'il vous plaît,oui,oui_accord,oui_accord_06
+R0141,on fait comme ça,oui,oui_accord,oui_accord_07
+R0142,euh on fait comme ça madame,oui,oui_accord,oui_accord_07
+R0143,Écoutez on fait comme ça madame,oui,oui_accord,oui_accord_07
+R0144,Ah on fait comme ça madame,oui,oui_accord,oui_accord_07
+R0145,validez,oui,oui_accord,oui_accord_08
+R0146,Alors validez.,oui,oui_accord,oui_accord_08
+R0147,ah validez madame,oui,oui_accord,oui_accord_08
+R0148,alors validez s'il vous plaît,oui,oui_accord,oui_accord_08
+R0149,vous pouvez confirmer,oui,oui_accord,oui_accord_09
+R0150,ah vous pouvez confirmer s'il vous plaît,oui,oui_accord,oui_accord_09
+R0151,Écoutez vous pouvez confirmer !,oui,oui_accord,oui_accord_09
+R0152,Hmm vous pouvez confirmer merci,oui,oui_accord,oui_accord_09
+R0153,réservez-le,oui,oui_accord,oui_accord_10
+R0154,Bon réservez-le s'il vous plaît,oui,oui_accord,oui_accord_10
+R0155,Alors réservez-le madame,oui,oui_accord,oui_accord_10
+R0156,hmm réservez-le,oui,oui_accord,oui_accord_10
+R0157,pas de souci,oui,oui_accord,oui_accord_11
+R0158,Bon pas de souci madame,oui,oui_accord,oui_accord_11
+R0159,Bon pas de souci.,oui,oui_accord,oui_accord_11
+R0160,bon pas de souci merci,oui,oui_accord,oui_accord_11
+R0161,aucun problème,oui,oui_accord,oui_accord_12
+R0162,Euh aucun problème merci,oui,oui_accord,oui_accord_12
+R0163,bon aucun problème madame,oui,oui_accord,oui_accord_12
+R0164,Bah aucun problème merci,oui,oui_accord,oui_accord_12
+R0165,pourquoi pas,oui,oui_accord,oui_accord_13
+R0166,pourquoi pas monsieur,oui,oui_accord,oui_accord_13
+R0167,Euh pourquoi pas monsieur,oui,oui_accord,oui_accord_13
+R0168,alors pourquoi pas monsieur,oui,oui_accord,oui_accord_13
+R0169,c'est noté,oui,oui_accord,oui_accord_14
+R0170,bah c'est noté,oui,oui_accord,oui_accord_14
+R0171,Euh c'est noté merci,oui,oui_accord,oui_accord_14
+R0172,bah c'est noté madame,oui,oui_accord,oui_accord_14
+R0173,ça me semble bien,oui,oui_accord,oui_accord_15
+R0174,hmm ça me semble bien monsieur,oui,oui_accord,oui_accord_15
+R0175,ah ça me semble bien monsieur,oui,oui_accord,oui_accord_15
+R0176,bah ça me semble bien.,oui,oui_accord,oui_accord_15
+R0177,c'est parfait pour moi,oui,oui_accord,oui_accord_16
+R0178,Bah c'est parfait pour moi merci,oui,oui_accord,oui_accord_16
+R0179,bon c'est parfait pour moi monsieur,oui,oui_accord,oui_accord_16
+R0180,Bah c'est parfait pour moi madame,oui,oui_accord,oui_accord_16
+R0181,go,oui,oui_accord,oui_accord_17
+R0182,bah go,oui,oui_accord,oui_accord_17
+R0183,Bon go !,oui,oui_accord,oui_accord_17
+R0184,Euh go.,oui,oui_accord,oui_accord_17
+R0185,c'est bon pour moi,oui,oui_accord,oui_accord_18
+R0186,Ah c'est bon pour moi madame,oui,oui_accord,oui_accord_18
+R0187,Bon c'est bon pour moi,oui,oui_accord,oui_accord_18
+R0188,Hmm c'est bon pour moi s'il vous plaît,oui,oui_accord,oui_accord_18
+R0189,allez on part là-dessus,oui,oui_accord,oui_accord_19
+R0190,allez on part là-dessus.,oui,oui_accord,oui_accord_19
+R0191,ah allez on part là-dessus monsieur,oui,oui_accord,oui_accord_19
+R0192,allez on part là-dessus monsieur,oui,oui_accord,oui_accord_19
+R0193,je prends,oui,oui_accord,oui_accord_20
+R0194,Ah je prends merci,oui,oui_accord,oui_accord_20
+R0195,hmm je prends !,oui,oui_accord,oui_accord_20
+R0196,ah je prends s'il vous plaît,oui,oui_accord,oui_accord_20
+R0197,faites comme ça,oui,oui_accord,oui_accord_21
+R0198,Bon faites comme ça merci,oui,oui_accord,oui_accord_21
+R0199,Ah faites comme ça merci,oui,oui_accord,oui_accord_21
+R0200,hmm faites comme ça madame,oui,oui_accord,oui_accord_21
+R0201,ça roule,oui,oui_accord,oui_accord_22
+R0202,Ah ça roule madame,oui,oui_accord,oui_accord_22
+R0203,bah ça roule.,oui,oui_accord,oui_accord_22
+R0204,ça roule merci,oui,oui_accord,oui_accord_22
+R0205,nickel,oui,oui_accord,oui_accord_23
+R0206,Alors nickel monsieur,oui,oui_accord,oui_accord_23
+R0207,Nickel !,oui,oui_accord,oui_accord_23
+R0208,Bon nickel merci,oui,oui_accord,oui_accord_23
+R0209,c'est top,oui,oui_accord,oui_accord_24
+R0210,ah c'est top !,oui,oui_accord,oui_accord_24
+R0211,bah c'est top,oui,oui_accord,oui_accord_24
+R0212,C'est top !,oui,oui_accord,oui_accord_24
+R0213,c'est bien moi,oui,oui_identite,oui_identite_00
+R0214,euh c'est bien moi monsieur,oui,oui_identite,oui_identite_00
+R0215,C'est bien moi monsieur,oui,oui_identite,oui_identite_00
+R0216,bon c'est bien moi.,oui,oui_identite,oui_identite_00
+R0217,c'est moi,oui,oui_identite,oui_identite_01
+R0218,Alors c'est moi.,oui,oui_identite,oui_identite_01
+R0219,euh c'est moi s'il vous plaît,oui,oui_identite,oui_identite_01
+R0220,Bah c'est moi madame,oui,oui_identite,oui_identite_01
+R0221,c'est bien lui,oui,oui_identite,oui_identite_02
+R0222,hmm c'est bien lui.,oui,oui_identite,oui_identite_02
+R0223,euh c'est bien lui monsieur,oui,oui_identite,oui_identite_02
+R0224,écoutez c'est bien lui,oui,oui_identite,oui_identite_02
+R0225,c'est bien elle,oui,oui_identite,oui_identite_03
+R0226,écoutez c'est bien elle s'il vous plaît,oui,oui_identite,oui_identite_03
+R0227,ah c'est bien elle merci,oui,oui_identite,oui_identite_03
+R0228,bon c'est bien elle,oui,oui_identite,oui_identite_03
+R0229,c'est mon fils oui,oui,oui_identite,oui_identite_04
+R0230,bon c'est mon fils oui,oui,oui_identite,oui_identite_04
+R0231,écoutez c'est mon fils oui monsieur,oui,oui_identite,oui_identite_04
+R0232,euh c'est mon fils oui monsieur,oui,oui_identite,oui_identite_04
+R0233,c'est la bonne personne,oui,oui_identite,oui_identite_05
+R0234,c'est la bonne personne !,oui,oui_identite,oui_identite_05
+R0235,hmm c'est la bonne personne,oui,oui_identite,oui_identite_05
+R0236,Bah c'est la bonne personne,oui,oui_identite,oui_identite_05
+R0237,c'est bien ma fille,oui,oui_identite,oui_identite_06
+R0238,hmm c'est bien ma fille madame,oui,oui_identite,oui_identite_06
+R0239,Bah c'est bien ma fille madame,oui,oui_identite,oui_identite_06
+R0240,alors c'est bien ma fille madame,oui,oui_identite,oui_identite_06
+R0241,oui c'est mon dossier,oui,oui_identite,oui_identite_07
+R0242,écoutez oui c'est mon dossier s'il vous plaît,oui,oui_identite,oui_identite_07
+R0243,Bah oui c'est mon dossier merci,oui,oui_identite,oui_identite_07
+R0244,écoutez oui c'est mon dossier !,oui,oui_identite,oui_identite_07
+R0245,c'est bien ma mère,oui,oui_identite,oui_identite_08
+R0246,euh c'est bien ma mère !,oui,oui_identite,oui_identite_08
+R0247,Bon c'est bien ma mère monsieur,oui,oui_identite,oui_identite_08
+R0248,Ah c'est bien ma mère !,oui,oui_identite,oui_identite_08
+R0249,oui c'est le bon,oui,oui_identite,oui_identite_09
+R0250,Hmm oui c'est le bon.,oui,oui_identite,oui_identite_09
+R0251,Hmm oui c'est le bon monsieur,oui,oui_identite,oui_identite_09
+R0252,écoutez oui c'est le bon s'il vous plaît,oui,oui_identite,oui_identite_09
+R0253,oui annulez-le,oui,oui_annuler,oui_annuler_00
+R0254,Écoutez oui annulez-le s'il vous plaît,oui,oui_annuler,oui_annuler_00
+R0255,Bon oui annulez-le,oui,oui_annuler,oui_annuler_00
+R0256,ah oui annulez-le merci,oui,oui_annuler,oui_annuler_00
+R0257,oui vous pouvez l'annuler,oui,oui_annuler,oui_annuler_01
+R0258,Bon oui vous pouvez l'annuler madame,oui,oui_annuler,oui_annuler_01
+R0259,bah oui vous pouvez l'annuler merci,oui,oui_annuler,oui_annuler_01
+R0260,Euh oui vous pouvez l'annuler !,oui,oui_annuler,oui_annuler_01
+R0261,allez-y annulez,oui,oui_annuler,oui_annuler_02
+R0262,bon allez-y annulez !,oui,oui_annuler,oui_annuler_02
+R0263,hmm allez-y annulez merci,oui,oui_annuler,oui_annuler_02
+R0264,hmm allez-y annulez !,oui,oui_annuler,oui_annuler_02
+R0265,oui supprimez-le,oui,oui_annuler,oui_annuler_03
+R0266,Écoutez oui supprimez-le !,oui,oui_annuler,oui_annuler_03
+R0267,Euh oui supprimez-le madame,oui,oui_annuler,oui_annuler_03
+R0268,euh oui supprimez-le madame,oui,oui_annuler,oui_annuler_03
+R0269,oui je confirme l'annulation,oui,oui_annuler,oui_annuler_04
+R0270,Alors oui je confirme l'annulation.,oui,oui_annuler,oui_annuler_04
+R0271,bah oui je confirme l'annulation !,oui,oui_annuler,oui_annuler_04
+R0272,écoutez oui je confirme l'annulation,oui,oui_annuler,oui_annuler_04
+R0273,non,non,non_simple,non_simple_00
+R0274,Écoutez non.,non,non_simple,non_simple_00
+R0275,écoutez non,non,non_simple,non_simple_00
+R0276,Alors non !,non,non_simple,non_simple_00
+R0277,nan,non,non_simple,non_simple_01
+R0278,Nan s'il vous plaît,non,non_simple,non_simple_01
+R0279,alors nan madame,non,non_simple,non_simple_01
+R0280,bah nan,non,non_simple,non_simple_01
+R0281,non merci,non,non_simple,non_simple_02
+R0282,Écoutez non merci merci,non,non_simple,non_simple_02
+R0283,hmm non merci.,non,non_simple,non_simple_02
+R0284,Écoutez non merci monsieur,non,non_simple,non_simple_02
+R0285,pas du tout,non,non_simple,non_simple_03
+R0286,Euh pas du tout merci,non,non_simple,non_simple_03
+R0287,Pas du tout.,non,non_simple,non_simple_03
+R0288,écoutez pas du tout,non,non_simple,non_simple_03
+R0289,absolument pas,non,non_simple,non_simple_04
+R0290,euh absolument pas s'il vous plaît,non,non_simple,non_simple_04
+R0291,bon absolument pas monsieur,non,non_simple,non_simple_04
+R0292,Bah absolument pas merci,non,non_simple,non_simple_04
+R0293,jamais,non,non_simple,non_simple_05
+R0294,ah jamais !,non,non_simple,non_simple_05
+R0295,jamais s'il vous plaît,non,non_simple,non_simple_05
+R0296,Euh jamais monsieur,non,non_simple,non_simple_05
+R0297,surtout pas,non,non_simple,non_simple_06
+R0298,bon surtout pas !,non,non_simple,non_simple_06
+R0299,Alors surtout pas.,non,non_simple,non_simple_06
+R0300,Euh surtout pas.,non,non_simple,non_simple_06
+R0301,certainement pas,non,non_simple,non_simple_07
+R0302,bah certainement pas madame,non,non_simple,non_simple_07
+R0303,Écoutez certainement pas,non,non_simple,non_simple_07
+R0304,écoutez certainement pas madame,non,non_simple,non_simple_07
+R0305,non non,non,non_simple,non_simple_08
+R0306,Euh non non madame,non,non_simple,non_simple_08
+R0307,écoutez non non monsieur,non,non_simple,non_simple_08
+R0308,Bon non non merci,non,non_simple,non_simple_08
+R0309,pas question,non,non_simple,non_simple_09
+R0310,Bon pas question madame,non,non_simple,non_simple_09
+R0311,Écoutez pas question monsieur,non,non_simple,non_simple_09
+R0312,pas question.,non,non_simple,non_simple_09
+R0313,négatif,non,non_simple,non_simple_10
+R0314,Écoutez négatif merci,non,non_simple,non_simple_10
+R0315,Écoutez négatif madame,non,non_simple,non_simple_10
+R0316,écoutez négatif s'il vous plaît,non,non_simple,non_simple_10
+R0317,non pas du tout,non,non_simple,non_simple_11
+R0318,bah non pas du tout,non,non_simple,non_simple_11
+R0319,Ah non pas du tout madame,non,non_simple,non_simple_11
+R0320,Écoutez non pas du tout,non,non_simple,non_simple_11
+R0321,du tout,non,non_simple,non_simple_12
+R0322,du tout monsieur,non,non_simple,non_simple_12
+R0323,Écoutez du tout s'il vous plaît,non,non_simple,non_simple_12
+R0324,alors du tout merci,non,non_simple,non_simple_12
+R0325,non jamais,non,non_simple,non_simple_13
+R0326,Bah non jamais !,non,non_simple,non_simple_13
+R0327,ah non jamais madame,non,non_simple,non_simple_13
+R0328,Euh non jamais merci,non,non_simple,non_simple_13
+R0329,non aucun,non,non_simple,non_simple_14
+R0330,hmm non aucun !,non,non_simple,non_simple_14
+R0331,Alors non aucun !,non,non_simple,non_simple_14
+R0332,bah non aucun !,non,non_simple,non_simple_14
+R0333,ça ne me va pas,non,non_desaccord,non_desaccord_00
+R0334,ah ça ne me va pas monsieur,non,non_desaccord,non_desaccord_00
+R0335,Ça ne me va pas merci,non,non_desaccord,non_desaccord_00
+R0336,Écoutez ça ne me va pas !,non,non_desaccord,non_desaccord_00
+R0337,ça ne m'arrange pas,non,non_desaccord,non_desaccord_01
+R0338,ah ça ne m'arrange pas monsieur,non,non_desaccord,non_desaccord_01
+R0339,ça ne m'arrange pas madame,non,non_desaccord,non_desaccord_01
+R0340,Bah ça ne m'arrange pas merci,non,non_desaccord,non_desaccord_01
+R0341,ça ne me convient pas,non,non_desaccord,non_desaccord_02
+R0342,hmm ça ne me convient pas s'il vous plaît,non,non_desaccord,non_desaccord_02
+R0343,Bah ça ne me convient pas monsieur,non,non_desaccord,non_desaccord_02
+R0344,Écoutez ça ne me convient pas s'il vous plaît,non,non_desaccord,non_desaccord_02
+R0345,écoutez je préfère pas merci,non,non_desaccord,non_desaccord_03
+R0346,Bah je préfère pas,non,non_desaccord,non_desaccord_03
+R0347,Bon je préfère pas madame,non,non_desaccord,non_desaccord_03
+R0348,pas vraiment,non,non_desaccord,non_desaccord_04
+R0349,Pas vraiment s'il vous plaît,non,non_desaccord,non_desaccord_04
+R0350,bon pas vraiment monsieur,non,non_desaccord,non_desaccord_04
+R0351,bah pas vraiment,non,non_desaccord,non_desaccord_04
+R0352,ce n'est pas possible pour moi,non,non_desaccord,non_desaccord_05
+R0353,alors ce n'est pas possible pour moi merci,non,non_desaccord,non_desaccord_05
+R0354,écoutez ce n'est pas possible pour moi s'il vous plaît,non,non_desaccord,non_desaccord_05
+R0355,Ah ce n'est pas possible pour moi monsieur,non,non_desaccord,non_desaccord_05
+R0356,je ne peux pas,non,non_desaccord,non_desaccord_06
+R0357,Bah je ne peux pas.,non,non_desaccord,non_desaccord_06
+R0358,Alors je ne peux pas merci,non,non_desaccord,non_desaccord_06
+R0359,Alors je ne peux pas monsieur,non,non_desaccord,non_desaccord_06
+R0360,impossible,non,non_desaccord,non_desaccord_07
+R0361,ah impossible !,non,non_desaccord,non_desaccord_07
+R0362,Écoutez impossible monsieur,non,non_desaccord,non_desaccord_07
+R0363,écoutez impossible monsieur,non,non_desaccord,non_desaccord_07
+R0364,ça tombe mal,non,non_desaccord,non_desaccord_08
+R0365,Bah ça tombe mal monsieur,non,non_desaccord,non_desaccord_08
+R0366,Bah ça tombe mal !,non,non_desaccord,non_desaccord_08
+R0367,ah ça tombe mal merci,non,non_desaccord,non_desaccord_08
+R0368,non ça ne marche pas,non,non_desaccord,non_desaccord_09
+R0369,Bon non ça ne marche pas madame,non,non_desaccord,non_desaccord_09
+R0370,ah non ça ne marche pas.,non,non_desaccord,non_desaccord_09
+R0371,Ah non ça ne marche pas,non,non_desaccord,non_desaccord_09
+R0372,pas celui-là,non,non_desaccord,non_desaccord_10
+R0373,bah pas celui-là madame,non,non_desaccord,non_desaccord_10
+R0374,ah pas celui-là merci,non,non_desaccord,non_desaccord_10
+R0375,alors pas celui-là merci,non,non_desaccord,non_desaccord_10
+R0376,aucun ne me va,non,non_desaccord,non_desaccord_11
+R0377,alors aucun ne me va s'il vous plaît,non,non_desaccord,non_desaccord_11
+R0378,Hmm aucun ne me va monsieur,non,non_desaccord,non_desaccord_11
+R0379,bah aucun ne me va,non,non_desaccord,non_desaccord_11
+R0380,ce n'est pas ça,non,non_desaccord,non_desaccord_12
+R0381,bah ce n'est pas ça,non,non_desaccord,non_desaccord_12
+R0382,ah ce n'est pas ça monsieur,non,non_desaccord,non_desaccord_12
+R0383,Alors ce n'est pas ça,non,non_desaccord,non_desaccord_12
+R0384,vous vous trompez,non,non_desaccord,non_desaccord_13
+R0385,écoutez vous vous trompez !,non,non_desaccord,non_desaccord_13
+R0386,Ah vous vous trompez madame,non,non_desaccord,non_desaccord_13
+R0387,hmm vous vous trompez monsieur,non,non_desaccord,non_desaccord_13
+R0388,pas trop,non,non_desaccord,non_desaccord_14
+R0389,ah pas trop !,non,non_desaccord,non_desaccord_14
+R0390,bah pas trop monsieur,non,non_desaccord,non_desaccord_14
+R0391,euh pas trop.,non,non_desaccord,non_desaccord_14
+R0392,très peu pour moi,non,non_desaccord,non_desaccord_15
+R0393,écoutez très peu pour moi.,non,non_desaccord,non_desaccord_15
+R0394,ah très peu pour moi,non,non_desaccord,non_desaccord_15
+R0395,Euh très peu pour moi merci,non,non_desaccord,non_desaccord_15
+R0396,non ça ne m'intéresse pas,non,non_desaccord,non_desaccord_16
+R0397,Écoutez non ça ne m'intéresse pas,non,non_desaccord,non_desaccord_16
+R0398,Non ça ne m'intéresse pas !,non,non_desaccord,non_desaccord_16
+R0399,Ah non ça ne m'intéresse pas.,non,non_desaccord,non_desaccord_16
+R0400,non c'est pas bon,non,non_desaccord,non_desaccord_17
+R0401,ah non c'est pas bon s'il vous plaît,non,non_desaccord,non_desaccord_17
+R0402,Alors non c'est pas bon.,non,non_desaccord,non_desaccord_17
+R0403,Bah non c'est pas bon s'il vous plaît,non,non_desaccord,non_desaccord_17
+R0404,pas pour moi,non,non_desaccord,non_desaccord_18
+R0405,Bah pas pour moi madame,non,non_desaccord,non_desaccord_18
+R0406,Écoutez pas pour moi madame,non,non_desaccord,non_desaccord_18
+R0407,bah pas pour moi !,non,non_desaccord,non_desaccord_18
+R0408,c'est non,non,non_desaccord,non_desaccord_19
+R0409,Alors c'est non,non,non_desaccord,non_desaccord_19
+R0410,Hmm c'est non s'il vous plaît,non,non_desaccord,non_desaccord_19
+R0411,Ah c'est non madame,non,non_desaccord,non_desaccord_19
+R0412,ne le faites pas,non,non_garder,non_garder_00
+R0413,écoutez ne le faites pas.,non,non_garder,non_garder_00
+R0414,Bah ne le faites pas,non,non_garder,non_garder_00
+R0415,Hmm ne le faites pas s'il vous plaît,non,non_garder,non_garder_00
+R0416,n'annulez pas,non,non_garder,non_garder_01
+R0417,écoutez n'annulez pas,non,non_garder,non_garder_01
+R0418,Ah n'annulez pas !,non,non_garder,non_garder_01
+R0419,n'annulez pas s'il vous plaît,non,non_garder,non_garder_01
+R0420,laissez comme ça,non,non_garder,non_garder_02
+R0421,écoutez laissez comme ça monsieur,non,non_garder,non_garder_02
+R0422,hmm laissez comme ça.,non,non_garder,non_garder_02
+R0423,écoutez laissez comme ça madame,non,non_garder,non_garder_02
+R0424,gardez-le,non,non_garder,non_garder_03
+R0425,Alors gardez-le madame,non,non_garder,non_garder_03
+R0426,gardez-le !,non,non_garder,non_garder_03
+R0427,Gardez-le s'il vous plaît,non,non_garder,non_garder_03
+R0428,je préfère le garder,non,non_garder,non_garder_04
+R0429,alors je préfère le garder,non,non_garder,non_garder_04
+R0430,Hmm je préfère le garder madame,non,non_garder,non_garder_04
+R0431,bon je préfère le garder.,non,non_garder,non_garder_04
+R0432,ne confirmez pas,non,non_garder,non_garder_05
+R0433,hmm ne confirmez pas s'il vous plaît,non,non_garder,non_garder_05
+R0434,Écoutez ne confirmez pas monsieur,non,non_garder,non_garder_05
+R0435,Bah ne confirmez pas monsieur,non,non_garder,non_garder_05
+R0436,attendez non,non,non_garder,non_garder_06
+R0437,Hmm attendez non monsieur,non,non_garder,non_garder_06
+R0438,euh attendez non.,non,non_garder,non_garder_06
+R0439,bon attendez non monsieur,non,non_garder,non_garder_06
+R0440,non je le garde,non,non_garder,non_garder_07
+R0441,ah non je le garde monsieur,non,non_garder,non_garder_07
+R0442,hmm non je le garde,non,non_garder,non_garder_07
+R0443,non je le garde !,non,non_garder,non_garder_07
+R0444,ne touchez à rien,non,non_garder,non_garder_08
+R0445,bah ne touchez à rien !,non,non_garder,non_garder_08
+R0446,Écoutez ne touchez à rien s'il vous plaît,non,non_garder,non_garder_08
+R0447,hmm ne touchez à rien,non,non_garder,non_garder_08
+R0448,non laissez-le,non,non_garder,non_garder_09
+R0449,bah non laissez-le,non,non_garder,non_garder_09
+R0450,Hmm non laissez-le s'il vous plaît,non,non_garder,non_garder_09
+R0451,euh non laissez-le madame,non,non_garder,non_garder_09
+R0452,ce n'est pas moi,non,non_identite,non_identite_00
+R0453,Écoutez ce n'est pas moi madame,non,non_identite,non_identite_00
+R0454,alors ce n'est pas moi,non,non_identite,non_identite_00
+R0455,Écoutez ce n'est pas moi merci,non,non_identite,non_identite_00
+R0456,c'est quelqu'un d'autre,non,non_identite,non_identite_01
+R0457,Bon c'est quelqu'un d'autre s'il vous plaît,non,non_identite,non_identite_01
+R0458,bah c'est quelqu'un d'autre !,non,non_identite,non_identite_01
+R0459,ah c'est quelqu'un d'autre s'il vous plaît,non,non_identite,non_identite_01
+R0460,pas moi,non,non_identite,non_identite_02
+R0461,alors pas moi merci,non,non_identite,non_identite_02
+R0462,Bah pas moi s'il vous plaît,non,non_identite,non_identite_02
+R0463,écoutez pas moi,non,non_identite,non_identite_02
+R0464,Bon ce n'est pas la bonne personne merci,non,non_identite,non_identite_03
+R0465,Bon ce n'est pas la bonne personne monsieur,non,non_identite,non_identite_03
+R0466,hmm ce n'est pas la bonne personne s'il vous plaît,non,non_identite,non_identite_03
+R0467,non c'est mon frère,non,non_identite,non_identite_04
+R0468,Hmm non c'est mon frère,non,non_identite,non_identite_04
+R0469,bon non c'est mon frère,non,non_identite,non_identite_04
+R0470,bah non c'est mon frère,non,non_identite,non_identite_04
+R0471,non c'est une autre personne,non,non_identite,non_identite_05
+R0472,bon non c'est une autre personne.,non,non_identite,non_identite_05
+R0473,bon non c'est une autre personne,non,non_identite,non_identite_05
+R0474,Bon non c'est une autre personne s'il vous plaît,non,non_identite,non_identite_05
+R0475,non ce n'est pas lui,non,non_identite,non_identite_06
+R0476,bon non ce n'est pas lui !,non,non_identite,non_identite_06
+R0477,non ce n'est pas lui !,non,non_identite,non_identite_06
+R0478,alors non ce n'est pas lui.,non,non_identite,non_identite_06
+R0479,ce n'est pas elle,non,non_identite,non_identite_07
+R0480,alors ce n'est pas elle,non,non_identite,non_identite_07
+R0481,Ce n'est pas elle.,non,non_identite,non_identite_07
+R0482,Bon ce n'est pas elle s'il vous plaît,non,non_identite,non_identite_07
+R0483,je ne sais pas,incertain,incertain,incertain_00
+R0484,Alors je ne sais pas !,incertain,incertain,incertain_00
+R0485,Ah je ne sais pas s'il vous plaît,incertain,incertain,incertain_00
+R0486,Euh je ne sais pas merci,incertain,incertain,incertain_00
+R0487,je sais pas,incertain,incertain,incertain_01
+R0488,hmm je sais pas s'il vous plaît,incertain,incertain,incertain_01
+R0489,Bah je sais pas s'il vous plaît,incertain,incertain,incertain_01
+R0490,je sais pas madame,incertain,incertain,incertain_01
+R0491,aucune idée,incertain,incertain,incertain_02
+R0492,écoutez aucune idée merci,incertain,incertain,incertain_02
+R0493,ah aucune idée merci,incertain,incertain,incertain_02
+R0494,bah aucune idée madame,incertain,incertain,incertain_02
+R0495,peut-être,incertain,incertain,incertain_03
+R0496,Euh peut-être,incertain,incertain,incertain_03
+R0497,Alors peut-être,incertain,incertain,incertain_03
+R0498,hmm peut-être merci,incertain,incertain,incertain_03
+R0499,je ne suis pas sûr,incertain,incertain,incertain_04
+R0500,écoutez je ne suis pas sûr merci,incertain,incertain,incertain_04
+R0501,ah je ne suis pas sûr,incertain,incertain,incertain_04
+R0502,euh je ne suis pas sûr monsieur,incertain,incertain,incertain_04
+R0503,je ne suis pas sûre,incertain,incertain,incertain_05
+R0504,Bon je ne suis pas sûre merci,incertain,incertain,incertain_05
+R0505,Bah je ne suis pas sûre merci,incertain,incertain,incertain_05
+R0506,Euh je ne suis pas sûre !,incertain,incertain,incertain_05
+R0507,je crois,incertain,incertain,incertain_06
+R0508,écoutez je crois !,incertain,incertain,incertain_06
+R0509,Bah je crois,incertain,incertain,incertain_06
+R0510,Euh je crois,incertain,incertain,incertain_06
+R0511,je pense,incertain,incertain,incertain_07
+R0512,Hmm je pense monsieur,incertain,incertain,incertain_07
+R0513,je pense s'il vous plaît,incertain,incertain,incertain_07
+R0514,Hmm je pense madame,incertain,incertain,incertain_07
+R0515,probablement,incertain,incertain,incertain_08
+R0516,hmm probablement monsieur,incertain,incertain,incertain_08
+R0517,ah probablement monsieur,incertain,incertain,incertain_08
+R0518,probablement !,incertain,incertain,incertain_08
+R0519,je ne pense pas,incertain,incertain,incertain_09
+R0520,hmm je ne pense pas,incertain,incertain,incertain_09
+R0521,bon je ne pense pas.,incertain,incertain,incertain_09
+R0522,Bon je ne pense pas monsieur,incertain,incertain,incertain_09
+R0523,je ne crois pas,incertain,incertain,incertain_10
+R0524,hmm je ne crois pas,incertain,incertain,incertain_10
+R0525,Bon je ne crois pas monsieur,incertain,incertain,incertain_10
+R0526,je ne crois pas s'il vous plaît,incertain,incertain,incertain_10
+R0527,je ne me souviens plus,incertain,incertain,incertain_11
+R0528,Écoutez je ne me souviens plus,incertain,incertain,incertain_11
+R0529,Écoutez je ne me souviens plus !,incertain,incertain,incertain_11
+R0530,Alors je ne me souviens plus monsieur,incertain,incertain,incertain_11
+R0531,je ne me rappelle pas,incertain,incertain,incertain_12
+R0532,Ah je ne me rappelle pas,incertain,incertain,incertain_12
+R0533,Bon je ne me rappelle pas merci,incertain,incertain,incertain_12
+R0534,Hmm je ne me rappelle pas.,incertain,incertain,incertain_12
+R0535,il faut que je vérifie,incertain,incertain,incertain_13
+R0536,hmm il faut que je vérifie monsieur,incertain,incertain,incertain_13
+R0537,Euh il faut que je vérifie,incertain,incertain,incertain_13
+R0538,Il faut que je vérifie madame,incertain,incertain,incertain_13
+R0539,je dois demander à mon médecin,incertain,incertain,incertain_14
+R0540,Bah je dois demander à mon médecin madame,incertain,incertain,incertain_14
+R0541,Bah je dois demander à mon médecin merci,incertain,incertain,incertain_14
+R0542,Euh je dois demander à mon médecin !,incertain,incertain,incertain_14
+R0543,c'est possible,incertain,incertain,incertain_15
+R0544,écoutez c'est possible madame,incertain,incertain,incertain_15
+R0545,bah c'est possible s'il vous plaît,incertain,incertain,incertain_15
+R0546,C'est possible.,incertain,incertain,incertain_15
+R0547,bonne question,incertain,incertain,incertain_16
+R0548,Bonne question,incertain,incertain,incertain_16
+R0549,Bon bonne question monsieur,incertain,incertain,incertain_16
+R0550,Écoutez bonne question !,incertain,incertain,incertain_16
+R0551,difficile à dire,incertain,incertain,incertain_17
+R0552,difficile à dire merci,incertain,incertain,incertain_17
+R0553,Alors difficile à dire.,incertain,incertain,incertain_17
+R0554,bon difficile à dire s'il vous plaît,incertain,incertain,incertain_17
+R0555,je n'en sais rien,incertain,incertain,incertain_18
+R0556,Hmm je n'en sais rien,incertain,incertain,incertain_18
+R0557,Je n'en sais rien merci,incertain,incertain,incertain_18
+R0558,Euh je n'en sais rien monsieur,incertain,incertain,incertain_18
+R0559,pas sûr,incertain,incertain,incertain_19
+R0560,Ah pas sûr s'il vous plaît,incertain,incertain,incertain_19
+R0561,Ah pas sûr !,incertain,incertain,incertain_19
+R0562,Pas sûr !,incertain,incertain,incertain_19
+R0563,faut voir,incertain,incertain,incertain_20
+R0564,bah faut voir monsieur,incertain,incertain,incertain_20
+R0565,Hmm faut voir,incertain,incertain,incertain_20
+R0566,Euh faut voir.,incertain,incertain,incertain_20
+R0567,je vais réfléchir,incertain,incertain,incertain_21
+R0568,Ah je vais réfléchir s'il vous plaît,incertain,incertain,incertain_21
+R0569,Écoutez je vais réfléchir madame,incertain,incertain,incertain_21
+R0570,Hmm je vais réfléchir monsieur,incertain,incertain,incertain_21
+R0571,je ne sais plus,incertain,incertain,incertain_22
+R0572,euh je ne sais plus s'il vous plaît,incertain,incertain,incertain_22
+R0573,hmm je ne sais plus !,incertain,incertain,incertain_22
+R0574,Alors je ne sais plus.,incertain,incertain,incertain_22
+R0575,il me semble,incertain,incertain,incertain_23
+R0576,Écoutez il me semble.,incertain,incertain,incertain_23
+R0577,alors il me semble monsieur,incertain,incertain,incertain_23
+R0578,euh il me semble.,incertain,incertain,incertain_23
+R0579,il me semble que non,incertain,incertain,incertain_24
+R0580,bah il me semble que non merci,incertain,incertain,incertain_24
+R0581,bah il me semble que non madame,incertain,incertain,incertain_24
+R0582,hmm il me semble que non monsieur,incertain,incertain,incertain_24
+R0583,possiblement,incertain,incertain,incertain_25
+R0584,Hmm possiblement.,incertain,incertain,incertain_25
+R0585,bah possiblement merci,incertain,incertain,incertain_25
+R0586,Écoutez possiblement s'il vous plaît,incertain,incertain,incertain_25
+R0587,ça se peut,incertain,incertain,incertain_26
+R0588,Euh ça se peut !,incertain,incertain,incertain_26
+R0589,Ça se peut,incertain,incertain,incertain_26
+R0590,écoutez ça se peut,incertain,incertain,incertain_26
+R0591,je doute,incertain,incertain,incertain_27
+R0592,euh je doute s'il vous plaît,incertain,incertain,incertain_27
+R0593,ah je doute merci,incertain,incertain,incertain_27
+R0594,je doute merci,incertain,incertain,incertain_27
+R0595,je dois vérifier avec mon mari,incertain,incertain,incertain_28
+R0596,bon je dois vérifier avec mon mari !,incertain,incertain,incertain_28
+R0597,Alors je dois vérifier avec mon mari,incertain,incertain,incertain_28
+R0598,Hmm je dois vérifier avec mon mari madame,incertain,incertain,incertain_28
+R0599,je ne suis pas certaine,incertain,incertain,incertain_29
+R0600,Alors je ne suis pas certaine,incertain,incertain,incertain_29
+R0601,bah je ne suis pas certaine merci,incertain,incertain,incertain_29
+R0602,Alors je ne suis pas certaine !,incertain,incertain,incertain_29
+R0603,Écoutez je n'ai aucune idée merci,incertain,incertain,incertain_30
+R0604,hmm je n'ai aucune idée madame,incertain,incertain,incertain_30
+R0605,Hmm je n'ai aucune idée,incertain,incertain,incertain_30
+R0606,Alors je ne sais pas trop !,incertain,incertain,incertain_31
+R0607,à vérifier,incertain,incertain,incertain_32
+R0608,euh à vérifier !,incertain,incertain,incertain_32
+R0609,Hmm à vérifier monsieur,incertain,incertain,incertain_32
+R0610,euh à vérifier madame,incertain,incertain,incertain_32
+R0611,je ne me rappelle plus très bien,incertain,incertain,incertain_33
+R0612,Hmm je ne me rappelle plus très bien,incertain,incertain,incertain_33
+R0613,Alors je ne me rappelle plus très bien.,incertain,incertain,incertain_33
+R0614,Bah je ne me rappelle plus très bien.,incertain,incertain,incertain_33
+R0615,Amel Mzali,autre,autre_nom,autre_nom_00
+R0616,Alors Amel Mzali.,autre,autre_nom,autre_nom_00
+R0617,euh Amel Mzali s'il vous plaît,autre,autre_nom,autre_nom_00
+R0618,Amel Mzali madame,autre,autre_nom,autre_nom_00
+R0619,Leila Jaziri,autre,autre_nom,autre_nom_01
+R0620,Alors Leila Jaziri s'il vous plaît,autre,autre_nom,autre_nom_01
+R0621,alors Leila Jaziri.,autre,autre_nom,autre_nom_01
+R0622,Alors Leila Jaziri madame,autre,autre_nom,autre_nom_01
+R0623,Sami Saidi,autre,autre_nom,autre_nom_02
+R0624,ah Sami Saidi !,autre,autre_nom,autre_nom_02
+R0625,bon Sami Saidi merci,autre,autre_nom,autre_nom_02
+R0626,bah Sami Saidi.,autre,autre_nom,autre_nom_02
+R0627,Walid Jaziri,autre,autre_nom,autre_nom_03
+R0628,écoutez Walid Jaziri monsieur,autre,autre_nom,autre_nom_03
+R0629,bon Walid Jaziri !,autre,autre_nom,autre_nom_03
+R0630,bah Walid Jaziri merci,autre,autre_nom,autre_nom_03
+R0631,Sami Gharbi,autre,autre_nom,autre_nom_04
+R0632,ah Sami Gharbi s'il vous plaît,autre,autre_nom,autre_nom_04
+R0633,Alors Sami Gharbi monsieur,autre,autre_nom,autre_nom_04
+R0634,Bah Sami Gharbi monsieur,autre,autre_nom,autre_nom_04
+R0635,Hedi Bouzid,autre,autre_nom,autre_nom_05
+R0636,euh Hedi Bouzid madame,autre,autre_nom,autre_nom_05
+R0637,Euh Hedi Bouzid !,autre,autre_nom,autre_nom_05
+R0638,Alors Hedi Bouzid !,autre,autre_nom,autre_nom_05
+R0639,Sami Mansour,autre,autre_nom,autre_nom_06
+R0640,Alors Sami Mansour monsieur,autre,autre_nom,autre_nom_06
+R0641,Bon Sami Mansour monsieur,autre,autre_nom,autre_nom_06
+R0642,Hmm Sami Mansour,autre,autre_nom,autre_nom_06
+R0643,Leila Riahi,autre,autre_nom,autre_nom_07
+R0644,Ah Leila Riahi s'il vous plaît,autre,autre_nom,autre_nom_07
+R0645,Ah Leila Riahi,autre,autre_nom,autre_nom_07
+R0646,Leila Riahi !,autre,autre_nom,autre_nom_07
+R0647,Sami Khelifi,autre,autre_nom,autre_nom_08
+R0648,Hmm Sami Khelifi monsieur,autre,autre_nom,autre_nom_08
+R0649,Sami Khelifi !,autre,autre_nom,autre_nom_08
+R0650,bah Sami Khelifi madame,autre,autre_nom,autre_nom_08
+R0651,Ines Mzali,autre,autre_nom,autre_nom_09
+R0652,bah Ines Mzali merci,autre,autre_nom,autre_nom_09
+R0653,Euh Ines Mzali,autre,autre_nom,autre_nom_09
+R0654,alors Ines Mzali s'il vous plaît,autre,autre_nom,autre_nom_09
+R0655,Rim Riahi,autre,autre_nom,autre_nom_10
+R0656,ah Rim Riahi,autre,autre_nom,autre_nom_10
+R0657,Bon Rim Riahi !,autre,autre_nom,autre_nom_10
+R0658,bon Rim Riahi merci,autre,autre_nom,autre_nom_10
+R0659,Yassine Mzali,autre,autre_nom,autre_nom_11
+R0660,Bah Yassine Mzali,autre,autre_nom,autre_nom_11
+R0661,bah Yassine Mzali s'il vous plaît,autre,autre_nom,autre_nom_11
+R0662,Bon Yassine Mzali madame,autre,autre_nom,autre_nom_11
+R0663,Leila Ferchichi,autre,autre_nom,autre_nom_12
+R0664,ah Leila Ferchichi,autre,autre_nom,autre_nom_12
+R0665,Bon Leila Ferchichi s'il vous plaît,autre,autre_nom,autre_nom_12
+R0666,euh Leila Ferchichi s'il vous plaît,autre,autre_nom,autre_nom_12
+R0667,Hedi Gharbi,autre,autre_nom,autre_nom_13
+R0668,euh Hedi Gharbi s'il vous plaît,autre,autre_nom,autre_nom_13
+R0669,Hedi Gharbi merci,autre,autre_nom,autre_nom_13
+R0670,Hedi Gharbi madame,autre,autre_nom,autre_nom_13
+R0671,je m'appelle Karim Khelifi,autre,autre_nom,autre_nom_14
+R0672,hmm je m'appelle Karim Khelifi !,autre,autre_nom,autre_nom_14
+R0673,Hmm je m'appelle Karim Khelifi monsieur,autre,autre_nom,autre_nom_14
+R0674,bon je m'appelle Karim Khelifi madame,autre,autre_nom,autre_nom_14
+R0675,je m'appelle Nour Gharbi,autre,autre_nom,autre_nom_15
+R0676,euh je m'appelle Nour Gharbi monsieur,autre,autre_nom,autre_nom_15
+R0677,Hmm je m'appelle Nour Gharbi.,autre,autre_nom,autre_nom_15
+R0678,hmm je m'appelle Nour Gharbi monsieur,autre,autre_nom,autre_nom_15
+R0679,je m'appelle Leila Gharbi,autre,autre_nom,autre_nom_16
+R0680,Bah je m'appelle Leila Gharbi madame,autre,autre_nom,autre_nom_16
+R0681,Alors je m'appelle Leila Gharbi monsieur,autre,autre_nom,autre_nom_16
+R0682,Bah je m'appelle Leila Gharbi,autre,autre_nom,autre_nom_16
+R0683,je m'appelle Sami Riahi,autre,autre_nom,autre_nom_17
+R0684,Je m'appelle Sami Riahi monsieur,autre,autre_nom,autre_nom_17
+R0685,je m'appelle Sami Riahi !,autre,autre_nom,autre_nom_17
+R0686,ah je m'appelle Sami Riahi monsieur,autre,autre_nom,autre_nom_17
+R0687,je m'appelle Fares Trabelsi,autre,autre_nom,autre_nom_18
+R0688,écoutez je m'appelle Fares Trabelsi,autre,autre_nom,autre_nom_18
+R0689,Bon je m'appelle Fares Trabelsi !,autre,autre_nom,autre_nom_18
+R0690,je m'appelle Fares Trabelsi monsieur,autre,autre_nom,autre_nom_18
+R0691,je m'appelle Nour Ferchichi,autre,autre_nom,autre_nom_19
+R0692,écoutez je m'appelle Nour Ferchichi,autre,autre_nom,autre_nom_19
+R0693,ah je m'appelle Nour Ferchichi merci,autre,autre_nom,autre_nom_19
+R0694,ah je m'appelle Nour Ferchichi !,autre,autre_nom,autre_nom_19
+R0695,c'est pour Amel Ferchichi,autre,autre_nom,autre_nom_20
+R0696,Bah c'est pour Amel Ferchichi madame,autre,autre_nom,autre_nom_20
+R0697,Écoutez c'est pour Amel Ferchichi monsieur,autre,autre_nom,autre_nom_20
+R0698,Ah c'est pour Amel Ferchichi,autre,autre_nom,autre_nom_20
+R0699,c'est pour Nour Trabelsi,autre,autre_nom,autre_nom_21
+R0700,Alors c'est pour Nour Trabelsi s'il vous plaît,autre,autre_nom,autre_nom_21
+R0701,Euh c'est pour Nour Trabelsi,autre,autre_nom,autre_nom_21
+R0702,Écoutez c'est pour Nour Trabelsi !,autre,autre_nom,autre_nom_21
+R0703,c'est pour Sami Ferchichi,autre,autre_nom,autre_nom_22
+R0704,ah c'est pour Sami Ferchichi.,autre,autre_nom,autre_nom_22
+R0705,Hmm c'est pour Sami Ferchichi merci,autre,autre_nom,autre_nom_22
+R0706,hmm c'est pour Sami Ferchichi s'il vous plaît,autre,autre_nom,autre_nom_22
+R0707,c'est pour Ines Ferchichi,autre,autre_nom,autre_nom_23
+R0708,écoutez c'est pour Ines Ferchichi madame,autre,autre_nom,autre_nom_23
+R0709,ah c'est pour Ines Ferchichi !,autre,autre_nom,autre_nom_23
+R0710,Alors c'est pour Ines Ferchichi,autre,autre_nom,autre_nom_23
+R0711,22 345 678,autre,autre_nombre,autre_nombre_00
+R0712,Bah 22 345 678,autre,autre_nombre,autre_nombre_00
+R0713,bon 22 345 678 monsieur,autre,autre_nombre,autre_nombre_00
+R0714,hmm 22 345 678 merci,autre,autre_nombre,autre_nombre_00
+R0715,45 ans,autre,autre_nombre,autre_nombre_01
+R0716,45 ans s'il vous plaît,autre,autre_nombre,autre_nombre_01
+R0717,Bah 45 ans !,autre,autre_nombre,autre_nombre_01
+R0718,Euh 45 ans s'il vous plaît,autre,autre_nombre,autre_nombre_01
+R0719,mon numéro c'est le 98 765 432,autre,autre_nombre,autre_nombre_02
+R0720,Hmm mon numéro c'est le 98 765 432 merci,autre,autre_nombre,autre_nombre_02
+R0721,écoutez mon numéro c'est le 98 765 432.,autre,autre_nombre,autre_nombre_02
+R0722,Mon numéro c'est le 98 765 432 madame,autre,autre_nombre,autre_nombre_02
+R0723,il a 7 ans,autre,autre_nombre,autre_nombre_03
+R0724,Ah il a 7 ans s'il vous plaît,autre,autre_nombre,autre_nombre_03
+R0725,Écoutez il a 7 ans madame,autre,autre_nombre,autre_nombre_03
+R0726,écoutez il a 7 ans madame,autre,autre_nombre,autre_nombre_03
+R0727,trente-deux ans,autre,autre_nombre,autre_nombre_04
+R0728,Bah trente-deux ans.,autre,autre_nombre,autre_nombre_04
+R0729,Euh trente-deux ans merci,autre,autre_nombre,autre_nombre_04
+R0730,bah trente-deux ans,autre,autre_nombre,autre_nombre_04
+R0731,le 50 600 700,autre,autre_nombre,autre_nombre_05
+R0732,Hmm le 50 600 700 madame,autre,autre_nombre,autre_nombre_05
+R0733,euh le 50 600 700 s'il vous plaît,autre,autre_nombre,autre_nombre_05
+R0734,Écoutez le 50 600 700 monsieur,autre,autre_nombre,autre_nombre_05
+R0735,elle a 80 ans,autre,autre_nombre,autre_nombre_06
+R0736,Alors elle a 80 ans monsieur,autre,autre_nombre,autre_nombre_06
+R0737,bon elle a 80 ans,autre,autre_nombre,autre_nombre_06
+R0738,alors elle a 80 ans.,autre,autre_nombre,autre_nombre_06
+R0739,20 202 020,autre,autre_nombre,autre_nombre_07
+R0740,20 202 020 !,autre,autre_nombre,autre_nombre_07
+R0741,hmm 20 202 020 merci,autre,autre_nombre,autre_nombre_07
+R0742,alors 20 202 020 s'il vous plaît,autre,autre_nombre,autre_nombre_07
+R0743,le premier,autre,autre_choix,autre_choix_00
+R0744,Euh le premier !,autre,autre_choix,autre_choix_00
+R0745,Bah le premier s'il vous plaît,autre,autre_choix,autre_choix_00
+R0746,ah le premier monsieur,autre,autre_choix,autre_choix_00
+R0747,le deuxième,autre,autre_choix,autre_choix_01
+R0748,alors le deuxième !,autre,autre_choix,autre_choix_01
+R0749,bah le deuxième merci,autre,autre_choix,autre_choix_01
+R0750,hmm le deuxième.,autre,autre_choix,autre_choix_01
+R0751,le troisième,autre,autre_choix,autre_choix_02
+R0752,alors le troisième monsieur,autre,autre_choix,autre_choix_02
+R0753,Le troisième monsieur,autre,autre_choix,autre_choix_02
+R0754,celui de mardi,autre,autre_choix,autre_choix_03
+R0755,Alors celui de mardi !,autre,autre_choix,autre_choix_03
+R0756,Hmm celui de mardi madame,autre,autre_choix,autre_choix_03
+R0757,Écoutez celui de mardi monsieur,autre,autre_choix,autre_choix_03
+R0758,mardi à 10 heures,autre,autre_choix,autre_choix_04
+R0759,bon mardi à 10 heures madame,autre,autre_choix,autre_choix_04
+R0760,écoutez mardi à 10 heures.,autre,autre_choix,autre_choix_04
+R0761,euh mardi à 10 heures s'il vous plaît,autre,autre_choix,autre_choix_04
+R0762,plutôt jeudi matin,autre,autre_choix,autre_choix_05
+R0763,alors plutôt jeudi matin.,autre,autre_choix,autre_choix_05
+R0764,hmm plutôt jeudi matin monsieur,autre,autre_choix,autre_choix_05
+R0765,plutôt jeudi matin monsieur,autre,autre_choix,autre_choix_05
+R0766,le plus tôt possible,autre,autre_choix,autre_choix_06
+R0767,euh le plus tôt possible,autre,autre_choix,autre_choix_06
+R0768,Écoutez le plus tôt possible madame,autre,autre_choix,autre_choix_06
+R0769,ah le plus tôt possible s'il vous plaît,autre,autre_choix,autre_choix_06
+R0770,vous avez l'après-midi ?,autre,autre_choix,autre_choix_07
+R0771,bah vous avez l'après-midi ? madame,autre,autre_choix,autre_choix_07
+R0772,Écoutez vous avez l'après-midi ? merci,autre,autre_choix,autre_choix_07
+R0773,Ah vous avez l'après-midi ? !,autre,autre_choix,autre_choix_07
+R0774,la semaine prochaine,autre,autre_choix,autre_choix_08
+R0775,La semaine prochaine.,autre,autre_choix,autre_choix_08
+R0776,Bah la semaine prochaine merci,autre,autre_choix,autre_choix_08
+R0777,alors la semaine prochaine !,autre,autre_choix,autre_choix_08
+R0778,vendredi,autre,autre_choix,autre_choix_09
+R0779,hmm vendredi madame,autre,autre_choix,autre_choix_09
+R0780,Hmm vendredi merci,autre,autre_choix,autre_choix_09
+R0781,hmm vendredi s'il vous plaît,autre,autre_choix,autre_choix_09
+R0782,le dernier,autre,autre_choix,autre_choix_10
+R0783,Hmm le dernier.,autre,autre_choix,autre_choix_10
+R0784,Écoutez le dernier merci,autre,autre_choix,autre_choix_10
+R0785,Euh le dernier,autre,autre_choix,autre_choix_10
+R0786,à 15 heures,autre,autre_choix,autre_choix_11
+R0787,ah à 15 heures monsieur,autre,autre_choix,autre_choix_11
+R0788,bon à 15 heures monsieur,autre,autre_choix,autre_choix_11
+R0789,hmm à 15 heures s'il vous plaît,autre,autre_choix,autre_choix_11
+R0790,c'est combien ?,autre,autre_question,autre_question_00
+R0791,Bon c'est combien ? monsieur,autre,autre_question,autre_question_00
+R0792,bah c'est combien ? merci,autre,autre_question,autre_question_00
+R0793,Bah c'est combien ?,autre,autre_question,autre_question_00
+R0794,vous êtes où exactement ?,autre,autre_question,autre_question_01
+R0795,Ah vous êtes où exactement ? s'il vous plaît,autre,autre_question,autre_question_01
+R0796,bon vous êtes où exactement ?.,autre,autre_question,autre_question_01
+R0797,Vous êtes où exactement ?,autre,autre_question,autre_question_01
+R0798,c'est remboursé ?,autre,autre_question,autre_question_02
+R0799,bah c'est remboursé ? !,autre,autre_question,autre_question_02
+R0800,Euh c'est remboursé ? merci,autre,autre_question,autre_question_02
+R0801,Écoutez c'est remboursé ? madame,autre,autre_question,autre_question_02
+R0802,ça dure combien de temps ?,autre,autre_question,autre_question_03
+R0803,Ah ça dure combien de temps ? !,autre,autre_question,autre_question_03
+R0804,ça dure combien de temps ? s'il vous plaît,autre,autre_question,autre_question_03
+R0805,Hmm ça dure combien de temps ? s'il vous plaît,autre,autre_question,autre_question_03
+R0806,je dois venir à jeun ?,autre,autre_question,autre_question_04
+R0807,Ah je dois venir à jeun ? s'il vous plaît,autre,autre_question,autre_question_04
+R0808,écoutez je dois venir à jeun ? monsieur,autre,autre_question,autre_question_04
+R0809,euh je dois venir à jeun ?.,autre,autre_question,autre_question_04
+R0810,répétez s'il vous plaît,autre,autre_question,autre_question_05
+R0811,ah répétez s'il vous plaît !,autre,autre_question,autre_question_05
+R0812,hmm répétez s'il vous plaît s'il vous plaît,autre,autre_question,autre_question_05
+R0813,alors répétez s'il vous plaît.,autre,autre_question,autre_question_05
+R0814,pardon ?,autre,autre_question,autre_question_06
+R0815,Ah pardon ? s'il vous plaît,autre,autre_question,autre_question_06
+R0816,pardon ?.,autre,autre_question,autre_question_06
+R0817,Bah pardon ? s'il vous plaît,autre,autre_question,autre_question_06
+R0818,vous pouvez répéter ?,autre,autre_question,autre_question_07
+R0819,alors vous pouvez répéter ? !,autre,autre_question,autre_question_07
+R0820,Hmm vous pouvez répéter ?.,autre,autre_question,autre_question_07
+R0821,Écoutez vous pouvez répéter ? s'il vous plaît,autre,autre_question,autre_question_07
+R0822,comment ?,autre,autre_question,autre_question_08
+R0823,bah comment ? madame,autre,autre_question,autre_question_08
+R0824,Bah comment ? monsieur,autre,autre_question,autre_question_08
+R0825,Hmm comment ? madame,autre,autre_question,autre_question_08
+R0826,quoi ?,autre,autre_question,autre_question_09
+R0827,Ah quoi ? s'il vous plaît,autre,autre_question,autre_question_09
+R0828,Quoi ? s'il vous plaît,autre,autre_question,autre_question_09
+R0829,Bon quoi ? madame,autre,autre_question,autre_question_09
+R0830,c'est quel médecin ?,autre,autre_question,autre_question_10
+R0831,bah c'est quel médecin ?.,autre,autre_question,autre_question_10
+R0832,ah c'est quel médecin ?.,autre,autre_question,autre_question_10
+R0833,bon c'est quel médecin ?,autre,autre_question,autre_question_10
+R0834,il faut une ordonnance ?,autre,autre_question,autre_question_11
+R0835,Euh il faut une ordonnance ?.,autre,autre_question,autre_question_11
+R0836,Hmm il faut une ordonnance ? merci,autre,autre_question,autre_question_11
+R0837,bon il faut une ordonnance ? merci,autre,autre_question,autre_question_11
+R0838,vous fermez à quelle heure ?,autre,autre_question,autre_question_12
+R0839,bah vous fermez à quelle heure ? monsieur,autre,autre_question,autre_question_12
+R0840,Vous fermez à quelle heure ? madame,autre,autre_question,autre_question_12
+R0841,Bon vous fermez à quelle heure ? s'il vous plaît,autre,autre_question,autre_question_12
+R0842,c'est à quel étage ?,autre,autre_question,autre_question_13
+R0843,Bah c'est à quel étage ? s'il vous plaît,autre,autre_question,autre_question_13
+R0844,alors c'est à quel étage ? merci,autre,autre_question,autre_question_13
+R0845,Hmm c'est à quel étage ? s'il vous plaît,autre,autre_question,autre_question_13
+R0846,une échographie,autre,autre_demande,autre_demande_00
+R0847,Écoutez une échographie s'il vous plaît,autre,autre_demande,autre_demande_00
+R0848,bon une échographie !,autre,autre_demande,autre_demande_00
+R0849,bon une échographie madame,autre,autre_demande,autre_demande_00
+R0850,c'est pour une prise de sang,autre,autre_demande,autre_demande_01
+R0851,Hmm c'est pour une prise de sang merci,autre,autre_demande,autre_demande_01
+R0852,Écoutez c'est pour une prise de sang !,autre,autre_demande,autre_demande_01
+R0853,ah c'est pour une prise de sang merci,autre,autre_demande,autre_demande_01
+R0854,en fait je voudrais changer de médecin,autre,autre_demande,autre_demande_02
+R0855,Alors en fait je voudrais changer de médecin !,autre,autre_demande,autre_demande_02
+R0856,euh en fait je voudrais changer de médecin !,autre,autre_demande,autre_demande_02
+R0857,Écoutez en fait je voudrais changer de médecin madame,autre,autre_demande,autre_demande_02
+R0858,CNAM,autre,autre_demande,autre_demande_03
+R0859,bon CNAM monsieur,autre,autre_demande,autre_demande_03
+R0860,Écoutez CNAM.,autre,autre_demande,autre_demande_03
+R0861,Bon CNAM.,autre,autre_demande,autre_demande_03
+R0862,assurance privée,autre,autre_demande,autre_demande_04
+R0863,Bon assurance privée madame,autre,autre_demande,autre_demande_04
+R0864,Euh assurance privée merci,autre,autre_demande,autre_demande_04
+R0865,bah assurance privée,autre,autre_demande,autre_demande_04
+R0866,je paie moi-même,autre,autre_demande,autre_demande_05
+R0867,alors je paie moi-même,autre,autre_demande,autre_demande_05
+R0868,alors je paie moi-même merci,autre,autre_demande,autre_demande_05
+R0869,bah je paie moi-même merci,autre,autre_demande,autre_demande_05
+R0870,je voudrais aussi un rendez-vous pour ma fille,autre,autre_demande,autre_demande_06
+R0871,Écoutez je voudrais aussi un rendez-vous pour ma fille !,autre,autre_demande,autre_demande_06
+R0872,Je voudrais aussi un rendez-vous pour ma fille monsieur,autre,autre_demande,autre_demande_06
+R0873,bon je voudrais aussi un rendez-vous pour ma fille s'il vous plaît,autre,autre_demande,autre_demande_06
+R0874,c'est pour un vaccin,autre,autre_demande,autre_demande_07
+R0875,C'est pour un vaccin.,autre,autre_demande,autre_demande_07
+R0876,alors c'est pour un vaccin,autre,autre_demande,autre_demande_07
+R0877,Ah c'est pour un vaccin monsieur,autre,autre_demande,autre_demande_07
+R0878,avec le docteur Ben Ali,autre,autre_demande,autre_demande_08
+R0879,Écoutez avec le docteur Ben Ali,autre,autre_demande,autre_demande_08
+R0880,Euh avec le docteur Ben Ali !,autre,autre_demande,autre_demande_08
+R0881,bah avec le docteur Ben Ali.,autre,autre_demande,autre_demande_08
+R0882,une consultation de cardiologie,autre,autre_demande,autre_demande_09
+R0883,Bah une consultation de cardiologie !,autre,autre_demande,autre_demande_09
+R0884,Euh une consultation de cardiologie !,autre,autre_demande,autre_demande_09
+R0885,Bah une consultation de cardiologie madame,autre,autre_demande,autre_demande_09
+R0886,c'est pour ma grand-mère,autre,autre_proche,autre_proche_00
+R0887,alors c'est pour ma grand-mère,autre,autre_proche,autre_proche_00
+R0888,écoutez c'est pour ma grand-mère s'il vous plaît,autre,autre_proche,autre_proche_00
+R0889,bon c'est pour ma grand-mère.,autre,autre_proche,autre_proche_00
+R0890,c'est pour mon mari Sami,autre,autre_proche,autre_proche_01
+R0891,Ah c'est pour mon mari Sami monsieur,autre,autre_proche,autre_proche_01
+R0892,Hmm c'est pour mon mari Sami,autre,autre_proche,autre_proche_01
+R0893,euh c'est pour mon mari Sami.,autre,autre_proche,autre_proche_01
+R0894,c'est ma fille qui a besoin du rendez-vous,autre,autre_proche,autre_proche_02
+R0895,bah c'est ma fille qui a besoin du rendez-vous !,autre,autre_proche,autre_proche_02
+R0896,C'est ma fille qui a besoin du rendez-vous !,autre,autre_proche,autre_proche_02
+R0897,Bah c'est ma fille qui a besoin du rendez-vous monsieur,autre,autre_proche,autre_proche_02
+R0898,c'est pour mon petit frère,autre,autre_proche,autre_proche_03
+R0899,hmm c'est pour mon petit frère !,autre,autre_proche,autre_proche_03
+R0900,c'est pour mon petit frère !,autre,autre_proche,autre_proche_03
+R0901,bon c'est pour mon petit frère,autre,autre_proche,autre_proche_03
+R0902,le rendez-vous est pour ma femme,autre,autre_proche,autre_proche_04
+R0903,Bah le rendez-vous est pour ma femme !,autre,autre_proche,autre_proche_04
+R0904,Écoutez le rendez-vous est pour ma femme madame,autre,autre_proche,autre_proche_04
+R0905,écoutez le rendez-vous est pour ma femme !,autre,autre_proche,autre_proche_04
+R0906,c'est mon père qui est malade,autre,autre_proche,autre_proche_05
+R0907,Bon c'est mon père qui est malade.,autre,autre_proche,autre_proche_05
+R0908,bah c'est mon père qui est malade madame,autre,autre_proche,autre_proche_05
+R0909,hmm c'est mon père qui est malade merci,autre,autre_proche,autre_proche_05
+R0910,c'est pour mes deux enfants,autre,autre_proche,autre_proche_06
+R0911,bah c'est pour mes deux enfants monsieur,autre,autre_proche,autre_proche_06
+R0912,Bon c'est pour mes deux enfants monsieur,autre,autre_proche,autre_proche_06
+R0913,Euh c'est pour mes deux enfants s'il vous plaît,autre,autre_proche,autre_proche_06
+R0914,c'est mon mari qui s'occupe de ça,incertain,incertain_proche,incertain_proche_00
+R0915,hmm c'est mon mari qui s'occupe de ça,incertain,incertain_proche,incertain_proche_00
+R0916,euh c'est mon mari qui s'occupe de ça,incertain,incertain_proche,incertain_proche_00
+R0917,bon c'est mon mari qui s'occupe de ça s'il vous plaît,incertain,incertain_proche,incertain_proche_00
+R0918,il faudrait demander à ma fille,incertain,incertain_proche,incertain_proche_01
+R0919,alors il faudrait demander à ma fille !,incertain,incertain_proche,incertain_proche_01
+R0920,bah il faudrait demander à ma fille,incertain,incertain_proche,incertain_proche_01
+R0921,Bah il faudrait demander à ma fille monsieur,incertain,incertain_proche,incertain_proche_01
+R0922,c'est ma femme qui gère les papiers,incertain,incertain_proche,incertain_proche_02
+R0923,Alors c'est ma femme qui gère les papiers s'il vous plaît,incertain,incertain_proche,incertain_proche_02
+R0924,C'est ma femme qui gère les papiers s'il vous plaît,incertain,incertain_proche,incertain_proche_02
+R0925,Écoutez c'est ma femme qui gère les papiers madame,incertain,incertain_proche,incertain_proche_02
+R0926,mon fils saura mieux que moi,incertain,incertain_proche,incertain_proche_03
+R0927,Écoutez mon fils saura mieux que moi monsieur,incertain,incertain_proche,incertain_proche_03
+R0928,Bon mon fils saura mieux que moi s'il vous plaît,incertain,incertain_proche,incertain_proche_03
+R0929,ah mon fils saura mieux que moi !,incertain,incertain_proche,incertain_proche_03
+R0930,je dois demander à mon père,incertain,incertain_proche,incertain_proche_04
+R0931,Bah je dois demander à mon père,incertain,incertain_proche,incertain_proche_04
+R0932,Alors je dois demander à mon père monsieur,incertain,incertain_proche,incertain_proche_04
+R0933,ah je dois demander à mon père !,incertain,incertain_proche,incertain_proche_04
+R0934,je n'ai pas bien compris,autre,autre_audition,autre_audition_00
+R0935,ah je n'ai pas bien compris merci,autre,autre_audition,autre_audition_00
+R0936,Ah je n'ai pas bien compris merci,autre,autre_audition,autre_audition_00
+R0937,alors je n'ai pas bien compris madame,autre,autre_audition,autre_audition_00
+R0938,parlez plus fort,autre,autre_audition,autre_audition_01
+R0939,euh parlez plus fort.,autre,autre_audition,autre_audition_01
+R0940,Ah parlez plus fort s'il vous plaît,autre,autre_audition,autre_audition_01
+R0941,Bon parlez plus fort monsieur,autre,autre_audition,autre_audition_01
+R0942,ça coupe,autre,autre_audition,autre_audition_02
+R0943,Ça coupe !,autre,autre_audition,autre_audition_02
+R0944,Ah ça coupe s'il vous plaît,autre,autre_audition,autre_audition_02
+R0945,Bon ça coupe.,autre,autre_audition,autre_audition_02
+R0946,je ne vous entends pas bien,autre,autre_audition,autre_audition_03
+R0947,Alors je ne vous entends pas bien !,autre,autre_audition,autre_audition_03
+R0948,euh je ne vous entends pas bien,autre,autre_audition,autre_audition_03
+R0949,ah je ne vous entends pas bien s'il vous plaît,autre,autre_audition,autre_audition_03
+R0950,vous avez dit quoi ?,autre,autre_audition,autre_audition_04
+R0951,Vous avez dit quoi ?.,autre,autre_audition,autre_audition_04
+R0952,Euh vous avez dit quoi ? s'il vous plaît,autre,autre_audition,autre_audition_04
+R0953,vous avez dit quoi ?.,autre,autre_audition,autre_audition_04
+R0954,la ligne est mauvaise,autre,autre_audition,autre_audition_05
+R0955,Ah la ligne est mauvaise merci,autre,autre_audition,autre_audition_05
+R0956,bon la ligne est mauvaise monsieur,autre,autre_audition,autre_audition_05
+R0957,la ligne est mauvaise.,autre,autre_audition,autre_audition_05
+R0958,pouvez-vous parler plus lentement ?,autre,autre_audition,autre_audition_06
+R0959,écoutez pouvez-vous parler plus lentement ?.,autre,autre_audition,autre_audition_06
+R0960,hmm pouvez-vous parler plus lentement ? s'il vous plaît,autre,autre_audition,autre_audition_06
+R0961,Hmm pouvez-vous parler plus lentement ?.,autre,autre_audition,autre_audition_06
+R0962,j'ai besoin d'un autre rendez-vous aussi,autre,autre_en_plus,autre_en_plus_00
+R0963,alors j'ai besoin d'un autre rendez-vous aussi madame,autre,autre_en_plus,autre_en_plus_00
+R0964,Ah j'ai besoin d'un autre rendez-vous aussi !,autre,autre_en_plus,autre_en_plus_00
+R0965,bah j'ai besoin d'un autre rendez-vous aussi,autre,autre_en_plus,autre_en_plus_00
+R0966,est-ce que ma sœur peut venir avec moi ?,autre,autre_en_plus,autre_en_plus_01
+R0967,ah est-ce que ma sœur peut venir avec moi ? monsieur,autre,autre_en_plus,autre_en_plus_01
+R0968,Ah est-ce que ma sœur peut venir avec moi ? merci,autre,autre_en_plus,autre_en_plus_01
+R0969,ah est-ce que ma sœur peut venir avec moi ?.,autre,autre_en_plus,autre_en_plus_01
+R0970,je voudrais en profiter pour un bilan sanguin,autre,autre_en_plus,autre_en_plus_02
+R0971,bah je voudrais en profiter pour un bilan sanguin.,autre,autre_en_plus,autre_en_plus_02
+R0972,écoutez je voudrais en profiter pour un bilan sanguin monsieur,autre,autre_en_plus,autre_en_plus_02
+R0973,bah je voudrais en profiter pour un bilan sanguin,autre,autre_en_plus,autre_en_plus_02
+R0974,"et le vaccin de mon fils, c'est possible ?",autre,autre_en_plus,autre_en_plus_03
+R0975,"ah et le vaccin de mon fils, c'est possible ? s'il vous plaît",autre,autre_en_plus,autre_en_plus_03
+R0976,"Ah et le vaccin de mon fils, c'est possible ?.",autre,autre_en_plus,autre_en_plus_03
+R0977,"Hmm et le vaccin de mon fils, c'est possible ? madame",autre,autre_en_plus,autre_en_plus_03
+R0978,vous faites aussi les radios ?,autre,autre_en_plus,autre_en_plus_04
+R0979,Bah vous faites aussi les radios ? monsieur,autre,autre_en_plus,autre_en_plus_04
+R0980,Bon vous faites aussi les radios ?,autre,autre_en_plus,autre_en_plus_04
+R0981,Vous faites aussi les radios ? monsieur,autre,autre_en_plus,autre_en_plus_04
+R0982,le troisième si c'est possible,autre,autre_en_plus,autre_en_plus_05
+R0983,Bon le troisième si c'est possible merci,autre,autre_en_plus,autre_en_plus_05
+R0984,hmm le troisième si c'est possible !,autre,autre_en_plus,autre_en_plus_05
+R0985,le troisième si c'est possible.,autre,autre_en_plus,autre_en_plus_05
+R0986,le premier ça ira,autre,autre_en_plus,autre_en_plus_06
+R0987,euh le premier ça ira madame,autre,autre_en_plus,autre_en_plus_06
+R0988,bah le premier ça ira.,autre,autre_en_plus,autre_en_plus_06
+R0989,bon le premier ça ira merci,autre,autre_en_plus,autre_en_plus_06
+R0990,euh,autre,autre_attente,autre_attente_00
+R0991,Hmm euh monsieur,autre,autre_attente,autre_attente_00
+R0992,bah euh s'il vous plaît,autre,autre_attente,autre_attente_00
+R0993,Écoutez euh !,autre,autre_attente,autre_attente_00
+R0994,attendez,autre,autre_attente,autre_attente_01
+R0995,Bah attendez merci,autre,autre_attente,autre_attente_01
+R0996,bah attendez monsieur,autre,autre_attente,autre_attente_01
+R0997,Bon attendez !,autre,autre_attente,autre_attente_01
+R0998,un instant,autre,autre_attente,autre_attente_02
+R0999,un instant s'il vous plaît,autre,autre_attente,autre_attente_02
+R1000,Alors un instant,autre,autre_attente,autre_attente_02
+R1001,Ah un instant !,autre,autre_attente,autre_attente_02
+R1002,allô ?,autre,autre_attente,autre_attente_03
+R1003,Hmm allô ?.,autre,autre_attente,autre_attente_03
+R1004,bon allô ? merci,autre,autre_attente,autre_attente_03
+R1005,hmm allô ? !,autre,autre_attente,autre_attente_03
+R1006,vous m'entendez ?,autre,autre_attente,autre_attente_04
+R1007,bah vous m'entendez ? madame,autre,autre_attente,autre_attente_04
+R1008,Bah vous m'entendez ? merci,autre,autre_attente,autre_attente_04
+R1009,Hmm vous m'entendez ?.,autre,autre_attente,autre_attente_04
+R1010,une seconde,autre,autre_attente,autre_attente_05
+R1011,bah une seconde.,autre,autre_attente,autre_attente_05
+R1012,Une seconde s'il vous plaît,autre,autre_attente,autre_attente_05
+R1013,euh une seconde monsieur,autre,autre_attente,autre_attente_05
+R1014,je cherche ma carte,autre,autre_attente,autre_attente_06
+R1015,Je cherche ma carte merci,autre,autre_attente,autre_attente_06
+R1016,bon je cherche ma carte,autre,autre_attente,autre_attente_06
+R1017,je cherche ma carte.,autre,autre_attente,autre_attente_06
+R1018,hmm,autre,autre_attente,autre_attente_07
+R1019,hmm hmm,autre,autre_attente,autre_attente_07
+R1020,Bah hmm madame,autre,autre_attente,autre_attente_07
+R1021,hmm s'il vous plaît,autre,autre_attente,autre_attente_07
+R1022,laissez-moi regarder,autre,autre_attente,autre_attente_08
+R1023,écoutez laissez-moi regarder s'il vous plaît,autre,autre_attente,autre_attente_08
+R1024,laissez-moi regarder s'il vous plaît,autre,autre_attente,autre_attente_08
+R1025,ah laissez-moi regarder monsieur,autre,autre_attente,autre_attente_08

@@ -8,7 +8,8 @@
     ⑤ la phase en cours avance
 
 Premier tour : le Routeur des étapes 4–6 (urgence, frustration, qualification, FAQ, Bot), SANS LLM.
-Tours suivants : les RÈGLES d'abord ; si elles n'ont pas compris ce que la phase attend, UN appel
+Tours suivants : les RÈGLES d'abord ; après une question FERMÉE, le classifieur de réponses (modèle 3,
+reponses.py : oui · non · incertain · autre) ; si rien n'a compris ce que la phase attend, UN appel
 LLM (llm.py), sortie JSON ; tout ce qu'il renvoie est revalidé :
     - prestation : acceptée seulement si elle est parmi les candidats du GAZETTEER ;
     - chaque entité doit être ANCRÉE dans la phrase ou attendue à cette phase (un LLM local
@@ -24,11 +25,14 @@ LLM (llm.py), sortie JSON ; tout ce qu'il renvoie est revalidé :
 Phases (nouveau rendez-vous) :
     prestation   le Bot a hésité : le patient précise (LLM limité aux candidats du gazetteer)
     confirmer_mg le Bot propose la médecine générale (symptômes) : oui → MG-01
-    infos        nom → âge → téléphone → déjà venu ? → prise en charge (plusieurs à la fois possible)
+    infos        nom → téléphone → âge → déjà venu ? → prise en charge (plusieurs à la fois possible)
+    dossier      nom + téléphone connus du fichier patients : « S'agit-il bien de ce patient ? »
+                 oui → âge et « déjà venu » repris de la fiche (questions sautées) ; non → on continue
     securite     4 questions FIXES avant certains actes ; toute réponse « oui » → humain
     creneau      3 créneaux de l'agenda ; le patient choisit (ou en demande d'autres)
     confirmation récapitulatif → « oui » → réservation SQLite → consignes de préparation
-Rendez-vous existant : rdv_tel (numéro) → rdv_action (reporter / annuler) → creneau / confirmation.
+Rendez-vous existant : rdv_tel (numéro) → [rdv_choix si plusieurs rendez-vous à ce numéro] →
+rdv_action (reporter / annuler ; question sautée si le patient l'a déjà dit) → creneau / confirmation.
 
 Frustration pendant le dialogue. Le détecteur v2 a été entraîné sur des PREMIÈRES phrases ; sur
 des réponses de dialogue il se trompe souvent (« non » 0,79 ; « la deuxième » 0,93 ; « euh »,
@@ -47,17 +51,20 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
+from rapidfuzz import fuzz
 
 from .agenda import Agenda, Creneau
 from .bot import PRESTATION_MG, Bot
 from .escalade import FicheTransfert, fiche
+from .faq import objet_question, type_question
 from .garde import MSG_HORS_PERIMETRE, contient_avis_medical
 from .journal import Journal
 from .langue import MSG_FRANCAIS, MSG_TRANSFERT_LANGUE, est_dialecte
-from .llm import _MOTS_COURANTS, LLMRegles, ResultatLLM, creer_llm
+from .llm import _MOTS_COURANTS, _ORDINAUX, LLMRegles, ResultatLLM, creer_llm
 from .medecins import MedecinDemande, sans_medecin, trouver_medecin
 from .qualification import qualifier
 from .frustration import regle_frustration
+from .reponses import comprendre_reponse
 from .routage import MSG_FRUSTRATION, Routeur
 from .texte import normaliser
 from .urgence import detecter_urgence
@@ -65,7 +72,9 @@ from .urgence import detecter_urgence
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = ROOT / "data" / "catalogue" / "catalogue.csv"
 
-CHAMPS = ["nom", "age", "telephone", "nouveau_patient", "prise_en_charge"]
+# Le téléphone juste après le nom : nom + numéro suffisent pour retrouver la fiche du patient
+# (fichier patients) AVANT de poser les questions dont elle contient déjà la réponse (âge, déjà venu).
+CHAMPS = ["nom", "telephone", "age", "nouveau_patient", "prise_en_charge"]
 QUESTIONS = {
     "nom": "Quel est le nom et le prénom du patient ?",
     "age": "Quel âge a le patient ?",
@@ -83,6 +92,11 @@ QUESTIONS_SECURITE = [
     ("allergie", "Avez-vous une allergie connue, par exemple à un produit de contraste ?"),
     ("anticoagulant", "Prenez-vous un traitement anticoagulant ?"),
 ]
+MSG_SECURITE_DOUTE = ("Merci. Dans le doute, un membre de l'équipe doit vérifier ce point avec vous "
+                      "avant de fixer le rendez-vous. Je vous transfère.")
+# Phases où l'agent vient de poser une question fermée (oui / non) : le modèle 3 y est consulté.
+# « creneau » : seul un « non » du modèle y sert (« aucun ne m'arrange » → autres dates).
+PHASES_FERMEES = ("confirmer_mg", "securite", "confirmation", "annulation", "dossier", "creneau")
 MSG_SECURITE_OUI = ("Merci. Pour cet examen, un membre de l'équipe doit vérifier ce point avec vous "
                     "avant de fixer le rendez-vous. Je vous transfère.")
 MSG_HUMAIN = "Très bien, je vous mets en relation avec un membre de l'équipe."
@@ -103,6 +117,11 @@ _ATTENTE_POLIE = re.compile(r"^\s*(?:(?:attendez|attends|attendez moi|un instant
 def _sans_attente_polie(texte: str) -> str:
     """La phrase sans son « attendez / un instant » poli du début (voir _ATTENTE_POLIE)."""
     return _ATTENTE_POLIE.sub("", texte or "")              # questions reposées avant de passer la main
+
+
+# Accusé de réception en tête d'un message (« Très bien : IRM du genou. », « Merci. ») : une phrase
+# entière qui commence par l'un de ces mots, retirée quand la question est reposée.
+_SANS_ACCUSE = re.compile(r"^(?:(?:Très bien|D'accord|Merci|Pas de souci)[^.?]*\.\s*)+")
 
 
 @dataclass
@@ -128,6 +147,12 @@ class Etat:
     creneaux: list[Creneau] = field(default_factory=list)
     creneau: Creneau | None = None
     rdv_existant: object = None
+    rdvs_trouves: list = field(default_factory=list)   # tous les rendez-vous à venir de ce numéro
+    action_voulue: str | None = None   # « annuler » / « reporter » déjà dit par le patient
+    fiche_patient: object = None       # fiche du fichier patients proposée au patient (agenda.Patient)
+    fiche_verifiee: bool = False       # la recherche de fiche n'est faite qu'une fois par appel
+    sujet: str | None = None           # objet de la conversation (« examen sang ») pour la FAQ
+    derniere_question: str = ""        # dernière question posée, reposée après une réponse de la FAQ
     rdv: object = None
     essais: dict = field(default_factory=dict)
     clarifications: int = 0
@@ -141,10 +166,18 @@ class Agent:
     """Ressources PARTAGÉES par tous les appels : routeur, Bot, LLM, agenda, catalogue."""
 
     def __init__(self, routeur: Routeur | None = None, llm=None, agenda: Agenda | None = None,
-                 journaux: Path | None = None):
+                 journaux: Path | None = None, reponses="auto"):
         """journaux : dossier des journaux anonymisés (journal.py) ; None = rien sur le disque
-        (tests, évaluations). Le démonstrateur passe journal.DOSSIER."""
+        (tests, évaluations). Le démonstrateur passe journal.DOSSIER.
+        reponses (modèle 3) : "auto" charge le classifieur de réponses s'il existe, sauf si
+        REPONSES=regles dans le .env ; None = règles seules ; ou tout classifieur texte → (classe, proba)."""
         self.journaux = journaux
+        if reponses == "auto":
+            from .config import lire
+            from .reponses import FICHIER_MODELE as MODELE_REP, ClassifieurReponses
+            reponses = (ClassifieurReponses() if MODELE_REP.exists() and lire("REPONSES", "modele") != "regles"
+                        else None)
+        self.reponses = reponses
         self.routeur = routeur or Routeur()
         self.bot: Bot = self.routeur.bot
         self.llm = llm or creer_llm()
@@ -162,6 +195,8 @@ class Agent:
         détecteur de frustration, classifieur ; et jusqu'à 90 s pour un LLM local)."""
         self.routeur.router("Bonjour, je voudrais un rendez-vous")
         self.bot.identifier("Je voudrais un rendez-vous")
+        if self.reponses is not None:
+            self.reponses("oui")                       # modèle 3 : chargé avant le 1er appel
         if self.llm.nom != "regles":
             self.llm.extraire({"phase": "infos", "champ_attendu": "age", "texte": "quarante ans",
                                "connu": {}, "prestation": None, "candidats": [], "creneaux_proposes": []})
@@ -171,6 +206,7 @@ class Conversation:
     """Un appel en cours : l'état du dialogue et la logique tour par tour."""
 
     def __init__(self, agent: Agent):
+        """Un nouvel appel : état vide, journaux vides ; les modèles et l'agenda viennent de l'agent."""
         self.a = agent                                # accès aux ressources partagées
         self.e = Etat()
         self.journal: list[dict] = []                 # mémoire de l'appel (en clair, jamais écrite)
@@ -195,6 +231,10 @@ class Conversation:
             t = self._dialogue(texte)
         if t.transfert or t.fin:
             self.e.termine = True
+        if t.action in ("question", "confirmer"):
+            # Reposée après une réponse de la FAQ, sans son accusé de réception du début
+            # (« Très bien : Glycémie à jeun. Quel est le nom… ? » → « Quel est le nom… ? »).
+            self.e.derniere_question = _SANS_ACCUSE.sub("", t.message)
         # **t.details « étale » le dict des détails dans la ligne du journal.
         self.journal.append({"patient": texte, "agent": t.message, "action": t.action,
                              "phase": self.e.phase, **t.details})
@@ -252,7 +292,11 @@ class Conversation:
     # ------------------------------------------------------------------ 1er tour : routeur, sans LLM
     def _accueil(self, texte: str) -> Tour:
         """Premier tour : le Routeur décide (urgence, frustration, FAQ, RDV existant, Bot), sans LLM."""
-        d = self.a.routeur.router(texte)
+        d = self.a.routeur.router(texte, self.e.sujet)
+        # L'objet de cette phrase (« examen sang ») devient le sujet de la conversation : une question
+        # suivante sans objet (« prix ») sera cherchée dans la FAQ avec lui.
+        if objet_question(texte):
+            self.e.sujet = objet_question(texte)
         det = {"etape": d.etape, "routeur": d.action}
         if d.action == "script_urgence":
             return Tour(d.message, "script_urgence", True, True, det | {"raison": "urgence"})
@@ -264,6 +308,8 @@ class Conversation:
             return Tour(d.message + suite, d.action, details=det)
         if d.action == "vers_agent":                       # rendez-vous existant
             self.e.branche, self.e.phase = "rdv_existant", "rdv_tel"
+            # « je voudrais annuler mon rendez-vous » : on ne reposera pas « reporter ou annuler ? »
+            self.e.action_voulue = LLMRegles().extraire({"texte": texte}).donnees["entites"]["action_rdv"]
             self.e.champ_attendu = "telephone"
             return Tour("D'accord. Pour retrouver votre rendez-vous, quel est votre numéro de téléphone ?",
                         "question", details=det)
@@ -349,7 +395,7 @@ class Conversation:
             return Tour(MSG_HORS_PERIMETRE, "transferer_humain", True, True, det | {"raison": "hors_perimetre_llm"})
 
         # Le patient a-t-il répondu quelque chose d'utile ? (sert à remettre à zéro les alertes du MLP)
-        repondu = bool(ent) or bool(d.get("prestation_id"))
+        repondu = bool(ent) or bool(d.get("prestation_id")) or bool(d.get("incertain"))
         if regle_frustration(_sans_attente_polie(texte)):
             return Tour(MSG_FRUSTRATION, "transferer_humain", True, True, det | {"raison": "frustration_lexique"})
         if self.a.routeur.frustration is not None:
@@ -363,6 +409,16 @@ class Conversation:
         # toute information valide est gardée, quelle que soit la phase (« Yasmine, 4 ans, 98 765 432 »
         # dit pendant que le Bot demande encore la prestation ne doit pas être redemandé)
         det["erreurs_validation"] = self._fusionner(ent)
+        if d.get("reponse_fermee"):
+            det["reponse_fermee"] = d["reponse_fermee"]
+        if d.get("incertain"):                         # « je ne sais pas » à une question fermée
+            return self._incertain(det)
+        # Question d'information au milieu du dialogue (« c'est combien ? » après « De quelle analyse… ? ») :
+        # la FAQ répond, puis la question en attente est reposée (la phase ne change pas).
+        if type_question(texte) is not None and not self._compris(texte, d):
+            t_faq = self._faq_en_cours(texte, det)
+            if t_faq is not None:
+                return t_faq
         accuse = self._accuse(d.get("reponse", ""), det)
         # Aiguillage par NOM : phase « infos » → méthode self._phase_infos, « creneau » → _phase_creneau…
         # getattr(self, "nom") renvoie la méthode, que l'on appelle aussitôt avec (texte, ent, d, det).
@@ -385,6 +441,7 @@ class Conversation:
         """
         entree = self._entree_llm(texte)
         regles = LLMRegles().extraire(entree)
+        self._reponse_fermee(texte, regles.donnees)
         if self.a.llm.nom == "regles" or self._compris(texte, regles.donnees):
             return regles
         r = self.a.llm.extraire(entree)
@@ -403,21 +460,102 @@ class Conversation:
         d["_rejetees"] = rejetees
         return r
 
+    def _faq_en_cours(self, texte: str, det: dict) -> Tour | None:
+        """Réponse de la FAQ à une question posée pendant le dialogue, suivie de la question en attente.
+
+        L'objet manquant (« prix » seul) est pris dans la conversation : la prestation choisie, sinon le
+        sujet de la première phrase (« examen sang »). None si la FAQ n'a pas de fiche assez proche."""
+        # Prestation choisie : son nom ET sa spécialité (« Glycémie à jeun Laboratoire d'analyses ») ; seul,
+        # « glycémie à jeun » ramenait la fiche « faut-il être à jeun ? » au lieu du tarif des analyses.
+        if self.e.prestation_id:
+            p = self.a.catalogue.loc[self.e.prestation_id]
+            ctx = f"{p.prestation} {p.specialite}"
+        else:
+            ctx = self.e.sujet
+        r = self.a.routeur.faq.repondre(texte, ctx)
+        if r.fiche is None:
+            return None
+        suite = f" Pour revenir à votre demande : {self.e.derniere_question}" if self.e.derniere_question else ""
+        return Tour(r.message + suite, "repondre_FAQ", details=det | {"faq": r.fiche.id, "score_faq": round(r.score, 3)})
+
+    def _reponse_fermee(self, texte: str, d: dict) -> None:
+        """Après une question fermée : décision hybride règles + modèle 3 (reponses.comprendre_reponse),
+        écrite dans d["entites"]["oui_non"] (ou d["incertain"]). Deux garde-fous selon la CONSÉQUENCE :
+        aux questions de sécurité, un « non » du modèle seul ne suffit pas (il ferait réserver un
+        examen à risque) ; pour une annulation (irréversible), un « oui » du modèle seul non plus."""
+        ph, champ = self.e.phase, self.e.champ_attendu
+        if ph not in PHASES_FERMEES and not (ph == "infos" and champ == "nouveau_patient"):
+            return
+        if ph in ("creneau", "confirmation") and preference_creneau(texte, self.a.agenda.maintenant()):
+            return                                    # « plutôt mardi à 10 h » : traité par la phase
+        ent = d["entites"]
+        classe = proba = None
+        if self.a.reponses is not None:
+            classe, proba = self.a.reponses(texte)
+        # Sans modèle (REPONSES=regles), seuil 1,0 : comprendre_reponse ne retient alors que les règles.
+        seuil = getattr(self.a.reponses, "seuil", 1.0)
+        rep, qui = comprendre_reponse(ent["oui_non"], classe, proba, seuil)
+        # Garde-fous : « non » du modèle seul aux questions de sécurité, « oui » du modèle seul pour annuler → refusés.
+        if qui == "modele" and ((ph == "securite" and rep == "non") or (ph == "annulation" and rep == "oui")):
+            rep, qui = None, "garde_fou"
+        if ph == "creneau" and qui == "modele" and rep != "non":
+            rep, qui = ent["oui_non"], "regles"      # aux créneaux, le modèle ne sert qu'à « non »
+        d["reponse_fermee"] = {"classe": classe, "proba": None if proba is None else round(proba, 3),
+                               "decision": rep, "source": qui}
+        ent["oui_non"] = rep if rep in ("oui", "non") else None   # « incertain » n'est pas un oui / non
+        d["incertain"] = rep == "incertain"                         # lu par _dialogue → _incertain
+        if champ == "nouveau_patient" and ph == "infos":
+            # « première fois » / « déjà venu » (mots-clés) gardent la priorité ; sinon le oui / non retenu.
+            mots = LLMRegles().extraire({"texte": texte}).donnees["entites"]["nouveau_patient"]
+            # « Êtes-vous déjà venu ? » → « non » = nouveau patient (True) ; « oui » = déjà venu (False).
+            ent["nouveau_patient"] = mots if mots is not None else (
+                None if ent["oui_non"] is None else ent["oui_non"] == "non")
+
+    def _incertain(self, det: dict) -> Tour:
+        """Le patient ne sait pas répondre à la question fermée : on choisit toujours le sens prudent."""
+        ph, det = self.e.phase, det | {"incertain": True}
+        if ph == "securite":                          # doute sur une contre-indication → humain
+            cle = QUESTIONS_SECURITE[self.e.securite_idx][0]
+            return Tour(MSG_SECURITE_DOUTE, "transferer_humain", True, True, det | {"raison": f"securite_doute_{cle}"})
+        if ph == "dossier":                           # pas sûr que ce soit lui : on ne rattache pas la fiche
+            self.e.phase, self.e.fiche_patient = "infos", None
+            return self._prochaine_question("D'accord, je prends vos informations.", det)
+        if ph == "infos":                             # « déjà venu ? » → je ne sais pas : première visite
+            self.e.patient["nouveau_patient"] = True
+            return self._prochaine_question("Pas de souci, je l'indique comme une première visite.", det)
+        # Dict de lambdas : seule la question de la phase en cours est construite (les autres pourraient
+        # échouer, ex. rdv_existant vaut None hors annulation). .get(ph) → None si la phase n'y est pas.
+        question = {
+            "confirmation": lambda: self._recapitulatif(),
+            "annulation": lambda: f"Souhaitez-vous annuler votre rendez-vous {self.e.rdv_existant.lisible()} ?",
+            "confirmer_mg": lambda: "Souhaitez-vous une consultation de médecine générale ?",
+        }.get(ph)
+        if question is None:                          # creneau : on repose la question de la phase
+            return self._reposer(ph, "Lequel préférez-vous : le premier, le deuxième ou le troisième ? "
+                                 "Vous pouvez aussi demander d'autres dates.", det)
+        return self._reposer(ph, f"Je comprends. Pour continuer, j'ai besoin d'un oui ou d'un non. {question()}", det)
+
     def _compris(self, texte: str, d: dict) -> bool:
-        """Les règles ont-elles trouvé ce que la phase attend ?"""
+        """Les règles (et le modèle 3) ont-ils trouvé ce que la phase attend ?"""
         ent, ph = d["entites"], self.e.phase
+        if d.get("incertain"):
+            return True
         if ph == "prestation":
             if self.e.option_unique and ent["oui_non"] == "oui":
                 return True
             return bool(d["prestation_id"]) or self.a.bot.identifier(texte).action == "identifier"
-        if ph in ("confirmer_mg", "securite", "confirmation", "annulation"):
+        if ph == "annulation":
+            return ent["oui_non"] is not None or ent["action_rdv"] is not None
+        if ph in ("confirmer_mg", "securite", "confirmation", "dossier"):
             return ent["oui_non"] is not None
-        if ph in ("creneau", "confirmation") and preference_creneau(texte):
+        if ph in ("creneau", "confirmation") and preference_creneau(texte, self.a.agenda.maintenant()):
             return True
         if ph == "creneau":
             return ent["choix_creneau"] is not None or ent["oui_non"] == "non" or ent["action_rdv"] == "reporter"
         if ph == "rdv_action":
             return ent["action_rdv"] is not None
+        if ph == "rdv_choix":          # le choix est lu par _choisir_rdv (dates et noms de l'agenda), sans LLM
+            return True
         return ent.get(self.e.champ_attendu) is not None   # infos, rdv_tel
 
     def _entree_llm(self, texte: str) -> dict:
@@ -457,7 +595,7 @@ class Conversation:
             elif k == "choix_creneau":
                 bon = phase == "creneau"
             elif k == "oui_non":
-                bon = (phase in ("confirmer_mg", "securite", "confirmation", "annulation", "creneau")
+                bon = (phase in ("confirmer_mg", "securite", "confirmation", "annulation", "creneau", "dossier")
                        or champ == "nouveau_patient")
             elif k == "action_rdv":
                 bon = phase in ("rdv_action", "creneau")
@@ -525,22 +663,28 @@ class Conversation:
         return self._prochaine_question(debut, det or {})
 
     def _phase_infos(self, texte, ent, d, det) -> Tour:
-        """Collecte nom → âge → téléphone → déjà venu → prise en charge, avec contrôle de l'âge."""
+        """Collecte nom → téléphone → âge → déjà venu → prise en charge, avec contrôle de l'âge."""
         erreurs = det["erreurs_validation"]
-        # faisabilité : âge compatible avec la prestation ?
-        if "age" in self.e.patient:
-            p = self.a.catalogue.loc[self.e.prestation_id]
-            a = self.e.patient["age"]
-            # pd.notna : la borne existe (case non vide dans le CSV) ; sinon pas de limite de ce côté.
-            if (pd.notna(p.age_min) and a < p.age_min) or (pd.notna(p.age_max) and a > p.age_max):
-                return Tour(f"Cette prestation ({p.prestation}) n'est pas prévue pour un patient de {a} ans. "
-                            "Je vous mets en relation avec un membre de l'équipe pour trouver la bonne "
-                            "consultation.", "transferer_humain", True, True, det | {"raison": "age"})
+        if (refus := self._age_incompatible(det)) is not None:
+            return refus
         champ = self.e.champ_attendu
         # Redemander si la valeur donnée est invalide, ou si rien d'utile n'a été dit.
         if champ in erreurs or (champ not in self.e.patient and not ent):
             return self._reposer(champ, REDEMANDES.get(champ, QUESTIONS[champ]), det)
         return self._prochaine_question("", det)
+
+    def _age_incompatible(self, det: dict) -> Tour | None:
+        """Faisabilité : transfert si l'âge connu est hors des bornes de la prestation, sinon None."""
+        if "age" not in self.e.patient:
+            return None
+        p = self.a.catalogue.loc[self.e.prestation_id]
+        a = self.e.patient["age"]
+        # pd.notna : la borne existe (case non vide dans le CSV) ; sinon pas de limite de ce côté.
+        if (pd.notna(p.age_min) and a < p.age_min) or (pd.notna(p.age_max) and a > p.age_max):
+            return Tour(f"Cette prestation ({p.prestation}) n'est pas prévue pour un patient de {a} ans. "
+                        "Je vous mets en relation avec un membre de l'équipe pour trouver la bonne "
+                        "consultation.", "transferer_humain", True, True, det | {"raison": "age"})
+        return None
 
     def _fusionner(self, ent: dict) -> list[str]:
         """Ajoute les entités VALIDES au dossier ; renvoie les champs invalides."""
@@ -578,7 +722,17 @@ class Conversation:
     def _prochaine_question(self, debut: str, det: dict) -> Tour:
         """Pose la question du 1er champ manquant ; sinon questions de sécurité ou créneaux."""
         # next(…, None) : le premier champ de CHAMPS absent du dossier, ou None s'il ne manque rien.
-        manquant = next((c for c in CHAMPS if c not in self.e.patient), None)
+        P = self.e.patient
+        if P.get("nom") and P.get("telephone") and not self.e.fiche_verifiee:
+            self.e.fiche_verifiee = True
+            fp = self.a.agenda.patient(P["telephone"], P["nom"])
+            if fp is not None:                        # patient déjà connu : on lui fait confirmer
+                self.e.fiche_patient, self.e.phase = fp, "dossier"
+                self.e.champ_attendu = None
+                return Tour(f"{debut} Je retrouve un dossier au nom de {fp.nom} à ce numéro. "
+                            "S'agit-il bien de ce patient ?".strip(), "question",
+                            details=det | {"fiche_proposee": fp.id})
+        manquant = next((c for c in CHAMPS if c not in P), None)
         if manquant:
             self.e.champ_attendu = manquant
             return Tour(f"{debut} {QUESTIONS[manquant]}".strip(), "question", details=det)
@@ -587,6 +741,30 @@ class Conversation:
             self.e.phase, self.e.securite_idx = "securite", 0
             return Tour(f"{debut} {QUESTIONS_SECURITE[0][1]}".strip(), "question", details=det)
         return self._proposer_creneaux(debut, det)
+
+    def _phase_dossier(self, texte, ent, d, det) -> Tour:
+        """« S'agit-il bien de ce patient ? » — oui : la fiche complète le dossier ; non : on continue."""
+        rep_ = ent.get("oui_non")
+        fp = self.e.fiche_patient
+        if rep_ is None:
+            return self._reposer("dossier", f"Le rendez-vous est-il bien pour {fp.nom} ? "
+                                 "Répondez par oui ou non.", det)
+        self.e.phase = "infos"
+        if rep_ == "non":
+            self.e.fiche_patient = None
+            return self._prochaine_question("D'accord.", det | {"fiche_refusee": fp.id})
+        P = self.e.patient
+        P["nom"] = fp.nom                             # l'orthographe de la fiche
+        if "age" not in P and fp.age_actuel is not None:
+            P["age"] = fp.age_actuel
+        if "nouveau_patient" not in P:
+            if fp.ancien:                             # une visite passée (ou « déjà venu » déclaré)
+                P["nouveau_patient"] = False
+            elif fp.deja_venu is False:               # « première fois » déclaré, pas encore venu depuis
+                P["nouveau_patient"] = True
+        if (refus := self._age_incompatible(det)) is not None:
+            return refus
+        return self._prochaine_question("Merci, j'ai votre dossier.", det | {"patient_connu": fp.id})
 
     def _phase_securite(self, texte, ent, d, det) -> Tour:
         """Les 4 questions fixes avant certains actes : un seul « oui » → transfert à un humain."""
@@ -628,7 +806,7 @@ class Conversation:
 
     def _phase_creneau(self, texte, ent, d, det) -> Tour:
         """Le patient choisit un créneau, en demande d'autres, ou exprime une préférence (jour, heure)."""
-        pref = preference_creneau(texte)
+        pref = preference_creneau(texte, self.a.agenda.maintenant())
         # Compréhension d'ENSEMBLE ({…}) : les jours de la semaine des créneaux déjà proposés.
         jours_proposes ={datetime.strptime(c.debut, "%Y-%m-%d %H:%M").weekday() for c in self.e.creneaux}
         # Une préférence est traitée comme une NOUVELLE recherche, sauf un simple jour déjà proposé
@@ -696,7 +874,7 @@ class Conversation:
     def _phase_confirmation(self, texte, ent, d, det) -> Tour:
         """« Je confirme ? » → oui : réservation (ou report) dans SQLite + consignes ; non : autres dates."""
         rep = ent.get("oui_non")
-        pref = preference_creneau(texte)
+        pref = preference_creneau(texte, self.a.agenda.maintenant())
         if pref and rep != "oui":                    # « je ne peux pas, plutôt à 10 h »
             return self._creneaux_preferes(pref, det)
         if rep == "non":
@@ -744,12 +922,91 @@ class Conversation:
             return Tour("Je ne trouve pas de rendez-vous à venir pour ce numéro. Je vous mets en relation "
                         "avec un membre de l'équipe.", "transferer_humain", True, True,
                         det | {"raison": "rdv_introuvable"})
-        r = rdvs[0]                                  # le plus proche dans le temps
-        self.e.rdv_existant, self.e.prestation_id = r, r.prestation_id
-        self.e.phase, self.e.champ_attendu = "rdv_action", "action_rdv"
+        self.e.rdvs_trouves = rdvs
+        if len(rdvs) == 1:
+            return self._rdv_retenu(rdvs[0], "Je trouve un rendez-vous", det)
+        # Plusieurs rendez-vous à ce numéro (une famille, ou plusieurs examens) : le patient choisit.
+        self.e.phase, self.e.champ_attendu = "rdv_choix", "rdv_choix"
+        lus = rdvs[:3]                               # au plus 3 lus à voix haute (les autres restent choisissables par nom ou date)
+        liste = " ; ".join(f"{i}, {self._decrire_rdv(r)}" for i, r in enumerate(lus, 1))
+        # Plus de 3 rendez-vous : on précise que seuls les trois prochains sont lus.
+        entete = (f"Je trouve {len(rdvs)} rendez-vous pour ce numéro" if len(rdvs) == len(lus) else
+                  f"Je trouve {len(rdvs)} rendez-vous pour ce numéro. Les trois prochains")
+        return Tour(f"{entete} : {liste}. {self._question_choix()}", "question",
+                    details=det | {"rdvs_trouves": [r.id for r in rdvs]})
+
+    def _decrire_rdv(self, r) -> str:
+        """« jeudi 10 décembre à 10:00 avec Dr …, Consultation de …, au nom de … »"""
         nom_p = self.a.catalogue.loc[r.prestation_id, "prestation"]
-        return Tour(f"Je trouve un rendez-vous {r.lisible()}, pour {nom_p}. Souhaitez-vous le reporter "
-                    "ou l'annuler ?", "question", details=det)
+        return f"{r.lisible()}, {nom_p}" + (f", au nom de {r.nom}" if r.nom else "")
+
+    def _question_choix(self) -> str:
+        """« Lequel souhaitez-vous annuler ? » (ou reporter, ou modifier si l'action n'est pas connue)."""
+        verbe = self.e.action_voulue or "modifier"
+        # Les numéros des jours lus (« le 10 ou le 17 ») : deux rendez-vous un jeudi se distinguent ainsi.
+        jours = list(dict.fromkeys(int(r.debut[8:10]) for r in self.e.rdvs_trouves[:3]))
+        date = f"la date ({' ou '.join(f'le {j}' for j in jours)})" if len(jours) > 1 else "le jour"
+        return f"Lequel souhaitez-vous {verbe} ? Dites par exemple « le premier », {date}, ou le nom du patient."
+
+    def _phase_rdv_choix(self, texte, ent, d, det) -> Tour:
+        """Le patient désigne l'un des rendez-vous trouvés (rang, jour, date, nom du patient, prestation)."""
+        if ent.get("action_rdv"):
+            self.e.action_voulue = ent["action_rdv"]    # « je veux annuler celui de jeudi »
+        i = self._choisir_rdv(texte)
+        if i is None:
+            return self._reposer("rdv_choix", f"Je n'ai pas compris de quel rendez-vous il s'agit. "
+                                 f"{self._question_choix()}", det)
+        return self._rdv_retenu(self.e.rdvs_trouves[i], "Très bien : le rendez-vous", det | {"rdv_choisi": i + 1})
+
+    def _choisir_rdv(self, texte: str) -> int | None:
+        """Indice du rendez-vous désigné dans la phrase, ou None si rien ou ambigu.
+
+        Dans l'ordre : nom du patient (le plus de mots du nom retrouvés), jour de la semaine, numéro
+        du jour (« le 17 »), nom de la prestation, rang (« le deuxième », parmi les trois lus)."""
+        rdvs, t = self.e.rdvs_trouves, normaliser(texte)
+        mots = t.split()
+
+        def seul(indices: list[int]) -> int | None:
+            """L'indice s'il n'y en a qu'un (sinon la phrase ne désigne pas UN rendez-vous)."""
+            return indices[0] if len(indices) == 1 else None
+
+        # Nom : nombre de mots du nom (≥ 2 lettres) retrouvés dans la phrase, à une faute près.
+        # « Hassen » seul ne départage pas Hassen Homri et Hassen Jr ; « Hassen Jr » oui.
+        scores = [sum(any(fuzz.ratio(w, m) >= 85 for m in mots) for w in normaliser(r.nom or "").split()
+                      if len(w) >= 2) for r in rdvs]
+        if max(scores) > 0 and scores.count(max(scores)) == 1:
+            return scores.index(max(scores))
+        dates = [datetime.strptime(r.debut, "%Y-%m-%d %H:%M") for r in rdvs]
+        jours = [i for i, dt in enumerate(dates) if _JOURS_FR[dt.weekday()] in mots]
+        if jours:
+            return seul(jours)
+        nums = {int(n) for n in re.findall(r"\b(\d{1,2})\b", t)}
+        par_date = [i for i, dt in enumerate(dates) if dt.day in nums]
+        if par_date:
+            return seul(par_date)
+        cat = self.a.catalogue
+        prest = [i for i, r in enumerate(rdvs)
+                 if fuzz.partial_ratio(normaliser(cat.loc[r.prestation_id, "prestation"]), t) >= 85]
+        if prest and len({rdvs[i].prestation_id for i in prest}) == 1 and len(prest) == 1:
+            return prest[0]
+        for k, rx in _ORDINAUX:
+            if k <= min(3, len(rdvs)) and rx.search(t):
+                return k - 1
+        return None
+
+    def _rdv_retenu(self, r, debut: str, det: dict) -> Tour:
+        """Rendez-vous identifié : annulation ou report directement si le patient l'a déjà demandé."""
+        self.e.rdv_existant, self.e.prestation_id = r, r.prestation_id
+        nom_p = self.a.catalogue.loc[r.prestation_id, "prestation"]
+        quoi = f"{debut} {r.lisible()}, pour {nom_p}."
+        if self.e.action_voulue == "annuler":
+            self.e.phase, self.e.champ_attendu = "annulation", None
+            return Tour(f"{quoi} Je confirme son annulation ?", "confirmer", details=det)
+        if self.e.action_voulue == "reporter":
+            self.e.champ_attendu = None
+            return self._proposer_creneaux(quoi, det)
+        self.e.phase, self.e.champ_attendu = "rdv_action", "action_rdv"
+        return Tour(f"{quoi} Souhaitez-vous le reporter ou l'annuler ?", "question", details=det)
 
     def _phase_rdv_action(self, texte, ent, d, det) -> Tour:
         """Reporter (→ nouveaux créneaux) ou annuler (→ confirmation) le rendez-vous trouvé."""
@@ -763,11 +1020,27 @@ class Conversation:
         return self._reposer("action_rdv", "Souhaitez-vous reporter ou annuler ce rendez-vous ?", det)
 
     def _phase_annulation(self, texte, ent, d, det) -> Tour:
-        """Confirmation de l'annulation : oui → créneaux libérés ; non → rendez-vous maintenu."""
-        rep =ent.get("oui_non")
+        """Confirmation de l'annulation : oui → créneaux libérés ; non → rendez-vous maintenu.
+
+        « annuler » vaut oui (« Je confirme son annulation ? » — « Oui, annulez ») ; « plutôt le reporter »
+        passe au report (nouveaux créneaux)."""
+        rep = ent.get("oui_non")
+        act = ent.get("action_rdv")
+        if act == "reporter" and rep != "oui":
+            self.e.action_voulue = "reporter"
+            return self._proposer_creneaux("D'accord, déplaçons-le plutôt.", det)
+        # « je ne veux pas annuler » contient « annuler » : une négation n'est jamais lue comme un oui.
+        if rep is None and act == "annuler" and not re.search(r"(?:ne|n|pas|plus)", normaliser(texte)):
+            rep = "oui"
         if rep == "oui":
             self.a.agenda.annuler(self.e.rdv_existant.id)
-            return Tour(f"Votre rendez-vous est annulé. {MSG_FIN}", "fin", fin=True,
+            autres = [r for r in self.e.rdvs_trouves if r.id != self.e.rdv_existant.id]
+            reste = ""
+            if len(autres) == 1:
+                reste = f" Votre autre rendez-vous, {autres[0].lisible()}, est maintenu."
+            elif autres:
+                reste = f" Vos {len(autres)} autres rendez-vous sont maintenus."
+            return Tour(f"Votre rendez-vous est annulé.{reste} {MSG_FIN}", "fin", fin=True,
                         details=det | {"annule": self.e.rdv_existant.id})
         if rep == "non":
             return Tour(f"D'accord, votre rendez-vous est maintenu. {MSG_FIN}", "fin", fin=True, details=det)
@@ -800,8 +1073,11 @@ def _hhmm(minutes: int) -> str:
     return f"{minutes // 60:02d}:{minutes % 60:02d}"
 
 
-def preference_creneau(texte: str) -> dict | None:
-    """Jour, date, heure, moment demandés : « je veux le 10 matin le mardi » → mardi, 10:00, matin."""
+def preference_creneau(texte: str, maintenant: datetime | None = None) -> dict | None:
+    """Jour, date, heure, moment demandés : « je veux le 10 matin le mardi » → mardi, 10:00, matin.
+
+    maintenant : référence de « demain » / « après-demain » (l'heure de l'agenda ; par défaut l'heure réelle)."""
+    maintenant = maintenant or datetime.now()
     t = normaliser(texte)
     pref: dict = {"jour": None}
     for i, j in enumerate(_JOURS_FR):
@@ -809,9 +1085,9 @@ def preference_creneau(texte: str) -> dict | None:
             pref["jour"] = i
             break
     if re.search(r"\bapres demain\b", t):
-        pref["date"] = (datetime.now() + timedelta(days=2)).strftime("%Y-%m-%d")
+        pref["date"] = (maintenant + timedelta(days=2)).strftime("%Y-%m-%d")
     elif re.search(r"\bdemain\b", t):
-        pref["date"] = (datetime.now() + timedelta(days=1)).strftime("%Y-%m-%d")
+        pref["date"] = (maintenant + timedelta(days=1)).strftime("%Y-%m-%d")
     m = _RX_HEURE_H.search(t) or _RX_HEURE.search(t)    # « 10 h 30 » avant « à 10 »
     if m:
         # L'heure est dans le premier des groupes 1, 3, 4 qui n'est pas vide (selon la forme reconnue).
