@@ -89,8 +89,10 @@ def hybride(texte: str, regle, proba: np.ndarray, seuil: float) -> str:
     return CODES[k]
 
 
-def figure_courbes(h, nom_cfg, chemin):
-    """Courbes perte et accuracy, train vs validation (ligne pointillée : meilleure époque)."""
+def figure_courbes(h, nom_cfg, chemin, titre="Classifieur d'intention"):
+    """Courbes perte et accuracy, train vs validation (ligne pointillée : meilleure époque).
+
+    titre : nom du modèle affiché en haut (la fonction sert aussi aux modèles 3 et 4)."""
     fig, axs = plt.subplots(1, 2, figsize=(11, 4))
     ep = np.arange(1, len(h["perte_train"]) + 1)
     for ax, (cle, ylab) in zip(axs, [("perte", "perte (entropie croisée pondérée)"), ("acc", "accuracy")]):
@@ -101,7 +103,7 @@ def figure_courbes(h, nom_cfg, chemin):
         ax.set_xlabel("époque", fontsize=9, color=ENCRE2)
         ax.set_ylabel(ylab, fontsize=9, color=ENCRE2)
         ax.legend(frameon=False, fontsize=9)
-    fig.suptitle(f"Classifieur d'intention — {nom_cfg} (meilleure époque {h['meilleure_epoque']})",
+    fig.suptitle(f"{titre} — {nom_cfg} (meilleure époque {h['meilleure_epoque']})",
                  fontsize=11, color=ENCRE, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(chemin, dpi=150)

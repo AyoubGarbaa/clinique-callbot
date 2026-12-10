@@ -102,7 +102,7 @@ def main() -> int:
     grille.to_csv(RES / "grid_reponses.csv", index=False)
     cfg = config_depuis(essais[0])
     modele, hist = entrainer(X[tr], y[tr], X[va], y[va], cfg, GRAINE, K)
-    figure_courbes(hist, cfg.nom(), RES / "reponses_courbes.png")
+    figure_courbes(hist, cfg.nom(), RES / "reponses_courbes.png", titre="Classifieur de réponses")
     p_va = predire_proba(modele, X[va])
     f1_val = f1_macro(y[va], p_va.argmax(1), K)
     seuil, prec_val, couv_val = choisir_seuil_conf(p_va, y[va])
