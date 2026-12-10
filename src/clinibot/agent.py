@@ -86,6 +86,20 @@ REDEMANDES = {
     "telephone": "Je n'ai pas compris le numéro. Pouvez-vous me donner les huit chiffres ?",
     "age": "Je n'ai pas compris l'âge. Quel âge a le patient, en années ?",
 }
+
+
+def _redemande_telephone(texte: str) -> str | None:
+    """Numéro au mauvais nombre de chiffres (« 7-7-4-4-3-2-2 » = 7) : dit combien de chiffres ont été
+    entendus et les relit, pour que le patient voie lequel manque. None si aucun chiffre (message général)."""
+    chiffres = re.sub(r"\D", "", texte or "")
+    # Indicatif tunisien dit en entier (216 + 8 chiffres) : géré ailleurs ; ici seulement un compte faux.
+    if not chiffres or len(chiffres) == 8 or len(chiffres) > 12:
+        return None
+    lus = " ".join(chiffres)                    # relu chiffre par chiffre : « 7 7 4 4 3 2 2 »
+    return (f"J'ai entendu {len(chiffres)} chiffre{'s' if len(chiffres) > 1 else ''} : {lus}. "
+            "Il en faut huit. Pouvez-vous redonner le numéro complet ?")
+
+
 QUESTIONS_SECURITE = [
     ("grossesse", "Avant cet examen, quelques questions fixes. Êtes-vous enceinte, ou pourriez-vous l'être ?"),
     ("stimulateur", "Portez-vous un stimulateur cardiaque ou un autre appareil implanté ?"),
@@ -670,7 +684,10 @@ class Conversation:
         champ = self.e.champ_attendu
         # Redemander si la valeur donnée est invalide, ou si rien d'utile n'a été dit.
         if champ in erreurs or (champ not in self.e.patient and not ent):
-            return self._reposer(champ, REDEMANDES.get(champ, QUESTIONS[champ]), det)
+            question = REDEMANDES.get(champ, QUESTIONS[champ])
+            if champ == "telephone":
+                question = _redemande_telephone(texte) or question
+            return self._reposer(champ, question, det)
         return self._prochaine_question("", det)
 
     def _age_incompatible(self, det: dict) -> Tour | None:
@@ -916,7 +933,7 @@ class Conversation:
         """Rendez-vous existant : retrouve le prochain rendez-vous à partir du numéro de téléphone."""
         tel =self.e.patient.get("telephone")
         if not tel:
-            return self._reposer("telephone", REDEMANDES["telephone"], det)
+            return self._reposer("telephone", _redemande_telephone(texte) or REDEMANDES["telephone"], det)
         rdvs = self.a.agenda.chercher(tel)
         if not rdvs:
             return Tour("Je ne trouve pas de rendez-vous à venir pour ce numéro. Je vous mets en relation "

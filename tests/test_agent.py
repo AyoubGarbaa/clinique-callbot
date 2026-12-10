@@ -179,8 +179,20 @@ def test_reservation_complete_et_consignes(routeur, base):
 
 def test_telephone_invalide_redemande(routeur, base):
     c, t = jouer(agent(routeur, base), DEBUT + ["22 33"])
-    assert t.action == "question" and "huit chiffres" in t.message
+    assert t.action == "question" and "4 chiffres : 2 2 3 3" in t.message and "huit" in t.message
     assert "telephone" not in c.e.patient
+
+
+def test_telephone_dicte_chiffre_par_chiffre(routeur, base):
+    """Appel du démonstrateur : « 7, 7, 4, 4, 3, 3, 2, 2. » était refusé (virgule + espace)."""
+    c, t = jouer(agent(routeur, base), DEBUT + ["7, 7, 4, 4, 3, 3, 2, 2."])
+    assert c.e.patient["telephone"] == "77443322" and "numéro" not in t.message
+
+
+def test_telephone_un_chiffre_manquant_relu(routeur, base):
+    """« 7-7-4-4-3-2-2 » = 7 chiffres : l'agent dit combien il en a entendu et les relit."""
+    _, t = jouer(agent(routeur, base), DEBUT + ["7-7-4-4-3-2-2"])
+    assert "J'ai entendu 7 chiffres : 7 7 4 4 3 2 2" in t.message
 
 
 def test_frustration_mlp_seule_ne_transfere_pas_une_reponse(routeur, base):

@@ -173,7 +173,7 @@ def jouer(agent: Agent, phrases: list[str]) -> dict:
 
 def _est_relance(msg: str) -> bool:
     """Vrai si le message de l'agent est une relance (question reposée, clarification)."""
-    return msg.startswith(("Je n'ai pas compris", "Répondez simplement", "Pouvez-vous", "Lequel préférez",
+    return msg.startswith(("Je n'ai pas compris", "J'ai entendu", "Répondez simplement", "Pouvez-vous", "Lequel préférez",
                            "Voulez-vous dire", "Souhaitez-vous une consultation de médecine générale ? Répondez",
                            "S'agit-il"))
 

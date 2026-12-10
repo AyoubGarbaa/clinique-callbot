@@ -404,7 +404,7 @@ Sortie **JSON stricte** (schéma : entités, sentiment, `prestation_id`, `hors_p
 | Champ | Contrôle |
 |---|---|
 | `prestation_id` | acceptée seulement si elle est parmi les candidats du gazetteer |
-| nom, âge, téléphone | **ancrage** : gardés seulement si leurs mots / chiffres sont dans la phrase |
+| nom, âge, téléphone | **ancrage** : gardés seulement si leurs mots / chiffres sont dans la phrase ; numéro dicté chiffre par chiffre (« 7, 7, 4, … ») accepté ; mauvais nombre de chiffres → « J'ai entendu 7 chiffres : … Il en faut huit. » |
 | `reponse` (texte libre) | jamais lue au patient ; passée par la garde médicale (`garde.py`) |
 | dates, médecins, consignes | jamais du LLM |
 
@@ -500,11 +500,11 @@ docstring ; les lignes difficiles (regex, compréhensions, astuces Python) sont 
 | Expériences | `experience_embeddings.py` · `experience_emowoz.py` · `experience_externe.py` |
 | Démonstrations | `demo_wp2.py` · `demo_tts.py` · `demo_appel.py` (Gradio) · `journaux_exemple.py` |
 
-### 10.3 `tests/` — 395 tests (pytest)
+### 10.3 `tests/` — 410 tests (pytest)
 `test_wp2` (WER, qualité, porte), `test_wp3` (urgence, qualification, FAQ), `test_wp4` (Bot),
 `test_wp5` (découpage, entraînement), `test_routage`, `test_agent`, `test_medecin_demande`, `test_wp7`
 (journaux, escalade), `test_intention` (garde-fous du modèle 2), `test_reponses` (modèle 3 : décision
-hybride et garde-fous de l'agent). Résultat actuel : 395 réussis, 0 échec (horloge de l'agenda figée dans les tests : le résultat ne dépend
+hybride et garde-fous de l'agent). Résultat actuel : 410 réussis, 0 échec (horloge de l'agenda figée dans les tests : le résultat ne dépend
 plus de la date du jour).
 
 ---

@@ -128,7 +128,10 @@ class Compteurs:
 # ---------------------------------------------------------------------------------------------
 # Téléphone : indicatif facultatif, puis 8 chiffres (séparateurs permis) capturés dans le groupe 1.
 # (?!\d) = « lookahead négatif » : le 8e chiffre ne doit pas être suivi d'un 9e (sinon ce n'est pas un numéro tunisien).
-_TEL = re.compile(r"(?:\+|00)?(?:216[ .,-]?)?((?:\d[ .,-]?){8})(?!\d)")
+# Téléphone : 8 chiffres, chacun suivi d'un séparateur facultatif entouré d'espaces facultatifs
+# (\s*[.,-]?\s*) : « 22 33 44 55 », « 22.33.44.55 », mais aussi un numéro dicté chiffre par chiffre
+# « 7, 7, 4, 4, 3, 3, 2, 2 » (virgule + espace = deux caractères entre deux chiffres).
+_TEL = re.compile(r"(?:\+|00)?(?:216\s*[.,-]?\s*)?((?:\d\s*[.,-]?\s*){8})(?!\d)")
 # Âge : 1 à 3 chiffres suivis de « an(s) » (ou équivalent dialecte / arabe) ; le nombre est le groupe 1.
 _AGE = re.compile(r"\b(\d{1,3}) ?(?:ans?|sna|3am|3ام)\b")
 # Réponse qui ne contient qu'UN nombre (\D = tout sauf un chiffre) : « j'ai 45 » → 45.

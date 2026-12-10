@@ -112,7 +112,7 @@ du texte du LLM.
 
 **Outils.** Python 3, faster-whisper (CTranslate2), librosa / SciPy, RapidFuzz, scikit-learn
 (TF-IDF, régression logistique), PyTorch (MLP), sentence-transformers, Ollama (qwen2.5:3b),
-SQLite, gTTS / pyttsx3, Gradio. 318 tests automatiques (pytest).
+SQLite, gTTS / pyttsx3, Gradio. 410 tests automatiques (pytest).
 
 ---
 
@@ -648,7 +648,11 @@ Journaux JSON, une ligne par tour : téléphone → `[TEL]`, nom → `[NOM]`, â
 `[DATE]`, tout chiffre restant côté patient → `[NUM]` ; valeurs des entités jamais écrites ; âge
 par tranche de 10 ans en fin d'appel. Un test vérifie qu'un appel complet journalisé ne contient ni
 le nom, ni le numéro, ni l'âge du patient. Trouvé en testant : Whisper écrit les numéros avec des
-virgules (« 22,111,333 »), que le masquage accepte maintenant. Exemple livré :
+virgules (« 22,111,333 »), que le masquage accepte maintenant. Trouvé en démonstration : un numéro
+dicté chiffre par chiffre (« 7, 7, 4, 4, 3, 3, 2, 2 ») n'était ni reconnu par l'agent ni masqué
+(virgule + espace entre deux chiffres) ; les deux expressions acceptent désormais des espaces autour du
+séparateur. Si le patient donne un nombre de chiffres faux, l'agent dit combien il en a entendu et les
+relit (« J'ai entendu 7 chiffres : 7 7 4 4 3 2 2. Il en faut huit. »). Exemple livré :
 `results/journaux_exemple.jsonl`.
 
 ### 8.4 Démonstrateur
@@ -790,7 +794,7 @@ python scripts/build_agenda.py
 python scripts/eval_agent.py --moteur ollama      # LLM_MOTEUR=ollama, OLLAMA_MODELE=qwen2.5:3b
 python scripts/bilan.py                           # → results/bilan.md
 python scripts/demo_appel.py                      # démonstrateur
-python -m pytest tests -q                         # 395 tests
+python -m pytest tests -q                         # 410 tests
 ```
 
 ## Annexe B — Livrables

@@ -170,6 +170,16 @@ def test_telephone_avec_virgules_de_whisper():
     assert masquer("Mon numéro est le 22,111,333.") == "Mon numéro est le [TEL]."
 
 
+def test_telephone_separateurs_avec_espaces():
+    from clinibot.llm import _telephone
+    assert _telephone("7, 7, 4, 4, 3, 3, 2, 2.") == "77443322"
+    assert _telephone("7 - 7 - 4 - 4 - 3 - 3 - 2 - 2") == "77443322"
+    assert _telephone("+216 22 33 44 55") == "22334455"
+    assert _telephone("7-7-4-4-3-2-2") is None                 # 7 chiffres seulement
+    assert _telephone("22 33 44 55, 30 ans") == "22334455"     # l'âge ne colle pas au numéro
+    assert masquer("Patient : 7, 7, 4, 4, 3, 3, 2, 2.") == "Patient : [TEL]."
+
+
 def test_nom_peu_sur_accepte_sans_confirmation(appel_factice):
     """Whisper donne une confiance basse aux noms propres inconnus, même bien écrits."""
     a = appel_factice([("Je voudrais un détartrage", 0.95), ("Ahmed Meliti", 0.55)])

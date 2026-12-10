@@ -26,9 +26,10 @@ ROOT = Path(__file__).resolve().parents[2]
 DOSSIER = ROOT / "data" / "journaux"
 
 # Téléphone : « + » ou « 00 » facultatif, indicatif 216 facultatif, puis 8 chiffres pouvant être
-# séparés par un espace, un point, une virgule ou un tiret : (?:\d[ .,-]?){7}\d = 7 chiffres
-# suivis chacun d'un séparateur facultatif, puis un 8e chiffre.
-_TEL = re.compile(r"(?:\+|00)?(?:216[ .,-]?)?(?:\d[ .,-]?){7}\d")
+# séparés par un point, une virgule ou un tiret entouré d'espaces facultatifs :
+# (?:\d\s*[.,-]?\s*){7}\d = 7 chiffres suivis chacun d'un séparateur facultatif, puis un 8e chiffre.
+# Masque donc aussi un numéro dicté chiffre par chiffre : « 7, 7, 4, 4, 3, 3, 2, 2 ».
+_TEL = re.compile(r"(?:\+|00)?(?:216\s*[.,-]?\s*)?(?:\d\s*[.,-]?\s*){7}\d")
 # Date jj/mm/aaaa (ou avec « . » ou « - », année sur 2 à 4 chiffres).
 _DATE = re.compile(r"\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b")
 # Âge : 1 à 3 chiffres suivis de « ans », « mois »… (« sna » et « 3am » = « an » en dialecte).
