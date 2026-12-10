@@ -112,7 +112,7 @@ du texte du LLM.
 
 **Outils.** Python 3, faster-whisper (CTranslate2), librosa / SciPy, RapidFuzz, scikit-learn
 (TF-IDF, régression logistique), PyTorch (MLP), sentence-transformers, Ollama (qwen2.5:3b),
-SQLite, gTTS / pyttsx3, Gradio. 410 tests automatiques (pytest).
+SQLite, gTTS / pyttsx3, Gradio. 414 tests automatiques (pytest).
 
 ---
 
@@ -652,7 +652,16 @@ virgules (« 22,111,333 »), que le masquage accepte maintenant. Trouvé en dém
 dicté chiffre par chiffre (« 7, 7, 4, 4, 3, 3, 2, 2 ») n'était ni reconnu par l'agent ni masqué
 (virgule + espace entre deux chiffres) ; les deux expressions acceptent désormais des espaces autour du
 séparateur. Si le patient donne un nombre de chiffres faux, l'agent dit combien il en a entendu et les
-relit (« J'ai entendu 7 chiffres : 7 7 4 4 3 2 2. Il en faut huit. »). Exemple livré :
+relit (« J'ai entendu 7 chiffres : 7 7 4 4 3 2 2. Il en faut huit. »). Deuxième appel de
+démonstration : « 88 77 66 55 » dicté chiffre par chiffre, Whisper entend « Oui, oui, c'est, c'est,
+c'est sang sang » (huit → oui, sept / six → c'est, cinq → sang). Trois corrections : (1) un numéro dit
+en lettres (« huit huit… », « quatre-vingt-huit, soixante-dix-sept… ») est converti en chiffres avant
+l'analyse et le journal (`texte.chiffres_dictes`) ; (2) sans aucun chiffre entendu, pas de « J'ai
+compris : … Est-ce bien cela ? » (le « oui » parasite confirmait la phrase elle-même) : l'agent
+redemande directement, en demandant les chiffres deux par deux (« vingt-deux » est plus distinct à
+l'oreille que « huit » ou « sept ») ; (3) un « oui » parasite ne compte plus comme une réponse utile :
+la question est reposée avec son compteur d'essais, donc transfert au 3e échec au lieu de tourner en
+rond. Exemple livré :
 `results/journaux_exemple.jsonl`.
 
 ### 8.4 Démonstrateur
@@ -794,7 +803,7 @@ python scripts/build_agenda.py
 python scripts/eval_agent.py --moteur ollama      # LLM_MOTEUR=ollama, OLLAMA_MODELE=qwen2.5:3b
 python scripts/bilan.py                           # → results/bilan.md
 python scripts/demo_appel.py                      # démonstrateur
-python -m pytest tests -q                         # 410 tests
+python -m pytest tests -q                         # 414 tests
 ```
 
 ## Annexe B — Livrables

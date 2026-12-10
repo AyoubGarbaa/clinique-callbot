@@ -66,7 +66,7 @@ from .qualification import qualifier
 from .frustration import regle_frustration
 from .reponses import comprendre_reponse
 from .routage import MSG_FRUSTRATION, Routeur
-from .texte import normaliser
+from .texte import chiffres_dictes, normaliser
 from .urgence import detecter_urgence
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,7 +83,10 @@ QUESTIONS = {
     "prise_en_charge": "Comment sera pris en charge le rendez-vous : CNAM, assurance privée, ou sans prise en charge ?",
 }
 REDEMANDES = {
-    "telephone": "Je n'ai pas compris le numéro. Pouvez-vous me donner les huit chiffres ?",
+    # Deux par deux : « vingt-deux » est plus long et plus distinct à l'oreille de Whisper que « huit »
+    # (entendu « oui »), « sept » ou « six » (entendus « c'est »).
+    "telephone": ("Je n'ai pas compris le numéro. Pouvez-vous redonner les huit chiffres deux par deux, "
+                  "par exemple : vingt-deux, trente-trois, quarante-quatre, cinquante-cinq ?"),
     "age": "Je n'ai pas compris l'âge. Quel âge a le patient, en années ?",
 }
 
@@ -234,6 +237,10 @@ class Conversation:
         texte = (texte or "").strip()
         if self.e.termine:
             return Tour(MSG_FIN, "fin", fin=True)
+        if self.e.champ_attendu == "telephone":
+            # Numéro dicté en lettres (« huit huit, sept sept… », « quatre-vingt-huit… ») → chiffres,
+            # AVANT l'analyse et le journal (qui masque alors le numéro comme les autres).
+            texte = chiffres_dictes(texte)
         if (est_dialecte(texte) and not detecter_urgence(texte).urgence
                 and qualifier(texte).branche != "autre"):
             # FRANÇAIS SEULEMENT (décision du projet). Restent reconnues dans toutes les langues, et
@@ -682,8 +689,12 @@ class Conversation:
         if (refus := self._age_incompatible(det)) is not None:
             return refus
         champ = self.e.champ_attendu
-        # Redemander si la valeur donnée est invalide, ou si rien d'utile n'a été dit.
-        if champ in erreurs or (champ not in self.e.patient and not ent):
+        # Redemander si la valeur donnée est invalide, ou si rien d'utile pour le dossier n'a été dit.
+        # Seuls les champs du dossier comptent : un « oui » parasite (« Oui, oui, c'est… » entendu à la
+        # place de « huit huit, sept sept… ») ne doit pas faire reposer la question sans compter l'essai,
+        # sinon le patient tourne en rond sans jamais être transféré.
+        utiles = [k for k in ent if k in CHAMPS]
+        if champ in erreurs or (champ not in self.e.patient and not utiles):
             question = REDEMANDES.get(champ, QUESTIONS[champ])
             if champ == "telephone":
                 question = _redemande_telephone(texte) or question

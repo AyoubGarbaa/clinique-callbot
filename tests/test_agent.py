@@ -534,3 +534,17 @@ def test_une_question_n_est_pas_un_nom(routeur, base):
     c.tour("Je voudrais une IRM du genou")
     t = c.tour("c'est combien ?")
     assert "nom" not in c.e.patient and "IRM 450 dinars" in t.message and t.message.endswith(QUESTIONS["nom"])
+
+
+def test_telephone_dicte_en_lettres(routeur, base):
+    """Whisper écrit parfois les chiffres en lettres, ou par paires à la tunisienne."""
+    for dit in ("huit huit, sept sept, six six, cinq cinq.",
+                "Quatre-vingt-huit, soixante-dix-sept, soixante-six, cinquante-cinq."):
+        c, _ = jouer(agent(routeur, base), DEBUT + [dit])
+        assert c.e.patient["telephone"] == "88776655"
+
+
+def test_telephone_en_lettres_masque_dans_le_journal(routeur, base):
+    c, _ = jouer(agent(routeur, base), DEBUT + ["vingt-deux, trente-trois, quarante-quatre, cinquante-cinq"])
+    patient = " ".join(l.get("patient", "") for l in c.journal_anonyme.lignes)
+    assert "[TEL]" in patient and "cinquante" not in patient and "22" not in patient

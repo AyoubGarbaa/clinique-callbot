@@ -26,6 +26,7 @@ from .agent import Agent, Conversation, Tour
 from .audio_quality import assess, load_audio, preprocess
 from .llm import LLMRegles
 from .speech_gate import CONF_MIN, MSG_CONFIRM, Action, SpeechGate
+from .texte import chiffres_dictes
 from .tts import synthesize
 from .urgence import detecter_urgence
 
@@ -131,6 +132,11 @@ class Appel:
                 self.gate.accept_confirmation()
                 return self._agent(texte, det | {"nom_sans_confirmation": True}, lat)
             decision = self.gate.after_stt(q, tr)
+            if decision.action == Action.CONFIRM and self._numero_sans_chiffre(texte):
+                # Numéro attendu mais aucun chiffre entendu (« Oui, oui, c'est, c'est, sang sang ») :
+                # faire confirmer cette phrase est inutile, et le « oui » qu'elle contient la confirmait
+                # elle-même. L'agent redemande directement le numéro (et compte l'essai).
+                return self._agent(texte, det | {"numero_sans_chiffre": True}, lat)
         elif self.en_attente is not None:              # rien d'audible en réponse à « est-ce bien cela ? »
             self.en_attente = None
 
@@ -177,6 +183,12 @@ class Appel:
             t = self.conv.transferer("audio", d.message, det)
             return self._voix(TourAudio(None, t.message, None, t.action, True, True, t.details, lat))
         return self._voix(TourAudio(None, d.message, None, "redemander", details=det, latences=lat))
+
+    def _numero_sans_chiffre(self, texte: str) -> bool:
+        """Vrai si l'agent attend le numéro de téléphone et que la phrase n'en contient aucun chiffre
+        (même écrit en lettres : « huit huit, sept sept » compte comme des chiffres)."""
+        return (self.conv.e.champ_attendu == "telephone"
+                and not re.search(r"\d", chiffres_dictes(texte)))
 
     def _nom_acceptable(self, texte: str, tr) -> bool:
         """Réponse à « quel est le nom ? » : Whisper donne TOUJOURS une confiance basse aux noms

@@ -199,3 +199,25 @@ def test_non_merci_n_est_pas_une_correction(appel_factice):
     a = appel_factice([("Je voudrais un détartage", 0.6), ("non merci beaucoup", 0.9)])
     a.tour_audio(SILENCE)
     assert a.tour_audio(SILENCE).action == "redemander"
+
+
+def test_chiffres_dictes_en_lettres():
+    from clinibot.texte import chiffres_dictes as c
+    assert c("huit huit, sept sept, six six, cinq cinq") == "8 8, 7 7, 6 6, 5 5"
+    assert c("Quatre-vingt-huit, soixante-dix-sept, soixante-six, cinquante-cinq.") == "88, 77, 66, 55."
+    assert c("zéro neuf, soixante et onze, quatre-vingt-dix-neuf") == "0 9, 71, 99"
+    assert c("dix-sept dix huit") == "17 18"
+    assert c("c'est un numéro") == "c'est un numéro"            # article « un » : pas un chiffre
+    assert c("Oui, oui, c'est sang sang.") == "Oui, oui, c'est sang sang."
+
+
+def test_numero_sans_chiffre_pas_de_confirmation(appel_factice):
+    """Démonstrateur : « 88 77 66 55 » dicté, Whisper entend « Oui, oui, c'est, c'est… ». Le faire
+    confirmer était inutile (et son « oui » le confirmait) : l'agent redemande le numéro, deux par deux."""
+    a = appel_factice([("Je voudrais un détartrage", 0.95), ("Ahmed Meliti", 0.55),
+                       ("Oui, oui, c'est, c'est, c'est sang sang.", 0.5)])
+    a.tour_audio(SILENCE)
+    a.tour_audio(SILENCE)
+    r = a.tour_audio(SILENCE)
+    assert r.action == "question" and "deux par deux" in r.message
+    assert "telephone" not in a.conv.e.patient

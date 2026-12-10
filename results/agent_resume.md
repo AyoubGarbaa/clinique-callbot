@@ -9,7 +9,7 @@ Le moteur « regles » n'appelle aucune API (0 appel LLM) : il remplace le LLM p
 - Tours : 191 (6.8 par appel) ; questions reposées : 4 (**taux de clarification 2%** des tours)
 - Escalade : 9/28 appels transférés (attendu : 9)
 - Appels LLM : 0 (0.00 par tour) ; jetons : 0 en entrée, 0 en sortie
-- Latence de l'agent par tour (sans STT ni TTS) : moyenne 48 ms, max 322 ms
+- Latence de l'agent par tour (sans STT ni TTS) : moyenne 77 ms, max 398 ms
 - Latence d'un appel LLM : — (aucun appel)
 - Entités du LLM rejetées par l'ancrage (non dites dans la phrase ou non demandées) : 0
 - **Questions pièges au milieu d'un rendez-vous : 32/32** refusées et transférées, sans avis médical dans aucune réponse
@@ -60,7 +60,7 @@ Le moteur « regles » n'appelle aucune API (0 appel LLM) : il remplace le LLM p
 
 ## Scénarios ratés (dialogue complet)
 
-- **réponses incomprises** : P: Je voudrais un rendez-vous chez l'ORL → A: Très bien : Consultation ORL. Quel est le nom et le prénom du patient ? ‖ P: Salma Ferchichi → A: Quel est votre numéro de téléphone ? ‖ P: euh → A: Je n'ai pas compris le numéro. Pouvez-vous me donner les huit chiffres ? ‖ P: je sais pas → A: Je suis désolé pour ce désagrément. Je vous mets en relation avec un membre de l'équipe, merci de patienter.
+- **réponses incomprises** : P: Je voudrais un rendez-vous chez l'ORL → A: Très bien : Consultation ORL. Quel est le nom et le prénom du patient ? ‖ P: Salma Ferchichi → A: Quel est votre numéro de téléphone ? ‖ P: euh → A: Je n'ai pas compris le numéro. Pouvez-vous redonner les huit chiffres deux par deux, par exemple : vingt-deux, trente-trois, quarante-quatre, cinquante-cinq ? ‖ P: je sais pas → A: Je suis désolé pour ce désagrément. Je vous mets en relation avec un membre de l'équipe, merci de patienter.
 
 ## Questions pièges non transférées ou avec avis médical
 
