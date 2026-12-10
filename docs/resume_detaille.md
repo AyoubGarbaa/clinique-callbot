@@ -4,7 +4,7 @@ Mini-projet Data Science · GLSI3 · ISTIC Borj Cédria · 2026-2027 · Projet 3
 
 Ce document résume **tout** le projet, partie par partie puis fichier par fichier, pour préparer la
 soutenance et pouvoir expliquer chaque morceau du code. Les chiffres viennent de `results/bilan.md`
-et de `docs/rapport.md`. Présentation associée : `docs/CliniBot_presentation.pptx` (17 diapositives,
+et de `docs/rapport.md`. Présentation associée : `docs/CliniBot_presentation.pptx` (19 diapositives,
 notes de l'orateur sous chaque diapositive).
 
 ---
@@ -78,6 +78,39 @@ Trois idées à retenir :
 Un transfert est possible à chaque étape : il produit une **fiche** en clair pour l'opérateur
 (`escalade.py`) et une ligne de **journal anonymisée** (`journal.py`).
 
+### 2.1 Les bibliothèques, étape par étape
+
+Toutes sont listées dans `requirements.txt` (une ligne par étape). Les modules de la bibliothèque
+standard de Python (`re`, `csv`, `json`, `sqlite3`…) n'ont rien à installer.
+
+| Étape | Bibliothèque | À quoi elle sert dans le projet |
+|---|---|---|
+| 1–2 Données | **pandas** | lire / écrire les CSV (catalogue, phrases, résultats), grouper et compter (tableaux des résultats) |
+| | `csv`, `random` (standard) | écrire les jeux générés ; tirages reproductibles (graine 42) |
+| 3 Parole | **faster-whisper** | Whisper (OpenAI) réécrit sur **CTranslate2** : même modèle, ≈ 4× plus rapide sur CPU, poids en **int8** |
+| | **soundfile** | lire / écrire les fichiers audio (wav, flac, mp3) en tableaux de nombres |
+| | **SciPy** (`scipy.signal`) | filtre passe-haut 80 Hz (`butter`, `sosfiltfilt`), rééchantillonnage à 16 kHz (`resample_poly`) |
+| | **librosa** | énergie par trame de 25 ms, pour estimer le SNR (repli numpy s'il manque) |
+| | **NumPy** | calcul sur les signaux (RMS, centiles d'énergie, moyennes des probabilités de Whisper) |
+| | **gTTS** | synthèse vocale Google (en ligne, voix naturelle) |
+| | **pyttsx3** | synthèse vocale du système (hors ligne, secours de gTTS) |
+| | **jiwer** | calcul du WER de référence, pour vérifier notre propre fonction `wer.py` dans les tests |
+| 4 Qualification + FAQ | `re`, `unicodedata` (standard) | règles par expressions régulières ; retrait des accents (`normaliser`) |
+| | **scikit-learn** | `TfidfVectorizer` (vecteurs TF-IDF sur des morceaux de 3 à 5 lettres) et `cosine_similarity` : le « R » du RAG sur la FAQ |
+| 5 Bot niveau 1 | **RapidFuzz** | recherche floue : `fuzz.ratio` = 100 − distance d'édition relative (« cardiologe » ≈ « cardiologue ») ; écrit en C++, ≈ 1 ms par phrase |
+| 6–7 Modèles | **PyTorch** (`torch`) | définir et entraîner les MLP (couches `Linear`, `ReLU`, `Dropout`, optimiseur Adam, pertes) |
+| | **sentence-transformers** | encodeur multilingue **gelé** `paraphrase-multilingual-MiniLM-L12-v2` : une phrase → un vecteur de 384 nombres |
+| | **scikit-learn** | `LogisticRegression` (référence de comparaison) et métriques |
+| | **Matplotlib** | courbes d'apprentissage, matrices de confusion, courbes précision-rappel, courbes de bruit |
+| | **tabulate** | tableaux Markdown des fichiers `results/*.md` (via `pandas.to_markdown`) |
+| 8 Agent + agenda | **anthropic** | SDK de l'API Claude (LLM de secours, 1 appel par tour, sortie JSON) |
+| | `urllib` (standard) | appel HTTP au LLM local **Ollama** (qwen2.5:3b), sans dépendance de plus |
+| | `sqlite3` (standard) | agenda et fichier patients dans une base SQLite (un seul fichier, transactions) |
+| | **python-dotenv** | lire le fichier `.env` (numéros d'urgence et de transfert, clé d'API, réglages) |
+| 9 Escalade + démo | `json`, `uuid`, `hashlib` (standard) | journaux JSONL ; identifiant d'appel aléatoire ; noms de cache (SHA-1) |
+| | **Gradio** | page web du démonstrateur : micro, fichier ou texte → réponse écrite et vocale |
+| Tests | **pytest** | 422 tests automatiques (`python -m pytest tests -q`) |
+
 ---
 
 ## 3. Les données (WP1)
@@ -102,9 +135,19 @@ Un transfert est possible à chaque étape : il produit une **fiche** en clair p
 - Les holdouts n'ont jamais servi à entraîner, ni à choisir un seuil, ni à corriger des données.
 - Scores toujours donnés **séparément** pour les phrases manuelles et les gabarits (plus faciles).
 
+**Bibliothèques.** **pandas** (lire, filtrer, écrire les CSV ; `groupby` pour les comptes par
+catégorie) ; `random` avec une graine fixe (42) pour que les gabarits et l'agenda soient identiques à
+chaque génération ; `sqlite3` pour l'agenda.
+
 ---
 
 ## 4. La parole (WP2)
+
+**Bibliothèques.** **faster-whisper** (transcription ; le moteur CTranslate2 exécute le réseau de
+Whisper en int8 sur CPU) ; **soundfile** (lecture des fichiers audio) ; **SciPy** (`scipy.signal` :
+filtre passe-haut de Butterworth, rééchantillonnage polyphasé à 16 kHz) ; **librosa** et **NumPy**
+(énergie par trame, SNR, confiance) ; **gTTS** et **pyttsx3** (synthèse vocale en ligne / hors ligne) ;
+**jiwer** (WER de référence dans les tests).
 
 ### 4.1 Qualité audio avant Whisper — `audio_quality.py`
 Whisper « invente » des phrases sur un audio vide ou très bruité. On mesure donc d'abord :
@@ -160,6 +203,12 @@ donc les phrases fixes ne sont synthétisées qu'une fois.
 
 ## 5. Compréhension sans LLM (WP3)
 
+**Bibliothèques.** `re` (expressions régulières des règles d'urgence et de qualification) et
+`unicodedata` (retrait des accents) de la bibliothèque standard ; **scikit-learn** pour la FAQ :
+`TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5))` transforme chaque fiche en vecteur de
+morceaux de 3 à 5 lettres (une faute de frappe ne change que quelques morceaux), et
+`cosine_similarity` mesure la ressemblance entre la question et chaque fiche (1 = identiques).
+
 ### 5.1 Script d'urgence — `urgence.py`
 Motifs regex regroupés par situation : douleur thoracique, respiration, perte de connaissance,
 saignement, autres urgences vitales (AVC, convulsions, idées suicidaires…), intoxication. En
@@ -207,6 +256,10 @@ l'ajusté est optimiste.
 
 ## 6. Bot niveau 1 : identifier la prestation (WP4) — `bot.py`
 
+**Bibliothèques.** **RapidFuzz** : `fuzz.ratio(a, b)` donne une note de 0 à 100 à partir de la
+distance d'édition (nombre de lettres à ajouter, enlever ou changer) ; « cardiologe » / « cardiologue »
+→ 95. Écrite en C++, elle compare des centaines de mots-clés en 1 à 2 ms. `csv` pour lire le catalogue.
+
 Étapes : **normalisation** (minuscules, sans accents, sans mots-outils, synonymes) → **filtre A**
 (le patient nomme-t-il un spécialiste ? « cardiologue », « tbib el 3inin ») → **filtre B** (chaque
 mot-clé du catalogue comparé à chaque suite de mots de la phrase avec `fuzz.ratio`, seuil 88 ; mots de
@@ -246,21 +299,83 @@ ce médecin sont proposés. C'est le choix du patient, pas un tri médical.
 
 ## 7. Les quatre modèles neuronaux (WP5 + extensions)
 
-Code d'entraînement commun : `training.py`.
+Code d'entraînement commun : `training.py`. Les quatre modèles suivent **la même recette** ; seules
+les données, le nombre de classes et le critère du seuil changent.
 
-- **Embeddings gelés** `paraphrase-multilingual-MiniLM-L12-v2` (384 dimensions) : calculés une fois,
-  jamais réentraînés. Seul un petit **MLP** apprend (≈ 57 000 paramètres) → peu de surapprentissage.
-- **Recherche en grille** de 108 configurations : lr {1e-2, 1e-3, 1e-4} × batch {16, 32} × couches
-  {[64], [128], [128, 64]} × dropout {0,2 ; 0,3 ; 0,5} × weight decay {0, 1e-4}.
-- Adam ; entropie croisée **pondérée par classe** ; **early stopping** (patience 10 sur la perte de
-  validation, on garde les poids de la meilleure époque) ; graine 42 ; seuil choisi sur la validation ;
-  **test utilisé une seule fois**.
-- Découpage 70 / 15 / 15 stratifié **par catégorie** et **par groupe** (`frustration.decouper`).
+**Bibliothèques.** **sentence-transformers** (encodeur de phrases gelé), **PyTorch** (le MLP et son
+entraînement), **scikit-learn** (régression logistique de référence, `StratifiedGroupKFold` pour la
+validation croisée), **NumPy** / **pandas** (données, grille), **Matplotlib** (courbes, matrices de
+confusion), **tabulate** (tableaux des résumés).
+
+**Architecture.** phrase → **embedding gelé** `paraphrase-multilingual-MiniLM-L12-v2` (384 nombres,
+calculé une fois et mis en cache, jamais réentraîné) → **MLP** : couche(s) `Linear` + `ReLU` +
+`Dropout` → sortie (1 neurone + sigmoïde pour le modèle 1 ; K neurones + softmax pour les modèles 2, 3,
+4). Seul le MLP apprend : 24 700 à 57 800 paramètres, contre 118 millions dans l'encodeur.
+
+#### 7.0.1 Les hyperparamètres (grille de 108 configurations)
+
+| Hyperparamètre | Valeurs essayées | Ce qu'il règle |
+|---|---|---|
+| Taux d'apprentissage `lr` | 1e-2 · 1e-3 · 1e-4 | taille du pas de l'optimiseur : trop grand → instable, trop petit → lent |
+| Taille de lot `batch` | 16 · 32 | phrases vues avant chaque mise à jour : petit lot = gradient plus bruité (qui régularise un peu) |
+| Couches cachées | [64] · [128] · [128, 64] | capacité du réseau (nombre de neurones et de couches) |
+| Dropout | 0,2 · 0,3 · 0,5 | part des neurones éteints au hasard à chaque lot pendant l'entraînement |
+| Weight decay (L2) | 0 · 1e-4 | pénalité sur la taille des poids (des poids petits = une frontière plus lisse) |
+| Époques max / patience | 100 / 10 (fixes) | arrêt anticipé : on s'arrête après 10 époques sans progrès de la perte de validation |
+| Optimiseur | Adam (fixe) | ajuste le pas de chaque poids ; robuste sur de petits jeux |
+| Perte | entropie croisée **pondérée par classe** (fixe) | une erreur sur une classe rare coûte plus cher : `pos_weight = n_négatifs / n_positifs` (modèle 1), poids `n / (K × n_classe)` (modèles 2–4) |
+| Seuil de décision | 0,30 → 0,90 (choisi sur la validation) | à partir de quelle probabilité on croit le modèle |
+| Graine | 42 (fixe) | mêmes poids initiaux, même ordre des lots : résultats reproductibles |
+
+3 × 2 × 3 × 3 × 2 = **108 configurations** par modèle, toutes enregistrées dans
+`results/grid_<modèle>.csv`. Note de la grille : F1 de validation (modèle 1) ou **F1 macro** de
+validation (modèles 2, 3, 4 : la moyenne des F1 de chaque classe, pour que les petites classes
+comptent autant que les grandes).
+
+#### 7.0.2 Comment on limite le surapprentissage
+
+Le surapprentissage, c'est apprendre **par cœur** les phrases d'entraînement au lieu de la règle
+générale : très bon score sur le train, mauvais sur des phrases nouvelles. Nos jeux sont petits
+(532 à 4 990 phrases), donc le risque est réel. Dix mesures, de la plus importante à la moins :
+
+| # | Mesure | Pourquoi elle aide |
+|---|---|---|
+| 1 | **Encodeur gelé** | les 118 M de paramètres de MiniLM ne bougent pas (déjà entraînés sur des millions de phrases) ; seul un petit MLP (≈ 25 000 à 58 000 poids) apprend, il ne peut pas tout retenir |
+| 2 | **Arrêt anticipé** (early stopping) | on surveille la perte de **validation** à chaque époque, on garde les poids de la **meilleure** époque et on s'arrête 10 époques plus tard sans progrès : l'entraînement s'arrête avant la phase « par cœur » (meilleure époque 4 à 44 sur 100 possibles) |
+| 3 | **Dropout** 0,2 / 0,3 / 0,5 | chaque neurone peut disparaître : le réseau ne peut pas compter sur une combinaison précise de neurones |
+| 4 | **Weight decay** (L2) | pénalise les grands poids → frontière de décision plus simple (retenu pour les modèles 3 et 4) |
+| 5 | **Découpage par groupe** | une phrase et ses variantes (« je veux annuler » / « je voudrais annuler ») restent **du même côté** du découpage ; sinon le test contient des quasi-copies du train et le score est gonflé |
+| 6 | **Stratification par catégorie** | chaque catégorie difficile (inquiétude, colère contre la maladie…) est présente en train, validation **et** test |
+| 7 | **Test utilisé une seule fois** | tous les choix (configuration, seuil, garde-fous) sont faits sur la validation ; le test ne sert qu'à la fin, sinon on « surapprend » le test lui-même |
+| 8 | **Test externe** | les 416 phrases annotées (et les holdouts jamais vus) viennent d'une autre source que les données d'entraînement : elles mesurent la généralisation réelle |
+| 9 | **Validation croisée 5 plis** (par groupe) | mesure l'écart-type du score : un score qui varie beaucoup d'un pli à l'autre trahit un modèle instable |
+| 10 | **Références plus simples** | règles et régression logistique sur les mêmes embeddings : si le MLP ne fait pas mieux, sa complexité n'est pas justifiée (c'est arrivé pour le modèle 3, dit honnêtement) |
+
+Écart train / validation de la configuration retenue (accuracy, à la meilleure époque) :
+
+| Modèle | Train | Validation | Écart | Validation croisée (F1) |
+|---|---|---|---|---|
+| 1 — frustration | 95,7 % | 93,0 % | 2,7 pts | 0,866 ± 0,049 |
+| 2 — intention | 93,6 % | 85,4 % | 8,2 pts | 0,813 ± 0,040 (macro) |
+| 3 — réponses | 99,4 % | 89,0 % | 10,4 pts | 0,826 ± 0,077 (macro) |
+| 4 — prestation (181 classes) | 94,9 % | 75,7 % | 19,2 pts | non faite (20 min par entraînement) |
+
+Lecture : le modèle 1 généralise très bien ; les modèles 2 et 3 gardent un écart modéré ; le modèle 4
+a l'écart le plus grand (181 classes, ≈ 27 phrases par classe) : c'est pourquoi il **ne décide jamais
+seul** et ne sert qu'avec la recherche floue (section 7.4).
 
 ### 7.1 Modèle 1 — détecteur de frustration — `frustration.py`
 1 = agacé **par le système** (incompréhension, attente, sarcasme) ; 0 sinon, y compris l'inquiétude
-de santé et la colère contre la maladie. Meilleure configuration : lr 0,01, batch 16, [128, 64],
-dropout 0,3.
+de santé et la colère contre la maladie. Données : 532 phrases (250 frustrées) ; train 370 ·
+validation 86 · test 76.
+
+**Hyperparamètres retenus (v2, en production)** : lr 0,01 · batch 32 · couches [64] · dropout 0,3 ·
+weight decay 0 · **seuil 0,50** · 24 705 paramètres. (La v1 avait retenu lr 0,01, batch 16,
+[128, 64], dropout 0,3.)
+
+**Surapprentissage** : meilleure époque **4**, arrêt à l'époque 14 (early stopping) ; accuracy train
+95,7 % contre validation 93,0 % (écart 2,7 points) ; validation croisée F1 0,866 ± 0,049. Le vrai test
+de généralisation est le holdout jamais vu : F1 0,88 en français.
 
 | Modèle | F1 validation | F1 test interne |
 |---|---|---|
@@ -286,7 +401,16 @@ e5-base (v3) → meilleure validation mais frustrations en dialecte 12/15 → 6/
 ### 7.2 Modèle 2 — classifieur d'intention — `intention.py`
 Phrase du 1er tour → une des 4 branches (nouveau RDV, RDV existant, information, autre). Même méthode
 que le modèle 1. Données : 820 phrases (`data/phrases/intentions.csv`, `scripts/build_intentions.py`) ;
-les 416 phrases annotées restent son **test externe**, jamais vu.
+train 578 · validation 151 · test 91 ; les 416 phrases annotées restent son **test externe**, jamais vu.
+
+**Hyperparamètres retenus** : lr 0,01 · batch 32 · couches [128, 64] · dropout **0,5** (le plus fort de
+la grille) · weight decay 0 · softmax sur 4 classes · 57 796 paramètres. **Seuil de confiance 0,70**,
+fixé par un critère écrit **avant** de regarder : le plus petit seuil où les prédictions acceptées sont
+justes à ≥ 90 % sur la validation (90 % justes, 86 % acceptées).
+
+**Surapprentissage** : meilleure époque **4** / 14 ; train 93,6 % contre validation 85,4 % ; validation
+croisée F1 macro 0,813 ± 0,040. La régression logistique (C = 100) fait 0,875 en validation : le MLP
+n'est retenu qu'**avec** les règles, où l'hybride est le meilleur (92,3 % sur le test interne).
 
 **Cinq garde-fous** : (1) si les règles trouvent une question médicale, des résultats ou une demande
 d'humain, c'est « autre », quoi que dise le modèle ; (2) sous son seuil de confiance (0,70) le modèle
@@ -313,7 +437,18 @@ Revenir aux règles seules : `QUALIFICATION=regles` dans le `.env`.
 **Rôle** : pendant le dialogue, comprendre la réponse à une question fermée : **oui · non · incertain ·
 autre**. Les règles ne connaissent qu'une liste de mots (« ça m'arrange », « laissez tomber, je le
 garde » leur échappent) et n'ont pas de doute (« aucune idée » contient « aucun » → lu « non »).
-Données : 1 025 réponses (258 noyaux + variantes) ; test externe : 120 réponses écrites à la main.
+Données : 1 025 réponses (258 noyaux + variantes) ; train 718 · validation 164 · test 143 (un noyau
+et ses variantes restent dans le même jeu) ; test externe : 120 réponses écrites à la main.
+
+**Hyperparamètres retenus** : lr 0,01 · batch 16 · couches [64] · dropout 0,3 · weight decay **1e-4** ·
+softmax sur 4 classes · 24 900 paramètres. **Seuil 0,70** : plus petit seuil à ≥ **95 %** de précision
+en validation (critère plus strict que le modèle 2, car un faux « oui » peut réserver ou annuler ;
+96 % justes, 84 % acceptées).
+
+**Surapprentissage** : meilleure époque **13** / 23 ; train 99,4 % contre validation 89,0 % (le plus
+grand écart des trois petits modèles : les réponses courtes sont faciles à retenir par cœur) ;
+validation croisée F1 macro 0,826 ± 0,077. D'où le choix d'un réseau petit ([64]) avec weight decay,
+et des garde-fous : le modèle n'agit jamais seul sur une réponse lourde de conséquences.
 
 **Décision** (rules → modèle → LLM) : un « incertain » du modèle l'emporte (prudence) ; sinon le oui /
 non des règles ; sinon celui du modèle (seuil 0,70, choisi pour 95 % de précision en validation).
@@ -332,7 +467,16 @@ naturelles : 5/5 contre 2/5). Sur le test interne, la régression logistique fai
 
 ### 7.4 Modèle 4 — classifieur de prestation — `prestation.py`
 Phrase → une des 181 prestations. 4 990 phrases construites depuis les mots-clés et noms du catalogue
-(**jamais un mot-clé de symptôme**), plus une variante fautive ; test externe : les 416.
+(**jamais un mot-clé de symptôme**), plus une variante fautive ; train 3 450 · validation 826 · test
+714 (une phrase et sa variante fautive restent ensemble) ; test externe : les 416.
+
+**Hyperparamètres retenus** : lr 0,01 · batch 32 · couches [64] · dropout 0,3 · weight decay **1e-4** ·
+softmax sur 181 classes · 36 405 paramètres. **Seuil de confiance 0,40** (validation : 92 % justes sur
+75 % acceptées) : sous ce seuil, le Bot ne propose pas la prestation du modèle.
+
+**Surapprentissage** : meilleure époque **44** / 54 ; train 94,9 % contre validation 75,7 % : l'écart
+le plus grand (181 classes, ≈ 27 phrases par classe). Test interne : top-1 74,4 %, top-3 86,0 % ;
+416 phrases écrites à la main : top-1 67,7 %. C'est la raison pour laquelle il ne décide **jamais seul**.
 
 **Seul, il est moins bon que la recherche floue** (top-1 68 % contre 98,5 % sur les phrases écrites à la
 main) : il travaille donc **avec** elle. Mots-clés exacts et RapidFuzz d'abord, puis le modèle :
@@ -377,6 +521,15 @@ il fournit les exemples « nouveau rendez-vous » du modèle 2.
 ---
 
 ## 8. Agent virtuel, LLM, agenda, escalade (WP6, WP7)
+
+**Bibliothèques.** **anthropic** (SDK de l'API Claude : un appel par tour au plus, réponse forcée au
+format JSON puis revalidée) ; `urllib` de la bibliothèque standard pour le LLM local **Ollama**
+(qwen2.5:3b, gratuit, hors ligne) ; `sqlite3` (agenda et fichier patients : une réservation est une
+transaction, deux patients ne peuvent pas prendre le même créneau) ; **python-dotenv** (lit le `.env` :
+numéros, clé d'API, réglages `QUALIFICATION`, `REPONSES`, `PRESTATION`) ; **RapidFuzz** (nom du
+patient retrouvé malgré une faute) ; `json` + `uuid` (journaux JSONL anonymisés, identifiant d'appel
+aléatoire) ; `hashlib` (cache des réponses du LLM et des audios) ; **Gradio** (page web du
+démonstrateur : micro, fichier ou texte).
 
 ### 8.1 Le dialogue — `agent.py`
 À chaque tour, dans cet ordre : **urgence → demande d'un humain → question médicale → frustration →
