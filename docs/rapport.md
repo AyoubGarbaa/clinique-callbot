@@ -576,6 +576,31 @@ chaque modèle du projet est placé **sous la garde des règles**, et que le mod
 jamais sur un symptôme et ne voit jamais une phrase de symptômes. Le jeu de phrases est gardé : il
 fournit les exemples « nouveau rendez-vous » du modèle 2.
 
+### 7.7 Orientation depuis les symptômes (`ORIENTATION=specialiste`, écart au cahier des charges)
+
+À la démonstration, « j'ai mal aux dents » recevait « une consultation de médecine générale », ce qui
+paraît absurde à un patient. Un mode d'orientation a donc été ajouté (par défaut ; `ORIENTATION=mg`
+revient strictement au cahier des charges). La leçon du § 7.6 est respectée : **le modèle ne choisit
+jamais la spécialité**.
+
+1. **Règles** (`bot.ORIENTATION_SYMPTOMES`) : organe ou plainte typique → spécialité, le premier motif
+   trouvé l'emportant (enfant → pédiatrie ; dents → dentaire ; yeux, vue → ophtalmologie ; peau,
+   boutons → dermatologie ; oreille, gorge, nez → ORL ; ventre → gastro ; dos, genou → orthopédie ;
+   urines → urologie ; toux → pneumologie ; tête → neurologie ; stress → psychiatrie…). Une plainte
+   vague (fièvre, fatigue, vertiges) n'a pas de motif : médecine générale.
+2. **Modèle 4** : parmi ses 15 meilleures propositions, la première qui est une **première
+   consultation** de cette spécialité (« mal à la tête » → Consultation migraine ; « mal au genou » →
+   Consultation genou). Jamais un acte (« Soin de carie », « Lavage d'oreille ») ; sinon la consultation
+   par défaut de la spécialité. Seul, le modèle aurait envoyé « mon enfant a de la fièvre » vers la
+   consultation épilepsie (0,48) : la règle « enfant → pédiatrie » l'en empêche.
+3. **Le patient confirme** : « Pour cela, je peux vous proposer : Consultation dentaire. Cela vous
+   convient-il ? » ; « non » → la médecine générale est proposée ; un second « non » → « laquelle ? ».
+
+Corrigé au passage : quand les symptômes arrivaient en 2e phrase (« rendez-vous », puis « j'ai mal
+aux dents »), la proposition était lue mais la phase restait « prestation », et le « oui » suivant
+était perdu. Couvert par de nouveaux tests (437 au total) (`tests/test_wp4.py`, `tests/test_agent.py`). Les scores du § 6
+(« symptômes → spécialiste 0 % ») sont ceux du mode `ORIENTATION=mg`.
+
 ---
 
 ## 8. Agent virtuel, agenda et escalade (WP6, WP7)

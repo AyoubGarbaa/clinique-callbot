@@ -24,7 +24,10 @@ LLM (llm.py), sortie JSON ; tout ce qu'il renvoie est revalidé :
 
 Phases (nouveau rendez-vous) :
     prestation   le Bot a hésité : le patient précise (LLM limité aux candidats du gazetteer)
-    confirmer_mg le Bot propose la médecine générale (symptômes) : oui → MG-01
+    confirmer_mg le Bot propose une consultation à partir des symptômes (Etat.proposition) :
+                 organe précis → consultation de cette spécialité (« mal aux dents » → dentaire) ;
+                 plainte vague → médecine générale. oui → la proposition ; non à un spécialiste →
+                 on propose la médecine générale ; non à la médecine générale → « laquelle ? »
     infos        nom → téléphone → âge → déjà venu ? → prise en charge (plusieurs à la fois possible)
     dossier      nom + téléphone connus du fichier patients : « S'agit-il bien de ce patient ? »
                  oui → âge et « déjà venu » repris de la fiche (questions sautées) ; non → on continue
@@ -174,6 +177,7 @@ class Etat:
     essais: dict = field(default_factory=dict)
     clarifications: int = 0
     option_unique: str | None = None   # « S'agit-il bien de : X ? » → X
+    proposition: str = PRESTATION_MG   # consultation proposée à partir des symptômes (phase confirmer_mg)
     medecin: MedecinDemande | None = None   # médecin demandé par son nom (choix du patient)
     alertes_mlp: int = 0           # tours CONSÉCUTIFS sans réponse signalés par le MLP
     termine: bool = False
@@ -341,9 +345,8 @@ class Conversation:
         b = self.a.bot.identifier(texte)
         if d.action == "identifier":
             return self._prestation_choisie(b.prestation_id, prefixe=b.message, det=det)
-        if d.action == "proposer_MG":
-            self.e.phase = "confirmer_mg"
-            return Tour(b.message, "question", details=det)
+        if d.action in ("proposer_MG", "proposer_specialiste"):
+            return self._proposer(b, det)
         # clarifier : le Bot hésite → on garde ses candidats pour le LLM
         self.e.phase, self.e.candidats = "prestation", b.top[:3]
         # Le Bot n'a proposé qu'UNE option (« S'agit-il bien de : X ? ») : un simple « oui » choisira X.
@@ -550,7 +553,7 @@ class Conversation:
         question = {
             "confirmation": lambda: self._recapitulatif(),
             "annulation": lambda: f"Souhaitez-vous annuler votre rendez-vous {self.e.rdv_existant.lisible()} ?",
-            "confirmer_mg": lambda: "Souhaitez-vous une consultation de médecine générale ?",
+            "confirmer_mg": lambda: self._question_proposition(),
         }.get(ph)
         if question is None:                          # creneau : on repose la question de la phase
             return self._reposer(ph, "Lequel préférez-vous : le premier, le deuxième ou le troisième ? "
@@ -650,6 +653,10 @@ class Conversation:
         b = self.a.bot.identifier(texte)
         if b.action == "identifier":                      # le gazetteer est sûr : il gagne
             return self._prestation_choisie(b.prestation_id, det=det | {"source": "gazetteer"})
+        if b.action in ("proposer_MG", "proposer_specialiste"):
+            # « rendez-vous » puis « j'ai mal aux dents » : le patient décrit ses symptômes en 2e phrase.
+            # Avant, le message était lu mais la phase restait « prestation » : le « oui » suivant était perdu.
+            return self._proposer(b, det)
         # | entre deux sets = union : candidats d'avant + candidats trouvés dans cette nouvelle phrase.
         valides = set(self.e.candidats) | set(b.top[:3])   # revalidation par le gazetteer
         p = d.get("prestation_id")
@@ -665,16 +672,32 @@ class Conversation:
             return Tour(MSG_ECHEC, "transferer_humain", True, True, det | {"raison": "ambiguite"})
         return Tour(b.message, "question", details=det)
 
+    def _proposer(self, b, det: dict) -> Tour:
+        """Le Bot propose une consultation à partir des symptômes : spécialiste (organe précis) ou
+        médecine générale. Le patient confirme (phase confirmer_mg) ; rien n'est choisi sans son « oui »."""
+        self.e.phase, self.e.proposition = "confirmer_mg", b.prestation_id
+        return Tour(b.message, "question", details=det | {"proposition": b.prestation_id})
+
+    def _question_proposition(self) -> str:
+        """« Souhaitez-vous : Consultation dentaire ? » (la consultation proposée en ce moment)."""
+        if self.e.proposition == PRESTATION_MG:
+            return "Souhaitez-vous une consultation de médecine générale ?"
+        return f"Souhaitez-vous : {self.a.catalogue.loc[self.e.proposition, 'prestation']} ?"
+
     def _phase_confirmer_mg(self, texte, ent, d, det) -> Tour:
-        """Réponse à « Je peux vous proposer une consultation de médecine générale… » (oui / non)."""
+        """Réponse à « Je peux vous proposer : X. Cela vous convient-il ? » (oui / non)."""
         if ent.get("oui_non") == "oui":
-            return self._prestation_choisie(PRESTATION_MG, det=det)
+            return self._prestation_choisie(self.e.proposition, det=det)
         if ent.get("oui_non") == "non":
+            if self.e.proposition != PRESTATION_MG:
+                # Spécialiste refusé : la médecine générale reste possible (le médecin orientera).
+                self.e.proposition = PRESTATION_MG
+                return Tour("D'accord. Souhaitez-vous plutôt une consultation de médecine générale ? "
+                            "Le médecin vous orientera si besoin.", "question", details=det)
             self.e.phase, self.e.candidats = "prestation", []
             return Tour("D'accord. Quelle consultation ou quel examen souhaitez-vous ? "
                         "Vous pouvez me lire votre ordonnance.", "question", details=det)
-        return self._reposer("confirmer_mg", "Souhaitez-vous une consultation de médecine générale ? "
-                             "Répondez par oui ou non.", det)
+        return self._reposer("confirmer_mg", f"{self._question_proposition()} Répondez par oui ou non.", det)
 
     def _prestation_choisie(self, pid: str, prefixe: str = "", det: dict | None = None) -> Tour:
         """Fixe la prestation, passe en phase « infos » et pose la première question manquante."""

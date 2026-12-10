@@ -29,6 +29,11 @@ symptômes. Pour cela, chaque mot-clé du catalogue reçoit un TYPE :
 Exemple : « J'ai mal au dos quand je me lève » → symptôme + partie du corps,
 aucun acte, aucun spécialiste nommé → médecine générale (MG-01).
 Mais « Je voudrais une IRM du dos » → acte nommé → IMG-10.
+
+Écart au cahier des charges (ORIENTATION=specialiste, défaut) : symptômes d'un organe PRÉCIS →
+proposer_specialiste. La spécialité vient d'une table de règles (ORIENTATION_SYMPTOMES), la
+consultation du modèle 4 (consultation_orientee), et le patient confirme (« Consultation dentaire.
+Cela vous convient-il ? »). Avec ORIENTATION=mg, le principe ci-dessus s'applique à la lettre.
 """
 from __future__ import annotations
 
@@ -106,6 +111,29 @@ oreille oreilles nez yeux oeil dent dents peau coeur ventre estomac foie rein re
 prostate sein seins tete cou bras jambe jambes cheveux poumons os articulation
 articulations thyroide uterus ovaires abdomen col visage rachis poils
 """.split())
+# ORIENTATION depuis les symptômes (ORIENTATION=specialiste, défaut). Organe ou plainte typique cité
+# dans la phrase (texte normalisé) → spécialité. L'ordre compte : le 1er motif trouvé l'emporte
+# (« mon enfant a mal aux dents » → pédiatrie, le pédiatre oriente). Une plainte vague (« fièvre »,
+# « fatigue », « vertiges ») ne figure pas ici : elle reste en médecine générale.
+# Le modèle 4 ne décide PAS de la spécialité (il envoyait « mon enfant a de la fièvre » vers
+# l'épilepsie) : il choisit seulement la consultation, à l'intérieur de la spécialité trouvée ici.
+ORIENTATION_SYMPTOMES: list[tuple[str, re.Pattern]] = [(code, re.compile(r"\b(?:" + motifs + r")\b")) for code, motifs in [
+    ("PED", r"enfants?|fils|fille|bebes?|nourrissons?|garcon"),
+    ("GYN", r"enceinte|grossesse|regles|seins?|uterus|ovaires?|pertes blanches"),
+    ("DEN", r"dents?|dentaire|gencives?|molaires?|carie|machoire|snan"),
+    ("OPH", r"yeux|oeil|vue|vois flou|voir flou|paupieres?|3inin"),
+    ("ORL", r"oreilles?|nez|gorge|sinus|amygdales?|entends? mal|bouche|wdhen"),
+    ("DER", r"peau|boutons?|demangeaisons?|gratte\w*|eczema|acne|cheveux|ongles?|taches?|jeld"),
+    ("CAR", r"coeur|palpitations?|tension|cardiaque|galb|9alb"),
+    ("PNE", r"poumons?|tousse\w*|toux|essouffl\w*|respir\w*|sifflements?|asthme|ria"),
+    ("GAS", r"ventre|estomac|digestion|diarrhee|constipe\w*|brulures? d estomac|nausees?|vomi\w*|kerch"),
+    ("URO", r"urines?|uriner|vessie|prostate|reins?"),
+    ("END", r"thyroide|diabete|sucre|sokkor"),
+    ("NEU", r"tete|migraines?|maux de tete|fourmill\w*|engourdi\w*"),
+    ("RHU", r"articulations?|rhumatismes?"),
+    ("ORT", r"dos|genoux?|epaules?|hanches?|chevilles?|poignets?|cou|nuque|os|bras|jambes?|pieds?|3dham"),
+    ("PSY", r"stresse?\w*|angoiss\w*|anxi\w*|deprim\w*|dors mal|insomnies?|moral"),
+]]
 GENERIQUES = {"consultation", "controle", "ordonnance", "souffle", "canal", "crises",
               "calculs", "therapie", "regime", "extraction", "implant", "entendre",
               "hormones", "memoire", "croissance", "chirurgie", "voyage", "sinus",
@@ -245,13 +273,20 @@ class Bot:
     """Bot niveau 1 : identifie la prestation demandée (gazetteer + flou + garde « symptômes → MG »)."""
 
     def __init__(self, flou: bool = True, penalite_paires: bool = True, classifieur=None,
-                 accord: bool = True):
-        """flou / penalite_paires : variantes comparées par scripts/eval_bot.py.
+                 accord: bool = True, orienter: bool | None = None):
+        """orienter : symptômes d'un organe précis → consultation de cette spécialité, à confirmer
+        (« mal aux dents » → Consultation dentaire ?). None = lu dans le .env (ORIENTATION=specialiste
+        par défaut ; ORIENTATION=mg revient au cahier des charges : symptômes → médecine générale).
+        flou / penalite_paires : variantes comparées par scripts/eval_bot.py.
         classifieur : ClassifieurPrestation (modèle 4) ou None. Avec flou=True, il travaille AVEC la
         recherche floue : en repli quand elle ne trouve rien de solide, et (accord=True) pour confirmer
         son 1er candidat quand elle hésite. Avec flou=False, il la remplace (mots-clés exacts, puis lui)."""
         self.classifieur = classifieur
         self.accord = accord
+        if orienter is None:
+            from .config import lire
+            orienter = lire("ORIENTATION", "specialiste") != "mg"
+        self.orienter = orienter
         # Déballage des 5 valeurs renvoyées par charger_catalogue dans 5 attributs.
         (self.prestations, self.titres, self.organes,
          self.noms_specialites, self.paires) = charger_catalogue()
@@ -349,6 +384,27 @@ class Bot:
                     and any(e in c.mot_cle and len(e) >= 0.8 * len(c.mot_cle) for e in exacts))
         return [c for c in cands if not echo(c)]
 
+    # ------------------------------------------------------------ orientation
+    def specialite_des_symptomes(self, t_norm: str) -> str | None:
+        """Spécialité de l'organe ou de la plainte cités (ORIENTATION_SYMPTOMES), ou None (plainte vague)."""
+        for code, rx in ORIENTATION_SYMPTOMES:
+            if code in self.defaut and rx.search(t_norm):
+                return code
+        return None
+
+    def consultation_orientee(self, texte: str, sp: str) -> tuple[str, str]:
+        """(identifiant, source) de la consultation proposée dans la spécialité `sp`.
+
+        Le modèle 4 choisit parmi les PREMIÈRES CONSULTATIONS de cette spécialité (« mal à la tête » →
+        Consultation migraine ; « mal au genou » → Consultation genou). Jamais un acte (« Soin de carie »,
+        « Lavage d'oreille ») : ce serait un diagnostic. Sinon, la consultation par défaut de la spécialité."""
+        if self.classifieur is not None:
+            for pid, p in self.classifieur.top(texte, 15):
+                pr = self.prestations[pid]
+                if pr.specialite == sp and pr.type == "première consultation" and p >= 0.05:
+                    return pid, f"le modèle 4 ({p:.2f})"
+        return self.defaut[sp], "la consultation par défaut"
+
     # ------------------------------------------------------------ décision
     def identifier(self, texte: str) -> ResultatBot:
         """Décision complète du Bot : identifier · clarifier · proposer_MG (voir le schéma en tête)."""
@@ -372,6 +428,16 @@ class Bot:
         # ── symptômes seuls → médecine générale (jamais de tri vers un spécialiste)
         # « Explicite » = un acte ou un spécialiste vraiment nommé (score ≥ 88 × 0,9 ≈ 79).
         explicite = [c for c in cands if c.type in ("acte", "specialiste") and c.score >= SEUIL_FLOU * 0.9]
+        # ── symptômes d'un organe précis → consultation de cette spécialité (à confirmer par le patient)
+        if symptomes and not explicite and self.orienter:
+            sp = self.specialite_des_symptomes(t_norm)
+            if sp is not None:
+                pid, source = self.consultation_orientee(texte, sp)
+                nom = self.prestations[pid].nom
+                return ResultatBot("proposer_specialiste", pid, [Candidat(pid, 100, f"symptomes → {sp}", "specialiste")],
+                                   1.0, specs, symptomes,
+                                   [f"symptômes d'un organe de {sp} ; consultation choisie par {source}"],
+                                   f"Pour cela, je peux vous proposer : {nom}. Cela vous convient-il ?")
         if symptomes and not explicite:
             return ResultatBot("proposer_MG", PRESTATION_MG, [Candidat(PRESTATION_MG, 100, "symptomes", "acte")],
                                1.0, specs, symptomes,

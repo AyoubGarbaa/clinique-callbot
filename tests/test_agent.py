@@ -554,3 +554,19 @@ def test_tarif_pendant_le_dialogue_selon_la_prestation(routeur, base):
     """« c'est combien ? » après avoir choisi une consultation gynécologique : tarif du spécialiste."""
     _, t = jouer(agent(routeur, base), ["Je voudrais voir le gynécologue", "c'est combien ?"])
     assert "gynécologie" in t.message and "spécialiste" in t.message
+
+
+# --- Orientation depuis les symptômes (ORIENTATION=specialiste, défaut) ------------------------------
+def test_mal_aux_dents_propose_le_dentiste(routeur, base):
+    """La phrase du démonstrateur : « rendez-vous » puis les symptômes ; « oui » choisit la consultation dentaire."""
+    c, t = jouer(agent(routeur, base), ["rendez vpus", "j ai mal au dents"])
+    assert c.e.phase == "confirmer_mg" and "Consultation dentaire" in t.message
+    c2, t2 = jouer(agent(routeur, base), ["rendez vpus", "j ai mal au dents", "oui"])
+    assert c2.e.prestation_id == "DEN-01" and "nom" in t2.message
+
+
+def test_specialiste_refuse_propose_la_medecine_generale(routeur, base):
+    c, t = jouer(agent(routeur, base), ["j'ai mal aux dents", "non"])
+    assert c.e.phase == "confirmer_mg" and "médecine générale" in t.message
+    c2, _ = jouer(agent(routeur, base), ["j'ai mal aux dents", "non", "oui"])
+    assert c2.e.prestation_id == "MG-01"

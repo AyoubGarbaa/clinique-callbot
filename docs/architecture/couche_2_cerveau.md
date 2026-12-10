@@ -50,7 +50,7 @@ Chaque phase a sa méthode `_phase_xxx`. La phase dit **ce que l'agent attend** 
 
 ```
 NOUVEAU RENDEZ-VOUS
-accueil ─► (prestation : « lequel ? ») ─► (confirmer_mg : « médecine générale ? »)
+accueil ─► (prestation : « lequel ? ») ─► (confirmer_mg : « Consultation dentaire ? » / « médecine générale ? »)
         ─► infos : nom → téléphone → âge → déjà venu ? → prise en charge
         ─► dossier : « S'agit-il bien de ce patient ? » (si connu dans le fichier patients)
         ─► securite : grossesse ? stimulateur ? allergie ? anticoagulant ? (si l'examen l'exige)

@@ -36,7 +36,10 @@ change pas d'avis.
 | `medecins.py` | reconnaît un médecin demandé par son nom | `trouver_medecin(texte)` | RapidFuzz |
 
 `bot.py` : mots-clés du catalogue comparés en **flou** (« cardiologe » ≈ « cardiologue ») ; un
-mot-clé de **symptôme** n'oriente jamais vers un spécialiste (→ médecine générale).
+mot-clé de **symptôme** n'est jamais un mot-clé de recherche. Symptômes seuls : avec `ORIENTATION=mg`,
+médecine générale ; avec `ORIENTATION=specialiste` (défaut), un organe précis donne la spécialité par une
+table de règles (`ORIENTATION_SYMPTOMES` : dents → DEN, peau → DER…), puis le modèle 4 choisit la première
+consultation de cette spécialité (`consultation_orientee()`), toujours confirmée par le patient.
 
 ### Les 4 modèles neuronaux
 

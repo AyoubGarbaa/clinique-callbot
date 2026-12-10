@@ -24,7 +24,8 @@ gravité, ni diagnostic, ni choix d'un spécialiste à partir des symptômes. Co
 |---|---|
 | Urgence vitale (« il ne respire plus ») | message fixe « raccrochez et appelez le 190 » + transfert, vérifié à **chaque** tour |
 | Question médicale (« est-ce grave ? », « quel médicament ? ») | refus poli + transfert |
-| Symptômes seuls (« j'ai mal au dos ») | proposition de **médecine générale**, jamais un spécialiste |
+| Symptômes seuls (« j'ai mal au dos ») | proposition de **médecine générale**, jamais un spécialiste (`ORIENTATION=mg`) |
+| Symptôme d'un organe précis, `ORIENTATION=specialiste` (défaut depuis le 10/12/2026) | « mal aux dents » → « Consultation dentaire. Cela vous convient-il ? » ; oui → réservée ; non → médecine générale proposée. Spécialité par une **table de règles** (organe → spécialité), consultation choisie par le **modèle 4** parmi les premières consultations de cette spécialité. Plainte vague (fièvre, fatigue, vertiges) → médecine générale. **Écart assumé au cahier des charges.** |
 
 **Données.** Toutes fictives (loi organique n° 2004-63) : catalogue, médecins, patients, FAQ, agenda.
 

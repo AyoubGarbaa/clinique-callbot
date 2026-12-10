@@ -116,6 +116,7 @@ que charger les poids).
 | `QUALIFICATION=regles` | modèle 2 désactivé → règles seules |
 | `REPONSES=regles` | modèle 3 désactivé → règles seules |
 | `PRESTATION=flou` | modèle 4 désactivé → recherche floue seule |
+| `ORIENTATION=mg` | symptômes seuls → toujours médecine générale (sinon : organe précis → spécialiste, à confirmer) |
 | `LLM_API_KEY` vide | pas de Claude → moteur par règles (`LLMRegles`) |
 
 Le bot fonctionne **entièrement sur des règles** si on coupe tout. C'est ainsi qu'on a mesuré ce que

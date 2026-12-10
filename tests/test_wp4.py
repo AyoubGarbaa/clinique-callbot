@@ -60,9 +60,41 @@ def test_specialiste_nomme_en_dialecte(bot):
     "Mon fils tousse beaucoup",
     "J'ai mal aux dents",
 ])
-def test_symptomes_seuls_medecine_generale(bot, phrase):
-    r = bot.identifier(phrase)
+def test_symptomes_seuls_medecine_generale(phrase):
+    """ORIENTATION=mg (cahier des charges) : tout symptôme seul → médecine générale."""
+    r = Bot(orienter=False).identifier(phrase)
     assert r.action == "proposer_MG" and r.prestation_id == "MG-01", (r.action, r.top)
+
+
+@pytest.mark.parametrize("phrase,specialite", [
+    ("J'ai mal aux dents", "DEN"),
+    ("j ai mal au dents", "DEN"),                    # la phrase du démonstrateur, faute comprise
+    ("J'ai mal au ventre depuis hier", "GAS"),
+    ("J'ai mal au genou quand je marche", "ORT"),
+    ("J'ai des boutons sur la peau", "DER"),
+    ("J'ai mal à la gorge", "ORL"),
+    ("Je vois flou", "OPH"),
+    ("Mon fils tousse beaucoup", "PED"),             # un enfant : le pédiatre passe avant l'organe
+    ("J'ai du sang dans les urines", "URO"),
+])
+def test_symptomes_organe_oriente_vers_specialiste(bot, phrase, specialite):
+    """ORIENTATION=specialiste (défaut) : organe précis → PREMIÈRE consultation de sa spécialité, à confirmer."""
+    r = bot.identifier(phrase)
+    p = bot.prestations[r.prestation_id]
+    assert r.action == "proposer_specialiste" and p.specialite == specialite, (r.action, r.top)
+    assert p.type == "première consultation" and "convient" in r.message
+
+
+@pytest.mark.parametrize("phrase", ["J'ai des vertiges le matin", "j'ai de la fièvre", "je suis fatigué"])
+def test_symptomes_vagues_restent_en_medecine_generale(bot, phrase):
+    assert bot.identifier(phrase).action == "proposer_MG"
+
+
+def test_modele_choisit_la_consultation_dans_la_specialite():
+    """Le modèle 4 choisit la consultation, jamais la spécialité : un acte ou une autre spécialité est ignoré."""
+    faux = FauxClassifieurPrestation([("DER-01", 0.6), ("DEN-03", 0.2), ("DEN-07", 0.1)])  # DEN-03 = soin (acte)
+    r = Bot(classifieur=faux).identifier("j'ai mal aux dents")
+    assert r.prestation_id == "DEN-07" and "modèle 4" in r.raisons[0]
 
 
 def test_symptome_mais_acte_nomme(bot):
@@ -104,8 +136,9 @@ def test_acte_precis_reste_identifie(bot, phrase, attendu):
 
 
 def test_sang_dans_les_urines_est_un_symptome(bot):
-    """Un symptôme, pas une demande d'analyse : médecine générale, jamais le laboratoire."""
-    assert bot.identifier("J'ai du sang dans les urines").action == "proposer_MG"
+    """Un symptôme, pas une demande d'analyse : jamais le laboratoire (MG ou urologue selon ORIENTATION)."""
+    assert Bot(orienter=False).identifier("J'ai du sang dans les urines").action == "proposer_MG"
+    assert bot.identifier("J'ai du sang dans les urines").prestation_id == "URO-01"
 
 
 # --- Modèle 4 : classifieur de prestation à la place de la recherche floue -------------------------
@@ -150,7 +183,7 @@ def test_mot_cle_exact_passe_avant_le_modele():
 @pytest.mark.parametrize("phrase", ["J'ai mal au ventre depuis trois jours", "j'ai des vertiges"])
 def test_symptomes_avant_le_modele(phrase):
     """Même sûr à 99 % d'une spécialité, le modèle ne voit jamais une phrase de symptômes seuls."""
-    r = Bot(classifieur=FauxClassifieurPrestation([("GAS-01", 0.99)])).identifier(phrase)
+    r = Bot(classifieur=FauxClassifieurPrestation([("GAS-01", 0.99)]), orienter=False).identifier(phrase)
     assert r.action == "proposer_MG"
 
 

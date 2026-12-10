@@ -5,6 +5,10 @@ Projet 3 (variante clinique pluridisciplinaire) — cahier des charges : `docs/c
 
 > **Principe directeur** : le système n'évalue **jamais** un contenu médical (gravité, diagnostic, choix du
 > spécialiste à partir des symptômes). Toute sortie de ce périmètre déclenche un transfert humain.
+> **Écart choisi (10/12/2026)** : par défaut (`ORIENTATION=specialiste`), un symptôme d'un organe précis propose la
+> consultation de cette spécialité, que le patient confirme (« mal aux dents » → « Consultation dentaire. Cela vous
+> convient-il ? » ; « non » → médecine générale). Plainte vague (fièvre, fatigue, vertiges) → médecine générale.
+> `ORIENTATION=mg` dans le `.env` revient strictement au cahier des charges.
 > Toutes les données sont **fictives** (loi organique n° 2004-63).
 
 ## Pipeline
@@ -184,8 +188,9 @@ Graine aléatoire fixée (reproductibilité). Tous les essais sont enregistrés 
   quand rien de solide n'est trouvé — il propose, le patient confirme, il ne réserve jamais seul — et
   (2) en **accord** : quand la recherche hésite mais que le modèle met le même candidat en tête, le Bot
   identifie sans question (jamais pour une paire confondable, ni quand le patient hésite).
-- Règles de sécurité AVANT lui : symptômes seuls → médecine générale ; laboratoire / imagerie / kiné sans
-  acte précis → « lequel ? ».
+- Règles de sécurité AVANT lui : symptômes seuls → médecine générale (ou, avec `ORIENTATION=specialiste`,
+  organe précis → spécialité par une table de règles, puis le modèle 4 choisit la PREMIÈRE consultation de cette
+  spécialité ; toujours confirmé par le patient) ; laboratoire / imagerie / kiné sans acte précis → « lequel ? ».
 - Résultats (`results/bot_resume.md`) : identifiée sans question 86,2 / 85,1 / 81,2 % → **87,7 / 86,2 /
   83,4 %** (manuel / gabarit / gabarit + fautes) ; top-1 96,1 → 96,7 % avec fautes ; erreurs confiantes
   inchangées ; symptômes → spécialiste 0 %. `PRESTATION=flou` dans le `.env` revient à la recherche floue seule.
