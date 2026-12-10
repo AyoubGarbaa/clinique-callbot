@@ -33,6 +33,7 @@ results/          résultats d'évaluation (WER du STT…)
 docs/             cahier des charges, rapport, notes par étape
   architecture/   comment les fichiers travaillent ensemble, une couche par fichier (commencer par 00_vue_ensemble.md)
   CliniBot_guide_etude.pdf   guide d'étude complet : données, modèles, entraînement, hyperparamètres, RAG, pipeline, rôle de chaque fichier
+  CliniBot_pipeline.pdf      pipeline du projet en 7 pages : hors ligne (données → entraînement → mesures) et en ligne (tour audio, routage, phases, sorties)
 ```
 
 ## Reproduire
