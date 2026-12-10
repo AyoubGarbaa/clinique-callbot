@@ -31,6 +31,7 @@ models/           poids entraînés (non versionné)
 tests/            tests unitaires et de sécurité
 results/          résultats d'évaluation (WER du STT…)
 docs/             cahier des charges, rapport, notes par étape
+  architecture/   comment les fichiers travaillent ensemble, une couche par fichier (commencer par 00_vue_ensemble.md)
 ```
 
 ## Reproduire

@@ -5,7 +5,8 @@ Mini-projet Data Science · GLSI3 · ISTIC Borj Cédria · 2026-2027 · Projet 3
 Ce document résume **tout** le projet, partie par partie puis fichier par fichier, pour préparer la
 soutenance et pouvoir expliquer chaque morceau du code. Les chiffres viennent de `results/bilan.md`
 et de `docs/rapport.md`. Présentation associée : `docs/CliniBot_presentation.pptx` (19 diapositives,
-notes de l'orateur sous chaque diapositive).
+notes de l'orateur sous chaque diapositive). Comment les fichiers s'enchaînent, couche par couche :
+`docs/architecture/` (commencer par `00_vue_ensemble.md`).
 
 ---
 
