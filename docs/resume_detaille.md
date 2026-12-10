@@ -364,8 +364,8 @@ générale : très bon score sur le train, mauvais sur des phrases nouvelles. No
 | 4 — prestation (181 classes) | 94,9 % | 75,7 % | 19,2 pts | non faite (20 min par entraînement) |
 
 Lecture : le modèle 1 généralise très bien ; les modèles 2 et 3 gardent un écart modéré ; le modèle 4
-a l'écart le plus grand (181 classes, ≈ 27 phrases par classe) : c'est pourquoi il **ne décide jamais
-seul** et ne sert qu'avec la recherche floue (section 7.4).
+a l'écart le plus grand (181 classes, ≈ 27 phrases par classe) : en mode hybride il ne sert qu'avec la
+recherche floue ; en mode `PRESTATION=seul` (défaut depuis le 10/12/2026) il décide seul, au prix mesuré en 7.4.
 
 ### 7.1 Modèle 1 — détecteur de frustration — `frustration.py`
 1 = agacé **par le système** (incompréhension, attente, sarcasme) ; 0 sinon, y compris l'inquiétude
@@ -479,7 +479,7 @@ softmax sur 181 classes · 36 405 paramètres. **Seuil de confiance 0,40** (vali
 
 **Surapprentissage** : meilleure époque **44** / 54 ; train 94,9 % contre validation 75,7 % : l'écart
 le plus grand (181 classes, ≈ 27 phrases par classe). Test interne : top-1 74,4 %, top-3 86,0 % ;
-416 phrases écrites à la main : top-1 67,7 %. C'est la raison pour laquelle il ne décide **jamais seul**.
+416 phrases écrites à la main : top-1 67,7 %. C'est pourquoi le mode hybride le garde sous la recherche floue.
 
 **Seul, il est moins bon que la recherche floue** (top-1 68 % contre 98,5 % sur les phrases écrites à la
 main) : il travaille donc **avec** elle. Mots-clés exacts et RapidFuzz d'abord, puis le modèle :
