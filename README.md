@@ -91,7 +91,7 @@ Réglages : copier `.env.example` en `.env` (jamais commité) et remplir :
 | `LLM_MODELE` · `LLM_EFFORT` | modèle et effort pour Claude | `claude-opus-5-5` · `low` |
 | `QUALIFICATION` | `modele` (modèle 2 sous garde des règles) · `regles` | `modele` (si le modèle est entraîné) |
 | `REPONSES` | `modele` (modèle 3 : réponses aux questions fermées) · `regles` | `modele` (si le modèle est entraîné) |
-| `PRESTATION` | `seul` (modèle 4 seul, ni mots-clés ni recherche floue) · `modele` (hybride : recherche floue + modèle 4) · `flou` (recherche floue seule) | `seul` (si le modèle est entraîné) |
+| `PRESTATION` | `seul` (modèle 4 seul, ni mots-clés ni recherche floue) · `modele` (hybride : recherche floue + modèle 4) · `flou` (recherche floue seule) | `modele` (si le modèle est entraîné) |
 
 Message d'urgence : « Si c'est une urgence vitale, raccrochez et appelez le {NUMERO_URGENCE}.
 Je vous transfère au {NUMERO_TRANSFERT}. » Un numéro n'accepte que des chiffres, des espaces et
@@ -195,9 +195,10 @@ Graine aléatoire fixée (reproductibilité). Tous les essais sont enregistrés 
 - Résultats (`results/bot_resume.md`) : identifiée sans question 86,2 / 85,1 / 81,2 % → **87,7 / 86,2 /
   83,4 %** (manuel / gabarit / gabarit + fautes) ; top-1 96,1 → 96,7 % avec fautes ; erreurs confiantes
   inchangées ; symptômes → spécialiste 0 %. `PRESTATION=flou` dans le `.env` revient à la recherche floue seule.
-- **Défaut depuis le 10/12/2026 : `PRESTATION=seul`** (choix de l'équipe) : le modèle 4 décide SEUL (≥ 0,80 →
-  identifie ; sinon « S'agit-il bien de … ? » / « Voulez-vous dire A ou B ? » ; sous 0,40 → « Pouvez-vous préciser ? »).
-  Coût mesuré : top-1 manuel 98,5 → **60,0 %**, appels complets 27/28 → **24/28**. `PRESTATION=modele` revient à l'hybride.
+- **Défaut rétabli le 11/12/2026 : `PRESTATION=modele`** (hybride règles + recherche floue + modèle 4 :
+  top-1 manuel **98,5 %**, appels complets **27/28**). Option `PRESTATION=seul` : le modèle 4 décide SEUL (≥ 0,80 →
+  identifie ; sinon « S'agit-il bien de … ? » / « Voulez-vous dire A ou B ? » ; sous 0,40 → « Pouvez-vous préciser ? »),
+  coût mesuré : top-1 manuel 98,5 → 60,0 %, appels complets 27/28 → 24/28 (essayé par défaut le 10/12/2026, abandonné).
 
 ## Surapprentissage (les quatre modèles)
 - Courbes perte / accuracy train vs validation à chaque époque (figures dans le rapport).

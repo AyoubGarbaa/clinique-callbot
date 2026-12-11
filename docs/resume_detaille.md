@@ -365,7 +365,7 @@ générale : très bon score sur le train, mauvais sur des phrases nouvelles. No
 
 Lecture : le modèle 1 généralise très bien ; les modèles 2 et 3 gardent un écart modéré ; le modèle 4
 a l'écart le plus grand (181 classes, ≈ 27 phrases par classe) : en mode hybride il ne sert qu'avec la
-recherche floue ; en mode `PRESTATION=seul` (défaut depuis le 10/12/2026) il décide seul, au prix mesuré en 7.4.
+recherche floue ; en mode optionnel `PRESTATION=seul` il décide seul, au prix mesuré en 7.4 (défaut : hybride).
 
 ### 7.1 Modèle 1 — détecteur de frustration — `frustration.py`
 1 = agacé **par le système** (incompréhension, attente, sarcasme) ; 0 sinon, y compris l'inquiétude
@@ -495,10 +495,11 @@ main) : il travaille donc **avec** elle. Mots-clés exacts et RapidFuzz d'abord,
 
 Erreurs confiantes inchangées, symptômes → spécialiste 0 %. `PRESTATION=flou` revient au flou seul.
 
-**Défaut depuis le 10/12/2026 : `PRESTATION=seul`** — le modèle 4 décide seul (ni mots-clés, ni flou) :
+**Défaut (rétabli le 11/12/2026) : `PRESTATION=modele`** — règles + recherche floue + modèle 4 (hybride).
+Option `PRESTATION=seul` (défaut du 10/12/2026, abandonné) — le modèle 4 décide seul (ni mots-clés, ni flou) :
 ≥ 0,80 → identifie ; sinon il fait confirmer ou choisir ; sous 0,40 → « Pouvez-vous préciser ? ».
-Coût mesuré : top-1 manuel 98,5 → **60,0 %** (gabarit 100 → 65,2 % ; fautes 96,7 → 47,5 %) ; appels
-complets 27/28 → **24/28**. `PRESTATION=modele` revient à l'hybride.
+Coût mesuré : top-1 manuel 98,5 → 60,0 % (gabarit 100 → 65,2 % ; fautes 96,7 → 47,5 %) ; appels
+complets 27/28 → 24/28. D'où le retour à l'hybride.
 
 ### 7.5 Robustesse au bruit de transcription — `scripts/eval_bruit.py`
 

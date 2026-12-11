@@ -275,7 +275,7 @@ class Bot:
 
     def __init__(self, flou: bool = True, penalite_paires: bool = True, classifieur=None,
                  accord: bool = True, orienter: bool | None = None, seul: bool = False):
-        """seul (PRESTATION=seul, défaut du pipeline) : le MODÈLE 4 SEUL choisit la prestation, sans
+        """seul (PRESTATION=seul, option ; le défaut du pipeline est l'hybride PRESTATION=modele) : le MODÈLE 4 SEUL choisit la prestation, sans
         gazetteer ni recherche floue (voir _modele_seul). Les règles de sécurité restent avant lui.
         orienter : symptômes d'un organe précis → consultation de cette spécialité, à confirmer
         (« mal aux dents » → Consultation dentaire ?). None = lu dans le .env (ORIENTATION=specialiste

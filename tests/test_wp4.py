@@ -192,7 +192,7 @@ def test_analyse_generique_avant_le_modele():
     assert r.action == "clarifier" and r.top == ["LAB-01", "LAB-02", "LAB-03"]
 
 
-# --- Modèle 4 SEUL (PRESTATION=seul, défaut du pipeline) : ni gazetteer ni recherche floue -----------
+# --- Modèle 4 SEUL (PRESTATION=seul, option ; défaut = hybride) : ni gazetteer ni recherche floue -----------
 def test_modele_seul_identifie_quand_il_est_sur():
     r = Bot(classifieur=FauxClassifieurPrestation([("CAR-03", 0.92), ("CAR-04", 0.03)]), seul=True).identifier(
         "le truc pour le cœur avec les électrodes")

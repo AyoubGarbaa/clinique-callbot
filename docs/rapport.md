@@ -531,7 +531,7 @@ patient l'emporte toujours, et le modèle seul fait toujours confirmer. Gain mod
 perte de sécurité : environ une question de moins tous les 50 appels de ce type, et un top-1 meilleur
 quand la transcription est fautive. `PRESTATION=flou` dans le `.env` revient à la recherche floue seule.
 
-**Le modèle 4 seul (`PRESTATION=seul`, défaut depuis le 10/12/2026, choix de l'équipe).** Pour que la
+**Le modèle 4 seul (`PRESTATION=seul`, essayé par défaut le 10/12/2026 ; option depuis le 11/12/2026).** Pour que la
 prestation soit choisie par le modèle entraîné et non par l'index des mots-clés, un mode « modèle
 seul » a été ajouté : ni gazetteer, ni recherche floue, ni pénalité des paires. Le modèle identifie
 si sa probabilité atteint 0,80 sans 2e candidat à moins de 15 points ; sinon il fait confirmer
@@ -549,6 +549,10 @@ demande trop générale (« consultation ») ni le dialecte (« tbib snan »), a
 Les appels ratés : 3 transferts « ambiguïté » après trois clarifications, et « électro ou écho »
 réservé sur l'échographie au lieu de l'ECG. Les tests du dialogue tournent en hybride
 (`tests/conftest.py`) ; le mode seul a ses propres tests.*
+
+**Retour à l'hybride (11/12/2026).** Vu ces mesures, le défaut redevient `PRESTATION=modele` : les règles
+(gazetteer, recherche floue, pénalité des paires) et le modèle 4 travaillent ensemble. Le mode seul reste
+disponible dans le `.env`.
 
 ### 7.5 Robustesse au bruit de transcription
 

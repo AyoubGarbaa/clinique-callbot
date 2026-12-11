@@ -75,11 +75,12 @@ class Routeur:
         self.faq = faq or FAQ()
         if bot is None:
             # Choix de la prestation (PRESTATION dans le .env), si le modèle 4 est entraîné :
-            #   seul   (défaut) le modèle 4 SEUL, sans gazetteer ni recherche floue
-            #   modele          hybride : recherche floue + modèle 4 en repli et en accord
+            #   modele (défaut) hybride : règles (gazetteer) + recherche floue + modèle 4 en repli
+            #                   et en accord (rétabli le 11/12/2026 : meilleurs scores mesurés)
+            #   seul            le modèle 4 SEUL, sans gazetteer ni recherche floue
             #   flou            recherche floue seule
             from .prestation import FICHIER_MODELE as MODELE_PREST, ClassifieurPrestation
-            mode = lire("PRESTATION", "seul")
+            mode = lire("PRESTATION", "modele")
             if not MODELE_PREST.exists() or mode == "flou":
                 bot = Bot()
             else:

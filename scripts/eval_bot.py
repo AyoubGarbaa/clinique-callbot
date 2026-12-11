@@ -127,7 +127,7 @@ def main() -> None:
                              "correction_etiquetage"])
     ap.add_argument("--moteur", choices=["seul", "modele", "flou"], default=None,
                     help="Bot détaillé : modèle 4 seul, hybride (flou + modèle 4) ou recherche floue "
-                         "(défaut : comme le pipeline, modèle 4 seul)")
+                         "(défaut : comme le pipeline, hybride flou + modèle 4)")
     args = ap.parse_args()
 
     df = pd.read_csv(PHRASES, dtype=str).fillna("")
@@ -142,7 +142,7 @@ def main() -> None:
     jeux = ["manuel", "gabarit", "gabarit+fautes"]
 
     clf = _classifieur()
-    moteur = args.moteur or ("seul" if clf is not None else "flou")
+    moteur = args.moteur or ("modele" if clf is not None else "flou")
     # Les symptômes sont évalués en mode « cahier des charges » (orienter=False) : la section 2 mesure
     # le principe directeur ; l'orientation vers un spécialiste a ses propres tests.
     bot = (Bot(classifieur=clf, seul=(moteur == "seul"), orienter=False) if moteur != "flou" and clf is not None
